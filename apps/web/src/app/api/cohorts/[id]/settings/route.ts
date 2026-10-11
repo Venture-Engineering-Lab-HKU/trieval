@@ -3,6 +3,7 @@ import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/workspace/cohort-utils'
 import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric } from '@/lib/types'
+import { workspaceCommand, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
@@ -152,16 +153,13 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   if (active_rubric_group_id !== undefined) upsertPayload.active_rubric_group_id = active_rubric_group_id
   if (evaluation_profile_id !== undefined) upsertPayload.evaluation_profile_id = evaluation_profile_id || null
 
-  const { data, error } = await auth.supabase
-    .from('cohort_evaluation_settings')
-    .upsert(upsertPayload, { onConflict: 'cohort_id' })
-    .select()
-    .single()
-
-  if (error) {
-    console.error('[PUT /api/cohorts/[id]/settings]', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  try {
+    const result = await workspaceCommand(auth.supabase, 'write_workspace_cohort_settings', {
+      p_cohort_id: id, p_patch: upsertPayload,
+    }, 'settings')
+    return NextResponse.json(result)
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
-
-  return NextResponse.json({ settings: data })
 }

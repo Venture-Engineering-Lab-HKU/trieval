@@ -12,6 +12,7 @@ type AuthSuccess = {
   user: AuthenticatedUser
   token: string
   supabase: SupabaseClient
+  profile: Pick<Profile, 'role' | 'roles' | 'active_role' | 'is_active'>
 }
 
 type RoleAuthSuccess = {
@@ -89,20 +90,44 @@ export async function requireAuth(request: NextRequest): Promise<AuthSuccess | A
   // getClaims verifies the JWT against Supabase's cached JWKS when the project
   // uses asymmetric signing. Unlike getUser, it avoids an Auth server round trip
   // on every API request while retaining signature and expiry validation.
-  const { data, error } = await userClient.auth.getClaims(token)
-  if (error || !data?.claims?.sub) {
-    return {
-      response: NextResponse.json({ error: 'Unauthorized: invalid token' }, { status: 401 }),
+  try {
+    const { data, error } = await userClient.auth.getClaims(token)
+    if (error || typeof data?.claims?.sub !== 'string' || !data.claims.sub) {
+      return {
+        response: NextResponse.json({ error: 'Unauthorized: invalid token' }, { status: 401 }),
+      }
     }
-  }
 
-  return {
-    user: {
-      id: data.claims.sub,
-      email: typeof data.claims.email === 'string' ? data.claims.email : undefined,
-    },
-    token,
-    supabase: userClient,
+    const { data: profile, error: profileError } = await userClient
+      .from('profiles')
+      .select('user_id, role, roles, active_role, is_active')
+      .eq('user_id', data.claims.sub)
+      .maybeSingle()
+    if (profileError) {
+      return { response: NextResponse.json({ error: 'Account permissions unavailable' }, { status: 503 }) }
+    }
+    if (!profile || profile.user_id !== data.claims.sub || profile.is_active !== true) {
+      return { response: NextResponse.json({ error: 'Forbidden: account is missing or inactive' }, { status: 403 }) }
+    }
+    // Preserve the repository's legacy admin migration compatibility.
+    const legacyRole = normalizeAppRole(profile.role)
+    const roles = legacyRole === 'super_admin' || legacyRole === 'admin'
+      ? ['super_admin' as const]
+      : normalizeRoles(profile.roles, profile.role)
+    const activeRole = roles.includes(normalizeAppRole(profile.active_role))
+      ? normalizeAppRole(profile.active_role) : roles[0]
+
+    return {
+      user: {
+        id: data.claims.sub,
+        email: typeof data.claims.email === 'string' ? data.claims.email : undefined,
+      },
+      token,
+      supabase: userClient,
+      profile: { role: legacyRole, roles, active_role: activeRole, is_active: true },
+    }
+  } catch {
+    return { response: NextResponse.json({ error: 'Authentication permissions unavailable' }, { status: 503 }) }
   }
 }
 
@@ -122,49 +147,20 @@ export async function requireRole(
     }
   }
 
-  const { data: profile, error } = await auth.supabase
-    .from('profiles')
-    .select('user_id, role, roles, active_role, is_active')
-    .eq('user_id', auth.user.id)
-    .single()
-
-  if (error || !profile) {
-    return {
-      response: NextResponse.json(
-        { error: 'Forbidden: profile not found. Apply phase3 role/auth schema first.' },
-        { status: 403 }
-      ),
-    }
-  }
-
-  if (!profile.is_active) {
-    return {
-      response: NextResponse.json({ error: 'Forbidden: account is inactive' }, { status: 403 }),
-    }
-  }
-
-  const legacyRole = normalizeAppRole(profile.role)
-  const roles = legacyRole === 'super_admin' || legacyRole === 'admin'
-    ? ['super_admin' as const]
-    : normalizeRoles(profile.roles, profile.role)
-  const activeRole = legacyRole === 'super_admin' || legacyRole === 'admin'
-    ? 'super_admin'
-    : roles.includes(normalizeAppRole(profile.active_role))
-      ? normalizeAppRole(profile.active_role)
-      : roles[0]
-  const normalizedProfile: Pick<Profile, 'role' | 'roles'> = {
-    role: legacyRole,
-    roles,
-  }
-  let allowedRole = allowedRoles.find((role) => profileHasRole(normalizedProfile, role))
+  const { roles, active_role: activeRole } = auth.profile
+  let allowedRole = allowedRoles.find((role) => profileHasRole(auth.profile, role))
 
   if (!allowedRole && allowedRoles.includes('team_admin')) {
-    const { data: cohortAdmin } = await auth.supabase
+    const { data: cohortAdmin, error: membershipError } = await auth.supabase
       .from('cohort_admins')
       .select('cohort_admin_id')
       .eq('user_id', auth.user.id)
       .limit(1)
       .maybeSingle()
+
+    if (membershipError) {
+      return { response: NextResponse.json({ error: 'Team permissions unavailable' }, { status: 503 }) }
+    }
 
     if (cohortAdmin) {
       allowedRole = 'team_admin'

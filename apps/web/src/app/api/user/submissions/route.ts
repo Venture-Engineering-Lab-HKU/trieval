@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/workspace/branches'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/evaluation/admin-evaluation-results'
-import { formatVersionName, getNextVersionName } from '@/lib/versions/version-format'
+import { formatVersionName } from '@/lib/versions/version-format'
 import { parseDeckContentType } from '@/lib/workspace/materials'
+import { workspaceCommand, workspaceRequestBody, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -51,10 +52,6 @@ function isRequestMode(value: unknown): value is RequestMode {
 function asOne<T>(value: T | T[] | undefined | null): T | null {
   if (!value) return null
   return Array.isArray(value) ? value[0] || null : value
-}
-
-function resolveLegacyVersion(branchCount: number): 'before' | 'after' {
-  return branchCount === 0 ? 'before' : 'after'
 }
 
 export async function GET(request: NextRequest) {
@@ -196,141 +193,21 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
-  const db = auth.supabase
-
   try {
-    const body = await request.json()
-    const title = typeof body?.team_name === 'string' ? body.team_name.trim() : ''
-    const fileUrl = typeof body?.file_url === 'string' ? body.file_url.trim() : ''
-    const cohortId = typeof body?.cohort_id === 'string' && body.cohort_id.trim()
-      ? body.cohort_id.trim()
-      : null
-    const requestMode = isRequestMode(body?.requested_evaluation_mode)
-      ? body.requested_evaluation_mode
-      : 'ai'
-    const contentType = parseDeckContentType(body?.content_type)
-    const branchName = normalizeBranchName(body?.branch_name, DEFAULT_BRANCH_NAME)
-    const notes = typeof body?.request_notes === 'string' && body.request_notes.trim()
-      ? body.request_notes.trim()
-      : null
-
-    if (!title) {
-      return NextResponse.json({ error: 'Submission title is required' }, { status: 400 })
-    }
-
-    if (!fileUrl) {
-      return NextResponse.json({ error: 'File URL is required' }, { status: 400 })
-    }
-
-    let resolvedRequestMode = requestMode
-    if (cohortId) {
-      const { data: membership } = await db
-        .from('cohort_members')
-        .select('cohort_member_id')
-        .eq('cohort_id', cohortId)
-        .eq('user_id', auth.user.id)
-        .eq('role', 'entrepreneur')
-        .maybeSingle()
-
-      const { data: adminMembership } = await db
-        .from('cohort_admins')
-        .select('cohort_admin_id')
-        .eq('cohort_id', cohortId)
-        .eq('user_id', auth.user.id)
-        .maybeSingle()
-
-      if (!membership && !adminMembership) {
-        return NextResponse.json({ error: 'You are not a member of this team' }, { status: 403 })
-      }
-
-      const { data: cohort } = await db
-        .from('cohorts')
-        .select('evaluation_mode_policy, locked_evaluation_mode, submission_opens_at, submission_closes_at')
-        .eq('cohort_id', cohortId)
-        .single()
-
-      if (cohort?.submission_opens_at && new Date(cohort.submission_opens_at).getTime() > Date.now()) {
-        return NextResponse.json({ error: 'This team submission window is not open yet' }, { status: 400 })
-      }
-
-      if (cohort?.submission_closes_at && new Date(cohort.submission_closes_at).getTime() < Date.now()) {
-        return NextResponse.json({ error: 'This team submission window has closed' }, { status: 400 })
-      }
-
-      if (
-        cohort?.evaluation_mode_policy === 'locked' &&
-        isRequestMode(cohort.locked_evaluation_mode)
-      ) {
-        resolvedRequestMode = cohort.locked_evaluation_mode
-      }
-    }
-
-    const { data: existingTeam } = await db
-      .from('teams')
-      .select('team_id')
-      .eq('team_name', title)
-      .eq('owner_user_id', auth.user.id)
-      .maybeSingle()
-
-    let teamId = existingTeam?.team_id
-    if (!teamId) {
-      const { data: team, error: teamError } = await db
-        .from('teams')
-        .insert({
-          team_name: title,
-          owner_user_id: auth.user.id,
-        })
-        .select('team_id')
-        .single()
-
-      if (teamError || !team?.team_id) {
-        return NextResponse.json({ error: 'Failed to create submission' }, { status: 500 })
-      }
-      teamId = team.team_id
-    }
-
-    const { count } = await db
-      .from('decks')
-      .select('deck_id', { count: 'exact', head: true })
-      .eq('team_id', teamId)
-      .eq('submitted_by_user_id', auth.user.id)
-
-    const branchCount = count || 0
-    const versionName = branchCount > 0 && branchName === DEFAULT_BRANCH_NAME
-      ? getNextVersionName(branchCount)
-      : branchName
-    const { data: branch, error: branchError } = await db
-      .from('decks')
-      .insert({
-        team_id: teamId,
-        version: resolveLegacyVersion(branchCount),
-        file_url: fileUrl,
-        status: 'uploaded',
-        submitted_by_user_id: auth.user.id,
-        requested_evaluation_mode: resolvedRequestMode,
-        request_notes: notes,
-        requested_at: new Date().toISOString(),
-        branch_name: versionName,
-        branch_notes: notes,
-        branch_order: branchCount + 1,
-        content_type: contentType === 'video' ? 'pdf' : contentType,
-        source_type: 'upload',
-        cohort_id: cohortId,
-      })
-      .select('deck_id')
-      .single()
-
-    if (branchError || !branch?.deck_id) {
-      return NextResponse.json({ error: 'Failed to create version' }, { status: 500 })
-    }
-
-    return NextResponse.json({
-      success: true,
-      submission_id: teamId,
-      branch_id: branch.deck_id,
-      version_id: branch.deck_id,
-    }, { status: 201 })
-  } catch {
-    return NextResponse.json({ error: 'Failed to create submission' }, { status: 500 })
+    const body = await workspaceRequestBody(request)
+    const contentType = parseDeckContentType(body.content_type)
+    const result = await workspaceCommand(auth.supabase, 'create_workspace_material', { p_command: {
+      kind: 'personal', title: typeof body.team_name === 'string' ? body.team_name.trim() : '',
+      cohort_id: typeof body.cohort_id === 'string' ? body.cohort_id.trim() || null : null,
+      version_name: normalizeBranchName(body.branch_name, DEFAULT_BRANCH_NAME),
+      notes: typeof body.request_notes === 'string' ? body.request_notes.trim() || null : null,
+      file_url: typeof body.file_url === 'string' ? body.file_url.trim() : '',
+      requested_evaluation_mode: isRequestMode(body.requested_evaluation_mode) ? body.requested_evaluation_mode : 'ai',
+      content_type: contentType === 'video' ? 'pdf' : contentType, source_type: 'upload',
+    } }, 'version_id')
+    return NextResponse.json({ success: true, submission_id: result.submission_id, branch_id: result.branch_id, version_id: result.version_id }, { status: 201 })
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
 }

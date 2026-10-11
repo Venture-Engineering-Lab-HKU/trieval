@@ -5,14 +5,12 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
+import { ManualReviewForm } from '@/components/evaluation/manual-review-form'
+import { ReportPageHeader } from '@/components/submissions/report-page-header'
+import { PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
+import { PageState } from '@/components/layout/page-state'
 import {
-  ReviewFieldBlock,
-  ReviewMetricCard,
-} from '@/components/evaluation/review-workspace'
-import {
-  SubmissionsEmptyState,
-  SubmissionsHero,
   SubmissionsPageShell,
   SubmissionsSection,
   SubmissionsStatsGrid,
@@ -116,6 +114,9 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   const [decision, setDecision] = useState<'pass' | 'fail'>('pass')
   const [peerEvaluations, setPeerEvaluations] = useState<AssignmentDetailsResponse['peerEvaluations']>([])
 
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [reloadIndex, setReloadIndex] = useState(0)
+
   const deck = useMemo(() => {
     if (!assignment) return null
     return asOne(assignment.decks)
@@ -134,7 +135,10 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
       return
     }
 
+    let cancelled = false
     const load = async () => {
+      setLoading(true)
+      setLoadError(null)
       try {
         const response = await authFetch(`/api/user/review-assignments/${resolvedParams.id}`)
         if (!response.ok) {
@@ -143,6 +147,8 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         }
 
         const payload: AssignmentDetailsResponse = await response.json()
+        if (!payload.assignment || !Array.isArray(payload.metrics)) throw new Error('Invalid assignment response')
+        if (cancelled) return
         setAssignment(payload.assignment)
         const orderedMetrics = [...(payload.metrics || [])].sort((a, b) => a.order - b.order)
         setMetrics(orderedMetrics)
@@ -160,6 +166,13 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         }
         setScoreDraft(initialScores)
 
+        // A different assignment with no saved feedback must not inherit the
+        // previous assignment's local text or decision during route navigation.
+        setFeedbackPros('')
+        setFeedbackCons('')
+        setFeedbackRecommendations('')
+        setDecision('pass')
+
         if (payload.existingEvaluation) {
           setFeedbackPros(payload.existingEvaluation.feedback_pros || '')
           setFeedbackCons(payload.existingEvaluation.feedback_cons || '')
@@ -175,14 +188,15 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Failed to load assignment'
-        toast.error(message)
+        if (!cancelled) { setLoadError(message); toast.error(message) }
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
-    load()
-  }, [authLoading, resolvedParams.id, router, user])
+    void load()
+    return () => { cancelled = true }
+  }, [authLoading, resolvedParams.id, router, user, reloadIndex])
 
   const persistReview = async (draft: boolean) => {
     if (!assignment) return
@@ -243,106 +257,33 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     ]
   }, [assignment, deck, existingEvaluation, metrics.length, decision])
 
-  if (authLoading) {
-    return (
-      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-        <SubmissionsHero
-          eyebrow="Human review"
-          title="Manual evaluation"
-          description="Checking your access before opening the review workspace."
-        />
-      </SubmissionsPageShell>
-    )
-  }
-
-  if (!user) {
-    return null
-  }
-
-  if (loading) {
-    return (
-      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-        <SubmissionsHero
-          eyebrow="Human review"
-          title="Manual evaluation"
-          description="Loading the assignment context, rubric, and any previously submitted review."
-        />
-      </SubmissionsPageShell>
-    )
-  }
-
-  if (!assignment || !deck) {
-    return (
-      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-        <SubmissionsHero
-          eyebrow="Human review"
-          title="Manual evaluation"
-          description="The requested assignment could not be found."
-        />
-        <SubmissionsSection title="Assignment unavailable" description="This review may have been removed or you may no longer have access to it.">
-          <SubmissionsEmptyState
-            title="Assignment not found"
-            description="Return to your workspace to open another assigned review."
-            action={
-              <Button asChild variant="outline" className="rounded-full">
-                <Link href={returnHref}>Back to workspace</Link>
-              </Button>
-            }
-          />
-        </SubmissionsSection>
-      </SubmissionsPageShell>
-    )
-  }
+  if (authLoading) return <PageLoader label="Opening manual review" />
+  if (!user) return null
+  if (loading) return <PageLoadingSkeleton label="Loading assignment and rubric" maxWidthClassName="max-w-[1440px]" statCount={4}><SkeletonPanel rows={6} /></PageLoadingSkeleton>
+  if (loadError || !assignment || !deck) return <PageState kind="unavailable" title="Assignment unavailable" description="The assignment could not be opened. It may be unavailable or your access may have changed." action={<><Button variant="outline" onClick={() => setReloadIndex(value => value + 1)}>Retry loading assignment</Button><Button asChild variant="outline"><Link href={returnHref}>Back to workspace</Link></Button></>} />
 
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-      <SubmissionsHero
-        eyebrow="Human review"
+      <div className="@container min-w-0 space-y-6">
+      <ReportPageHeader
         title={existingEvaluation ? 'Update submitted evaluation' : 'Manual evaluation'}
         description={`${getTeamName(deck.teams)} • ${deck.version} • ${assignment.panel_name || 'Human panel'}`}
-        actions={
-          <div className="flex flex-wrap gap-2">
-            {deck.file_url ? (
-              <Button asChild variant="outline" className="hidden rounded-full xl:inline-flex">
-                <a href={deck.file_url} target="_blank" rel="noreferrer">
-                  Open {materialTitle(deck.content_type)}
-                </a>
-              </Button>
-            ) : null}
-            <Button asChild variant="outline" className="hidden rounded-full md:inline-flex">
-              <Link href={returnHref}>Back to workspace</Link>
-            </Button>
-          </div>
-        }
-      >
-        <SubmissionsStatsGrid items={stats} columnsClassName="grid-cols-2 xl:grid-cols-4" />
-      </SubmissionsHero>
+        backHref={returnHref} backLabel="Back to workspace"
+        actions={deck.file_url ? <Button asChild variant="outline"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)}</a></Button> : undefined}
+      ><SubmissionsStatsGrid items={stats} columnsClassName="grid-cols-2 @3xl:grid-cols-4" /></ReportPageHeader>
 
-      <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#0e0f0c] p-4 text-white xl:hidden">
-        <div className="flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#9fe870]">Review source</p>
-            <h2 className="mt-1 truncate text-lg font-black">{getTeamName(deck.teams)}</h2>
-            <p className="mt-1 text-xs font-semibold text-white/60">Open the submitted material in a separate view while scoring.</p>
-          </div>
-          {deck.file_url ? (
-            <Button asChild className="shrink-0 bg-[#9fe870] text-[#163300] hover:bg-[#8fe060]">
-              <a href={deck.file_url} target="_blank" rel="noreferrer">Open</a>
-            </Button>
-          ) : null}
-        </div>
-      </section>
+      <p className="text-sm text-muted-foreground @6xl:hidden">{deck.file_url ? 'Open the submitted material above while scoring. An inline preview is available when there is room beside the form.' : 'A submission file is not attached to this assignment.'}</p>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(420px,0.9fr)_minmax(0,1.1fr)]">
-        <section className="hidden overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white xl:block">
-          <div className="border-b border-[rgba(14,15,12,0.10)] px-5 py-4">
-            <h2 className="text-xl font-black">Submission {materialTitle(deck.content_type)}</h2>
-            <p className="mt-1 text-sm font-semibold text-[#454745]">
+      <div className="@container grid min-w-0 min-w-0 gap-5 @6xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <section className="hidden min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card @6xl:block">
+          <div className="border-b border-border px-5 py-4">
+            <h2 className="text-lg font-semibold">Submission {materialTitle(deck.content_type)}</h2>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               Review the source file alongside the scoring form.
             </p>
           </div>
           {deck.file_url && isImageContentType(deck.content_type) ? (
-            <div className="flex h-[760px] items-center justify-center bg-[#0e0f0c] p-4">
+            <div className="flex h-[min(760px,65vh)] items-center justify-center bg-primary p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={deck.file_url}
@@ -354,11 +295,11 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             <iframe
               src={deck.file_url}
               title="Submission PDF"
-              className="h-[760px] w-full bg-[#fbfcf8]"
+              className="h-[min(760px,65vh)] w-full bg-muted"
             />
           ) : (
-            <div className="grid h-[520px] place-items-center p-8 text-center">
-              <p className="text-sm font-semibold text-[#454745]">A submission file is not attached to this assignment.</p>
+            <div className="grid min-w-0 h-[520px] place-items-center p-8 text-center">
+              <p className="text-sm font-semibold text-muted-foreground">A submission file is not attached to this assignment.</p>
             </div>
           )}
         </section>
@@ -367,149 +308,35 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           title={existingEvaluation ? 'Update your review' : 'Complete your review'}
           description={
             existingEvaluation
-              ? 'Submitted reviews can be updated. Previous audit history can be added later without blocking this workflow.'
+              ? 'Update your submitted scores, feedback, and decision.'
               : 'Score each rubric dimension, then add structured feedback so every manual review follows the same format.'
           }
         >
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="space-y-4">
-              {metrics.map((metric) => {
-                const min = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
-                const max = metric.max_score ?? 7
-
-                return (
-                  <ReviewMetricCard
-                    key={metric.id}
-                    title={metric.name}
-                    description={metric.description}
-                    weightLabel={`Weight ${metric.weight}%`}
-                    rangeLabel={`${min}-${max}`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-black text-[#454745]">Score</span>
-                        <span className="rounded-full bg-[#e2f6d5] px-3 py-1 text-sm font-black text-[#163300]">
-                          {scoreDraft[metric.id] ?? min}
-                        </span>
-                      </div>
-                      <input
-                      id={`metric-${metric.id}`}
-                      type="range"
-                      min={min}
-                      max={max}
-                      step="0.1"
-                      value={scoreDraft[metric.id] ?? min}
-                      onChange={(event) => {
-                        const value = Number(event.target.value)
-                        setScoreDraft((prev) => ({ ...prev, [metric.id]: value }))
-                      }}
-                      className="h-3 w-full cursor-pointer accent-[#163300]"
-                      />
-                    </div>
-                  </ReviewMetricCard>
-                )
-              })}
-            </div>
-
-            <div className="grid gap-4">
-              <ReviewFieldBlock
-                title="Strengths"
-                description="Call out what is strongest so the team understands what is working."
-              >
-                <Textarea
-                  id="feedbackPros"
-                  value={feedbackPros}
-                  onChange={(event) => setFeedbackPros(event.target.value)}
-                  rows={4}
-                  className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
-                />
-              </ReviewFieldBlock>
-
-              <ReviewFieldBlock
-                title="Weaknesses"
-                description="Be explicit about the risks, missing evidence, or problems that block confidence."
-              >
-                <Textarea
-                  id="feedbackCons"
-                  value={feedbackCons}
-                  onChange={(event) => setFeedbackCons(event.target.value)}
-                  rows={4}
-                  className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
-                />
-              </ReviewFieldBlock>
-
-              <ReviewFieldBlock
-                title="Recommendations"
-                description="Give the submitter clear next-step guidance instead of generic comments."
-              >
-                <Textarea
-                  id="feedbackRecommendations"
-                  value={feedbackRecommendations}
-                  onChange={(event) => setFeedbackRecommendations(event.target.value)}
-                  rows={4}
-                  className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
-                />
-              </ReviewFieldBlock>
-            </div>
-
-            <div className="grid gap-4">
-              <ReviewFieldBlock
-                title="Pass/fail decision"
-                description="Set one final decision for this manual review."
-              >
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {(['pass', 'fail'] as const).map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setDecision(option)}
-                      className={`rounded-[20px] border px-5 py-4 text-left text-base font-black transition ${
-                        decision === option
-                          ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
-                          : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] hover:border-[#9fe870]'
-                      }`}
-                    >
-                      {option === 'pass' ? 'Pass' : 'Fail'}
-                    </button>
-                  ))}
-                </div>
-              </ReviewFieldBlock>
-            </div>
-
-            <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 -mb-4 grid grid-cols-2 gap-2 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 pb-4 pt-3 backdrop-blur sm:-mx-5 sm:-mb-5 sm:px-5 md:static md:mx-0 md:mb-0 md:flex md:flex-wrap md:justify-between md:bg-transparent md:px-0 md:pb-0 md:pt-5">
-              <Button type="button" variant="outline" onClick={() => void persistReview(true)} disabled={saving} className="rounded-full font-black">
-                Save draft
-              </Button>
-              <div className="contents md:flex md:flex-wrap md:gap-3">
-                <Button type="button" variant="outline" onClick={() => router.push(returnHref)} className="hidden rounded-full font-black md:inline-flex">
-                  Back to workspace
-                </Button>
-                <Button type="submit" disabled={saving} className="rounded-full font-black">
-                  {saving ? 'Saving...' : existingEvaluation ? 'Update review' : 'Submit review'}
-                </Button>
-              </div>
-            </div>
-          </form>
+          <ManualReviewForm metrics={metrics} scores={scoreDraft} onScoreChange={(id, value) => setScoreDraft(prev => ({ ...prev, [id]: value }))}
+            feedbackPros={feedbackPros} feedbackCons={feedbackCons} feedbackRecommendations={feedbackRecommendations}
+            onProsChange={setFeedbackPros} onConsChange={setFeedbackCons} onRecommendationsChange={setFeedbackRecommendations}
+            decision={decision} onDecisionChange={setDecision} saving={saving} existingEvaluation={Boolean(existingEvaluation)}
+            onSubmit={handleSubmit} onSaveDraft={() => void persistReview(true)} onBack={() => router.push(returnHref)} />
 
           {existingEvaluation ? (
-            <div className="mt-6 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
-              <h3 className="text-lg font-black">Other evaluator reviews</h3>
-              <p className="mt-1 text-sm font-semibold text-[#454745]">
+            <div className="mt-6 rounded-[var(--radius-panel)] border border-border bg-muted/40 p-5">
+              <h3 className="text-lg font-semibold">Other evaluator reviews</h3>
+              <p className="mt-1 text-sm font-semibold text-muted-foreground">
                 Visible after you submit your own review.
               </p>
               <div className="mt-4 space-y-3">
                 {peerEvaluations.length === 0 ? (
-                  <p className="text-sm font-semibold text-[#454745]">No other submitted reviews yet.</p>
+                  <p className="text-sm font-semibold text-muted-foreground">No other submitted reviews yet.</p>
                 ) : (
                   peerEvaluations.map((review) => (
-                    <div key={review.evaluation_id} className="rounded-[18px] bg-white p-4">
+                    <div key={review.evaluation_id} className="rounded-[var(--radius-control)] bg-card p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="font-black">Score {Number(review.overall_score).toFixed(1)}</div>
-                        <Badge variant="outline" className="rounded-full bg-white">
+                        <div className="font-semibold">Score {Number(review.overall_score).toFixed(1)}</div>
+                        <Badge variant="outline" className="rounded-full bg-card">
                           {review.pass_fail ? 'Pass' : 'Fail'}
                         </Badge>
                       </div>
-                      <p className="mt-3 text-sm font-semibold text-[#454745]">{review.feedback_recommendations || 'No recommendations provided.'}</p>
+                      <p className="mt-3 text-sm font-semibold text-muted-foreground">{review.feedback_recommendations || 'No recommendations provided.'}</p>
                     </div>
                   ))
                 )}
@@ -517,6 +344,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             </div>
           ) : null}
         </SubmissionsSection>
+      </div>
       </div>
     </SubmissionsPageShell>
   )

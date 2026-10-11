@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { profileCanJoinWorkspaceAs, readWorkspaceEmailDirectory } from '@/lib/workspace/membership'
 
 type RouteParams = { params: Promise<{ id: string }> }
 type MemberRole = 'entrepreneur' | 'evaluator'
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       user_id,
       role,
       joined_at,
-      profile:profiles!cohort_members_user_id_fkey(full_name, organization, expertise, user_id, role)
+      profile:profiles!cohort_members_user_id_fkey(full_name, organization, expertise, user_id, role, roles, is_active)
     `)
     .eq('cohort_id', id)
     .order('joined_at', { ascending: false })
@@ -56,9 +57,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const adminClient = createClient(supabaseUrl, serviceRoleKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     })
-    const { data: usersPayload } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
-    for (const user of usersPayload?.users ?? []) {
-      emailById.set(user.id, user.email ?? null)
+    try {
+      const directory = await readWorkspaceEmailDirectory((page, perPage) => adminClient.auth.admin.listUsers({ page, perPage }))
+      for (const [email, userId] of directory) emailById.set(userId, email)
+    } catch {
+      return NextResponse.json({ error: 'Member account details unavailable. Please retry.' }, { status: 503 })
     }
   }
 
@@ -66,7 +69,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const profile = Array.isArray(row.profile) ? row.profile[0] : row.profile
     const roleMismatch =
       row.role === 'entrepreneur' || row.role === 'evaluator'
-        ? profile?.role !== row.role
+        ? !profile || !profileCanJoinWorkspaceAs(profile, row.role)
         : false
 
     return {
@@ -100,10 +103,11 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
-  const body = await request.json()
+  const body = await request.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'Member details must be an object' }, { status: 400 })
   const { user_id, role } = body as { user_id?: string; role?: MemberRole }
 
-  if (!user_id) {
+  if (typeof user_id !== 'string' || !user_id.trim()) {
     return NextResponse.json({ error: 'user_id is required' }, { status: 400 })
   }
 
@@ -112,16 +116,19 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   }
 
   const { data: profile, error: profileError } = await auth.supabase
-    .from('profiles')
-    .select('role')
-    .eq('user_id', user_id)
-    .maybeSingle()
+    .rpc('workspace_cohort_profile_eligibility', { p_cohort_id: id, p_user_id: user_id })
 
-  if (profileError || !profile) {
+  if (profileError) {
+    return NextResponse.json({ error: 'Account permissions unavailable. Please retry.' }, { status: 503 })
+  }
+  if (!profile) {
     return NextResponse.json({ error: 'User profile not found' }, { status: 404 })
   }
 
-  if (profile.role !== role) {
+  if (profile.is_active !== true) {
+    return NextResponse.json({ error: 'Only active accounts can join a team.' }, { status: 409 })
+  }
+  if (!profileCanJoinWorkspaceAs(profile, role)) {
     return NextResponse.json(
       {
         error: `Existing account is registered as ${roleLabel(profile.role as MemberRole)}, not ${roleLabel(role)}. Change the account role from User Management before adding it to this team role.`,
@@ -145,14 +152,14 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   const { data, error } = await auth.supabase
     .from('cohort_members')
     .upsert(
-      { cohort_id: id, user_id, role, joined_at: new Date().toISOString() },
+      { cohort_id: id, user_id, role },
       { onConflict: 'cohort_id,user_id,role' }
     )
     .select()
     .single()
 
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error || data?.cohort_id !== id || data?.user_id !== user_id || data?.role !== role) {
+    return NextResponse.json({ error: 'Membership acknowledgement unavailable. Reload members before retrying.' }, { status: 503 })
   }
 
   return NextResponse.json({ member: data }, { status: 201 })

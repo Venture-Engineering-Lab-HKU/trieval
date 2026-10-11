@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { requireAuth } from '@/lib/server-auth'
-import { normalizeAppRole } from '@/lib/auth'
 
 export async function GET(
   request: NextRequest,
@@ -23,18 +22,8 @@ export async function GET(
       return NextResponse.json({ error: 'Version not found' }, { status: 404 })
     }
 
-    const { data: profile, error: profileError } = await db
-      .from('profiles')
-      .select('role, is_active')
-      .eq('user_id', auth.user.id)
-      .single()
-
-    if (profileError || !profile?.is_active) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
-
     const allowed = await canAccessDeck({
-      authRole: normalizeAppRole(profile.role),
+      authRole: auth.profile.roles.includes('super_admin') ? 'super_admin' : auth.profile.role,
       authUserId: auth.user.id,
       submittedByUserId: deck.submitted_by_user_id,
       cohortId: deck.cohort_id,
@@ -61,9 +50,11 @@ export async function GET(
         strengths,
         concerns,
         recommendations,
-        created_at
+        created_at,
+        evaluation_jobs!inner(status)
       `)
       .eq('deck_id', versionId)
+      .in('evaluation_jobs.status', ['completed', 'partial'])
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle()
@@ -76,7 +67,7 @@ export async function GET(
       return NextResponse.json({ data: null })
     }
 
-    const [{ data: reviewers }, { data: evidence }] = await Promise.all([
+    const [{ data: reviewers, error: reviewerError }, { data: evidence, error: evidenceError }] = await Promise.all([
       db
         .from('reviewer_evaluations')
         .select(`
@@ -142,6 +133,10 @@ export async function GET(
         .eq('job_id', report.job_id)
         .maybeSingle(),
     ])
+
+    if (reviewerError || evidenceError || !Array.isArray(reviewers) || reviewers.length !== report.reviewer_count) {
+      return NextResponse.json({ error: 'Version report details unavailable' }, { status: 503 })
+    }
 
     return NextResponse.json({
       data: {

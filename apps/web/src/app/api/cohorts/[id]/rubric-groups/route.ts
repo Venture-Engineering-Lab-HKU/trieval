@@ -3,6 +3,7 @@ import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric } from '@/lib/types'
+import { workspaceCommand, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
@@ -85,26 +86,19 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
   }
 
-  const { data, error } = await auth.supabase
-    .from('rubric_groups')
-    .insert({
+  try {
+    const result = await workspaceCommand(auth.supabase, 'write_workspace_rubric', { p_command: {
+      action: 'create',
       name: name.trim(),
       description: description?.trim() || null,
       metrics: seedMetrics,
       rejection_reasons: seedRejections,
-      is_active: false,
       cohort_id: id,
-    })
-    .select()
-    .single()
-
-  if (error) {
-    if (error.code === '23505') {
-      return NextResponse.json({ error: 'A rubric group with this name already exists' }, { status: 409 })
-    }
-    console.error('[POST /api/cohorts/[id]/rubric-groups]', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+      activate: body.activate === true,
+    } }, 'group')
+    return NextResponse.json({ group: result.group }, { status: 201 })
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
-
-  return NextResponse.json({ group: data }, { status: 201 })
 }

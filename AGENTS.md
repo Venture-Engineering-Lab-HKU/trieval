@@ -3,6 +3,23 @@
 These rules apply across the monorepo. A nested `AGENTS.md` may add stricter
 application-specific rules.
 
+## Current architecture and future work
+
+- Start with `docs/architecture/monorepo.md` for repository boundaries.
+- Before changing the web app, read `apps/web/docs/architecture/README.md`,
+  `feature-development-contracts.md`, `styling-system.md` and
+  `production-boundary-closeout.md` in that architecture directory.
+- `docs/architecture/repository-inventory/README.md` links the complete folder
+  tree, line/size rankings, route list and reproducible counting definitions.
+  Regenerate it after file/folder/documentation changes with
+  `tooling/build-codebase-inventory.mjs`; do not edit generated rankings by hand.
+- Keep implementation, migration application, full build, deployment and live
+  acceptance separate. Migration 52 is corrected but unapplied; 50/51 are
+  owner-confirmed applied, not independently verified. Preserve the pause on
+  LangGraph/agent/checkpointer changes and migration 49.
+- Web hosting stays within Vercel Hobby and Supabase Free; no new paid service,
+  browser/dev-server session or provider-backed check without explicit approval.
+
 ## Ownership boundaries
 
 - Deployable products live in `apps/`.

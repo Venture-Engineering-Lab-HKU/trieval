@@ -1,17 +1,21 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { Field } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
+import { SubmissionJudgeCard } from '@/components/submissions/submission-judge-card'
+import { SubmissionCreationProgress } from '@/components/submissions/submission-creation-progress'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
+import { createUploadAttempt } from '@/lib/workspace/uploads'
+import { PageLoader } from '@/components/layout/page-loader'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
 import { resolveFileContentType } from '@/lib/workspace/materials'
 import {
   SubmissionFormSection,
@@ -74,6 +78,7 @@ export default function AdminNewSubmissionPage() {
   const [shelfItems, setShelfItems] = useState<ShelfItem[]>([])
   const [shelfExtracting, setShelfExtracting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [cohortError, setCohortError] = useState(false)
   const [cohorts, setCohorts] = useState<CohortOption[]>([])
   const [selectedCohortId, setSelectedCohortId] = useState<string | null>(null)
 
@@ -85,6 +90,8 @@ export default function AdminNewSubmissionPage() {
 
   // Setup state
   const [judges, setJudges] = useState<JudgeOption[]>([])
+  const [reviewerState, setReviewerState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+  const [reviewerReload, setReviewerReload] = useState(0)
   const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
   const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
@@ -104,14 +111,26 @@ export default function AdminNewSubmissionPage() {
 
   useEffect(() => {
     if (phase !== 'setup' || !authorized) return
+    let cancelled = false
+    setReviewerState('loading')
     const reviewerUrl = selectedCohortId
       ? `/api/user/reviewers?cohort_id=${encodeURIComponent(selectedCohortId)}`
       : '/api/user/reviewers'
     authFetch(reviewerUrl)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
-      .then((payload) => setJudges(payload.data || []))
-      .catch(() => setJudges([]))
-  }, [phase, authorized, selectedCohortId])
+      .then((payload) => {
+        if (!Array.isArray(payload.data)) throw new Error('Invalid reviewer response')
+        if (cancelled) return
+        setJudges(payload.data)
+        setReviewerState('ready')
+      })
+      .catch(() => {
+        if (cancelled) return
+        setJudges([])
+        setReviewerState('unavailable')
+      })
+    return () => { cancelled = true }
+  }, [phase, authorized, selectedCohortId, reviewerReload])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -142,8 +161,14 @@ export default function AdminNewSubmissionPage() {
     if (!authorized) return
     authFetch('/api/cohorts?status=active')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
-      .then((payload) => setCohorts(payload.cohorts || []))
-      .catch(() => setCohorts([]))
+      .then((payload) => {
+        setCohorts(payload.cohorts || [])
+        setCohortError(false)
+      })
+      .catch(() => {
+        setCohorts([])
+        setCohortError(true)
+      })
   }, [authorized])
 
   useEffect(() => {
@@ -153,16 +178,29 @@ export default function AdminNewSubmissionPage() {
     setSelectedJudgeIds([])
   }, [lockedMode])
 
+  const completedShelfItems = useRef(new Map<string, { submissionId: string; deckId: string }>())
+  const submissionInFlight = useRef(false)
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (shelfItems.length === 0) { toast.error('Add at least one file or link'); return }
-
+    if (submissionInFlight.current) return
+    submissionInFlight.current = true
     setSubmitting(true)
     let firstSubmissionId: string | null = null
     const collectedBranchIds: string[] = []
+    let activeUploads: ReturnType<typeof createUploadAttempt> | undefined
 
     try {
       for (const item of shelfItems) {
+        const completed = completedShelfItems.current.get(item.id)
+        if (completed) {
+          firstSubmissionId ||= completed.submissionId
+          collectedBranchIds.push(completed.deckId)
+          continue
+        }
+        const uploads = createUploadAttempt(supabase.storage.from('pitch-decks'))
+        activeUploads = uploads
         const common = {
           team_name: getShelfItemName(item),
           branch_name: 'Initial pitch',
@@ -178,35 +216,32 @@ export default function AdminNewSubmissionPage() {
           }
           const ext = item.file.name.split('.').pop() || 'pdf'
           const base = item.file.name.replace(`.${ext}`, '')
-          const fileName = `admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`
-          const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, item.file)
-          if (uploadError) throw new Error(uploadError.message || 'Upload failed')
+          const fileName = await uploads.upload(`admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`, item.file)
           const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
-          const res = await authFetch('/api/user/submissions', {
+          const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ...common, file_url: urlData.publicUrl, content_type: contentType }),
-          })
-          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
-          const p = await res.json()
+          }), 'branch_id', 'Could not create submission')
           if (!firstSubmissionId) firstSubmissionId = p.submission_id
           const deckId = p.branch_id || p.version_id
+          if (p.submission_id && deckId) completedShelfItems.current.set(item.id, { submissionId: p.submission_id, deckId })
           if (deckId) collectedBranchIds.push(deckId)
 
         } else if (item.kind === 'video-file') {
           const ext = item.file.name.split('.').pop()?.toLowerCase() || 'mp4'
-          const videoPath = `admin-submissions/videos/${Date.now()}-${safeFilePart(item.file.name)}.${ext}`
           toast.info('Uploading video...')
-          const { error: ve } = await supabase.storage.from('pitch-decks').upload(videoPath, item.file)
-          if (ve) throw new Error(ve.message || 'Video upload failed')
+          const videoPath = await uploads.upload(`admin-submissions/videos/${Date.now()}-${safeFilePart(item.file.name)}.${ext}`, item.file)
           let audioStoragePath: string | null = null
           if (item.audioBlob) {
-            const audioPath = `admin-submissions/audio/${Date.now()}-${safeFilePart(item.file.name)}.mp3`
             toast.info('Uploading audio...')
-            const { error: ae } = await supabase.storage.from('pitch-decks').upload(audioPath, item.audioBlob, { contentType: 'audio/mpeg' })
-            if (!ae) audioStoragePath = audioPath
+            try {
+              audioStoragePath = await uploads.upload(`admin-submissions/audio/${Date.now()}-${safeFilePart(item.file.name)}.mp3`, item.audioBlob, { contentType: 'audio/mpeg' }, false)
+            } catch {
+              toast.warning('Audio upload unavailable; continuing with the video only.')
+            }
           }
-          const res = await authFetch('/api/user/submissions/video', {
+          const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions/video', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -220,51 +255,47 @@ export default function AdminNewSubmissionPage() {
               size_bytes: item.file.size,
               ...common,
             }),
-          })
-          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
-          const p = await res.json()
+          }), 'branch_id', 'Could not create submission')
           if (!firstSubmissionId) firstSubmissionId = p.submission_id
           const deckId = p.branch_id || p.version_id
-          if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
+          if (p.submission_id && deckId) completedShelfItems.current.set(item.id, { submissionId: p.submission_id, deckId })
+          if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => { }) }
 
         } else if (item.kind === 'url') {
-          const res = await authFetch('/api/user/submissions/video', {
+          const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions/video', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ source: 'url', video_url: item.url, ...common }),
-          })
-          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
-          const p = await res.json()
+          }), 'branch_id', 'Could not create submission')
           if (!firstSubmissionId) firstSubmissionId = p.submission_id
           const deckId = p.branch_id || p.version_id
-          if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
+          if (p.submission_id && deckId) completedShelfItems.current.set(item.id, { submissionId: p.submission_id, deckId })
+          if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => { }) }
 
         } else if (item.kind === 'example') {
           const exampleUrl = item.fileUrl.startsWith('http')
             ? item.fileUrl
             : `${window.location.origin}${item.fileUrl}`
           if (item.contentType === 'pdf' || item.contentType === 'image') {
-            const res = await authFetch('/api/user/submissions', {
+            const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ ...common, file_url: exampleUrl, content_type: item.contentType }),
-            })
-            if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
-            const p = await res.json()
+            }), 'branch_id', 'Could not create submission')
             if (!firstSubmissionId) firstSubmissionId = p.submission_id
             const deckId = p.branch_id || p.version_id
+          if (p.submission_id && deckId) completedShelfItems.current.set(item.id, { submissionId: p.submission_id, deckId })
             if (deckId) collectedBranchIds.push(deckId)
           } else {
-            const res = await authFetch('/api/user/submissions/video', {
+            const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions/video', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ source: 'url', video_url: exampleUrl, ...common }),
-            })
-            if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
-            const p = await res.json()
+            }), 'branch_id', 'Could not create submission')
             if (!firstSubmissionId) firstSubmissionId = p.submission_id
             const deckId = p.branch_id || p.version_id
-            if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
+          if (p.submission_id && deckId) completedShelfItems.current.set(item.id, { submissionId: p.submission_id, deckId })
+            if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => { }) }
           }
         }
       }
@@ -272,8 +303,11 @@ export default function AdminNewSubmissionPage() {
       setBranchIds(collectedBranchIds)
       setPhase('setup')
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Could not create submission')
+      let failure = error
+      try { await activeUploads?.fail(error) } catch (cleanupError) { failure = cleanupError }
+      toast.error(failure instanceof Error ? failure.message : 'Could not create submission')
     } finally {
+      submissionInFlight.current = false
       setSubmitting(false)
     }
   }
@@ -399,23 +433,24 @@ export default function AdminNewSubmissionPage() {
           eyebrow="Pitch material"
           title="Create the submission"
         >
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form className="space-y-6" onSubmit={handleSubmit} aria-busy={submitting}>
+            {cohortError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Teams could not be loaded. You can continue without assigning a team.</p> : null}
             <SubmissionFormSection title="Assign to team (optional)">
-              <select
-                value={selectedCohortId ?? ''}
-                onChange={(event) => setSelectedCohortId(event.target.value || null)}
-                className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
-                aria-label="Select team"
-              >
-                <option value="">No team assignment</option>
-                {cohorts.map((cohort) => (
-                  <option key={cohort.cohort_id} value={cohort.cohort_id}>
-                    {cohort.name}
-                  </option>
-                ))}
-              </select>
+              <Field label="Team (optional)">
+                {(control) => <NativeSelect {...control}
+                  value={selectedCohortId ?? ''}
+                  onChange={(event) => setSelectedCohortId(event.target.value || null)}
+                >
+                  <option value="">No team assignment</option>
+                  {cohorts.map((cohort) => (
+                    <option key={cohort.cohort_id} value={cohort.cohort_id}>
+                      {cohort.name}
+                    </option>
+                  ))}
+                </NativeSelect>}
+              </Field>
               {selectedCohort ? (
-                <p className="text-sm font-semibold text-[#454745]">
+                <p className="text-sm font-semibold text-muted-foreground">
                   {selectedCohort.evaluation_mode_policy === 'locked' && selectedCohort.locked_evaluation_mode
                     ? `Locked to ${formatEvaluationMode(selectedCohort.locked_evaluation_mode)} evaluation.`
                     : 'You can choose AI, human, or hybrid evaluation.'}
@@ -428,6 +463,7 @@ export default function AdminNewSubmissionPage() {
               description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by the team.` : undefined}
             >
               <SubmissionOptionCards
+                label="Evaluation type"
                 value={evaluationType}
                 onChange={(mode) => {
                   if (!lockedMode) setEvaluationType(mode)
@@ -447,9 +483,9 @@ export default function AdminNewSubmissionPage() {
 
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <div className="text-base font-black">Pitch input</div>
+                <div className="text-base font-semibold">Pitch input</div>
                 <span
-                  className={`rounded-full bg-[#9fe870] px-2 py-0.5 text-xs font-black text-[#163300] transition-opacity ${shelfItems.length > 0 ? 'opacity-100' : 'opacity-0'}`}
+                  className={`rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-success transition-opacity ${shelfItems.length > 0 ? 'opacity-100' : 'opacity-0'}`}
                 >
                   {shelfItems.length}
                 </span>
@@ -461,11 +497,10 @@ export default function AdminNewSubmissionPage() {
               />
             </div>
 
-            <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
+            <div className="flex min-w-0 flex-wrap items-center gap-3 border-t border-border pt-4">
               <Button
                 type="submit"
                 disabled={submitting || shelfExtracting}
-                className="h-12 px-8 text-base"
               >
                 {submitting ? 'Uploading...' : shelfExtracting ? 'Extracting audio...' : 'Continue to evaluation setup'}
               </Button>
@@ -473,7 +508,6 @@ export default function AdminNewSubmissionPage() {
                 type="button"
                 variant="outline"
                 onClick={goToSubmissions}
-                className="h-12 px-8 text-base"
               >
                 Cancel
               </Button>
@@ -509,10 +543,10 @@ export default function AdminNewSubmissionPage() {
           description="The pitch deck has been submitted for human review."
         >
           <div className="flex min-h-[540px] flex-col items-center justify-center p-4 text-center">
-            <div className="grid size-20 place-items-center rounded-full bg-[#e2f6d5]">
-              <CheckCircle2 className="size-10 text-[#163300]" />
+            <div className="grid size-20 place-items-center rounded-full bg-success-surface">
+              <CheckCircle2 className="size-10 text-success" />
             </div>
-            <Button type="button" onClick={goToSubmissions} className="mt-8 h-12 px-8 text-base">
+            <Button type="button" onClick={goToSubmissions} className="mt-6">
               Go to submissions
             </Button>
           </div>
@@ -555,6 +589,7 @@ export default function AdminNewSubmissionPage() {
               description="Choose whether the system should balance the panel automatically or let you pick the reviewers."
             >
               <SubmissionOptionCards
+                label="Judge selection"
                 value={judgeSelection}
                 onChange={setJudgeSelection}
                 columnsClassName="md:grid-cols-2"
@@ -579,76 +614,29 @@ export default function AdminNewSubmissionPage() {
                 description="Pick exactly three judges from the available panel."
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[#454745]">
+                  <span className="text-sm font-semibold text-muted-foreground">
                     {selectedJudgeIds.length}/3 selected
                   </span>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {judges.length === 0 ? (
-                    <div className="col-span-2 rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
-                      Judges are not available right now. Use auto-select or try again.
+                <div className="grid gap-3 @sm:grid-cols-2">
+                  {reviewerState === 'loading' ? (
+                    <p role="status" className="col-span-full text-sm text-muted-foreground">Loading reviewers…</p>
+                  ) : reviewerState === 'unavailable' ? (
+                    <div role="alert" className="col-span-full space-y-3 rounded-[var(--radius-control)] border border-border p-4">
+                      <p className="text-sm text-destructive">Reviewers could not be loaded.</p>
+                      <Button type="button" variant="outline" onClick={() => setReviewerReload((value) => value + 1)}>Retry reviewers</Button>
                     </div>
-                  ) : judges.map((judge) => {
-                    const selected = selectedJudgeIds.includes(judge.reviewer_id)
-                    const disabled = !selected && selectedJudgeIds.length >= 3
-                    const expertiseTags = judge.expertise
-                      ? judge.expertise.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3)
-                      : []
-                    return (
-                      <button
-                        key={judge.reviewer_id}
-                        type="button"
-                        onClick={() => toggleJudge(judge.reviewer_id)}
-                        disabled={disabled}
-                        className={`rounded-[22px] border p-4 text-left transition ${selected
-                          ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
-                          : disabled
-                            ? 'cursor-not-allowed border-[rgba(14,15,12,0.08)] bg-[#fbfcf8] opacity-40'
-                            : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                          }`}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="truncate text-base font-black">{formatJudgeDisplayName(judge)}</div>
-                            <div className={`mt-0.5 truncate text-sm font-bold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
-                              {formatJudgeSubtitle(judge)}
-                            </div>
-                          </div>
-                          {selected && (
-                            <div className="grid size-6 shrink-0 place-items-center rounded-full bg-[#163300]">
-                              <CheckCircle2 className="size-4 text-[#9fe870]" />
-                            </div>
-                          )}
-                        </div>
-                        {judge.personality && (
-                          <div className={`mt-2 text-xs font-semibold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
-                            {judge.personality}
-                            {judge.years_in_vc ? ` · ${judge.years_in_vc}yr VC` : ''}
-                          </div>
-                        )}
-                        {judge.investment_strategy && (
-                          <div className={`mt-1 text-xs font-semibold italic ${selected ? 'text-[#163300]/60' : 'text-[#454745]/70'}`}>
-                            {judge.investment_strategy}
-                          </div>
-                        )}
-                        {expertiseTags.length > 0 && (
-                          <div className="mt-3 flex flex-wrap gap-1.5">
-                            {expertiseTags.map((tag) => (
-                              <span
-                                key={tag}
-                                className={`rounded-full px-2.5 py-1 text-xs font-black ${selected
-                                  ? 'bg-[#163300]/15 text-[#163300]'
-                                  : 'bg-white text-[#454745]'
-                                  }`}
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </button>
-                    )
-                  })}
+                  ) : judges.length === 0 ? (
+                    <p className="col-span-full rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">Judges are not available right now. Use auto-select or try again.</p>
+                  ) : judges.map((judge) => (
+                    <SubmissionJudgeCard
+                      key={judge.reviewer_id}
+                      judge={judge}
+                      selected={selectedJudgeIds.includes(judge.reviewer_id)}
+                      disabled={!selectedJudgeIds.includes(judge.reviewer_id) && selectedJudgeIds.length >= 3}
+                      onToggle={() => toggleJudge(judge.reviewer_id)}
+                    />
+                  ))}
                 </div>
               </SubmissionFormSection>
             )}
@@ -658,6 +646,7 @@ export default function AdminNewSubmissionPage() {
               description="Choose this before running. Fast returns concise results; Detailed asks the same judges for fuller reasoning."
             >
               <SubmissionOptionCards
+                label="Evaluation depth"
                 value={evaluationDepth}
                 onChange={setEvaluationDepth}
                 columnsClassName="md:grid-cols-2"
@@ -680,22 +669,21 @@ export default function AdminNewSubmissionPage() {
               title="Context notes (optional)"
               description="Add anything the judges should know about this pitch."
             >
-              <Textarea
-                id="evaluationNotes"
-                value={evaluationNotes}
-                onChange={(e) => setEvaluationNotes(e.target.value)}
-                placeholder="Add anything the judges should know about this pitch."
-                rows={4}
-                className="rounded-[24px] px-5 py-4 text-base font-semibold"
-              />
+              <Field id="evaluationNotes" label="Context notes (optional)">
+                {(control) => <Textarea {...control}
+                  value={evaluationNotes}
+                  onChange={(e) => setEvaluationNotes(e.target.value)}
+                  placeholder="Add anything the judges should know about this pitch."
+                  rows={4}
+                />}
+              </Field>
             </SubmissionFormSection>
 
-            <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
+            <div className="flex flex-wrap gap-4 border-t border-border pt-8">
               <Button
                 type="button"
                 onClick={handleStartEvaluation}
                 disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
-                className="h-14 px-8 text-base"
               >
                 {starting ? 'Starting...' : 'Start evaluation'}
               </Button>
@@ -703,7 +691,6 @@ export default function AdminNewSubmissionPage() {
                 type="button"
                 variant="outline"
                 onClick={goToSubmissions}
-                className="h-14 px-8 text-base"
               >
                 Skip for now
               </Button>
@@ -734,21 +721,23 @@ export default function AdminNewSubmissionPage() {
             failed
               ? activeJob?.error_message || 'Something went wrong. You can retry below.'
               : done
-                ? 'The panel has finished scoring. View the full report on the submission page.'
-                : 'This usually takes about a minute. You can wait here or check back later.'
+                ? branchIds.length > 1
+                  ? 'The first report is ready. Open Submissions to follow every evaluation.'
+                  : 'The panel has finished scoring. View the full report on the submission page.'
+                : 'You can wait here or follow evaluation progress from Submissions.'
           }
           tone={done ? 'green' : 'dark'}
           steps={jobEvents.length > 0
             ? jobEvents.slice(0, 4).map((event) => ({
-                label: event.step.replace(/_/g, ' '),
-                detail: event.message,
-              }))
+              label: event.step.replace(/_/g, ' '),
+              detail: event.message,
+            }))
             : [
-                { label: 'Preparing', detail: 'The system is preparing the evaluation run.' },
-                { label: 'Evidence', detail: 'Pitch material is being organized for the panel.' },
-                { label: 'Scoring', detail: 'Judges score the same evidence using the active rubric.' },
-                { label: 'Report', detail: 'The report becomes available on the submission page.' },
-              ]}
+              { label: 'Preparing', detail: 'The system is preparing the evaluation run.' },
+              { label: 'Evidence', detail: 'Pitch material is being organized for the panel.' },
+              { label: 'Scoring', detail: 'Judges score the same evidence using the active rubric.' },
+              { label: 'Report', detail: 'The report becomes available on the submission page.' },
+            ]}
         />
       }
     >
@@ -769,7 +758,7 @@ export default function AdminNewSubmissionPage() {
                 </Button>
               </>
             ) : done ? (
-              <Button type="button" onClick={goToSubmissions} className="h-12 px-8">
+              <Button type="button" onClick={goToSubmissions}>
                 View submissions
               </Button>
             ) : (
@@ -780,55 +769,7 @@ export default function AdminNewSubmissionPage() {
           </div>
         }
       >
-        <div className="flex min-h-[600px] flex-col items-center justify-center p-4 xl:p-6">
-          {failed ? (
-            <div className="grid size-28 place-items-center rounded-full bg-red-50">
-              <span className="text-5xl">✕</span>
-            </div>
-          ) : done ? (
-            <div className="grid size-28 place-items-center rounded-full bg-[#e2f6d5]">
-              <CheckCircle2 className="size-14 text-[#163300]" />
-            </div>
-          ) : (
-            <BranchLoaderIcon sizeClassName="size-28" />
-          )}
-
-          <p className="mt-8 text-xs font-black uppercase tracking-widest text-[#454745]">
-            {failed ? 'Failed' : done ? 'Complete' : 'Running'}
-          </p>
-          <p className="mt-2 text-center text-2xl font-black text-[#0e0f0c]">
-            {done
-              ? 'Report ready'
-              : failed
-                ? 'Evaluation stopped'
-                : (activeJob?.current_step?.replace(/_/g, ' ') || 'Preparing')}
-          </p>
-
-          {jobEvents.length > 0 && (
-            <div className="mt-10 w-full max-w-md space-y-2">
-              {jobEvents.map((event) => (
-                <div key={event.event_id} className="flex items-center gap-3">
-                  <span
-                    className={`size-2.5 shrink-0 rounded-full ${event.status === 'failed'
-                      ? 'bg-red-500'
-                      : event.status === 'completed'
-                        ? 'bg-[#9fe870]'
-                        : 'animate-pulse bg-[#454745]'
-                      }`}
-                  />
-                  <span className={`flex-1 text-sm font-semibold ${event.status === 'failed' ? 'text-red-600' : event.status === 'completed' ? 'text-[#163300]' : 'text-[#0e0f0c]'
-                    }`}>
-                    {event.message}
-                  </span>
-                  <span className={`shrink-0 text-xs font-black uppercase ${event.status === 'failed' ? 'text-red-400' : event.status === 'completed' ? 'text-[#9fe870]' : 'text-[#454745]'
-                    }`}>
-                    {event.status === 'completed' ? 'Done' : event.status === 'failed' ? 'Error' : '...'}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <SubmissionCreationProgress job={activeJob} events={jobEvents} workingLabel="..." />
       </SubmissionWizardSurface>
     </SubmissionWizardPage>
   )

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { workspaceCommand, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type RouteParams = { params: Promise<{ id: string; gid: string }> }
 
@@ -41,33 +42,14 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     )
   }
 
-  // Upsert cohort_evaluation_settings with this as active rubric group
-  const { error: settingsErr } = await auth.supabase
-    .from('cohort_evaluation_settings')
-    .upsert(
-      {
-        cohort_id: id,
-        active_rubric_group_id: gid,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'cohort_id' }
-    )
 
-  if (settingsErr) {
-    console.error('[POST /api/cohorts/[id]/rubric-groups/[gid]/activate]', settingsErr)
-    return NextResponse.json({ error: settingsErr.message }, { status: 500 })
+  try {
+    const result = await workspaceCommand(auth.supabase, 'write_workspace_rubric', {
+      p_command: { action: 'activate', cohort_id: id, group_id: gid },
+    }, 'group')
+    return NextResponse.json(result)
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
-
-  // Mark all cohort-owned groups is_active=false, then mark this one true
-  await auth.supabase
-    .from('rubric_groups')
-    .update({ is_active: false })
-    .eq('cohort_id', id)
-
-  await auth.supabase
-    .from('rubric_groups')
-    .update({ is_active: true })
-    .eq('group_id', gid)
-
-  return NextResponse.json({ group, activated: true })
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
+import { workspaceCommand, workspaceRequestBody, workspaceWriteFailure } from '@/lib/workspace/write-command'
 import { getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
 // GET /api/cohorts — list every team the requester manages or has joined.
@@ -142,81 +143,20 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
-
-  const { data: profile } = await auth.supabase
-    .from('profiles')
-    .select('role, is_active')
-    .eq('user_id', auth.user.id)
-    .maybeSingle()
-
-  if (!profile?.is_active) {
-    return NextResponse.json({ error: 'Forbidden: inactive account' }, { status: 403 })
+  try {
+    const body = await workspaceRequestBody(request)
+    const name = typeof body.name === 'string' ? body.name.trim() : ''
+    if (!name) return NextResponse.json({ error: 'name is required' }, { status: 400 })
+    const result = await workspaceCommand(auth.supabase, 'create_workspace_cohort', { p_command: {
+      name, description: typeof body.description === 'string' ? body.description.trim() || null : null,
+      program_type: body.program_type ?? null, admin_user_id: body.admin_user_id ?? null,
+      evaluation_mode_policy: body.evaluation_mode_policy === 'locked' ? 'locked' : 'entrepreneur_choice',
+      locked_evaluation_mode: ['ai', 'human', 'hybrid'].includes(String(body.locked_evaluation_mode)) ? body.locked_evaluation_mode : null,
+      submission_opens_at: body.submission_opens_at || null, submission_closes_at: body.submission_closes_at || null,
+    } }, 'cohort')
+    return NextResponse.json(result, { status: 201 })
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
-
-  const body = await request.json()
-  const {
-    name,
-    description,
-    program_type,
-    admin_user_id,
-    evaluation_mode_policy,
-    locked_evaluation_mode,
-    submission_opens_at,
-    submission_closes_at,
-  } = body
-
-  if (!name?.trim()) {
-    return NextResponse.json({ error: 'name is required' }, { status: 400 })
-  }
-
-  const role = normalizeAppRole(profile.role)
-  const resolvedAdminUserId = role === 'super_admin'
-    ? (admin_user_id ?? auth.user.id)
-    : auth.user.id
-  const writeDb = createServiceRoleClient()
-
-  if (!writeDb) {
-    return NextResponse.json(
-      { error: 'Server is missing SUPABASE_SERVICE_ROLE_KEY for team creation' },
-      { status: 500 }
-    )
-  }
-
-  const { data, error } = await writeDb
-    .from('cohorts')
-    .insert({
-      name: name.trim(),
-      description: description?.trim() ?? null,
-      program_type: program_type ?? null,
-      admin_user_id: resolvedAdminUserId,
-      created_by: auth.user.id,
-      status: 'active',
-      evaluation_mode_policy: evaluation_mode_policy === 'locked' ? 'locked' : 'entrepreneur_choice',
-      locked_evaluation_mode: ['ai', 'human', 'hybrid'].includes(locked_evaluation_mode) ? locked_evaluation_mode : null,
-      submission_opens_at: submission_opens_at || null,
-      submission_closes_at: submission_closes_at || null,
-    })
-    .select()
-    .single()
-
-  if (error) {
-    console.error('[POST /api/cohorts]', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
-  }
-
-  const { error: adminError } = await writeDb
-    .from('cohort_admins')
-    .insert({
-      cohort_id: data.cohort_id,
-      user_id: resolvedAdminUserId,
-      created_by: auth.user.id,
-    })
-
-  if (adminError) {
-    console.error('[POST /api/cohorts cohort_admins]', adminError)
-    await writeDb.from('cohorts').delete().eq('cohort_id', data.cohort_id)
-    return NextResponse.json({ error: adminError.message }, { status: 500 })
-  }
-
-  return NextResponse.json({ cohort: data }, { status: 201 })
 }

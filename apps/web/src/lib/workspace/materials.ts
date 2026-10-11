@@ -6,6 +6,10 @@ export const VIDEO_FILE_ACCEPT = 'video/mp4,video/quicktime,video/webm,.mp4,.mov
 export const DOCUMENT_UPLOAD_ACCEPT = `${PDF_FILE_ACCEPT},${IMAGE_FILE_ACCEPT}`
 export const SUBMISSION_UPLOAD_ACCEPT = `${PDF_FILE_ACCEPT},${IMAGE_FILE_ACCEPT},${VIDEO_FILE_ACCEPT}`
 
+export function safeFilePart(name: string): string {
+  return name.replace(/[^a-zA-Z0-9._-]/g, '_')
+}
+
 const PDF_FILE_EXTENSION_REGEX = /\.pdf$/i
 const IMAGE_FILE_EXTENSION_REGEX = /\.(png|jpe?g|webp)$/i
 const VIDEO_FILE_EXTENSION_REGEX = /\.(mp4|mov|webm|m4v)$/i

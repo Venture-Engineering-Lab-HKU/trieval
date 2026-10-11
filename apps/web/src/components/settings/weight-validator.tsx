@@ -18,37 +18,37 @@ export function WeightValidator({ metrics }: WeightValidatorProps) {
 
   if (isValid) {
     status = 'valid'
-    statusColor = 'bg-[#9fe870]'
-    statusIcon = <CheckCircle2 className="h-5 w-5 text-[#9fe870]" />
+    statusColor = 'bg-success'
+    statusIcon = <CheckCircle2 className="h-5 w-5 text-success" />
   } else if (Math.abs(difference) <= 5) {
     status = 'warning'
-    statusColor = 'bg-amber-500'
-    statusIcon = <AlertTriangle className="h-5 w-5 text-amber-600" />
+    statusColor = 'bg-warning'
+    statusIcon = <AlertTriangle className="h-5 w-5 text-warning-foreground" />
   } else {
     status = 'error'
-    statusColor = 'bg-red-500'
-    statusIcon = <XCircle className="h-5 w-5 text-red-600" />
+    statusColor = 'bg-destructive'
+    statusIcon = <XCircle className="h-5 w-5 text-destructive" />
   }
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-[#0e0f0c]">Weight Distribution</h3>
+    <div role="status" aria-live="polite" className="min-w-0 space-y-3">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <h3 className="text-lg font-semibold text-foreground">Weight Distribution</h3>
         <div className="flex items-center gap-2">
           {statusIcon}
-          <span className="text-sm font-bold text-[#0e0f0c]">{totalWeight.toFixed(1)}% / 100%</span>
+          <span className="text-sm font-bold text-foreground">{totalWeight.toFixed(1)}% / 100%</span>
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="relative w-full h-4 bg-gray-200 rounded-full overflow-hidden shadow-inner">
+      <div aria-hidden="true" className="relative w-full h-4 bg-muted rounded-full overflow-hidden shadow-inner">
         <div
           className={`h-full transition-all duration-300 ${statusColor}`}
           style={{ width: `${Math.min(totalWeight, 100)}%` }}
         />
         {totalWeight > 100 && (
           <div
-            className="absolute top-0 h-full bg-red-700 opacity-50"
+            className="absolute top-0 h-full bg-destructive opacity-50"
             style={{
               left: '100%',
               width: `${totalWeight - 100}%`,
@@ -60,27 +60,27 @@ export function WeightValidator({ metrics }: WeightValidatorProps) {
       {/* Status message */}
       <div>
         {isValid && (
-          <p className="text-sm text-[#9fe870] font-semibold">
+          <p className="text-sm text-success font-semibold">
             ✓ Weights sum to 100% - Ready to save!
           </p>
         )}
         {status === 'warning' && difference > 0 && (
-          <p className="text-sm text-amber-600 font-semibold">
+          <p className="rounded-[var(--radius-control)] bg-warning p-3 text-sm text-warning-foreground font-semibold">
             ⚠ Need {difference.toFixed(1)}% more weight
           </p>
         )}
         {status === 'warning' && difference < 0 && (
-          <p className="text-sm text-amber-600 font-semibold">
+          <p className="rounded-[var(--radius-control)] bg-warning p-3 text-sm text-warning-foreground font-semibold">
             ⚠ Reduce weight by {Math.abs(difference).toFixed(1)}%
           </p>
         )}
         {status === 'error' && difference > 0 && (
-          <p className="text-sm text-red-600 font-semibold">
+          <p className="text-sm text-destructive font-semibold">
             ✗ Need {difference.toFixed(1)}% more weight
           </p>
         )}
         {status === 'error' && difference < 0 && (
-          <p className="text-sm text-red-600 font-semibold">
+          <p className="text-sm text-destructive font-semibold">
             ✗ Reduce weight by {Math.abs(difference).toFixed(1)}%
           </p>
         )}

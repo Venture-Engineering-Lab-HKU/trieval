@@ -1,95 +1,52 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Braces, Copy, Download, FileText, Image as ImageIcon, Layers3, Trash2, UsersRound, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Braces,
+  Copy,
+  Download,
+  FileText,
+  Image as ImageIcon,
+  Layers3,
+  Trash2,
+  UsersRound,
+  X,
+} from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import type { CustomerEvaluationMode } from '@/lib/workspace/branches'
-import type { EvaluationMetric } from '@/lib/types'
 import { formatBranchStatus } from '@/lib/workspace/branches'
 import { detectVideoProvider } from '@/lib/media/video-utils'
-import { isImageContentType, materialDownloadName, materialTitle } from '@/lib/workspace/materials'
-import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
+import { isImageContentType, materialDownloadName, materialTitle, safeFilePart } from '@/lib/workspace/materials'
 import {
   SubmissionDetailBadgeRow,
   SubmissionDetailModal,
   SubmissionDetailWorkspace,
 } from '@/components/submissions/submission-detail'
+import { ContentState } from '@/components/layout/content-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
-
+import type { BranchPayload, EvaluationReport } from '@/lib/workspace/submissions/contracts'
+import {
+  formatScore,
+  getReportReviewer,
+  getCriterionRows,
+  formatCriterionName,
+  sortVisualEvidence,
+  hasGeminiRows,
+  reportModeLabel,
+  listText,
+  compactText,
+} from '@/lib/evaluation/reports/submission-view'
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-export type EvaluationReport = {
-  evaluation_id: string
-  overall_score: number
-  pass_fail: boolean
-  recommend_vote?: 'Y' | 'N' | null
-  feedback_pros?: string | null
-  feedback_cons?: string | null
-  feedback_recommendations?: string | null
-  comments?: string | null
-  rejection_reasons?: string[] | null
-  created_at: string
-  criterion_scores?: Record<string, number> | null
-  metrics_config?: EvaluationMetric[] | null
-  assignment_type?: 'ai' | 'human' | null
-  panel_name?: string | null
-  judge_name?: string | null
-  judge_id?: string | null
-  evaluation_depth?: 'fast' | 'detailed' | null
-  reviewer_model?: string | null
-  judge_title?: string | null
-  judge_firm?: string | null
-  judge_expertise?: string | null
-  judge_personality?: string | null
-  judge_years_in_vc?: number | null
-  raw_response?: unknown
-  visual_evidence?: Array<{
-    rubric_id: string
-    rubric_name: string
-    score?: number | null
-    run_mode?: string | null
-    recommendation?: string | null
-    strengths?: string[] | null
-    concerns?: string[] | null
-    recommendations?: string[] | null
-    visual_grounding?: string | null
-    judge_specific_take?: string | null
-    criterion_scores?: Record<string, number | null> | null
-    criterion_reasoning?: Record<string, string> | null
-    slide_references?: Array<{ slide_number?: number | string; reason?: string }> | null
-    repaired_json?: boolean | null
-    error?: string | null
-    raw_response?: unknown
-  }> | null
-}
-
-export type BranchPayload = {
-  branch_id: string
-  branch_name: string
-  branch_notes?: string | null
-  branch_order: number
-  branch_created_from_deck_id?: string | null
-  status: string
-  file_url?: string | null
-  cohort_id?: string | null
-  content_type?: string | null
-  source_type?: string | null
-  requested_evaluation_mode: CustomerEvaluationMode
-  request_notes?: string | null
-  created_at: string
-  latest_report: EvaluationReport | null
-  reports: EvaluationReport[]
-}
+export { formatScore, getReportReviewer, getCriterionRows } from '@/lib/evaluation/reports/submission-view'
+export { safeFilePart } from '@/lib/workspace/materials'
+export type { BranchPayload, EvaluationReport } from '@/lib/workspace/submissions/contracts'
 
 export type ReportViewMode = 'compact' | 'detailed'
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-export function formatScore(score?: number | null) {
-  return score === null || score === undefined ? '-' : score.toFixed(1)
-}
 
 export function deckEmbedUrl(url?: string | null) {
   if (!url) return null
@@ -148,39 +105,6 @@ export function isVideoUrl(branch?: BranchPayload | null): boolean {
   return getHostedVideoEmbedUrl(branch.file_url) !== null
 }
 
-export function safeFilePart(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_')
-}
-
-export function getReportReviewer(report: EvaluationReport) {
-  if (report.judge_name) return report.judge_name
-  if (report.assignment_type === 'human') return 'Human reviewer'
-  if (report.assignment_type === 'ai') return 'AI evaluator'
-  return 'Evaluator'
-}
-
-export function getCriterionRows(
-  scores?: Record<string, number> | null,
-  metrics?: EvaluationMetric[] | null,
-  sort: 'score' | 'order' = 'score'
-) {
-  const metricById = new Map((metrics || []).map((metric) => [metric.id, metric]))
-  const rows = Object.entries(scores || {})
-    .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
-    .map(([id, value]) => {
-      const metric = metricById.get(id)
-      return {
-        id,
-        label: metric?.name || id.replace(/_/g, ' '),
-        value,
-        order: metric?.order ?? 999,
-        maxScore: metric?.max_score ?? Math.max(10, value),
-      }
-    })
-
-  return rows.sort((a, b) => sort === 'order' ? a.order - b.order : b.value - a.value)
-}
-
 // ─── Atoms ───────────────────────────────────────────────────────────────────
 
 export function ScoreDonut({
@@ -198,11 +122,12 @@ export function ScoreDonut({
 
   return (
     <div
-      className={`grid place-items-center rounded-full ${sizeClassName}`}
-      style={{ background: `conic-gradient(#9fe870 0deg ${degrees}deg, rgba(255,255,255,0.16) ${degrees}deg 360deg)` }}
+      className={`grid min-w-0 place-items-center rounded-full ${sizeClassName}`}
+      role="img" aria-label={`Score ${score.toFixed(1)} out of ${maxScore}`}
+      style={{ background: `conic-gradient(var(--primary) 0deg ${degrees}deg, var(--border) ${degrees}deg 360deg)` }}
     >
-      <div className="grid size-[72%] place-items-center rounded-full bg-[#0e0f0c] text-white">
-        <div className={`font-black leading-none ${valueClassName}`}>{score.toFixed(1)}</div>
+      <div className="grid min-w-0 size-[72%] place-items-center rounded-full bg-muted text-foreground">
+        <div className={`font-semibold leading-none ${valueClassName}`}>{score.toFixed(1)}</div>
       </div>
     </div>
   )
@@ -210,73 +135,22 @@ export function ScoreDonut({
 
 export function MetricSummary({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white p-3">
-      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-1 truncate text-sm font-black capitalize text-[#0e0f0c]">{value}</div>
+    <div className="rounded-2xl bg-card p-3">
+      <div className="text-xs font-semibold uppercase text-muted-foreground">{label}</div>
+      <div className="mt-1 break-words text-sm font-semibold capitalize text-foreground">{value}</div>
     </div>
   )
 }
 
 export function ReportText({ title, value }: { title: string; value?: string | null }) {
   return (
-    <section className="min-h-40 rounded-[24px] bg-[#fbfcf8] p-5">
-      <div className="text-xs font-black uppercase text-[#454745]">{title}</div>
-      <p className="mt-3 text-sm font-semibold leading-6 text-[#0e0f0c]">
+    <section className="min-h-40 rounded-[var(--radius-card)] bg-muted p-5">
+      <div className="text-xs font-semibold uppercase text-muted-foreground">{title}</div>
+      <p className="mt-3 text-sm font-semibold leading-6 text-foreground">
         {value || 'No details provided.'}
       </p>
     </section>
   )
-}
-
-function formatCriterionName(id: string) {
-  return id.replace(/_/g, ' ')
-}
-
-const RUBRIC_ORDER = [
-  'investor_readiness',
-  'evidence_traction',
-  'narrative_emotion',
-  'risk_execution',
-  'visual_deck_quality',
-]
-
-function sortVisualEvidence<T extends { rubric_id: string; rubric_name: string }>(rows: T[]): T[] {
-  return [...rows].sort((left, right) => {
-    const leftIndex = RUBRIC_ORDER.indexOf(left.rubric_id)
-    const rightIndex = RUBRIC_ORDER.indexOf(right.rubric_id)
-    const leftRank = leftIndex >= 0 ? leftIndex : 999
-    const rightRank = rightIndex >= 0 ? rightIndex : 999
-    return leftRank === rightRank
-      ? left.rubric_name.localeCompare(right.rubric_name)
-      : leftRank - rightRank
-  })
-}
-
-function hasGeminiRows(report?: EvaluationReport | null) {
-  return Boolean(report?.visual_evidence?.length)
-}
-
-function reportModeLabel(report?: EvaluationReport | null) {
-  return getEvaluationReportModeLabel(report?.evaluation_depth || getReportModeFromEvidence(report?.visual_evidence))
-}
-
-function listText(items?: string[] | null, fallback?: string | null) {
-  const values = Array.isArray(items) ? items.filter(Boolean) : []
-  if (values.length > 0) return values.join(' ')
-  return fallback || null
-}
-
-function compactText(value?: string | null, maxSentences = 2, maxChars = 260) {
-  const text = value?.trim().replace(/\s+/g, ' ')
-  if (!text) return text
-
-  const sentences = text.match(/[^.!?]+[.!?]+/g)
-  const compact = sentences?.length
-    ? sentences.slice(0, maxSentences).join(' ').trim()
-    : text
-
-  if (compact.length <= maxChars) return compact
-  return `${compact.slice(0, maxChars).trim()}...`
 }
 
 export function EvidenceSnapshotSection({ report }: { report: EvaluationReport }) {
@@ -284,37 +158,37 @@ export function EvidenceSnapshotSection({ report }: { report: EvaluationReport }
   if (evidence.length === 0) return null
 
   return (
-    <section className="rounded-[28px] bg-[#fbfcf8] p-5">
+    <section className="rounded-[var(--radius-panel)] bg-muted p-5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-sm font-black text-[#454745]">Evidence snapshot</div>
-          <p className="mt-1 text-sm font-semibold text-[#454745]">
+          <div className="text-sm font-semibold text-muted-foreground">Evidence snapshot</div>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Short version of the PDF evidence. Full mode shows criterion reasoning and detailed visual grounding.
           </p>
         </div>
-        <div className="text-xs font-bold text-[#454745]">{Math.min(2, evidence.length)} of {evidence.length} notes</div>
+        <div className="text-xs font-bold text-muted-foreground">{Math.min(2, evidence.length)} of {evidence.length} notes</div>
       </div>
 
-      <div className="mt-4 grid gap-3 xl:grid-cols-2">
+      <div className="mt-4 grid min-w-0 gap-3 xl:grid-cols-2">
         {evidence.slice(0, 2).map((item) => (
-          <article key={item.rubric_id} className="rounded-[20px] bg-white p-4">
+          <article key={item.rubric_id} className="rounded-[var(--radius-card)] bg-card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="truncate text-sm font-black text-[#0e0f0c]">{item.rubric_name}</div>
-                <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                <div className="break-words text-sm font-semibold text-foreground">{item.rubric_name}</div>
+                <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">
                   {compactText(item.judge_specific_take || item.visual_grounding, 1, 180) || 'No evidence note returned.'}
                 </p>
               </div>
-              <div className="shrink-0 rounded-[14px] bg-[#e2f6d5] px-3 py-2 text-center text-[#163300]">
-                <div className="text-[10px] font-black uppercase">Score</div>
-                <div className="text-lg font-black leading-none">{formatScore(item.score)}</div>
+              <div className="shrink-0 rounded-[var(--radius-card)] bg-success-surface px-3 py-2 text-center text-success">
+                <div className="text-[10px] font-semibold uppercase">Score</div>
+                <div className="text-lg font-semibold leading-none">{formatScore(item.score)}</div>
               </div>
             </div>
 
             {item.slide_references?.length ? (
               <div className="mt-3 flex flex-wrap gap-2">
                 {item.slide_references.slice(0, 2).map((slide, index) => (
-                  <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-3 py-1 text-xs font-bold text-[#454745]">
+                  <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-border bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
                     Slide {slide.slide_number ?? '?'}{slide.reason ? `: ${compactText(slide.reason, 1, 70)}` : ''}
                   </span>
                 ))}
@@ -332,67 +206,67 @@ export function VisualEvidenceSection({ report }: { report: EvaluationReport }) 
   if (evidence.length === 0) return null
 
   return (
-    <section className="rounded-[28px] bg-[#fbfcf8] p-5">
+    <section className="rounded-[var(--radius-panel)] bg-muted p-5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-sm font-black text-[#454745]">Submission evidence</div>
-          <p className="mt-1 text-sm font-semibold text-[#454745]">
+          <div className="text-sm font-semibold text-muted-foreground">Submission evidence</div>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Visual grounding, slide references, and criterion reasoning from the PDF review.
           </p>
         </div>
-        <div className="text-xs font-bold text-[#454745]">{evidence.length} rubric views</div>
+        <div className="text-xs font-bold text-muted-foreground">{evidence.length} rubric views</div>
       </div>
 
-      <div className="mt-5 grid gap-4">
+      <div className="mt-5 grid min-w-0 gap-4">
         {evidence.map((item) => {
           const criterionScores = Object.entries(item.criterion_scores || {})
             .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
           const reasoning = Object.entries(item.criterion_reasoning || {})
 
           return (
-            <article key={item.rubric_id} className="rounded-[24px] bg-white p-4">
+            <article key={item.rubric_id} className="rounded-[var(--radius-card)] bg-card p-4">
               <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-base font-black text-[#0e0f0c]">{item.rubric_name}</h4>
+                    <h4 className="text-base font-semibold text-foreground">{item.rubric_name}</h4>
                     {item.recommendation ? (
                       <Badge variant="outline" className="capitalize">{item.recommendation}</Badge>
                     ) : null}
                   </div>
                   {item.judge_specific_take ? (
-                    <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">{item.judge_specific_take}</p>
+                    <p className="mt-2 text-sm font-semibold leading-6 text-foreground">{item.judge_specific_take}</p>
                   ) : null}
                 </div>
-                <div className="shrink-0 rounded-[16px] bg-[#e2f6d5] px-4 py-3 text-center text-[#163300]">
-                  <div className="text-xs font-black uppercase">Score</div>
-                  <div className="text-2xl font-black leading-none">{formatScore(item.score)}</div>
+                <div className="shrink-0 rounded-[var(--radius-card)] bg-success-surface px-4 py-3 text-center text-success">
+                  <div className="text-xs font-semibold uppercase">Score</div>
+                  <div className="text-2xl font-semibold leading-none">{formatScore(item.score)}</div>
                 </div>
               </div>
 
               {criterionScores.length > 0 ? (
-                <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                   {criterionScores.map(([id, value]) => (
-                    <div key={id} className="rounded-[16px] bg-[#fbfcf8] px-3 py-2">
-                      <div className="truncate text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
-                      <div className="mt-1 text-lg font-black text-[#0e0f0c]">{formatScore(value)}<span className="text-xs text-[#454745]">/10</span></div>
+                    <div key={id} className="rounded-[var(--radius-card)] bg-muted px-3 py-2">
+                      <div className="break-words text-xs font-semibold uppercase text-muted-foreground">{formatCriterionName(id)}</div>
+                      <div className="mt-1 text-lg font-semibold text-foreground">{formatScore(value)}<span className="text-xs text-muted-foreground">/10</span></div>
                     </div>
                   ))}
                 </div>
               ) : null}
 
               {item.visual_grounding ? (
-                <div className="mt-4 rounded-[16px] bg-[#fbfcf8] p-3">
-                  <div className="text-xs font-black uppercase text-[#454745]">Visual grounding</div>
-                  <p className="mt-1 text-sm font-semibold leading-6 text-[#0e0f0c]">{item.visual_grounding}</p>
+                <div className="mt-4 rounded-[var(--radius-card)] bg-muted p-3">
+                  <div className="text-xs font-semibold uppercase text-muted-foreground">Visual grounding</div>
+                  <p className="mt-1 text-sm font-semibold leading-6 text-foreground">{item.visual_grounding}</p>
                 </div>
               ) : null}
 
               {reasoning.length > 0 ? (
-                <div className="mt-3 grid gap-2">
+                <div className="mt-3 grid min-w-0 gap-2">
                   {reasoning.slice(0, 6).map(([id, value]) => (
-                    <div key={id} className="rounded-[14px] border border-[rgba(14,15,12,0.08)] px-3 py-2">
-                      <div className="text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
-                      <p className="mt-1 text-sm font-semibold leading-6 text-[#0e0f0c]">{value}</p>
+                    <div key={id} className="rounded-[var(--radius-card)] border border-border px-3 py-2">
+                      <div className="text-xs font-semibold uppercase text-muted-foreground">{formatCriterionName(id)}</div>
+                      <p className="mt-1 text-sm font-semibold leading-6 text-foreground">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -401,7 +275,7 @@ export function VisualEvidenceSection({ report }: { report: EvaluationReport }) 
               {item.slide_references?.length ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {item.slide_references.slice(0, 6).map((slide, index) => (
-                    <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-white px-3 py-1 text-xs font-bold text-[#454745]">
+                    <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-bold text-muted-foreground">
                       Slide {slide.slide_number ?? '?'}{slide.reason ? `: ${slide.reason}` : ''}
                     </span>
                   ))}
@@ -426,9 +300,9 @@ export function EvaluationSummarySection({ report }: { report: EvaluationReport 
     : null
 
   return (
-    <section className="mb-4 rounded-[24px] bg-[#fbfcf8] p-4">
-      <div className="text-sm font-black text-[#454745]">Evaluation summary</div>
-      <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+    <section className="mb-4 rounded-[var(--radius-card)] bg-muted p-4">
+      <div className="text-sm font-semibold text-muted-foreground">Evaluation summary</div>
+      <div className="mt-3 grid min-w-0 grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
         <MetricSummary label="Decision" value={report.pass_fail ? 'Recommended' : 'Not recommended'} />
         <MetricSummary label="Criteria average" value={formatScore(average)} />
         <MetricSummary label="Strongest signal" value={strongest ? strongest.label : '-'} />
@@ -444,15 +318,15 @@ export function OverallScorePanel({ report }: { report: EvaluationReport }) {
     : 10
 
   return (
-    <div className="rounded-[22px] bg-[#0e0f0c] p-4 text-white sm:rounded-[28px] sm:p-6">
-      <div className="text-sm font-black text-white/55">Overall score</div>
+    <div className="rounded-[var(--radius-panel)] bg-muted p-4 text-foreground sm:p-6">
+      <div className="text-sm font-semibold text-muted-foreground">Overall score</div>
       <div className="mt-5 flex justify-center">
         <ScoreDonut score={report.overall_score} maxScore={maxScore} sizeClassName="size-36 sm:size-44" valueClassName="text-4xl sm:text-5xl" />
       </div>
-      <Badge className="mt-5 bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]">
+      <Badge className="mt-5 bg-success-surface text-success hover:bg-success-surface">
         {report.pass_fail ? 'Recommended' : 'Not recommended'}
       </Badge>
-      <div className="mt-5 space-y-2 text-sm font-bold text-white/70">
+      <div className="mt-5 space-y-2 text-sm font-bold text-muted-foreground">
         <div>{new Date(report.created_at).toLocaleString()}</div>
         <div className="flex items-center gap-2">
           <UsersRound className="size-4" />
@@ -470,28 +344,28 @@ export function CriteriaOverview({ report }: { report: EvaluationReport }) {
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-[28px] bg-[#fbfcf8] p-5">
-        <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <p className="mt-2 text-sm font-semibold text-[#454745]">No criterion breakdown is available for this report.</p>
+      <div className="rounded-[var(--radius-panel)] bg-muted p-5">
+        <div className="text-sm font-semibold text-muted-foreground">Criteria scores</div>
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">No criterion breakdown is available for this report.</p>
       </div>
     )
   }
 
   return (
-    <div className="rounded-[22px] bg-[#fbfcf8] p-4 sm:rounded-[28px] sm:p-5">
+    <div className="rounded-[var(--radius-panel)] bg-muted p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <div className="text-xs font-bold text-[#454745]">out of {maxScore}</div>
+        <div className="text-sm font-semibold text-muted-foreground">Criteria scores</div>
+        <div className="text-xs font-bold text-muted-foreground">out of {maxScore}</div>
       </div>
-      <div className="-mx-1 mt-4 flex gap-3 overflow-x-auto px-1 pb-1 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
+      <div className="-mx-1 mt-4 flex gap-3 overflow-x-auto px-1 pb-1 md:mx-0 md:grid min-w-0 md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
         {rows.map((row) => (
-          <div key={row.id} className="flex min-h-28 min-w-[250px] shrink-0 items-center gap-4 rounded-[22px] bg-white p-4 md:min-w-0">
+          <div key={row.id} className="flex min-h-28 min-w-0 shrink-0 items-center gap-4 rounded-[var(--radius-card)] bg-card p-4 md:min-w-0">
             <ScoreDonut score={row.value} maxScore={row.maxScore} sizeClassName="size-20 shrink-0" valueClassName="text-xl" />
             <div className="min-w-0">
-              <div className="truncate text-sm font-black capitalize text-[#0e0f0c]">
+              <div className="break-words text-sm font-semibold capitalize text-foreground">
                 {row.label}
               </div>
-              <div className="mt-1 text-xs font-bold text-[#454745]">
+              <div className="mt-1 text-xs font-bold text-muted-foreground">
                 {row.value >= row.maxScore * 0.7 ? 'Strong signal' : row.value >= row.maxScore * 0.5 ? 'Moderate signal' : 'Needs review'}
               </div>
             </div>
@@ -503,18 +377,18 @@ export function CriteriaOverview({ report }: { report: EvaluationReport }) {
 }
 
 function scoreTone(score?: number | null) {
-  if (score === null || score === undefined) return 'bg-[#f5f2e8] text-[#454745]'
+  if (score === null || score === undefined) return 'bg-muted text-muted-foreground'
   const normalizedScore = score <= 10 ? score * 10 : score
-  if (normalizedScore >= 75) return 'bg-[#e2f6d5] text-[#163300]'
-  if (normalizedScore >= 60) return 'bg-[#fff6cc] text-[#7a5a00]'
-  return 'bg-[#ffe1df] text-[#8a1f1f]'
+  if (normalizedScore >= 75) return 'bg-success-surface text-success'
+  if (normalizedScore >= 60) return 'bg-warning text-warning-foreground'
+  return 'bg-danger-surface text-destructive'
 }
 
 function ReportMetaBadge({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[16px] bg-white px-3 py-2">
-      <div className="text-[10px] font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-1 text-sm font-black text-[#0e0f0c]">{value}</div>
+    <div className="rounded-[var(--radius-card)] bg-card px-3 py-2">
+      <div className="text-[10px] font-semibold uppercase text-muted-foreground">{label}</div>
+      <div className="mt-1 text-sm font-semibold text-foreground">{value}</div>
     </div>
   )
 }
@@ -527,21 +401,21 @@ export function GeminiRubricMatrix({ reports }: { reports: EvaluationReport[] })
   if (rubricRows.length === 0) return null
 
   return (
-    <section className="mb-4 rounded-[28px] bg-[#fbfcf8] p-5">
+    <section className="mb-4 rounded-[var(--radius-panel)] bg-muted p-5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-sm font-black text-[#454745]">Evaluator score matrix</div>
-          <p className="mt-1 text-sm font-semibold text-[#454745]">
+          <div className="text-sm font-semibold text-muted-foreground">Evaluator score matrix</div>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Scores by evaluator and review criterion.
           </p>
         </div>
-        <div className="text-xs font-bold text-[#454745]">{geminiReports.length} reviewers</div>
+        <div className="text-xs font-bold text-muted-foreground">{geminiReports.length} reviewers</div>
       </div>
 
       <div className="mt-5 overflow-x-auto">
-        <table className="w-full min-w-[760px] border-separate border-spacing-y-2 text-left">
+        <table className="w-full min-w-0 border-separate border-spacing-y-2 text-left">
           <thead>
-            <tr className="text-xs font-black uppercase text-[#454745]">
+            <tr className="text-xs font-semibold uppercase text-muted-foreground">
               <th className="px-3 py-2">Judge</th>
               {rubricRows.map((rubric) => (
                 <th key={rubric.rubric_id} className="px-3 py-2">{rubric.rubric_name}</th>
@@ -553,23 +427,23 @@ export function GeminiRubricMatrix({ reports }: { reports: EvaluationReport[] })
             {geminiReports.map((report) => {
               const rowByRubric = new Map((report.visual_evidence || []).map((row) => [row.rubric_id, row]))
               return (
-                <tr key={report.evaluation_id} className="bg-white">
+                <tr key={report.evaluation_id} className="bg-card">
                   <td className="rounded-l-[18px] px-3 py-3">
-                    <div className="font-black text-[#0e0f0c]">{getReportReviewer(report)}</div>
-                    <div className="mt-0.5 text-xs font-bold text-[#454745]">{reportModeLabel(report)}</div>
+                    <div className="font-semibold text-foreground">{getReportReviewer(report)}</div>
+                    <div className="mt-0.5 text-xs font-bold text-muted-foreground">{reportModeLabel(report)}</div>
                   </td>
                   {rubricRows.map((rubric) => {
                     const score = rowByRubric.get(rubric.rubric_id)?.score
                     return (
                       <td key={rubric.rubric_id} className="px-3 py-3">
-                        <span className={`inline-flex min-w-14 justify-center rounded-full px-3 py-1 text-sm font-black ${scoreTone(score)}`}>
+                        <span className={`inline-flex min-w-14 justify-center rounded-full px-3 py-1 text-sm font-semibold ${scoreTone(score)}`}>
                           {formatScore(score)}
                         </span>
                       </td>
                     )
                   })}
                   <td className="rounded-r-[18px] px-3 py-3">
-                    <span className={`inline-flex min-w-14 justify-center rounded-full px-3 py-1 text-sm font-black ${scoreTone(report.overall_score)}`}>
+                    <span className={`inline-flex min-w-14 justify-center rounded-full px-3 py-1 text-sm font-semibold ${scoreTone(report.overall_score)}`}>
                       {formatScore(report.overall_score)}
                     </span>
                   </td>
@@ -594,9 +468,9 @@ function GeminiRubricTextColumn({
 }) {
   const text = listText(items, fallback)
   return (
-    <div className="rounded-[18px] bg-white p-4">
-      <div className="text-xs font-black uppercase text-[#454745]">{title}</div>
-      <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">
+    <div className="rounded-[var(--radius-card)] bg-card p-4">
+      <div className="text-xs font-semibold uppercase text-muted-foreground">{title}</div>
+      <p className="mt-2 text-sm font-semibold leading-6 text-foreground">
         {text || 'No detail returned.'}
       </p>
     </div>
@@ -616,19 +490,19 @@ export function GeminiNativeReportView({
 
   return (
     <div className="pt-5">
-      <section className="mb-4 rounded-[28px] bg-[#fbfcf8] p-5">
+      <section className="mb-4 rounded-[var(--radius-panel)] bg-muted p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-xl font-black text-[#0e0f0c]">{getReportReviewer(report)}</h3>
-              <Badge className="bg-[#0e0f0c] text-white hover:bg-[#0e0f0c]">{depthLabel}</Badge>
+              <h3 className="text-xl font-semibold text-foreground">{getReportReviewer(report)}</h3>
+              <Badge className="bg-muted text-foreground hover:bg-muted">{depthLabel}</Badge>
               <Badge variant="outline">AI evaluation</Badge>
             </div>
-            <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
+            <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-muted-foreground">
               Review of the submitted material using the active evaluation criteria.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid min-w-0 grid-cols-3 gap-2">
             <ReportMetaBadge label="Judge avg" value={formatScore(report.overall_score)} />
             <ReportMetaBadge label="Rubrics" value={String(evidence.length || 5)} />
             <ReportMetaBadge label="Model" value={report.reviewer_model || 'Gemini'} />
@@ -636,65 +510,65 @@ export function GeminiNativeReportView({
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
+      <div className="grid min-w-0 gap-4 @5xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-start">
         <OverallScorePanel report={report} />
         <div className="space-y-4">
           <CriteriaOverview report={report} />
-          <div className="grid gap-4">
+          <div className="grid min-w-0 gap-4">
             {evidence.map((item) => {
               const criterionScores = Object.entries(item.criterion_scores || {})
                 .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
               const reasoning = Object.entries(item.criterion_reasoning || {})
 
               return (
-                <section key={item.rubric_id} className="rounded-[28px] bg-[#fbfcf8] p-5">
+                <section key={item.rubric_id} className="rounded-[var(--radius-panel)] bg-muted p-5">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-lg font-black text-[#0e0f0c]">{item.rubric_name}</h4>
+                        <h4 className="text-lg font-semibold text-foreground">{item.rubric_name}</h4>
                         {item.recommendation ? <Badge variant="outline" className="capitalize">{item.recommendation}</Badge> : null}
-                        {item.error ? <Badge className="bg-[#ffe1df] text-[#8a1f1f] hover:bg-[#ffe1df]">Error</Badge> : null}
+                        {item.error ? <Badge className="bg-danger-surface text-destructive hover:bg-danger-surface">Error</Badge> : null}
                       </div>
-                      <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">
+                      <p className="mt-2 text-sm font-semibold leading-6 text-foreground">
                         {compact ? compactText(item.judge_specific_take || item.visual_grounding, 1, 220) : item.judge_specific_take || item.visual_grounding || 'No judge take returned.'}
                       </p>
                     </div>
-                    <div className={`shrink-0 rounded-[18px] px-5 py-4 text-center ${scoreTone(item.score)}`}>
-                      <div className="text-[10px] font-black uppercase">Score</div>
-                      <div className="mt-1 text-3xl font-black leading-none">{formatScore(item.score)}</div>
+                    <div className={`shrink-0 rounded-[var(--radius-card)] px-5 py-4 text-center ${scoreTone(item.score)}`}>
+                      <div className="text-[10px] font-semibold uppercase">Score</div>
+                      <div className="mt-1 text-3xl font-semibold leading-none">{formatScore(item.score)}</div>
                     </div>
                   </div>
 
-                  <div className="mt-5 grid gap-3 xl:grid-cols-3">
+                  <div className="mt-5 grid min-w-0 gap-3 xl:grid-cols-3">
                     <GeminiRubricTextColumn title="Strengths" items={item.strengths} fallback={item.judge_specific_take} />
                     <GeminiRubricTextColumn title="Concerns" items={item.concerns} fallback={item.error} />
                     <GeminiRubricTextColumn title="Recommendations" items={item.recommendations} />
                   </div>
 
                   {!compact && item.visual_grounding ? (
-                    <div className="mt-3 rounded-[18px] bg-white p-4">
-                      <div className="text-xs font-black uppercase text-[#454745]">Visual grounding</div>
-                      <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">{item.visual_grounding}</p>
+                    <div className="mt-3 rounded-[var(--radius-card)] bg-card p-4">
+                      <div className="text-xs font-semibold uppercase text-muted-foreground">Visual grounding</div>
+                      <p className="mt-2 text-sm font-semibold leading-6 text-foreground">{item.visual_grounding}</p>
                     </div>
                   ) : null}
 
                   {!compact && criterionScores.length > 0 ? (
-                    <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                       {criterionScores.map(([id, value]) => (
-                        <div key={id} className="rounded-[16px] bg-white px-3 py-2">
-                          <div className="truncate text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
-                          <div className="mt-1 text-lg font-black text-[#0e0f0c]">{formatScore(value)}<span className="text-xs text-[#454745]">/10</span></div>
+                        <div key={id} className="rounded-[var(--radius-card)] bg-card px-3 py-2">
+                          <div className="break-words text-xs font-semibold uppercase text-muted-foreground">{formatCriterionName(id)}</div>
+                          <div className="mt-1 text-lg font-semibold text-foreground">{formatScore(value)}<span className="text-xs text-muted-foreground">/10</span></div>
                         </div>
                       ))}
                     </div>
                   ) : null}
 
                   {!compact && reasoning.length > 0 ? (
-                    <div className="mt-3 grid gap-2">
+                    <div className="mt-3 grid min-w-0 gap-2">
                       {reasoning.slice(0, 6).map(([id, value]) => (
-                        <div key={id} className="rounded-[16px] border border-[rgba(14,15,12,0.08)] bg-white px-3 py-2">
-                          <div className="text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
-                          <p className="mt-1 text-sm font-semibold leading-6 text-[#0e0f0c]">{value}</p>
+                        <div key={id} className="rounded-[var(--radius-card)] border border-border bg-card px-3 py-2">
+                          <div className="text-xs font-semibold uppercase text-muted-foreground">{formatCriterionName(id)}</div>
+                          <p className="mt-1 text-sm font-semibold leading-6 text-foreground">{value}</p>
                         </div>
                       ))}
                     </div>
@@ -703,7 +577,7 @@ export function GeminiNativeReportView({
                   {!compact && item.slide_references?.length ? (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {item.slide_references.slice(0, 8).map((slide, index) => (
-                        <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-white px-3 py-1 text-xs font-bold text-[#454745]">
+                        <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-bold text-muted-foreground">
                           Reference {slide.slide_number ?? '?'}{slide.reason ? `: ${slide.reason}` : ''}
                         </span>
                       ))}
@@ -735,12 +609,12 @@ export function EvaluationReportView({
   return (
     <div className="pt-5">
       <EvaluationSummarySection report={report} />
-      <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
+      <div className="grid min-w-0 gap-4 @5xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-start">
         <OverallScorePanel report={report} />
         <div className="space-y-4">
           <CriteriaOverview report={report} />
           {compact ? <EvidenceSnapshotSection report={report} /> : <VisualEvidenceSection report={report} />}
-          <div className="grid gap-4 xl:grid-cols-3">
+          <div className="grid min-w-0 gap-4 xl:grid-cols-3">
             <ReportText title="Strengths" value={compact ? compactText(report.feedback_pros) : report.feedback_pros} />
             <ReportText title="Concerns" value={compact ? compactText(report.feedback_cons) : report.feedback_cons} />
             <ReportText title="Recommendations" value={compact ? compactText(report.feedback_recommendations) : report.feedback_recommendations} />
@@ -772,9 +646,7 @@ export function ReportWorkspace({
         badges={<SubmissionDetailBadgeRow items={[branch.branch_name, reportModeLabel(branch.latest_report), formatBranchStatus(branch.status)]} />}
         description="No report has been generated for this version yet."
       >
-        <div className="text-sm font-semibold text-[#454745]">
-          No evaluations have been run for this version.
-        </div>
+        <ContentState kind="empty" level={3} title="No evaluations" description="No evaluations have been run for this version." />
       </SubmissionDetailWorkspace>
     )
   }
@@ -816,15 +688,15 @@ export function SubmissionRawDataModal({
   const json = JSON.stringify(payload, null, 2)
 
   return (
-    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[980px]" alignClassName="items-start overflow-y-auto py-8 sm:p-8">
-      <div className="flex max-h-[88vh] flex-col overflow-hidden rounded-[32px] bg-[#fbfcf8]">
-        <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.12)] bg-white p-5 pr-16">
+    <SubmissionDetailModal title="Raw data" onClose={onClose} maxWidthClassName="max-w-[980px]" alignClassName="items-start overflow-y-auto py-8 sm:p-8">
+      <div className="flex max-h-[88vh] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-muted">
+        <div className="flex items-start justify-between gap-4 border-b border-border bg-card p-5 pr-16">
           <div>
             <div className="flex items-center gap-2">
-              <Braces className="size-4 text-[#454745]" />
-              <h2 className="text-2xl font-black">Raw data</h2>
+              <Braces className="size-4 text-muted-foreground" />
+              <h2 className="text-2xl font-semibold">Raw data</h2>
             </div>
-            <p className="mt-1 text-sm font-semibold text-[#454745]">
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               Technical payload for the selected version. It stays out of the main report.
             </p>
           </div>
@@ -834,21 +706,21 @@ export function SubmissionRawDataModal({
           </Button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
-          <div className="grid gap-3 md:grid-cols-3">
-            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
-              <div className="text-xs font-black uppercase text-[#454745]">Version</div>
-              <div className="mt-1 text-xl font-black">{branch.branch_name}</div>
+          <div className="grid min-w-0 gap-3 md:grid-cols-3">
+            <div className="rounded-[var(--radius-card)] bg-card p-4 border border-border">
+              <div className="text-xs font-semibold uppercase text-muted-foreground">Version</div>
+              <div className="mt-1 text-xl font-semibold">{branch.branch_name}</div>
             </div>
-            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
-              <div className="text-xs font-black uppercase text-[#454745]">Reports</div>
-              <div className="mt-1 text-xl font-black">{branch.reports.length}</div>
+            <div className="rounded-[var(--radius-card)] bg-card p-4 border border-border">
+              <div className="text-xs font-semibold uppercase text-muted-foreground">Reports</div>
+              <div className="mt-1 text-xl font-semibold">{branch.reports.length}</div>
             </div>
-            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
-              <div className="text-xs font-black uppercase text-[#454745]">Status</div>
-              <div className="mt-1 text-xl font-black capitalize">{branch.status.replace(/_/g, ' ')}</div>
+            <div className="rounded-[var(--radius-card)] bg-card p-4 border border-border">
+              <div className="text-xs font-semibold uppercase text-muted-foreground">Status</div>
+              <div className="mt-1 text-xl font-semibold capitalize">{branch.status.replace(/_/g, ' ')}</div>
             </div>
           </div>
-          <pre className="mt-4 max-h-[520px] overflow-auto rounded-[24px] bg-[#0e0f0c] p-5 text-xs font-semibold leading-relaxed text-white/80">
+          <pre role="region" aria-label="Raw evaluation data" tabIndex={0} className="mt-4 max-h-[520px] overflow-auto rounded-[var(--radius-card)] bg-muted p-5 text-xs leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             {json}
           </pre>
         </div>
@@ -871,13 +743,14 @@ export function BranchRail({
   removingBranchId?: string | null
 }) {
   return (
-    <Card className="rounded-[24px] bg-white">
+    <Card className="rounded-[var(--radius-card)] bg-card">
       <CardContent className="p-4">
         <div className="flex items-center gap-2">
-          <Layers3 className="size-4 text-[#454745]" />
-          <h2 className="text-base font-black">Versions</h2>
+          <Layers3 className="size-4 text-muted-foreground" />
+          <h3 className="text-base font-semibold">Versions</h3>
         </div>
-        <div className="mt-4 space-y-2">
+        <div role="group" aria-label="Submission versions" className="mt-4 space-y-2">
+          {branches.length === 0 ? <ContentState kind="empty" level={3} title="No versions" description="No versions found for this submission." /> : null}
           {branches.map((branch, index) => {
             const selected = selectedBranchId === branch.branch_id
             const score = branch.latest_report?.overall_score ?? null
@@ -886,42 +759,43 @@ export function BranchRail({
             return (
               <div
                 key={branch.branch_id}
-                className={`flex w-full items-center gap-2 rounded-[18px] border p-2 transition ${
+                className={`flex w-full items-center gap-2 rounded-[var(--radius-card)] border p-2 transition ${
                   selected
-                    ? 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
-                    : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
+                    ? 'border-primary bg-accent text-accent-foreground'
+                    : 'border-border bg-card hover:bg-accent'
                 }`}
               >
-                <button
+                <Button
                   type="button"
                   onClick={() => onSelect(branch.branch_id)}
-                  className="flex min-w-0 flex-1 items-center gap-3 rounded-[14px] p-1.5 text-left"
+                  variant="ghost" aria-pressed={selected}
+                  className="h-auto min-w-0 flex-1 justify-start gap-3 whitespace-normal rounded-[var(--radius-control)] p-2 text-left"
                 >
-                  <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-black ${
-                    selected ? 'bg-[#9fe870] text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'
+                  <span className={`grid min-w-0 size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
+                    selected ? 'bg-success-surface text-success' : 'bg-success-surface text-success'
                   }`}>
                     {index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-black">{branch.branch_name}</span>
-                    <span className={`mt-0.5 block truncate text-xs font-bold ${selected ? 'text-white/60' : 'text-[#454745]'}`}>
+                    <span className="block break-words text-sm font-semibold">{branch.branch_name}</span>
+                    <span className={`mt-0.5 block break-words text-xs font-bold ${'text-muted-foreground'}`}>
                       {formatBranchStatus(branch.status)} · {modeLabel}
                     </span>
                   </span>
-                  <span className={`shrink-0 text-base font-black ${selected ? 'text-[#9fe870]' : 'text-[#0e0f0c]'}`}>
+                  <span className={`shrink-0 text-base font-semibold ${selected ? 'text-success' : 'text-foreground'}`}>
                     {formatScore(score)}
                   </span>
-                </button>
+                </Button>
                 {onRemove ? (
                   <Button
                     type="button"
                     variant={selected ? 'secondary' : 'outline'}
-                    size="icon-sm"
+                    size="icon"
                     onClick={() => onRemove(branch)}
                     disabled={removing || branch.status === 'evaluating'}
                     aria-label={`Remove ${branch.branch_name}`}
                     title={branch.status === 'evaluating' ? 'Evaluation in progress' : 'Remove version'}
-                    className={selected ? 'bg-white/10 text-white hover:bg-white/20 hover:text-white' : 'text-[#8a1f1f] hover:bg-[#ffe1df] hover:text-[#8a1f1f]'}
+                    className="size-11 shrink-0 text-destructive hover:bg-danger-surface hover:text-destructive"
                   >
                     <Trash2 className="size-4" />
                   </Button>
@@ -986,6 +860,7 @@ export function DeckModal({
         }
 
         const blob = await response.blob()
+        if (controller.signal.aborted) return
         nextObjectUrl = URL.createObjectURL(blob)
         setObjectPreviewUrl(nextObjectUrl)
         setObjectPreviewState('ready')
@@ -1005,25 +880,25 @@ export function DeckModal({
   }, [branch?.branch_id, branch?.file_url, needsObjectPreview])
 
   return (
-    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[1180px]" showCloseButton={false}>
-      <div className="flex max-h-[92dvh] w-full max-w-[1180px] flex-col overflow-hidden rounded-t-[28px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px] sm:rounded-[32px]">
-        <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+    <SubmissionDetailModal title="Source material" onClose={onClose} maxWidthClassName="max-w-[1180px]" showCloseButton={false}>
+      <div className="flex max-h-[92dvh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-card shadow-xl">
+        <div className="flex flex-col gap-3 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               {isImage ? (
-                <ImageIcon className="size-5 text-[#454745]" />
+                <ImageIcon className="size-5 text-muted-foreground" />
               ) : (
-                <FileText className="size-5 text-[#454745]" />
+                <FileText className="size-5 text-muted-foreground" />
               )}
-              <h2 className="truncate text-xl font-black sm:text-2xl">
+              <h2 className="break-words text-xl font-semibold sm:text-2xl">
                 {isVideo ? 'Video preview' : `${materialTitle(branch?.content_type)} preview`}
               </h2>
             </div>
-            <p className="mt-1 truncate text-sm font-semibold text-[#454745]">
+            <p className="mt-1 break-words text-sm font-semibold text-muted-foreground">
               {branch?.branch_name || 'Selected version'}
             </p>
           </div>
-          <div className="grid grid-cols-[1fr_1fr_auto] gap-2 sm:flex sm:shrink-0 sm:flex-wrap">
+          <div className="flex flex-wrap items-center gap-2">
             {branch?.file_url ? (
               <>
                 <Button asChild variant="outline">
@@ -1042,20 +917,25 @@ export function DeckModal({
                 ) : null}
               </>
             ) : null}
-            <button
+            <Button
               type="button"
               onClick={onClose}
-              className="grid size-11 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
+              variant="ghost" className="size-11 p-0"
               aria-label="Close preview"
             >
               <X className="size-5" />
-            </button>
+            </Button>
           </div>
         </div>
 
+        {objectPreviewState === 'error' ? (
+          <p role="status" className="border-b border-border bg-warning px-4 py-3 text-sm text-warning-foreground">
+            The local preview could not be loaded. Trying the original source; use Open if it is unavailable.
+          </p>
+        ) : null}
         {hostedVideoEmbedUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
-            <div className="aspect-video w-full overflow-hidden rounded-[18px] border border-white/10 sm:rounded-[24px]">
+          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+            <div className="aspect-video w-full overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10">
               <iframe
                 title={`${branch?.branch_name || 'Submission'} video`}
                 src={videoProvider === 'youtube' ? `${hostedVideoEmbedUrl}?rel=0&modestbranding=1` : hostedVideoEmbedUrl}
@@ -1066,8 +946,8 @@ export function DeckModal({
             </div>
           </div>
         ) : isVideo ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
-            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-black sm:h-[72vh] sm:min-h-[520px] sm:rounded-[24px]">
+          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-black sm:h-[72vh] sm:min-h-[520px]">
               {directVideoUrl ? (
                 <video
                   key={directVideoUrl}
@@ -1079,15 +959,15 @@ export function DeckModal({
                   <source src={directVideoUrl} />
                 </video>
               ) : (
-                <div className="px-6 text-center text-sm font-semibold text-white/70">
+                <div role="status" aria-live="polite" className="px-6 text-center text-sm font-semibold text-foreground/70">
                   {objectPreviewState === 'loading' ? 'Loading video preview…' : 'Video preview not available.'}
                 </div>
               )}
             </div>
           </div>
         ) : imagePreviewUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
-            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-[#111] sm:h-[72vh] sm:min-h-[520px] sm:rounded-[24px]">
+          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-[#111] sm:h-[72vh] sm:min-h-[520px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagePreviewUrl}
@@ -1097,21 +977,21 @@ export function DeckModal({
             </div>
           </div>
         ) : pdfEmbedUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
-            <div className="h-[calc(92dvh-9rem)] min-h-0 overflow-hidden rounded-[18px] border border-white/10 bg-[#fbfcf8] sm:h-[72vh] sm:min-h-[520px] sm:rounded-[24px]">
+          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+            <div className="h-[calc(92dvh-9rem)] min-h-0 overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-muted sm:h-[72vh] sm:min-h-[520px]">
               <iframe
                 title={`${branch?.branch_name || 'Submission'} PDF preview`}
                 src={pdfEmbedUrl}
-                className="h-full w-full border-0 bg-[#fbfcf8]"
+                className="h-full w-full border-0 bg-muted"
               />
             </div>
           </div>
         ) : objectPreviewState === 'loading' ? (
-          <div className="grid min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-[#454745] sm:min-h-[520px] sm:p-8">
+          <div role="status" aria-live="polite" className="grid min-w-0 min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-muted-foreground sm:min-h-[520px] sm:p-8">
             Loading {materialTitle(branch?.content_type).toLowerCase()} preview…
           </div>
         ) : (
-          <div className="grid min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-[#454745] sm:min-h-[520px] sm:p-8">
+          <div className="grid min-w-0 min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-muted-foreground sm:min-h-[520px] sm:p-8">
             {isVideo ? 'Video preview not available.' : `No ${materialTitle(branch?.content_type).toLowerCase()} is attached to this version.`}
           </div>
         )}

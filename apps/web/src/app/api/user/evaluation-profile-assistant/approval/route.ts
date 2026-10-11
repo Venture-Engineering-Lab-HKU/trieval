@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
 import { withOpikTrace } from '@/lib/observability/opik'
+import { ApprovalError, ensureOwnedAssistantSession } from '@/lib/assistant/approvals/persistence'
 
 function text(value: unknown, fallback = '') {
   return typeof value === 'string' ? value.trim() : fallback
@@ -27,6 +28,7 @@ export async function POST(request: NextRequest) {
     if (!sessionId) return NextResponse.json({ error: 'Session id is required' }, { status: 400 })
     if (!actionType) return NextResponse.json({ error: 'Unsupported approval action' }, { status: 400 })
     if (!approvalText) return NextResponse.json({ error: 'Approval text is required' }, { status: 400 })
+    await ensureOwnedAssistantSession(auth.supabase, auth.user.id, sessionId, false)
 
     const approvalId = await withOpikTrace({
       project: 'trieval-scout',
@@ -66,7 +68,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Failed to record approval' },
-      { status: 500 }
+      { status: error instanceof ApprovalError ? error.status : 500 }
     )
   }
 }

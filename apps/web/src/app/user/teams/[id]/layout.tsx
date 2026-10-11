@@ -11,5 +11,5 @@ export default function TeamWorkspaceLayout({
   params: Promise<{ id: string }>
 }) {
   const { id } = use(params)
-  return <TeamWorkspaceProvider cohortId={id}>{children}</TeamWorkspaceProvider>
+  return <TeamWorkspaceProvider key={id} cohortId={id}>{children}</TeamWorkspaceProvider>
 }

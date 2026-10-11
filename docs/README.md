@@ -6,6 +6,11 @@ how the monorepo fits together.
 
 ## Product and system guides
 
+- [`../apps/web/docs/architecture/README.md`](../apps/web/docs/architecture/README.md)
+  — current web implementation contracts, styling and feature responsibility maps.
+- [`architecture/repository-inventory/README.md`](architecture/repository-inventory/README.md)
+  — complete folder tree, per-file line/byte rankings and current web routes.
+
 - [`product/web-application.md`](product/web-application.md) — hosted product,
   roles, routes, evaluation pipeline, persistence, configuration, and operations.
 - [`product/desktop-application.md`](product/desktop-application.md) — local-first
@@ -23,9 +28,9 @@ how the monorepo fits together.
 ## Detailed application documentation
 
 The web application's historical plans, technical documentation, runbooks, and
-test checklists live in [`../../apps/web/docs`](../../apps/web/docs). The desktop
+test checklists live in [`../apps/web/docs`](../apps/web/docs). The desktop
 application's implementation-level documentation lives in
-[`../../apps/desktop`](../../apps/desktop), especially `architecture.md`,
+[`../apps/desktop`](../apps/desktop), especially `architecture.md`,
 `design.md`, and `plan.md`.
 
 Archived notes recovered from the older VC Deck workspace are retained under

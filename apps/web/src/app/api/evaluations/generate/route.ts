@@ -3,6 +3,7 @@ import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-a
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
+import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 
 export async function POST(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
@@ -21,12 +22,15 @@ export async function POST(request: NextRequest) {
 
     const { data: deck, error: deckError } = await db
       .from('decks')
-      .select('status, enable_visual_analysis, team_id, cohort_id, requested_evaluation_mode')
+      .select('status, enable_visual_analysis, team_id, cohort_id, submitted_by_user_id, requested_evaluation_mode')
       .eq('deck_id', deck_id)
       .single()
 
     if (deckError || !deck) {
       return NextResponse.json({ error: 'Deck not found' }, { status: 404 })
+    }
+    if (!await canAccessDeck({ authRole: auth.role, authUserId: auth.user.id, submittedByUserId: deck.submitted_by_user_id, cohortId: deck.cohort_id, db })) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     if (deck.status === 'evaluating') {
@@ -48,10 +52,11 @@ export async function POST(request: NextRequest) {
       : deck.enable_visual_analysis ?? false
 
     if (deck.enable_visual_analysis !== visualAnalysisFlag) {
-      await db
+      const { error: visualError } = await db
         .from('decks')
         .update({ enable_visual_analysis: visualAnalysisFlag })
         .eq('deck_id', deck_id)
+      if (visualError) throw new Error('Unable to save evaluation options')
     }
 
     const jobId = await startEvaluationJob({

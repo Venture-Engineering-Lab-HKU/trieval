@@ -37,11 +37,10 @@ export async function getUserSettings(
     .from('user_settings')
     .select('*')
     .eq('team_id', teamId)
-    .single()
+    .maybeSingle()
 
   if (error) {
-    console.error('Error fetching user settings:', error)
-    return null
+    throw new Error('User evaluation settings unavailable')
   }
 
   return data as UserSettings
@@ -57,8 +56,7 @@ export async function getAdminEvaluationSettings(
     .maybeSingle()
 
   if (error) {
-    console.error('Error fetching admin evaluation settings:', error)
-    return null
+    throw new Error('System evaluation settings unavailable')
   }
 
   return data as AdminEvaluationSettings | null
@@ -69,11 +67,12 @@ async function fetchRubricGroup(
   dbClient: SupabaseClient
 ): Promise<{ metrics: EvaluationMetric[]; rejection_reasons: string[] } | null> {
   if (!activeRubricGroupId) return null
-  const { data } = await dbClient
+  const { data, error } = await dbClient
     .from('rubric_groups')
     .select('metrics, rejection_reasons')
     .eq('group_id', activeRubricGroupId)
     .maybeSingle()
+  if (error || !data) throw new Error('Active evaluation rubric unavailable')
   const metrics = (data as { metrics?: unknown })?.metrics
   const reasons = (data as { rejection_reasons?: unknown })?.rejection_reasons
   return {
@@ -270,6 +269,21 @@ export async function updateAdminEvaluationSettings(
 export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
   const errors: string[] = []
   const warnings: string[] = []
+
+  // The API receives JSON, not a TypeScript guarantee. Reject malformed nested
+  // values before sums or string operations can accept NaN or throw mid-save.
+  if (!Array.isArray(metrics) || metrics.some(metric => !metric || typeof metric !== 'object' ||
+      typeof metric.id !== 'string' || typeof metric.name !== 'string' ||
+      (metric.description != null && typeof metric.description !== 'string') ||
+      typeof metric.weight !== 'number' || !Number.isFinite(metric.weight) ||
+      typeof metric.order !== 'number' || !Number.isFinite(metric.order) ||
+      ['subcriteria', 'score_anchors', 'calibration_examples'].some(key => {
+        const items = metric[key as keyof EvaluationMetric]
+        return Array.isArray(items) && items.some(item => !item || typeof item !== 'object' ||
+          Object.entries(item).some(([field, value]) => ['id', 'name', 'label', 'description', 'summary'].includes(field) && value != null && typeof value !== 'string'))
+      }))) {
+    return { valid: false, errors: ['Rubric metrics contain malformed fields or non-finite weights/order'], warnings }
+  }
 
   // Check minimum length
   if (metrics.length === 0) {
@@ -568,11 +582,12 @@ export async function getEffectiveCohortEvaluationSettings(
   dbClient: SupabaseClient = supabase
 ): Promise<EffectiveEvaluationSettings> {
   // 1. Cohort-specific override
-  const { data: cohortSettings } = await dbClient
+  const { data: cohortSettings, error: cohortError } = await dbClient
     .from('cohort_evaluation_settings')
     .select('*')
     .eq('cohort_id', cohortId)
     .maybeSingle()
+  if (cohortError) throw new Error('Team evaluation settings unavailable')
 
   // 2. System defaults (same as getEffectiveEvaluationSettings without cohortId)
   const systemSettings = await getAdminEvaluationSettings(dbClient)

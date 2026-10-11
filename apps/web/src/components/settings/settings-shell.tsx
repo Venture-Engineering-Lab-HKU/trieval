@@ -4,20 +4,12 @@ import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { UserPageHeader, UserPageHeaderStats } from '@/components/layout/user-page-header'
+import { PageFrame } from '@/components/layout/page-frame'
+import { SectionHeading } from '@/components/layout/section-heading'
 import { cn } from '@/lib/utils'
 
-export function SettingsPageShell({
-  children,
-  maxWidthClassName = 'max-w-[1760px]',
-}: {
-  children: ReactNode
-  maxWidthClassName?: string
-}) {
-  return (
-    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10">
-      <main className={cn('mx-auto w-full space-y-4', maxWidthClassName)}>{children}</main>
-    </div>
-  )
+export function SettingsPageShell({ children, maxWidthClassName }: { children: ReactNode; maxWidthClassName?: string }) {
+  return <PageFrame width="editor" maxWidthClassName={maxWidthClassName} contentClassName="@container min-w-0">{children}</PageFrame>
 }
 
 export function SettingsHero({
@@ -63,7 +55,7 @@ export function SettingsWorkspace({
   children: ReactNode
 }) {
   return (
-    <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)]">
       {sidebar}
       {children}
     </div>
@@ -75,7 +67,7 @@ export function SettingsSidebar({
 }: {
   children: ReactNode
 }) {
-  return <aside className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-4">{children}</aside>
+  return <aside aria-label="Settings sections" className="rounded-[var(--radius-panel)] border border-border bg-card p-4">{children}</aside>
 }
 
 export function SettingsSidebarButton({
@@ -92,24 +84,26 @@ export function SettingsSidebarButton({
   onClick: () => void
 }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'mb-2 flex w-full items-start gap-3 rounded-[18px] px-4 py-3 text-left transition',
-        active ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+        'mb-2 h-auto min-h-11 w-full items-start justify-start gap-3 whitespace-normal break-words px-4 py-3 text-left',
+        active ? 'bg-foreground text-background hover:bg-foreground hover:text-background' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
       )}
     >
       <span className="mt-0.5 shrink-0">{icon}</span>
-      <span>
-        <span className="block text-sm font-black">{label}</span>
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold">{label}</span>
         {description ? (
-          <span className={cn('block text-xs font-semibold', active ? 'text-white/60' : 'text-[#454745]')}>
+          <span className={cn('block text-xs font-semibold', active ? 'text-background/75' : 'text-muted-foreground')}>
             {description}
           </span>
         ) : null}
       </span>
-    </button>
+    </Button>
   )
 }
 
@@ -118,7 +112,7 @@ export function SettingsSurface({
 }: {
   children: ReactNode
 }) {
-  return <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-5 md:p-6">{children}</section>
+  return <section className="@container min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 sm:rounded-[var(--radius-panel)] sm:p-5 md:p-6">{children}</section>
 }
 
 export function SettingsSectionHeader({
@@ -130,15 +124,7 @@ export function SettingsSectionHeader({
   subtitle: string
   action?: ReactNode
 }) {
-  return (
-    <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] pb-5 lg:flex-row lg:items-start lg:justify-between">
-      <div>
-        <h2 className="text-xl font-black sm:text-2xl">{title}</h2>
-        <p className="mt-1 max-w-3xl text-sm font-semibold text-[#454745]">{subtitle}</p>
-      </div>
-      {action}
-    </div>
-  )
+  return <SectionHeading title={title} description={subtitle} actions={action} className="border-b border-border pb-5" />
 }
 
 export function SettingsChoiceCard({
@@ -151,9 +137,9 @@ export function SettingsChoiceCard({
   children: ReactNode
 }) {
   return (
-    <div className="rounded-[24px] bg-[#fbfcf8] p-4">
-      <div className="text-xs font-black uppercase text-[#454745]">{title}</div>
-      <div className="mt-1 text-xl font-black">{value}</div>
+    <div className="rounded-[var(--radius-panel)] bg-muted/40 p-4">
+      <div className="text-xs font-semibold uppercase text-muted-foreground">{title}</div>
+      <div className="mt-1 text-xl font-semibold">{value}</div>
       <div className="mt-4">{children}</div>
     </div>
   )
@@ -171,10 +157,10 @@ export function SettingsStatusBadge({
   return (
     <Badge
       className={cn(
-        'ml-2 rounded-full text-xs font-black',
+        'ml-2 rounded-full text-xs font-semibold',
         active
-          ? 'bg-[#e2f6d5] text-[#163300] hover:bg-[#e2f6d5]'
-          : 'border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] text-[#454745] hover:bg-[#fbfcf8]'
+          ? 'bg-success-surface text-success hover:bg-secondary'
+          : 'border border-border bg-muted/40 text-muted-foreground hover:bg-muted/40'
       )}
     >
       {active ? activeLabel : inactiveLabel}
@@ -187,7 +173,7 @@ export function SettingsActionRow({
 }: {
   children: ReactNode
 }) {
-  return <div className="flex flex-wrap gap-3 border-t border-[rgba(14,15,12,0.08)] pt-2">{children}</div>
+  return <div className="flex flex-wrap gap-3 border-t border-border pt-2">{children}</div>
 }
 
 export function SettingsSaveButton({
@@ -204,9 +190,20 @@ export function SettingsSaveButton({
   disabled?: boolean
 }) {
   return (
-    <Button onClick={onClick} disabled={saving || disabled} className="font-semibold text-white" style={{ backgroundColor: '#163300' }}>
+    <Button onClick={onClick} disabled={saving || disabled} type="button">
       {icon}
       {label}
     </Button>
   )
+}
+
+export function SettingsFormSection({ title, description, children }: {
+  title: string
+  description?: ReactNode
+  children: ReactNode
+}) {
+  return <section className="@container min-w-0 space-y-4 rounded-[var(--radius-panel)] border border-border bg-muted/40 p-4 sm:p-5">
+    <SectionHeading level={3} title={title} description={description} />
+    {children}
+  </section>
 }

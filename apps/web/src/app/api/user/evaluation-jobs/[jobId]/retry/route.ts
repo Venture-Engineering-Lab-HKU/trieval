@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
-import { requireAuth } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
-import { normalizeAppRole } from '@/lib/auth'
+import { claimEvaluationJob } from '@/lib/evaluation-agent/persistence'
+import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
 
 export async function POST(
   request: NextRequest,
@@ -18,30 +19,24 @@ export async function POST(
       .from('evaluation_jobs')
       .select('job_id, deck_id, cohort_id, created_by_user_id, status')
       .eq('job_id', jobId)
-      .single()
+      .maybeSingle()
 
-    if (error || !job) {
+    if (error) return NextResponse.json({ error: 'Evaluation job unavailable' }, { status: 503 })
+    if (!job) {
       return NextResponse.json({ error: 'Evaluation job not found' }, { status: 404 })
     }
 
-    const { data: deck } = await db
+    const { data: deck, error: deckError } = await db
       .from('decks')
       .select('submitted_by_user_id, cohort_id')
       .eq('deck_id', job.deck_id)
       .maybeSingle()
 
-    const { data: profile, error: profileError } = await db
-      .from('profiles')
-      .select('role, is_active')
-      .eq('user_id', auth.user.id)
-      .single()
-
-    if (profileError || !profile?.is_active) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
+    if (deckError) return NextResponse.json({ error: 'Version unavailable' }, { status: 503 })
+    if (!deck) return NextResponse.json({ error: 'Version not found' }, { status: 404 })
 
     const allowed = await canAccessDeck({
-      authRole: normalizeAppRole(profile.role),
+      authRole: auth.profile.roles.includes('super_admin') ? 'super_admin' : auth.profile.role,
       authUserId: auth.user.id,
       submittedByUserId: deck?.submitted_by_user_id,
       actingUserId: job.created_by_user_id,
@@ -53,11 +48,15 @@ export async function POST(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    if (job.status === 'running' || job.status === 'queued') {
-      return NextResponse.json({ error: 'Evaluation is already running' }, { status: 409 })
+    if (job.status !== 'failed') {
+      return NextResponse.json({ error: 'Only failed evaluations can be retried' }, { status: 409 })
     }
 
-    retryEvaluationJob({ db, jobId }).catch((caughtError) => {
+    const jobDb = createServiceRoleClient() || db
+    if (!await claimEvaluationJob(jobDb, jobId, 'failed')) {
+      return NextResponse.json({ error: 'Evaluation retry already claimed' }, { status: 409 })
+    }
+    dispatchEvaluation(() => retryEvaluationJob({ db: jobDb, jobId, claimed: true }), (caughtError) => {
       console.error('[evaluation-agent] Background retry failed:', caughtError)
     })
 

@@ -3,11 +3,15 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { ArrowLeft, ChevronDown, Users } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Field } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
+import { PageFrame } from '@/components/layout/page-frame'
+import { PageHeader } from '@/components/layout/page-header'
+import { ContentState } from '@/components/layout/content-state'
 import { Textarea } from '@/components/ui/textarea'
 import { PageLoader } from '@/components/layout/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
@@ -26,6 +30,9 @@ export default function NewTeamPage() {
   const { checking, authorized } = useRequireRole(['super_admin'])
   const router = useRouter()
   const [saving, setSaving] = useState(false)
+  const [formError, setFormError] = useState<string | null>(null)
+  const [leadError, setLeadError] = useState<string | null>(null)
+  const [leadRevision, setLeadRevision] = useState(0)
   const [adminUsers, setAdminUsers] = useState<Array<{ user_id: string; full_name: string | null }>>([])
   const [form, setForm] = useState({
     name: '',
@@ -39,6 +46,8 @@ export default function NewTeamPage() {
 
   useEffect(() => {
     if (!authorized) return
+    let mounted = true
+    setLeadError(null)
     const loadAdminUsers = async () => {
       try {
         const { data: sessionData } = await supabase.auth.getSession()
@@ -46,23 +55,27 @@ export default function NewTeamPage() {
         const res = await fetch('/api/admin/users?role=admin', {
           headers: { Authorization: `Bearer ${token}` },
         })
-        if (!res.ok) return
+        if (!res.ok) throw new Error('Program leads could not be loaded. You can assign a lead later.')
         const { users } = await res.json()
-        setAdminUsers(users ?? [])
+        if (!Array.isArray(users)) throw new Error('Invalid program lead response')
+        if (mounted) setAdminUsers(users)
       } catch {
-        // Program lead can still be assigned later from team settings.
+        if (mounted) setLeadError('Program leads could not be loaded. You can assign a lead later.')
       }
     }
     void loadAdminUsers()
-  }, [authorized])
+    return () => { mounted = false }
+  }, [authorized, leadRevision])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.name.trim()) {
+      setFormError('Team name is required')
       toast.error('Team name is required')
       return
     }
     setSaving(true)
+    setFormError(null)
     try {
       const { data: sessionData } = await supabase.auth.getSession()
       const token = sessionData.session?.access_token
@@ -78,12 +91,18 @@ export default function NewTeamPage() {
       })
       if (!res.ok) {
         const { error } = await res.json()
-        toast.error(error ?? 'Failed to create team')
+        const message = error ?? 'Failed to create team'
+        setFormError(message)
+        toast.error(message)
         return
       }
       const { cohort } = await res.json()
       toast.success(`"${cohort.name}" created`)
       router.push(`/admin/teams/${cohort.cohort_id}?tab=setup`)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to create team'
+      setFormError(message)
+      toast.error(message)
     } finally {
       setSaving(false)
     }
@@ -93,129 +112,47 @@ export default function NewTeamPage() {
   if (!authorized) return null
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
-      <main className="mx-auto w-full max-w-[860px] space-y-4">
-
-        {/* Back nav */}
-        <Link
-          href="/admin/teams"
-          className="inline-flex items-center gap-2 text-sm font-black text-[#454745] transition hover:text-[#0e0f0c]"
-        >
-          <ArrowLeft className="size-4" />
-          Back to Teams
-        </Link>
-
-        {/* Header */}
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-          <div className="flex items-center gap-4">
-            <div className="grid size-12 shrink-0 place-items-center rounded-full bg-[#e2f6d5]">
-              <Users className="size-6 text-[#163300]" />
+    <PageFrame width="reading">
+      <Button asChild variant="link" className="min-h-11 px-0"><Link href="/admin/teams"><ArrowLeft className="size-4" />Back to Teams</Link></Button>
+      <PageHeader eyebrow="New team" title="Create a Team" description="Teams group entrepreneurs, evaluators, and a program lead into an isolated workspace. You can assign the program lead and add members after creation." />
+      <form onSubmit={handleSubmit} aria-busy={saving} className="space-y-6">
+        <fieldset disabled={saving} className="min-w-0 space-y-6 rounded-[var(--radius-panel)] border border-border bg-card p-6">
+          <legend className="sr-only">Team workspace</legend>
+          <Field id="team-name" label="Team name" required>
+            {control => <Input {...control} value={form.name} onChange={event => update('name', event.target.value)} placeholder="e.g. Spring 2026 AI Track" className="min-h-11" />}
+          </Field>
+          <Field id="team-description" label="Description" hint="Optional: briefly describe this program.">
+            {control => <Textarea {...control} value={form.description} onChange={event => update('description', event.target.value)} rows={3} />}
+          </Field>
+          <fieldset className="min-w-0 space-y-3">
+            <legend className="text-sm font-semibold">Program type (optional)</legend>
+            <p id="program-type-help" className="text-sm text-muted-foreground">Choose a type, or select it again to leave this unset.</p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {PROGRAM_TYPES.map(({ value, label, description }) => {
+                const selected = form.program_type === value
+                return (
+                  <Button key={value} type="button" variant={selected ? 'secondary' : 'outline'} aria-pressed={selected} aria-describedby="program-type-help" onClick={() => update('program_type', selected ? '' : value)} className="h-auto min-h-24 flex-col items-start whitespace-normal p-4 text-left">
+                    <span className="text-sm font-semibold">{label}</span>
+                    <span className="text-xs font-normal leading-5 text-muted-foreground">{description}</span>
+                  </Button>
+                )
+              })}
             </div>
-            <div>
-              <p className="text-xs font-black uppercase text-[#454745]">New Team</p>
-              <h1 className="mt-1 text-3xl font-black leading-none">Create a Team</h1>
-            </div>
-          </div>
-          <p className="mt-4 text-sm font-semibold leading-6 text-[#454745]">
-            Teams group entrepreneurs, evaluators, and a program lead into an isolated workspace. You can assign the program lead and add members after creation.
-          </p>
-        </section>
-
-        {/* Form */}
-        <form onSubmit={handleSubmit}>
-          <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6 space-y-6">
-            <h2 className="text-xl font-black">Team workspace</h2>
-
-            <div className="space-y-2">
-              <Label htmlFor="team-name" className="text-sm font-black">
-                Team name <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                id="team-name"
-                value={form.name}
-                onChange={(e) => update('name', e.target.value)}
-                placeholder="e.g. Spring 2026 AI Track"
-                className="h-12 font-semibold"
-                required
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="team-description" className="text-sm font-black">
-                Description
-              </Label>
-              <Textarea
-                id="team-description"
-                value={form.description}
-                onChange={(e) => update('description', e.target.value)}
-                placeholder="Brief description of this program…"
-                rows={3}
-                className="font-semibold"
-              />
-            </div>
-
-            <div className="space-y-3">
-              <Label className="text-sm font-black">Program type</Label>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {PROGRAM_TYPES.map(({ value, label, description }) => {
-                  const selected = form.program_type === value
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      onClick={() => update('program_type', selected ? '' : value)}
-                      className={`rounded-[18px] border p-4 text-left transition ${
-                        selected
-                          ? 'border-[#163300] bg-[#e2f6d5]'
-                          : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                      }`}
-                    >
-                      <div className="text-sm font-black">{label}</div>
-                      <div className="mt-1 text-xs font-semibold text-[#454745]">{description}</div>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="program-lead" className="text-sm font-black">
-                Program lead
-              </Label>
-              <div className="relative max-w-lg">
-                <select
-                  id="program-lead"
-                  value={form.admin_user_id}
-                  onChange={(event) => update('admin_user_id', event.target.value)}
-                  className="h-12 w-full appearance-none rounded-xl border border-[rgba(14,15,12,0.14)] bg-white pl-4 pr-10 font-semibold text-[#0e0f0c] focus:outline-none focus:ring-2 focus:ring-[#9fe870]"
-                >
-                  <option value="">Assign later</option>
-                  {adminUsers.map((user) => (
-                    <option key={user.user_id} value={user.user_id}>
-                      {user.full_name ?? user.user_id}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
-              </div>
-              <p className="text-xs font-semibold text-[#454745]">
-                This person can manage people, assign an evaluation profile, and configure submission rules.
-              </p>
-            </div>
-          </section>
-
-          <div className="mt-4 flex justify-end gap-3">
-            <Link href="/admin/teams">
-              <Button type="button" variant="outline" className="h-12 rounded-full font-black px-6">
-                Cancel
-              </Button>
-            </Link>
-            <Button type="submit" disabled={saving} className="h-12 rounded-full font-black px-6">
-              {saving ? 'Creating…' : 'Create team'}
-            </Button>
-          </div>
-        </form>
-      </main>
-    </div>
+          </fieldset>
+          <Field id="program-lead" label="Program lead" hint="This person can manage people, assign an evaluation profile, and configure submission rules.">
+            {control => <NativeSelect {...control} value={form.admin_user_id} onChange={event => update('admin_user_id', event.target.value)}>
+              <option value="">Assign later</option>
+              {adminUsers.map(user => <option key={user.user_id} value={user.user_id}>{user.full_name ?? user.user_id}</option>)}
+            </NativeSelect>}
+          </Field>
+          {leadError ? <ContentState kind="unavailable" description={leadError} action={<Button type="button" variant="outline" onClick={() => setLeadRevision(value => value + 1)}>Retry program leads</Button>} /> : null}
+        </fieldset>
+        {formError ? <ContentState kind="error" description={formError} /> : null}
+        <div className="flex flex-wrap justify-end gap-3">
+          <Button asChild variant="outline" className="min-h-11"><Link href="/admin/teams">Cancel</Link></Button>
+          <Button type="submit" disabled={saving} className="min-h-11">{saving ? 'Creating…' : 'Create team'}</Button>
+        </div>
+      </form>
+    </PageFrame>
   )
 }

@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership, getAdminCohortIds } from '@/lib/workspace/cohort-utils'
+import { readAnalyticsPages } from '@/lib/workspace/analytics/read-pages'
+import { commonScoreMax, storedScoreMax } from '@/lib/evaluation/reports/score-scale'
 
 type ReportRow = {
+  evaluation_jobs?: unknown
+  score_max?: number | null
   report_id: string
   deck_id: string
   average_score: number
@@ -60,6 +64,18 @@ function titleize(value: string) {
   return value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase())
 }
 
+function checkedCount(result: { error: unknown; count: number | null }) {
+  if (result.error || result.count === null || !Number.isSafeInteger(result.count) || result.count < 0) {
+    throw new Error('Analytics counts unavailable')
+  }
+  return result.count
+}
+
+function checkedRows<T>(result: { error: unknown; data: T[] | null }): T[] {
+  if (result.error || (result.data !== null && !Array.isArray(result.data))) throw new Error('Analytics rows unavailable')
+  return result.data ?? []
+}
+
 function emptyAnalyticsResponse(extra: Record<string, unknown> = {}) {
   return NextResponse.json({
     totalDecks: 0,
@@ -72,7 +88,7 @@ function emptyAnalyticsResponse(extra: Record<string, unknown> = {}) {
     scoreStdDev: null,
     passRate: null,
     recommendedRate: null,
-    scoreScaleMax: 5,
+    scoreScaleMax: null,
     scoreTrend: [],
     scoreDistribution: [],
     criteriaPerformance: [],
@@ -80,6 +96,9 @@ function emptyAnalyticsResponse(extra: Record<string, unknown> = {}) {
     evaluatorComparison: [],
     recentReports: [],
     recentActivity: [],
+    coverage: { reportLimit: 200, reportsReturned: 0, reportsAvailable: 0, reportsSampled: false,
+      legacyLimit: 1000, legacyReturned: 0, legacyAvailable: 0, legacySampled: false,
+      reviewerRows: 0, reviewerDetailsIncluded: true, scoresNormalized: false, snapshot: 'independent_reads' },
     ...extra,
   })
 }
@@ -122,18 +141,8 @@ export async function GET(request: NextRequest) {
     assignmentsQuery = assignmentsQuery.in('cohort_id', cohortIds)
   }
 
-  const [{ count: totalDecks }, { count: totalJobs }, { count: totalAssignments }] = await Promise.all([
-    decksQuery,
-    jobsQuery,
-    assignmentsQuery,
-  ])
-
   // ── Member counts ───────────────────────────────────────────────────────────
-  let entrepreneurCount = 0
-  let evaluatorCount = 0
-
-  if (cohortIds?.length) {
-    const [{ count: ec }, { count: ev }] = await Promise.all([
+  const memberQueries = cohortIds?.length ? [
       auth.supabase
         .from('cohort_members')
         .select('*', { count: 'exact', head: true })
@@ -144,28 +153,24 @@ export async function GET(request: NextRequest) {
         .select('*', { count: 'exact', head: true })
         .in('cohort_id', cohortIds)
         .eq('role', 'evaluator'),
-    ])
-    entrepreneurCount = ec ?? 0
-    evaluatorCount = ev ?? 0
-  }
+    ] : []
+  // Independent count requests share one wave; ownership is resolved first.
+  const [totalDecks, totalJobs, totalAssignments, ec, ev] = (await Promise.all([
+    decksQuery, jobsQuery, assignmentsQuery, ...memberQueries,
+  ])).map(checkedCount)
+  const entrepreneurCount = ec ?? 0
+  const evaluatorCount = ev ?? 0
 
   // ── Score averages from evaluation_reports ──────────────────────────────────
-  let scopedDeckIds: string[] | null = null
-  let reportsQuery = auth.supabase
-    .from('evaluation_reports')
-    .select('report_id, deck_id, average_score, pass_rate, decision, created_at')
+  let reportsQuery = cohortIds?.length
+    ? auth.supabase.from('evaluation_reports').select('report_id, deck_id, average_score, pass_rate, decision, created_at, evaluation_jobs!inner(status, model_snapshot), decks!inner(cohort_id)', { count: 'exact' })
+    : auth.supabase.from('evaluation_reports').select('report_id, deck_id, average_score, pass_rate, decision, created_at, evaluation_jobs!inner(status, model_snapshot)', { count: 'exact' })
+  reportsQuery = reportsQuery.eq('evaluation_jobs.status', 'completed')
 
   if (cohortIds?.length) {
-    // Join through decks to scope by cohort
-    const { data: cohortDeckIds } = await auth.supabase
-      .from('decks')
-      .select('deck_id')
-      .in('cohort_id', cohortIds)
-
-    scopedDeckIds = (cohortDeckIds ?? []).map((d: { deck_id: string }) => d.deck_id)
-    if (scopedDeckIds.length > 0) {
-      reportsQuery = reportsQuery.in('deck_id', scopedDeckIds)
-    } else {
+    // The FK filter avoids an unpaged, row-capped ID lookup and large URL lists.
+    reportsQuery = reportsQuery.in('decks.cohort_id', cohortIds)
+    if (totalDecks === 0) {
       // No decks in cohort — return zeroes
       return emptyAnalyticsResponse({
         totalDecks: totalDecks ?? 0,
@@ -177,12 +182,21 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  const { data: reports } = await reportsQuery.order('created_at', { ascending: false }).limit(200)
-  const safeReports = (reports ?? []) as ReportRow[]
-  const reportScores = safeReports
+  const reportsResult = await reportsQuery.order('created_at', { ascending: false }).order('report_id', { ascending: false }).limit(200)
+  const reportsAvailable = checkedCount(reportsResult)
+  const reports = checkedRows(reportsResult)
+  const safeReports = (reports as ReportRow[]).map(report => ({ ...report, score_max: storedScoreMax(report.evaluation_jobs) }))
+  if (safeReports.length !== Math.min(200, reportsAvailable)) throw new Error('Analytics report coverage unavailable')
+  const scoreScaleMax = commonScoreMax(safeReports)
+  const reportScores = (scoreScaleMax === null ? [] : safeReports)
     .map((report) => Number(report.average_score))
     .filter((score) => Number.isFinite(score))
   const reportIds = safeReports.map((report) => report.report_id)
+  const coverage = { reportLimit: 200, reportsReturned: safeReports.length, reportsAvailable,
+    reportsSampled: reportsAvailable > safeReports.length, legacyLimit: 1000,
+    legacyReturned: 0, legacyAvailable: 0, legacySampled: false, reviewerRows: 0,
+    reviewerDetailsIncluded: !compact, scoresNormalized: false, scoreScaleMax,
+    scoreAggregatesWithheld: safeReports.length > 0 && scoreScaleMax === null, snapshot: 'independent_reads' }
 
   async function loadRecentActivity() {
     let recentQuery = db
@@ -196,7 +210,7 @@ export async function GET(request: NextRequest) {
       recentQuery = recentQuery.in('cohort_id', cohortIds)
     }
 
-    const { data: recentDecks } = await recentQuery
+    const recentDecks = checkedRows(await recentQuery)
 
     return (recentDecks ?? []).map((d: {
       deck_id: string
@@ -241,7 +255,7 @@ export async function GET(request: NextRequest) {
       scoreStdDev: null,
       passRate: round(passRate, 1),
       recommendedRate: round(recommendedRate, 1),
-      scoreScaleMax: 5,
+      scoreScaleMax,
       scoreTrend: [],
       scoreDistribution: [],
       criteriaPerformance: [],
@@ -249,63 +263,50 @@ export async function GET(request: NextRequest) {
       evaluatorComparison: [],
       recentReports: [],
       recentActivity: await loadRecentActivity(),
+      coverage,
     })
   }
 
-  let reviewerRows: ReviewerRow[] = []
-  if (reportIds.length > 0) {
-    const { data: reviewers } = await auth.supabase
-      .from('reviewer_evaluations')
-      .select('reviewer_evaluation_id, report_id, judge_id, custom_judge_id, overall_score, criterion_scores, judge_snapshot, created_at')
-      .in('report_id', reportIds)
-      .order('created_at', { ascending: false })
-
-    reviewerRows = (reviewers ?? []) as ReviewerRow[]
-  }
-
-  const deckIdsForLegacy = scopedDeckIds ?? Array.from(new Set(safeReports.map((report) => report.deck_id)))
-  let legacyRows: LegacyEvaluationRow[] = []
-  if (deckIdsForLegacy.length > 0) {
-    const { data: legacyEvaluations } = await auth.supabase
-      .from('evaluations')
-      .select(`
-        evaluation_id,
-        overall_score,
-        evaluation_source,
-        criterion_scores,
-        created_at,
-        assignments!inner (
-          deck_id
-        )
-      `)
-      .in('assignments.deck_id', deckIdsForLegacy)
-      .order('created_at', { ascending: false })
-      .limit(1000)
-
-    legacyRows = (legacyEvaluations ?? []) as LegacyEvaluationRow[]
-  }
-
-  const deckMetaIds = Array.from(new Set([...safeReports.map((report) => report.deck_id), ...deckIdsForLegacy]))
-  const deckNameById = new Map<string, string | null>()
-  if (deckMetaIds.length > 0) {
-    const { data: deckMetaRows } = await auth.supabase
+  const deckIdsForLegacy = Array.from(new Set(safeReports.map((report) => report.deck_id)))
+  const deckMetaIds = deckIdsForLegacy
+  let legacyQuery = cohortIds?.length
+    ? auth.supabase.from('evaluations').select('evaluation_id, overall_score, evaluation_source, criterion_scores, created_at, assignments!inner(deck_id, decks!inner(cohort_id))', { count: 'exact' })
+    : auth.supabase.from('evaluations').select('evaluation_id, overall_score, evaluation_source, criterion_scores, created_at, assignments!inner(deck_id)', { count: 'exact' })
+  legacyQuery = legacyQuery.order('created_at', { ascending: false }).order('evaluation_id', { ascending: false }).limit(1000)
+  legacyQuery = cohortIds?.length ? legacyQuery.in('assignments.decks.cohort_id', cohortIds) : legacyQuery.in('assignments.deck_id', deckIdsForLegacy)
+  const reviewerQuery = auth.supabase.from('reviewer_evaluations')
+    .select('reviewer_evaluation_id, report_id, judge_id, custom_judge_id, overall_score, criterion_scores, judge_snapshot, created_at', { count: 'exact' })
+    .in('report_id', reportIds).order('created_at', { ascending: false }).order('reviewer_evaluation_id', { ascending: false })
+  // All four sources depend on scope/report IDs, not on each other's results.
+  // Keep the same filters, sample caps and required-read failure contract.
+  const [reviewerRows, legacyRows, deckMetaRows, recentActivity] = await Promise.all([
+    reportIds.length ? readAnalyticsPages<ReviewerRow>((from, to) => reviewerQuery.range(from, to),
+      row => !!row && typeof row === 'object' && typeof (row as ReviewerRow).reviewer_evaluation_id === 'string', 'reviewer_evaluation_id') : Promise.resolve([]),
+    cohortIds?.length || deckIdsForLegacy.length ? Promise.resolve(legacyQuery).then(result => {
+      coverage.legacyAvailable = checkedCount(result)
+      const rows = checkedRows<LegacyEvaluationRow>(result)
+      if (rows.length !== Math.min(1000, coverage.legacyAvailable)) throw new Error('Analytics legacy coverage unavailable')
+      coverage.legacyReturned = rows.length
+      coverage.legacySampled = coverage.legacyAvailable > rows.length
+      return rows
+    }) : Promise.resolve([]),
+    deckMetaIds.length ? Promise.resolve(auth.supabase
       .from('decks')
       .select('deck_id, teams(team_name)')
-      .in('deck_id', deckMetaIds)
-
-    for (const row of ((deckMetaRows ?? []) as DeckMetaRow[])) {
-      const team = asSingle(row.teams)
-      deckNameById.set(row.deck_id, team?.team_name ?? null)
-    }
+      .in('deck_id', deckMetaIds)).then(checkedRows<DeckMetaRow>) : Promise.resolve([]),
+    loadRecentActivity(),
+  ])
+  coverage.reviewerRows = reviewerRows.length
+  const deckNameById = new Map<string, string | null>()
+  for (const row of deckMetaRows) {
+    const team = asSingle(row.teams)
+    deckNameById.set(row.deck_id, team?.team_name ?? null)
   }
 
   const scoreDeviation = stdDev(reportScores)
 
-  const maxObservedScore = Math.max(5, ...reportScores)
-  const scoreScaleMax = maxObservedScore > 5 ? 10 : 5
-
-  const trendMap: Record<string, { total: number; count: number }> = {}
-  safeReports.forEach((report) => {
+  const trendMap: Record<string, { total: number; count: number }> = Object.create(null)
+  ;(scoreScaleMax === null ? [] : safeReports).forEach((report) => {
     const day = report.created_at.slice(0, 10)
     if (!trendMap[day]) trendMap[day] = { total: 0, count: 0 }
     trendMap[day].total += Number(report.average_score || 0)
@@ -321,8 +322,8 @@ export async function GET(request: NextRequest) {
     }))
 
   const bucketCount = scoreScaleMax === 5 ? 5 : 6
-  const bucketSpan = scoreScaleMax / bucketCount
-  const scoreDistribution = Array.from({ length: bucketCount }, (_, index) => {
+  const bucketSpan = (scoreScaleMax ?? 1) / bucketCount
+  const scoreDistribution = Array.from({ length: scoreScaleMax === null ? 0 : bucketCount }, (_, index) => {
     const start = Number((index * bucketSpan).toFixed(1))
     const end = Number(((index + 1) * bucketSpan).toFixed(1))
     const lowerLabel = index === 0 ? 0 : start
@@ -338,7 +339,7 @@ export async function GET(request: NextRequest) {
     scoreDistribution[index].count += 1
   })
 
-  const criteriaMap: Record<string, number[]> = {}
+  const criteriaMap: Record<string, number[]> = Object.create(null)
   const collectCriteria = (scores?: Record<string, number> | null) => {
     if (!scores || typeof scores !== 'object') return
     Object.entries(scores).forEach(([criterion, value]) => {
@@ -348,12 +349,11 @@ export async function GET(request: NextRequest) {
       criteriaMap[criterion].push(score)
     })
   }
-  reviewerRows.forEach((reviewer) => {
-    collectCriteria(reviewer.criterion_scores)
-  })
-  legacyRows.forEach((evaluation) => {
-    collectCriteria(evaluation.criterion_scores)
-  })
+  const reportScaleById = new Map(safeReports.map(report => [report.report_id, report.score_max]))
+  const reviewerScale = commonScoreMax(reviewerRows.map(row => ({ ...row, score_max: reportScaleById.get(row.report_id) })))
+  // Legacy rows do not persist compatible scale provenance. Do not blend them
+  // with agent rubric scores or infer a scale from observed values.
+  if (legacyRows.length === 0 && reviewerScale !== null) reviewerRows.forEach(reviewer => collectCriteria(reviewer.criterion_scores))
   const criteriaPerformance = Object.entries(criteriaMap)
     .map(([criterion, scores]) => ({
       criterion,
@@ -369,7 +369,7 @@ export async function GET(request: NextRequest) {
     partial: '#ffd11a',
     not_recommended: '#ffc091',
   }
-  const decisionCounts: Record<string, number> = {}
+  const decisionCounts: Record<string, number> = Object.create(null)
   safeReports.forEach((report) => {
     decisionCounts[report.decision] = (decisionCounts[report.decision] ?? 0) + 1
   })
@@ -377,24 +377,28 @@ export async function GET(request: NextRequest) {
     decision,
     label: titleize(decision),
     count,
-    color: decisionColors[decision] ?? '#e8ebe6',
+    color: Object.hasOwn(decisionColors, decision) ? decisionColors[decision] : '#e8ebe6',
   }))
 
-  const evaluatorMap: Record<string, { label: string; scores: number[] }> = {
-    human: { label: 'Human evaluators', scores: [] },
-    ai: { label: 'AI evaluations', scores: [] },
-    custom_ai: { label: 'Custom AI judges', scores: [] },
+  const evaluatorMap: Record<string, { label: string; scores: number[]; incomparable: boolean; scale: number | null }> = {
+    human: { label: 'Human evaluators', scores: [], incomparable: false, scale: null },
+    ai: { label: 'AI evaluations', scores: [], incomparable: false, scale: null },
+    custom_ai: { label: 'Custom AI judges', scores: [], incomparable: false, scale: null },
   }
   reviewerRows.forEach((reviewer) => {
     const score = Number(reviewer.overall_score)
     if (!Number.isFinite(score)) return
     const key = reviewer.custom_judge_id ? 'custom_ai' : 'ai'
+    const maximum = reportScaleById.get(reviewer.report_id) ?? null
+    if (maximum === null || score < 0 || score > maximum || (evaluatorMap[key].scale !== null && evaluatorMap[key].scale !== maximum)) evaluatorMap[key].incomparable = true
+    evaluatorMap[key].scale = maximum
     evaluatorMap[key].scores.push(score)
   })
   legacyRows.forEach((evaluation) => {
     const score = Number(evaluation.overall_score)
     if (!Number.isFinite(score)) return
     const key = evaluation.evaluation_source === 'human' ? 'human' : 'ai'
+    evaluatorMap[key].incomparable = true
     evaluatorMap[key].scores.push(score)
   })
   const evaluatorComparison = Object.entries(evaluatorMap)
@@ -402,8 +406,8 @@ export async function GET(request: NextRequest) {
       key,
       label: stats.label,
       evaluations: stats.scores.length,
-      average: round(average(stats.scores)),
-      stdDev: round(stdDev(stats.scores)),
+      average: stats.incomparable ? null : round(average(stats.scores)),
+      stdDev: stats.incomparable ? null : round(stdDev(stats.scores)),
     }))
     .filter((item) => item.evaluations > 0)
 
@@ -416,8 +420,6 @@ export async function GET(request: NextRequest) {
     decision: report.decision,
     created_at: report.created_at,
   }))
-
-  const recentActivity = await loadRecentActivity()
 
   return NextResponse.json({
     totalDecks: totalDecks ?? 0,
@@ -438,9 +440,10 @@ export async function GET(request: NextRequest) {
     evaluatorComparison,
     recentReports,
     recentActivity,
+    coverage,
   })
   } catch (error) {
     console.error('Failed to load admin analytics', error)
-    return emptyAnalyticsResponse()
+    return NextResponse.json({ error: 'Analytics unavailable. Please retry.' }, { status: 503 })
   }
 }

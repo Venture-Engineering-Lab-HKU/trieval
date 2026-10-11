@@ -3,6 +3,7 @@ import type { LLMProvider } from '@/lib/types'
 import { createServiceRoleClient, requireRole, superAdminOnly } from '@/lib/server-auth'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
+import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
 import {
   getPanelName,
   isAllowedComparisonProvider,
@@ -458,7 +459,7 @@ export async function POST(
     const evaluationDepth = normalizeEvaluationDepth(body?.evaluation_depth)
     const fixedJudgePanel = (judgeAssignmentMode === 'fixed' || judgeAssignmentMode === 'all') && groupJudgeIds.length > 0
 
-    void (async () => {
+    dispatchEvaluation(async () => {
       const results = await Promise.allSettled(
         deckIdsToGenerate.map(async (deckId) => {
           const deck = deckById.get(deckId)
@@ -498,7 +499,7 @@ export async function POST(
           updated_at: new Date().toISOString(),
         })
         .eq('group_id', id)
-    })().catch(async (error) => {
+    }, async (error) => {
       console.error('Comparison group run failed:', error)
       await db
         .from('comparison_groups')

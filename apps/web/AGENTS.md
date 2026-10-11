@@ -2,6 +2,21 @@
 
 This file is mandatory context for future agent work in this repo. Keep the structure clean before adding features.
 
+## Required Current Architecture
+
+Before implementation, read `docs/architecture/README.md`,
+`docs/architecture/feature-development-contracts.md`,
+`docs/architecture/styling-system.md` and the latest
+`docs/architecture/production-boundary-closeout.md`. Follow their existing
+ownership, styling, authentication, read-state, transaction, upload, export and
+score-provenance contracts. Read the relevant feature responsibility map from
+the index rather than reopening historical phase/slice checklists.
+
+The current folder/file/route inventory is at
+`../../docs/architecture/repository-inventory/README.md`. Agent/checkpointer and
+LangGraph changes plus migration 49 remain paused. Migration 52 is corrected
+but unapplied; local test success is not live authorization or release sign-off.
+
 ## Root Directory
 
 The repo root is only for project entrypoints and config:
@@ -47,27 +62,56 @@ Domain code belongs in owned folders:
 
 - `src/lib/evaluation` for evaluation orchestration, scoring, prompts, judges.
 - `src/lib/evaluation-agent` for the production evaluation agent pipeline.
-- `src/lib/evaluation-profile-assistant` for the current profile assistant feature.
+- `src/lib/assistant` for the existing Scout runtime, surface agents, tools and approvals.
 - `src/lib/profiles` for profile and settings domain logic.
 - `src/lib/workspace` for cohorts, submissions, comparison groups, and branch domain logic.
 - `src/lib/llm` for provider wrappers and provider registry.
 - `src/lib/media` for PDF/video/audio/visual processing.
 - `src/lib/ocr` for OCR integration.
 - `src/lib/versions` for version formatting utilities.
+- `src/lib/exports` for shared safe CSV serialization and bounded export reads.
+- `src/lib/research` for published research catalog/detail contracts and reads.
+- `src/lib/observability` for existing tracing configuration and redaction.
 
 Do not add broad, generic files to `src/lib` unless they are true cross-cutting infrastructure.
 
 ## Assistant Feature Rules
 
-- The current profile assistant code lives only in:
+- The current assistant code lives in:
   - `src/components/assistant`
-  - `src/lib/evaluation-profile-assistant`
+  - `src/lib/assistant` (runtime, tools, approvals, observability and surfaces)
   - `src/app/api/user/evaluation-profile-assistant`
+  - `src/app/api/user/dashboard-assistant`
+- The old `src/lib/evaluation-profile-assistant` folder does not exist. Preserve
+  the API path compatibility; do not recreate that old implementation folder.
 - Do not recreate `product-assistant` as a parallel feature without an approved architecture.
 - Attachments must be message-scoped. Do not treat every later message as if it re-attached the same file.
 - The assistant must answer normal conversational/product questions before forcing profile creation.
-- Do not use brittle fixed-intent maps as the main architecture. If a broader assistant is approved, create a proper module under `src/lib/assistant` with explicit `state`, `context`, `llm`, `router`, `tasks`, `capabilities`, `graph`, and `evals` folders.
+- Do not use brittle fixed-intent maps as the main architecture. Reuse the
+  existing `src/lib/assistant` runtime/surface/tool owners; a broader rewrite
+  requires separate approval. The current owner pause includes LangGraph,
+  checkpoint/worker/report-publication changes and migration 49 rollout.
 - Human approval is required before saving generated profiles, rubrics, judge groups, or prompt changes.
+
+## Shared Implementation Contracts
+
+- Use `components/layout` for the single shell/main landmark, named page widths,
+  headers/sections and truthful page/interior states; `components/ui` owns shared
+  controls, native dialog lifecycle and optional deferred charts.
+- `src/app/globals.css` owns web tokens/geometry. Use semantic utility pairs and
+  `cn()`; do not add per-feature palettes, button variants or duplicated shells.
+- Keep route/gate, controller, transport/read, pure model and presentation
+  responsibilities separate where applicable; do not create unnecessary layers.
+- Reuse `lib/api-client.ts` for actor-scoped same-origin auth transport/cache.
+  Server role checks and DB/RLS scope are required independently of UI gates.
+- Manual profile writes use migration 50; workspace writes use the acknowledged
+  migration-51 RPC commands. Never compensate an unknown commit by deleting files
+  or revert to independent writes when the RPC is unavailable.
+- CSV exports share `lib/exports`; score axes/averages follow stored provenance
+  from `lib/evaluation/reports/score-scale.ts`, not guessed multiplication.
+- Supabase owns `storage.objects`: manage policies through supported SQL admin
+  permissions, verify its existing RLS, never alter table ownership/managed DDL.
+  Public downloads remain public until an explicitly approved signed-reader cutover.
 
 ## Validation
 

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
+import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
@@ -22,7 +23,7 @@ export async function POST(
 
     const { data: deck, error: deckError } = await db
       .from('decks')
-      .select('deck_id, team_id, cohort_id, status, requested_evaluation_mode')
+      .select('deck_id, team_id, cohort_id, submitted_by_user_id, status, requested_evaluation_mode')
       .eq('deck_id', versionId)
       .single()
 
@@ -30,9 +31,8 @@ export async function POST(
       return NextResponse.json({ error: 'Version not found' }, { status: 404 })
     }
 
-    if (auth.role !== 'super_admin' && deck.cohort_id) {
-      const owned = await assertCohortOwnership(deck.cohort_id, auth.user.id, db)
-      if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    if (!await canAccessDeck({ authRole: auth.role, authUserId: auth.user.id, submittedByUserId: deck.submitted_by_user_id, cohortId: deck.cohort_id, db })) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     if (deck.status === 'evaluating') {
@@ -61,7 +61,7 @@ export async function POST(
       },
     })
 
-    runEvaluationJob({ db: createServiceRoleClient() || db, jobId }).catch((error) => {
+    dispatchEvaluation(() => runEvaluationJob({ db: createServiceRoleClient() || db, jobId }), (error) => {
       console.error('[evaluation-agent] Background evaluation failed:', error)
     })
 
@@ -69,7 +69,7 @@ export async function POST(
       success: true,
       job_id: jobId,
       status: 'queued',
-      message: 'Evaluation started. This usually takes about a minute.',
+      message: 'Evaluation queued. Track progress on this page.',
     }, { status: 202 })
   } catch (error) {
     return NextResponse.json(
