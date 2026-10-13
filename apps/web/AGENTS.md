@@ -5,8 +5,9 @@ This file is mandatory context for future agent work in this repo. Keep the stru
 ## Required Current Architecture
 
 Read `../../design.md` first for visual intent and owner approval boundaries.
-The owner rejected the restructuring's visual changes, including replacement of
-the global top navbar with a sidebar. Current shared primitives and historical
+The owner rejected the restructuring's visual changes. On 13 October 2026 the
+owner approved a collapsible desktop sidebar (see "Owner decisions" in
+`design.md`); that approval covers global navigation only. Current shared primitives and historical
 slice notes are implementation evidence, not approved design. Preserve the
 documented design; any visible change or restoration requires explicit approval.
 

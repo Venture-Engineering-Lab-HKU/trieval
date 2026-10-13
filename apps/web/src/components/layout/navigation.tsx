@@ -1,15 +1,47 @@
 'use client'
 
 import Link from 'next/link'
-import { ClipboardCheck, FileText, Home, LogOut, Menu, MoreHorizontal, Plus, X } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import {
+  ChartColumn, ClipboardCheck, ClipboardList, Columns3, FileSearch, FileText, FlaskConical, Home, Inbox,
+  LayoutDashboard, LayoutTemplate, LogOut, Menu, Microscope, MoreHorizontal, PanelLeftClose, PanelLeftOpen,
+  Plus, Scale, Settings, SlidersHorizontal, Star, UserRound, UsersRound, X,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { InlineLoader } from './page-loader'
 import type { NavigationController } from './use-navigation'
-import type { NavigationItem } from '@/lib/workspace/navigation/model'
+import type { NavigationGroup, NavigationGroupId, NavigationItem } from '@/lib/workspace/navigation/model'
 import { cn } from '@/lib/utils'
 
 const bottomIcons = { '/user': Home, '/user/submissions': FileText, '/user/reviews': ClipboardCheck }
+
+// One icon per destination. Icons sit on the neutral sidebar ground; the
+// current destination is shown by the item's fill, never by a coloured tile.
+const itemIcons: Record<string, LucideIcon> = {
+  '/user': LayoutDashboard,
+  '/user/submissions': FileText,
+  '/user/teams': UsersRound,
+  '/user/reviews': ClipboardList,
+  '/user/human-review': Inbox,
+  '/user/evaluation-profiles': LayoutTemplate,
+  '/user/settings': Settings,
+  '/admin/submissions': FileText,
+  '/admin/teams': UsersRound,
+  '/admin/human-assignments': ClipboardList,
+  '/admin/users': UserRound,
+  '/admin/comparison-groups': Columns3,
+  '/admin/analytics': ChartColumn,
+  '/admin/shortlist': Star,
+  '/admin/judges': Scale,
+  '/admin/settings/evaluation': SlidersHorizontal,
+  '/admin/experiments': FlaskConical,
+  '/admin/quality-lab': Microscope,
+  '/admin/gemini-pdf-lab': FileSearch,
+}
+
+// Setup destinations sit at the foot of the sidebar, apart from everyday work.
+const FOOTER_GROUPS: NavigationGroupId[] = ['configure', 'configuration']
 
 function NavigationGroups({ controller, mobile = false }: { controller: NavigationController; mobile?: boolean }) {
   const { model, prefetchRoute, closeMenu } = controller
@@ -17,21 +49,25 @@ function NavigationGroups({ controller, mobile = false }: { controller: Navigati
     <nav aria-label={model.context === 'admin' ? 'Administration' : 'Workspace navigation'} className="space-y-6">
       {model.groups.map(group => (
         <div key={group.id}>
-          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group.label}</p>
+          <p className="mb-2 px-3 text-[0.8125rem] font-extrabold text-muted-foreground">{group.label}</p>
           <ul className="space-y-1">
-            {group.items.map(item => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  prefetch={false}
-                  onMouseEnter={() => prefetchRoute(item.href)}
-                  onFocus={() => prefetchRoute(item.href)}
-                  onClick={mobile ? closeMenu : undefined}
-                  aria-current={model.activeItem?.href === item.href ? 'page' : undefined}
-                  className={cn('trieval-nav-link', model.activeItem?.href === item.href && 'trieval-nav-link--active')}
-                >{item.label}</Link>
-              </li>
-            ))}
+            {group.items.map(item => {
+              const Icon = itemIcons[item.href]
+              const active = model.activeItem?.href === item.href
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    onMouseEnter={() => prefetchRoute(item.href)}
+                    onFocus={() => prefetchRoute(item.href)}
+                    onClick={mobile ? closeMenu : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn('trieval-nav-link', active && 'trieval-nav-link--active')}
+                  >{Icon ? <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.8} /> : null}{item.label}</Link>
+                </li>
+              )
+            })}
           </ul>
         </div>
       ))}
@@ -49,12 +85,98 @@ function NavigationNotice({ controller }: { controller: NavigationController }) 
   return null
 }
 
-export function NavigationRail({ controller }: { controller: NavigationController }) {
-  if (!controller.model.items.length) return null
+function initialsFor(label: string) {
+  const name = label.split('@')[0].replace(/[^a-zA-Z0-9]+/g, ' ').trim()
+  const parts = name.split(' ').filter(Boolean)
+  const letters = parts.length > 1 ? parts[0][0] + parts[1][0] : name.slice(0, 2)
+  return letters.toUpperCase() || '?'
+}
+
+function RailItem({ item, controller }: { item: NavigationItem; controller: NavigationController }) {
+  const { model, prefetchRoute } = controller
+  const Icon = itemIcons[item.href]
+  const active = model.activeItem?.href === item.href
   return (
-    <aside className="trieval-navigation-rail" aria-label="Application navigation">
-      <NavigationGroups controller={controller} />
-      <div className="mt-6"><NavigationNotice controller={controller} /></div>
+    <li>
+      <Link
+        href={item.href}
+        prefetch={false}
+        onMouseEnter={() => prefetchRoute(item.href)}
+        onFocus={() => prefetchRoute(item.href)}
+        aria-current={active ? 'page' : undefined}
+        data-tip={item.label}
+        className={cn('trieval-rail-item', active && 'trieval-rail-item--active')}
+      >
+        {Icon ? <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.8} /> : null}
+        <span className="trieval-rail-label">{item.label}</span>
+      </Link>
+    </li>
+  )
+}
+
+function RailGroup({ group, controller, showLabel }: { group: NavigationGroup; controller: NavigationController; showLabel: boolean }) {
+  return (
+    <div className="trieval-rail-group">
+      <p className={cn('trieval-rail-group-label', !showLabel && 'sr-only')}>{group.label}</p>
+      <ul className="grid gap-0.5">
+        {group.items.map(item => <RailItem key={item.href} item={item} controller={controller} />)}
+      </ul>
+    </div>
+  )
+}
+
+/**
+ * Desktop sidebar (from 1280px). Folds to an icon rail; while folded every
+ * icon names itself in a tooltip on hover and keyboard focus, and labels stay
+ * available to assistive technology.
+ */
+export function NavigationRail({ controller }: { controller: NavigationController }) {
+  const { model, userLabel, handleSignOut, prefetchRoute } = controller
+  if (!model.items.length) return null
+  const collapsed = Boolean(controller.railCollapsed)
+  const toggleLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+  const mainGroups = model.groups.filter(group => !FOOTER_GROUPS.includes(group.id))
+  const footerGroups = model.groups.filter(group => FOOTER_GROUPS.includes(group.id))
+  const showLabels = model.context === 'admin'
+  return (
+    <aside className="trieval-navigation-rail" data-collapsed={collapsed} aria-label="Application navigation">
+      <div className="trieval-rail-top">
+        <Link href="/" prefetch={false} onMouseEnter={() => prefetchRoute('/')} onFocus={() => prefetchRoute('/')} className="trieval-rail-wordmark">TriEval</Link>
+        <Button type="button" variant="ghost" size="icon" className="trieval-rail-toggle text-muted-foreground hover:bg-(--surface-hover) hover:text-foreground"
+          onClick={() => controller.setRailCollapsed?.(!collapsed)} aria-label={toggleLabel} aria-expanded={!collapsed} data-tip={toggleLabel}>
+          {collapsed ? <PanelLeftOpen aria-hidden="true" className="size-5" /> : <PanelLeftClose aria-hidden="true" className="size-5" />}
+        </Button>
+      </div>
+
+      {model.creationHref ? (
+        <Link href={model.creationHref} prefetch={false} className="trieval-rail-create" data-tip="New submission">
+          <Plus aria-hidden="true" className="size-[18px] shrink-0" strokeWidth={2.25} />
+          <span className="trieval-rail-label">New submission</span>
+        </Link>
+      ) : null}
+
+      <nav aria-label={model.context === 'admin' ? 'Administration' : 'Workspace navigation'} className="trieval-rail-nav">
+        {mainGroups.map(group => <RailGroup key={group.id} group={group} controller={controller} showLabel={showLabels} />)}
+      </nav>
+
+      {!collapsed ? <NavigationNotice controller={controller} /> : null}
+
+      <div className="trieval-rail-footer">
+        {footerGroups.length ? (
+          <nav aria-label="Setup" className="trieval-rail-nav">
+            {footerGroups.map(group => <RailGroup key={group.id} group={group} controller={controller} showLabel={false} />)}
+          </nav>
+        ) : null}
+        <Button type="button" variant="ghost" size="icon" onClick={handleSignOut} data-tip="Log out"
+          className="trieval-rail-item h-11 w-full justify-start gap-3.5 px-3 text-[0.9375rem] font-semibold hover:bg-(--surface-hover) in-data-[collapsed=true]:mx-auto in-data-[collapsed=true]:w-11 in-data-[collapsed=true]:justify-center in-data-[collapsed=true]:px-0">
+          <LogOut aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.8} />
+          <span className="trieval-rail-label">Log out</span>
+        </Button>
+        <div className="trieval-rail-account" data-tip={userLabel} tabIndex={collapsed ? 0 : undefined}>
+          <span aria-hidden="true" className="trieval-rail-avatar">{initialsFor(userLabel)}</span>
+          <span className="trieval-rail-label min-w-0 truncate text-sm font-bold" title={userLabel}>{userLabel}</span>
+        </div>
+      </div>
     </aside>
   )
 }
@@ -71,14 +193,12 @@ export function Navigation({ controller }: { controller: NavigationController })
               <Menu className="size-5" />
             </Button>
           ) : null}
-          <Link href="/" prefetch={false} onMouseEnter={() => prefetchRoute('/')} onFocus={() => prefetchRoute('/')} className="text-2xl font-bold tracking-tight">TriEval</Link>
-          <span className="hidden break-words border-l border-border pl-3 text-sm text-muted-foreground sm:block">{model.context === 'admin' ? 'Administration' : 'Workspace'}</span>
+          <Link href="/" prefetch={false} onMouseEnter={() => prefetchRoute('/')} onFocus={() => prefetchRoute('/')} className="text-2xl font-black tracking-tight">TriEval</Link>
         </div>
         <div className="flex min-w-0 items-center gap-2">
           {loading ? <InlineLoader label="Loading account" /> : signedIn ? (
             <>
               {model.creationHref ? <Button asChild className="hidden sm:inline-flex"><Link href={model.creationHref}><Plus className="size-4" />New submission</Link></Button> : null}
-              <span className="hidden max-w-[240px] break-words text-sm text-muted-foreground lg:block" title={userLabel}>{userLabel}</span>
               <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={handleSignOut} aria-label="Log out"><LogOut className="size-4" /><span className="hidden sm:inline">Log out</span></Button>
             </>
           ) : (
@@ -90,11 +210,11 @@ export function Navigation({ controller }: { controller: NavigationController })
       {menuOpen && model.items.length ? (
         <Dialog label="Navigation menu" variant="drawer" onClose={closeMenu} closeOnBackdrop className="trieval-navigation-drawer">
           <div className="flex items-center justify-between border-b border-border pb-4">
-            <h2 className="text-xl font-semibold">Navigation</h2>
+            <h2 className="text-xl font-black">TriEval</h2>
             <Button type="button" variant="ghost" size="icon" className="size-11" onClick={closeMenu} aria-label="Close navigation menu"><X className="size-5" /></Button>
           </div>
-          <div className="mt-6"><NavigationGroups controller={controller} mobile /></div>
           {model.creationHref ? <Button asChild className="mt-6 w-full"><Link href={model.creationHref} onClick={closeMenu}><Plus className="size-4" />New submission</Link></Button> : null}
+          <div className="mt-6"><NavigationGroups controller={controller} mobile /></div>
           <div className="mt-6"><NavigationNotice controller={controller} /></div>
           <div className="mt-6 border-t border-border pt-4">
             <p className="mb-3 break-words text-sm text-muted-foreground">Signed in as {userLabel}</p>

@@ -23,7 +23,7 @@ function ApplicationFrame({ children }: { children: ReactNode }) {
   const controller = useNavigation()
   const { model } = controller
   return (
-    <div className="trieval-app" data-context={model.context} data-bottom-nav={model.hasBottomNavigation} data-has-rail={model.items.length > 0}>
+    <div className="trieval-app" data-context={model.context} data-bottom-nav={model.hasBottomNavigation} data-has-rail={model.items.length > 0} data-rail={controller.railCollapsed ? 'collapsed' : 'expanded'}>
       <a href="#main-content" className="trieval-skip-link">Skip to content</a>
       <Navigation controller={controller} />
       <NavigationRail controller={controller} />

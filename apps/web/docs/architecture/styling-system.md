@@ -39,7 +39,8 @@ Prefer semantic utility pairs: `bg-background text-foreground`,
 | `--muted-foreground`, `--ring` | `#454745`, `#163300` | Supporting text/focus |
 | `--radius-control`, `--radius-panel` | `0.75rem`, `1.5rem` | Controls versus larger panels |
 | `--space-section` | `1.5rem` | Shared section spacing |
-| `--navigation-rail-width` | `15rem` | Desktop navigation geometry |
+| `--navigation-rail-width`, `--navigation-rail-collapsed-width` | `16.25rem`, `4.8125rem` | Desktop sidebar, expanded and folded |
+| `--surface-hover` | `#f2f4f0` | Neutral hover behind sidebar items |
 | Header/popover/modal/toast layers | 40 / 45 / 50 / 70 | Central stacking conventions |
 
 `--font-app-sans` and `--font-app-mono` are system font stacks. Body typography is
@@ -82,7 +83,10 @@ shells delegate to these foundations and may retain compatibility exports.
 ## Responsive geometry and interaction
 
 Global breakpoints change gutters/header at 640px; contextual bottom navigation
-is removed at 768px; the fixed desktop rail appears at 1280px. Mobile navigation
+is removed at 768px; the fixed desktop sidebar appears at 1280px and replaces the
+top header there. It folds to an icon rail (`data-rail="collapsed"` on the app
+shell, remembered per browser); folded icons name themselves in a tooltip on
+hover and keyboard focus, and labels stay in the accessible name. Mobile navigation
 is actor/route-dependent, not universally displayed. Safe-area padding is included
 in the footer height. Public routes set the app header height to zero.
 

@@ -7,6 +7,8 @@ import { navigationModel, isPlatformNavigationActor, isPublicShellRoute } from '
 import { navigationClient } from '@/lib/workspace/navigation/browser-client'
 import type { NavigationClient } from '@/lib/workspace/navigation/client'
 
+const RAIL_STORAGE_KEY = 'trieval:sidebar-collapsed'
+
 export function useNavigation(client: NavigationClient = navigationClient) {
   const pathname = usePathname()
   const router = useRouter()
@@ -44,6 +46,16 @@ export function useNavigation(client: NavigationClient = navigationClient) {
     return () => { mounted = false }
   }, [client, publicRoute, loading, userId, profile, platform, capabilityRevision])
 
+  // Folded/expanded desktop sidebar is a per-browser convenience only.
+  const [railCollapsed, setRailCollapsedState] = useState(false)
+  useEffect(() => {
+    try { setRailCollapsedState(window.localStorage.getItem(RAIL_STORAGE_KEY) === '1') } catch { /* storage unavailable */ }
+  }, [])
+  const setRailCollapsed = useCallback((value: boolean) => {
+    setRailCollapsedState(value)
+    try { window.localStorage.setItem(RAIL_STORAGE_KEY, value ? '1' : '0') } catch { /* storage unavailable */ }
+  }, [])
+
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const handleSignOut = async () => {
     await client.signOut()
@@ -61,6 +73,8 @@ export function useNavigation(client: NavigationClient = navigationClient) {
     retryCapabilities: () => setCapabilityRevision(value => value + 1),
     menuOpen,
     setMenuOpen,
+    railCollapsed,
+    setRailCollapsed,
     closeMenu,
     handleSignOut,
     prefetchRoute: (href: string) => router.prefetch(href),

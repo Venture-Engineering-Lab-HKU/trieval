@@ -176,6 +176,21 @@ Nor does this file authorize an immediate rollback: any restoration or new
 visual direction requires a separately approved scope. In particular, do not
 revert an entire old commit and discard independent reliability/security work.
 
+## Owner decisions after this contract
+
+- **13 October 2026 — collapsible sidebar approved.** The owner approved the
+  sidebar shown on the TriEval redesign canvas and asked for the rest of the UI
+  to follow its design philosophy. From 1280px the global navigation is a
+  left sidebar (replacing the top navbar there): wordmark and fold toggle, the
+  lime New submission action, everyday destinations with icons and labels, setup
+  destinations, log out and the account at the foot. The current page has a
+  soft-green (`--secondary`) fill with deep-green text; hover is a neutral grey.
+  The sidebar folds to an icon rail; folded icons show their name in a tooltip
+  on hover and keyboard focus. Below 1280px the slim header, drawer and personal
+  bottom bar remain. This decision supersedes the top-navbar preservation in
+  "Navigation and task hierarchy" and principle 1 above for global navigation
+  only; every other screen change still needs its own approval.
+
 ## Mandatory change-control rules
 
 Before a visible change, present the affected screens/components, the current

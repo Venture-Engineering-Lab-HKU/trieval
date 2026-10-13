@@ -257,6 +257,28 @@ test('admin header exposes a small-screen menu and log out; grouped rail has one
   for (const label of ['Operations', 'Assessment', 'Configuration', 'Research', 'Diagnostics']) assert.ok(rail.includes(label))
 })
 
+test('sidebar folds to an icon rail that names every icon and keeps labels for assistive technology', () => {
+  const open = render(navigation.NavigationRail, { controller: navigationVm('/user/reviews', 'user') })
+  assert.match(open, /data-collapsed="false"/)
+  assert.match(open, /aria-label="Collapse sidebar"/)
+  assert.match(open, /aria-expanded="true"/)
+  assert.match(open, /href="\/user\/new-submission"/)
+  assert.match(open, /trieval-rail-item--active/)
+  assert.equal((open.match(/aria-current="page"/g) || []).length, 1)
+  const folded = render(navigation.NavigationRail, { controller: navigationVm('/user/reviews', 'user', { railCollapsed: true }) })
+  assert.match(folded, /data-collapsed="true"/)
+  assert.match(folded, /aria-label="Expand sidebar"/)
+  assert.match(folded, /aria-expanded="false"/)
+  for (const label of ['Workspace', 'Submissions', 'Teams', 'My reviews', 'Templates', 'Account settings', 'Log out', 'New submission']) {
+    assert.ok(folded.includes(`data-tip="${label}"`), `missing tooltip for ${label}`)
+    assert.ok(folded.includes(`>${label}</span>`), `missing accessible label for ${label}`)
+  }
+  const css = source('app/globals.css')
+  assert.match(css, /\[data-collapsed="true"\] \[data-tip\]:hover::after/)
+  assert.match(css, /\[data-collapsed="true"\] \[data-tip\]:focus-visible::after/)
+  assert.match(css, /\[data-rail="collapsed"\] \{ --rail-current-width: var\(--navigation-rail-collapsed-width\); \}/)
+})
+
 test('drawer uses a named native dialog, full navigation and account controls; bottom bar has four semantic destinations', () => {
   const value = navigationVm('/user/teams', 'user', { menuOpen: true })
   const html = render(navigation.Navigation, { controller: value })
@@ -517,7 +539,7 @@ test('stylesheet compiles with the installed Tailwind/animation CSS and generate
 
 test('single CSS authority defines actual fonts, widths, semantic statuses, focus and reduced-motion rules', () => {
   assert.doesNotMatch(css, /font-geist|Wise Sans/)
-  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', '100rem'], ['navigation-rail-width', '15rem']]) assert.ok(css.includes(`--${name}: ${value};`))
+  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', '100rem'], ['navigation-rail-width', '16.25rem'], ['navigation-rail-collapsed-width', '4.8125rem']]) assert.ok(css.includes(`--${name}: ${value};`))
   assert.match(css, /prefers-reduced-motion: reduce/)
   assert.match(css, /:focus-visible/)
   assert.match(css, /\.trieval-dialog::backdrop/)

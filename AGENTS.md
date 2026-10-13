@@ -7,7 +7,8 @@ application-specific rules.
 
 - Read `design.md` before web UI work, including refactors. It records the
   pre-restructuring design and owner-required preservation/approval rules.
-  The current sidebar/geometry/style implementation is not an approved redesign.
+  The collapsible sidebar is owner-approved (13 October 2026, recorded in
+  `design.md`); other geometry/style changes from the restructuring are not.
   Do not change visible design or restore older UI without explicit owner approval;
   phase/cleanup/component-consolidation approval is not redesign permission.
 - Start with `docs/architecture/monorepo.md` for repository boundaries.
