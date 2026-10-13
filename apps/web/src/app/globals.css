@@ -446,14 +446,17 @@
       flex-direction: column;
       gap: 0.375rem;
       width: var(--rail-current-width, var(--navigation-rail-width));
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden;
       padding: 1.25rem 1rem;
       border-right: 1px solid var(--border);
       background: var(--card);
       transition: width 200ms ease;
     }
     .trieval-navigation-rail[data-collapsed="true"] { overflow: visible; }
+    /* The sidebar never scrolls: on short windows items tighten instead. */
+    .trieval-rail-item, .trieval-rail-create { height: clamp(2.25rem, 5vh, 2.75rem); }
+    .trieval-navigation-rail[data-collapsed="true"] .trieval-rail-item,
+    .trieval-navigation-rail[data-collapsed="true"] .trieval-rail-create { width: clamp(2.25rem, 5vh, 2.75rem); }
     .trieval-app[data-has-rail="true"] .trieval-app-main,
     .trieval-app[data-has-rail="true"] .trieval-shell-notice { margin-left: var(--rail-current-width); transition: margin-left 200ms ease; }
   }

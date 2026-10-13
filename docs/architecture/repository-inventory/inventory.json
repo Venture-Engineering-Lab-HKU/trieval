@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-13T11:00:09.657Z",
-  "source_fingerprint": "296c179c5aa1abc016e049499038a10eff30a92596a6d6b013b8e5fb5cfe4c2a",
+  "generated_at": "2026-10-13T17:07:01.702Z",
+  "source_fingerprint": "7c87643fca0d83ad3e9574ed42a5c1d53ae08b392d1e5d54cfc08f84cbe1e507",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -19,11 +19,11 @@
   "totals": {
     "files": 4185,
     "folders": 645,
-    "bytes": 217241613,
+    "bytes": 217241979,
     "text_files": 4031,
-    "text_lines": 1459975,
+    "text_lines": 1459978,
     "source_files": 819,
-    "code_lines": 218104
+    "code_lines": 218106
   },
   "excluded_listed_paths": [
     {
@@ -36,9 +36,9 @@
       "path": ".",
       "files": 4185,
       "direct_files": 10,
-      "bytes": 217241613,
-      "text_lines": 1459975,
-      "code_lines": 218104
+      "bytes": 217241979,
+      "text_lines": 1459978,
+      "code_lines": 218106
     },
     {
       "path": ".github",
@@ -60,9 +60,9 @@
       "path": "apps",
       "files": 752,
       "direct_files": 0,
-      "bytes": 28228749,
-      "text_lines": 142168,
-      "code_lines": 100540
+      "bytes": 28229115,
+      "text_lines": 142171,
+      "code_lines": 100542
     },
     {
       "path": "apps/desktop",
@@ -252,9 +252,9 @@
       "path": "apps/web",
       "files": 646,
       "direct_files": 13,
-      "bytes": 26793369,
-      "text_lines": 107166,
-      "code_lines": 76473
+      "bytes": 26793735,
+      "text_lines": 107169,
+      "code_lines": 76475
     },
     {
       "path": "apps/web/data",
@@ -284,7 +284,7 @@
       "path": "apps/web/docs",
       "files": 61,
       "direct_files": 23,
-      "bytes": 818157,
+      "bytes": 818173,
       "text_lines": 13480,
       "code_lines": 0
     },
@@ -292,7 +292,7 @@
       "path": "apps/web/docs/architecture",
       "files": 30,
       "direct_files": 30,
-      "bytes": 358238,
+      "bytes": 358254,
       "text_lines": 5054,
       "code_lines": 0
     },
@@ -428,17 +428,17 @@
       "path": "apps/web/src",
       "files": 496,
       "direct_files": 1,
-      "bytes": 2730182,
-      "text_lines": 67686,
-      "code_lines": 60584
+      "bytes": 2730532,
+      "text_lines": 67689,
+      "code_lines": 60586
     },
     {
       "path": "apps/web/src/app",
       "files": 130,
       "direct_files": 5,
-      "bytes": 800679,
-      "text_lines": 20457,
-      "code_lines": 18064
+      "bytes": 801003,
+      "text_lines": 20460,
+      "code_lines": 18066
     },
     {
       "path": "apps/web/src/app/admin",
@@ -1652,7 +1652,7 @@
       "path": "apps/web/src/components",
       "files": 156,
       "direct_files": 0,
-      "bytes": 856245,
+      "bytes": 856271,
       "text_lines": 18306,
       "code_lines": 17043
     },
@@ -1796,7 +1796,7 @@
       "path": "apps/web/src/components/layout",
       "files": 16,
       "direct_files": 14,
-      "bytes": 65144,
+      "bytes": 65170,
       "text_lines": 1533,
       "code_lines": 1367
     },
@@ -13942,6 +13942,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/app/globals.css",
+      "category": "web route resource",
+      "bytes": 17511,
+      "kind": "text",
+      "lines": 463,
+      "nonblank_lines": 445,
+      "sha256": "60878dc8288f1be2075dc182b3d58f62dce019579fb72cedb03352bf3a1be1fb",
+      "language": "CSS",
+      "code_lines": 443,
+      "comment_lines": 2,
+      "blank_lines": 18
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/oldk_w8_before_513cb33b-a891-42e9-8676-aaabced20082.txt",
       "category": "versioned data/processed",
       "bytes": 16752,
@@ -13992,19 +14005,6 @@
       "code_lines": 412,
       "comment_lines": 0,
       "blank_lines": 49
-    },
-    {
-      "path": "apps/web/src/app/globals.css",
-      "category": "web route resource",
-      "bytes": 17187,
-      "kind": "text",
-      "lines": 460,
-      "nonblank_lines": 442,
-      "sha256": "b23d58ecd36df3ad2ee888367d8a588f3e2ac74adcafc1535bb1bc6a1a98e213",
-      "language": "CSS",
-      "code_lines": 441,
-      "comment_lines": 1,
-      "blank_lines": 18
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/ee24a9c6dbb472a1.json",
@@ -18481,11 +18481,11 @@
     {
       "path": "apps/web/src/components/layout/navigation.tsx",
       "category": "application layout/navigation",
-      "bytes": 13011,
+      "bytes": 13037,
       "kind": "text",
       "lines": 243,
       "nonblank_lines": 225,
-      "sha256": "bfa0fba5175858ad3a6daea9d8334398cf6bd3f1a660a96d10dbe073180eb1ac",
+      "sha256": "b0cc5ac40a4f5f31efa7f931b227ac03b9ad22ec31e6093bcddc142e6da46d6d",
       "language": "TypeScript",
       "code_lines": 217,
       "comment_lines": 8,
@@ -19820,11 +19820,11 @@
     {
       "path": "apps/web/docs/architecture/styling-system.md",
       "category": "documentation/instructions",
-      "bytes": 10977,
+      "bytes": 10993,
       "kind": "text",
       "lines": 196,
       "nonblank_lines": 163,
-      "sha256": "e6d9a5bd4ae3fc79c232f0ad0696c8d0ffeb3ba75a22d2162549382a3eaa4e27",
+      "sha256": "1439c2faaed0189232e981693f44cd8bb792c3db76ca8fd66c8412b55da93e26",
       "language": null,
       "code_lines": null,
       "comment_lines": null,

@@ -168,7 +168,7 @@ export function NavigationRail({ controller }: { controller: NavigationControlle
           </nav>
         ) : null}
         <Button type="button" variant="ghost" size="icon" onClick={handleSignOut} data-tip="Log out"
-          className="trieval-rail-item h-11 w-full justify-start gap-3.5 px-3 text-[0.9375rem] font-semibold hover:bg-(--surface-hover) in-data-[collapsed=true]:mx-auto in-data-[collapsed=true]:w-11 in-data-[collapsed=true]:justify-center in-data-[collapsed=true]:px-0">
+          className="trieval-rail-item h-[clamp(2.25rem,5vh,2.75rem)] w-full justify-start gap-3.5 px-3 text-[0.9375rem] font-semibold hover:bg-(--surface-hover) in-data-[collapsed=true]:mx-auto in-data-[collapsed=true]:w-11 in-data-[collapsed=true]:justify-center in-data-[collapsed=true]:px-0">
           <LogOut aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.8} />
           <span className="trieval-rail-label">Log out</span>
         </Button>

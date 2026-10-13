@@ -1,6 +1,6 @@
 # Complete repository folder tree
 
-Source snapshot: 2026-10-13T11:00:09.657Z. See [scope and definitions](README.md#scope-and-counting-rules).
+Source snapshot: 2026-10-13T17:07:01.702Z. See [scope and definitions](README.md#scope-and-counting-rules).
 Each folder shows recursive included-file count and exact bytes, not disk usage.
 Empty or ignored-content-only in-scope folders have zero included files.
 Generated inventory outputs themselves are excluded.
@@ -9,7 +9,7 @@ Generated inventory outputs themselves are excluded.
 trieval/
 ├── .github/ [1 files; 1529 bytes]
 │   └── workflows/ [1 files; 1529 bytes]
-├── apps/ [752 files; 28228749 bytes]
+├── apps/ [752 files; 28229115 bytes]
 │   ├── desktop/ [106 files; 1435380 bytes]
 │   │   ├── scripts/ [1 files; 848 bytes]
 │   │   ├── src/ [6 files; 255754 bytes]
@@ -33,12 +33,12 @@ trieval/
 │   │       ├── private/ [1 files; 347 bytes]
 │   │       ├── resources/ [5 files; 23420 bytes]
 │   │       └── src/ [16 files; 601204 bytes]
-│   └── web/ [646 files; 26793369 bytes]
+│   └── web/ [646 files; 26793735 bytes]
 │       ├── data/ [3 files; 144932 bytes]
 │       │   └── imports/ [3 files; 144932 bytes]
 │       │       └── hku/ [3 files; 144932 bytes]
-│       ├── docs/ [61 files; 818157 bytes]
-│       │   ├── architecture/ [30 files; 358238 bytes]
+│       ├── docs/ [61 files; 818173 bytes]
+│       │   ├── architecture/ [30 files; 358254 bytes]
 │       │   ├── archive/ [1 files; 627 bytes]
 │       │   ├── assets/ [1 files; 98963 bytes]
 │       │   ├── opik/ [1 files; 4499 bytes]
@@ -55,8 +55,8 @@ trieval/
 │       │       └── assets/ [2 files; 41419 bytes]
 │       ├── scripts/ [50 files; 1070291 bytes]
 │       │   └── test-support/ [3 files; 8513 bytes]
-│       └── src/ [496 files; 2730182 bytes]
-│           ├── app/ [130 files; 800679 bytes]
+│       └── src/ [496 files; 2730532 bytes]
+│           ├── app/ [130 files; 801003 bytes]
 │           │   ├── admin/ [22 files; 157411 bytes]
 │           │   │   ├── analytics/ [1 files; 1566 bytes]
 │           │   │   ├── comparison-groups/ [2 files; 854 bytes]
@@ -208,7 +208,7 @@ trieval/
 │           │               ├── settings/ [1 files; 1536 bytes]
 │           │               └── submissions/ [2 files; 5041 bytes]
 │           │                   └── [deckId]/ [1 files; 823 bytes]
-│           ├── components/ [156 files; 856245 bytes]
+│           ├── components/ [156 files; 856271 bytes]
 │           │   ├── admin/ [30 files; 212193 bytes]
 │           │   │   ├── assignment/ [1 files; 6110 bytes]
 │           │   │   ├── comparison/ [16 files; 90486 bytes]
@@ -226,7 +226,7 @@ trieval/
 │           │   │       ├── dashboard/ [1 files; 5902 bytes]
 │           │   │       └── profile-editor/ [4 files; 23684 bytes]
 │           │   ├── evaluation/ [6 files; 46105 bytes]
-│           │   ├── layout/ [16 files; 65144 bytes]
+│           │   ├── layout/ [16 files; 65170 bytes]
 │           │   │   └── dashboard/ [2 files; 14325 bytes]
 │           │   ├── research/ [7 files; 44281 bytes]
 │           │   ├── settings/ [18 files; 111915 bytes]

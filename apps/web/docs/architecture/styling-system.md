@@ -83,7 +83,7 @@ shells delegate to these foundations and may retain compatibility exports.
 ## Responsive geometry and interaction
 
 Global breakpoints change gutters/header at 640px; contextual bottom navigation
-is removed at 768px; the fixed desktop sidebar appears at 1280px and replaces the
+is removed at 768px; the fixed desktop sidebar appears at 1280px, never scrolls, and replaces the
 top header there. It folds to an icon rail (`data-rail="collapsed"` on the app
 shell, remembered per browser); folded icons name themselves in a tooltip on
 hover and keyboard focus, and labels stay in the accessible name. Mobile navigation
