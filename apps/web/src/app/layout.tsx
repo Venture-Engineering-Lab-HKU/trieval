@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/app-shell";
+
+// Shared font owner; the landing surface opts in through globals.css.
+// Inter is DESIGN.md's fallback for the unbundled Wise Sans face.
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-brand-sans", preload: false });
 
 export const metadata: Metadata = {
   title: "TriEval",
@@ -14,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <body className={`${inter.variable} antialiased`}>
         <AppShell>{children}</AppShell>
       </body>
     </html>

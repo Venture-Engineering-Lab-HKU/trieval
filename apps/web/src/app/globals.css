@@ -173,6 +173,13 @@
 }
 
 @layer components {
+  /* Public pages share Inter without changing workspace typography. */
+  .trieval-landing,
+  .trieval-auth {
+    --font-app-sans: var(--font-brand-sans), Arial, Helvetica, sans-serif;
+    font-family: var(--font-app-sans);
+  }
+
   .trieval-page {
     @apply min-h-screen px-6 py-8;
     background:

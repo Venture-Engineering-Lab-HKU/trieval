@@ -42,12 +42,40 @@ Prefer semantic utility pairs: `bg-background text-foreground`,
 | `--navigation-rail-width` | `15rem` | Desktop navigation geometry |
 | Header/popover/modal/toast layers | 40 / 45 / 50 / 70 | Central stacking conventions |
 
-`--font-app-sans` and `--font-app-mono` are system font stacks. Body typography is
-400 weight and 1.5 line height. The root body is antialiased. Page/section heading
+`--font-app-sans` and `--font-app-mono` default to system font stacks. The public
+landing and auth routes opt into variable Inter, declared once by the root layout through
+`next/font/google`. Its `--font-app-sans` override is scoped to `.trieval-landing` and `.trieval-auth`
+in the existing stylesheet; the logo, body and display text share the same face.
+Inter is the `DESIGN.md` display fallback: no Wise Sans font asset is bundled.
+Next self-hosts the font after fetching it at build time; a release build must
+have access to the Google Fonts download. Preloading is disabled so other routes
+retain their existing font stack without fetching an unused font. Body typography
+is 400 weight and 1.5 line height. The root body is antialiased. Page/section heading
 owners provide sizes, wrapping and hierarchy; do not add a per-page font import
 or arbitrary heading scale. Existing public marketing/illustration classes have
 centralized literal colours; shared table/UI primitives also retain some legacy
 literals. That does not authorize new feature-local palettes.
+
+The landing page composes the existing `Button` and `Card` primitives in one
+responsive tree, with one h1 and one example report shared across viewport sizes.
+The desktop split uses a solid foreground-colour backdrop and a taller opaque
+report, with no background pattern or decorative cards behind it. The same
+report stacks below the introduction on smaller screens. Landing illustrations
+use document/layer icons, never tick/check marks. Supporting copy uses
+`text-muted-foreground`, sentence case and normal weight. The displayed score and
+source reference are labelled as an example, not a fetched evaluation. Auth-aware
+entry links retain the existing role-home policy. No browser/device or full-build
+acceptance is implied by source, static-render or layout-foundation checks.
+
+Authentication routes reuse `AuthPageShell`, `AuthFormSurface` and `AuthInput` in
+`components/layout/auth-page-shell.tsx`. The desktop introduction uses a solid
+dark surface, short copy and a plain workflow row; mobile puts the form first.
+The form uses the named form width, shared `Field`/`Input`/`Button` primitives,
+visible labels and a shared password visibility control. Supporting copy stays
+gray and sentence case; there are no feature tiles, check icons or uppercase
+slogans. Invitation context remains visible above the signup form at every size.
+Route controllers retain authentication, validation, invitation and redirect
+behavior; the shared presentation owner makes no authentication requests.
 
 `.dark` token definitions and a custom dark variant exist, but the root shell
 does not mount a theme-switching provider. Do not describe dark mode as fully
