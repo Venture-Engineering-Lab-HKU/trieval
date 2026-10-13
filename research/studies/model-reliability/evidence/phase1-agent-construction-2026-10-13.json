@@ -1,0 +1,539 @@
+{
+  "version": "phase1-construction-2026-10-13",
+  "phase": 1,
+  "agent_implemented": true,
+  "formal_evaluation_completed": false,
+  "deployment_ready": false,
+  "notebook": "research/notebooks/3_multi_judge_test.ipynb",
+  "agent_version": "pitch-agent-phase1-v1",
+  "agent_code_sha256": "a78b01ed617de8de40cb7044e137038cc0b544dfe008096df28709c152a472df",
+  "scope": "Complete agent construction only: one public PDF and one user-provided video in one fresh notebook kernel. No Phase 2 benchmark or web integration.",
+  "architecture": "Independent parallel source readers \u2192 original-source checker \u2192 isolated category requirements and ten independent judge opinions \u2192 validation with at most one repair round \u2192 deterministic score aggregation and report.",
+  "model": "gpt-6-luna",
+  "template_version": "pitch-template-phase1-v1",
+  "template_sha256": "fcc3ea92561bb2d8a58393465b1489f46c82f586b7c8e1b9a51f89067dac9ac2",
+  "judge_config_sha256": "1d3c99abac92f5b143df54fdf762e08a9fbbe18e14a405d33a8ccb03bff59211",
+  "judge_ids": [
+    "J101",
+    "J102",
+    "J103",
+    "J104",
+    "J105",
+    "J106",
+    "J107",
+    "J108",
+    "J109",
+    "J110"
+  ],
+  "scoring": "Four cumulative evidence requirements map to 1 + 2.25 * level. Weighted arithmetic is deterministic; evidence decisions remain model judgments. Any unclear check withholds its criterion and category score; invalid nonmonotonic checks trigger bounded repair then abstention.",
+  "independence": "App metadata never enters prompts. Categories receive no other scores. Judges receive original source and their own profile, no shared opinions or scores. No personality offsets, consensus or forced disagreement.",
+  "offline_tests": {
+    "passed": 18,
+    "script": "research/studies/model-reliability/pipelines/pitch-panel/test_phase1_agent.py"
+  },
+  "runs": [
+    {
+      "submission_id": "cloudquill",
+      "kind": "pdf",
+      "run_directory": "data/interim/model-reliability/phase1-agent/20261013T110144853114Z-cloudquill",
+      "source_sha256": "1c5bd2355ce214c56606db316913de39e96c3a095319a1f69706864a9e39240a",
+      "coverage": {
+        "pages_total": 20,
+        "pages_read": 20,
+        "render_long_edge_pixels": 1400,
+        "visual_coverage": "all_pages"
+      },
+      "report_sha256": "9be4cc43d1e8b078ce134aca2e530df5d7f9ec52e0c5f1c00aa655d2ca0dd189",
+      "status": "complete",
+      "scored_categories": 5,
+      "scored_criteria": 26,
+      "completed_judges": 10,
+      "usage": {
+        "provider_calls": 18,
+        "failed_calls": 0,
+        "input_tokens": 521122,
+        "output_tokens": 19255,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 521068,
+        "reasoning_tokens": 1583,
+        "estimated_usd": 0.07476640000000001,
+        "unpriced_calls": 0,
+        "price_date": "2026-10-13",
+        "price_source": "https://developers.openai.com/api/docs/pricing",
+        "note": "Estimate, not invoice. Reused source transcripts incurred no new transcription charge. Unknown failed-call charges are not counted as zero.",
+        "elapsed_seconds": 102.22
+      },
+      "trace": {
+        "status": "verified",
+        "expected_calls": 18,
+        "verified_calls": 18,
+        "errors": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-phase1-agent",
+        "trace_id": "01a134ec-ee18-798b-b429-84216365bc3d"
+      }
+    },
+    {
+      "submission_id": "goodybag",
+      "kind": "video",
+      "run_directory": "data/interim/model-reliability/phase1-agent/20261013T110327347895Z-goodybag",
+      "source_sha256": "358ab8d43f1e0a2fc909e428569043d4d466692a362ddb6b17109da8d5ca5b87",
+      "coverage": {
+        "duration_seconds": 172.245624,
+        "frames_read": 36,
+        "frame_interval_seconds": 5,
+        "visual_coverage": "sampled_frames",
+        "speech": "whole_audio_transcribed",
+        "transcript_reused": true,
+        "transcript_sha256": "a2697d9eaa8ae2a43804e0100a224736001856b540d9ef320ca39c1e4e7cff0a",
+        "transcription_model": "whisper-1"
+      },
+      "report_sha256": "9b5ef2f4a7bfc928a3dd8e2834c9a158706b755ed2e5030ecaf46c4f93183781",
+      "status": "complete",
+      "scored_categories": 5,
+      "scored_criteria": 26,
+      "completed_judges": 10,
+      "usage": {
+        "provider_calls": 18,
+        "failed_calls": 0,
+        "input_tokens": 795059,
+        "output_tokens": 19731,
+        "cached_input_tokens": 42176,
+        "cache_write_tokens": 752829,
+        "reasoning_tokens": 740,
+        "estimated_usd": 0.104396285,
+        "unpriced_calls": 0,
+        "price_date": "2026-10-13",
+        "price_source": "https://developers.openai.com/api/docs/pricing",
+        "note": "Estimate, not invoice. Reused source transcripts incurred no new transcription charge. Unknown failed-call charges are not counted as zero.",
+        "elapsed_seconds": 104.28
+      },
+      "trace": {
+        "status": "verified",
+        "expected_calls": 18,
+        "verified_calls": 18,
+        "errors": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-phase1-agent",
+        "trace_id": "01a134ee-7d8a-7dec-8298-c0647ed15d2b"
+      }
+    }
+  ],
+  "total_new_provider_calls": 36,
+  "total_estimated_usd": 0.17916268500000002,
+  "contracts": {
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "submission_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Submission Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pdf",
+            "video"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "template_version": {
+          "default": "pitch-template-phase1-v1",
+          "title": "Template Version",
+          "type": "string"
+        },
+        "template_sha256": {
+          "default": "fcc3ea92561bb2d8a58393465b1489f46c82f586b7c8e1b9a51f89067dac9ac2",
+          "title": "Template Sha256",
+          "type": "string"
+        },
+        "judge_config_sha256": {
+          "default": "1d3c99abac92f5b143df54fdf762e08a9fbbe18e14a405d33a8ccb03bff59211",
+          "title": "Judge Config Sha256",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "submission_id",
+        "kind",
+        "source"
+      ],
+      "title": "Submission",
+      "type": "object"
+    },
+    "output": {
+      "$defs": {
+        "JudgeOpinion": {
+          "additionalProperties": false,
+          "properties": {
+            "observations": {
+              "items": {
+                "$ref": "#/$defs/Observation"
+              },
+              "maxItems": 3,
+              "minItems": 1,
+              "title": "Observations",
+              "type": "array"
+            },
+            "favorable": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Favorable",
+              "type": "string"
+            },
+            "concern": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Concern",
+              "type": "string"
+            },
+            "consequence": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Consequence",
+              "type": "string"
+            },
+            "next_test": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Next Test",
+              "type": "string"
+            },
+            "would_change_view": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Would Change View",
+              "type": "string"
+            },
+            "stance": {
+              "enum": [
+                "encouraging",
+                "mixed",
+                "concerned",
+                "insufficient_evidence"
+              ],
+              "title": "Stance",
+              "type": "string"
+            }
+          },
+          "required": [
+            "observations",
+            "favorable",
+            "concern",
+            "consequence",
+            "next_test",
+            "would_change_view",
+            "stance"
+          ],
+          "title": "JudgeOpinion",
+          "type": "object"
+        },
+        "JudgeRow": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "role": {
+              "title": "Role",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "complete",
+                "unavailable"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "opinion": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/JudgeOpinion"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "role",
+            "status",
+            "opinion"
+          ],
+          "title": "JudgeRow",
+          "type": "object"
+        },
+        "Observation": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence_id": {
+              "title": "Evidence Id",
+              "type": "string"
+            },
+            "detail": {
+              "maxLength": 450,
+              "minLength": 1,
+              "title": "Detail",
+              "type": "string"
+            }
+          },
+          "required": [
+            "evidence_id",
+            "detail"
+          ],
+          "title": "Observation",
+          "type": "object"
+        },
+        "ScoreRow": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "scored",
+                "unresolved"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "score": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Score"
+            },
+            "possible_range": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "title": "Possible Range",
+              "type": "array"
+            },
+            "criteria": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Criteria",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "status",
+            "score",
+            "possible_range",
+            "criteria"
+          ],
+          "title": "ScoreRow",
+          "type": "object"
+        },
+        "Submission": {
+          "additionalProperties": false,
+          "properties": {
+            "submission_id": {
+              "pattern": "^[A-Za-z0-9_-]{1,80}$",
+              "title": "Submission Id",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "pdf",
+                "video"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "title": "Source",
+              "type": "string"
+            },
+            "template_version": {
+              "default": "pitch-template-phase1-v1",
+              "title": "Template Version",
+              "type": "string"
+            },
+            "template_sha256": {
+              "default": "fcc3ea92561bb2d8a58393465b1489f46c82f586b7c8e1b9a51f89067dac9ac2",
+              "title": "Template Sha256",
+              "type": "string"
+            },
+            "judge_config_sha256": {
+              "default": "1d3c99abac92f5b143df54fdf762e08a9fbbe18e14a405d33a8ccb03bff59211",
+              "title": "Judge Config Sha256",
+              "type": "string"
+            },
+            "metadata": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "title": "Metadata",
+              "type": "object"
+            }
+          },
+          "required": [
+            "submission_id",
+            "kind",
+            "source"
+          ],
+          "title": "Submission",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "pitch-report-v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "agent_version": {
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "submission": {
+          "$ref": "#/$defs/Submission"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "title": "Configuration",
+          "type": "object"
+        },
+        "source": {
+          "additionalProperties": true,
+          "title": "Source",
+          "type": "object"
+        },
+        "evidence": {
+          "additionalProperties": true,
+          "title": "Evidence",
+          "type": "object"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/ScoreRow"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "overall_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Overall Score"
+        },
+        "judges": {
+          "items": {
+            "$ref": "#/$defs/JudgeRow"
+          },
+          "title": "Judges",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "usage": {
+          "additionalProperties": true,
+          "title": "Usage",
+          "type": "object"
+        },
+        "trace": {
+          "additionalProperties": true,
+          "title": "Trace",
+          "type": "object"
+        }
+      },
+      "required": [
+        "contract_version",
+        "agent_version",
+        "run_id",
+        "status",
+        "submission",
+        "configuration",
+        "source",
+        "evidence",
+        "categories",
+        "overall_score",
+        "judges",
+        "warnings",
+        "usage",
+        "trace"
+      ],
+      "title": "EvaluationReport",
+      "type": "object"
+    }
+  },
+  "limitations": [
+    "Research score anchors are not human-calibrated. Neither these two construction runs nor deterministic arithmetic establish accuracy or bias freedom.",
+    "The PDF contains 20 pages, all rendered. The video has 36 sampled frames across 172.245624 seconds; not every visual moment is observed.",
+    "The video speech transcript was reused after verifying its source checksum. This run did not test a new YouTube download or a fresh transcription provider call.",
+    "The second supplied video URL remains supported but was not rerun in Phase 1.",
+    "The within-0.5 category comparison rule is provisional, not statistical significance.",
+    "No Phase 2 dataset benchmark, production agent changes, migrations, web preview or deployment."
+  ],
+  "next_phase": 2,
+  "presentation_check": {
+    "status": "inspected",
+    "method": "Exported saved notebook outputs to HTML; rendered HTML report/expanded criterion previews and inspected raster images, plus the saved graph PNG. No browser or web preview session.",
+    "notebook_cells": 7,
+    "fresh_kernel_saved_result_replay": "passed"
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "version": "pitch-full-rubric-requirements-research-v3",
+  "origin": {
+    "path": "apps/web/src/lib/profiles/default-venture-profile.ts",
+    "sha256": "5bb43be837ade363d01e5db057293333eaae4c2ee0f65299587ea07c7807732d",
+    "status": "Repository default; active production database parity is not verified"
+  },
+  "min_score": 1,
+  "max_score": 10,
+  "score_step": 0.1,
+  "groups": [
+    {
+      "id": "investor_readiness",
+      "name": "Investor Readiness",
+      "purpose": "Would an investor understand the opportunity, proof, business model, team, and ask?",
+      "criteria": [
+        {
+          "id": "market_scale",
+          "name": "Market scale",
+          "weight": 18,
+          "description": "Market size, segment clarity, beachhead, why this can be venture-scale.",
+          "requirements": {
+            "1": "A target customer/segment or market opportunity is identifiable.",
+            "2": "A defined buyer and segment have an explicit estimate of addressable market quantity/value and sizing logic. Pilot targets, rollout milestones, product prices and planned geographic expansion are not market-size estimates.",
+            "3": "Sourced sizing with dates, explicit assumptions and a reachable beachhead.",
+            "4": "Level 3 plus sensitivity and supported access or expansion logic; scale is not inferred from a famous company name."
+          }
+        },
+        {
+          "id": "traction_validation",
+          "name": "Traction / validation",
+          "weight": 24,
+          "description": "Revenue, pilots, customers, LOIs, growth, retention, or demand proof.",
+          "requirements": {
+            "1": "Discovery, waitlist, nonbinding intent, product use, or achieved customer results are reported; a forecast alone does not qualify.",
+            "2": "Reported customer use, pilot or commercial activity with a recognizable setting.",
+            "3": "Defined achieved demand metric with period/sample and measurement context.",
+            "4": "Level 3 plus corroborated repeat results or independently checkable supporting records."
+          }
+        },
+        {
+          "id": "business_model",
+          "name": "Business model",
+          "weight": 18,
+          "description": "Pricing, monetization, margins, sales model, and commercial logic.",
+          "requirements": {
+            "1": "An identifiable monetization approach, price, payer or commercial offering is stated.",
+            "2": "Identifiable payer, offering, pricing and coherent sales logic.",
+            "3": "Quantified cost/revenue assumptions and plausible unit economics.",
+            "4": "Level 3 with reported validation of revenue and delivery economics and acknowledged limitations."
+          }
+        },
+        {
+          "id": "team_execution",
+          "name": "Team execution",
+          "weight": 16,
+          "description": "Founder-market fit, team capability, relevant experience, execution credibility.",
+          "requirements": {
+            "1": "At least one role or relevant capability is identified; prestige alone is not capability.",
+            "2": "Specific roles and relevant education, demonstrated skills or work experience connect the team to the work. Institution prestige alone does not qualify.",
+            "3": "Concrete prior delivery or current execution evidence, with complementary responsibilities.",
+            "4": "Level 3 with traceable track record and a credible plan covering capability gaps."
+          }
+        },
+        {
+          "id": "fundraising_ask",
+          "name": "Fundraising ask",
+          "weight": 14,
+          "description": "Round, use of funds, milestones, and financing logic.",
+          "requirements": {
+            "1": "A funding amount or identifiable financing requirement is stated.",
+            "2": "Amount, intended uses and identifiable milestones.",
+            "3": "Coherent allocation, runway and measurable milestones.",
+            "4": "Level 3 with clear dependencies, assumptions and contingencies; funding success is not required."
+          }
+        },
+        {
+          "id": "moat_competition",
+          "name": "Moat / competition",
+          "weight": 10,
+          "description": "Competitive differentiation, defensibility, IP, data advantage, switching costs.",
+          "requirements": {
+            "1": "Some claimed difference or competitive position is stated.",
+            "2": "Specific alternatives and a concrete differentiation claim.",
+            "3": "Supported advantage with a plausible reason competitors cannot immediately copy it.",
+            "4": "Traceable evidence of durable advantage, with limits and credible competitive responses considered."
+          }
+        }
+      ],
+      "weight": 20
+    },
+    {
+      "id": "evidence_traction",
+      "name": "Evidence & Traction",
+      "purpose": "Does the deck prove demand with metrics, customers, pilots, revenue, or repeatable validation?",
+      "criteria": [
+        {
+          "id": "quant_metrics",
+          "name": "Quantified metrics",
+          "weight": 22,
+          "description": "Specific numbers, financial metrics, usage, conversion, growth, TAM/SAM/SOM.",
+          "requirements": {
+            "1": "At least one number relevant to evaluating the pitch is supplied.",
+            "2": "Relevant numbers have units and identifiable meaning/context; forecasts and estimates are distinguishable from achieved metrics.",
+            "3": "Important metrics have periods/denominators or explicit calculation assumptions and sources.",
+            "4": "Metrics are coherent, traceable, fairly visualized and limitations or sensitivities are explicit."
+          }
+        },
+        {
+          "id": "customer_validation",
+          "name": "Customer validation",
+          "weight": 24,
+          "description": "Named or specific customer, user, pilot, LOI, waitlist, feedback, or case-study evidence.",
+          "requirements": {
+            "1": "A claim of actual customer interest, discovery, intent or use is supplied; logos, forecasts and market size alone do not qualify.",
+            "2": "Specific discovery, LOI, waitlist or pilot evidence with customer context, correctly labeled.",
+            "3": "Reported use or decision evidence with method and scope sufficient to assess the claim.",
+            "4": "Traceable replicated customer evidence and limitations; logos alone never establish a relationship."
+          }
+        },
+        {
+          "id": "commercial_proof",
+          "name": "Commercial proof",
+          "weight": 20,
+          "description": "Revenue, paid contracts, pricing, margin, sales pipeline, or unit economics.",
+          "requirements": {
+            "1": "A commercial ambition, price, proposed economic model, pipeline or achieved sale is supplied.",
+            "2": "Specific pricing, pipeline or proposed economics, clearly separated from achieved sales.",
+            "3": "Achieved revenue or paid contracts are explicitly reported with a stated period, rate basis or customer context. A clearly current annualized run rate can qualify as a reported rate, not realized annual revenue. A future forecast cannot qualify.",
+            "4": "Traceable recurring commercial results with costs or margins and clear limitations."
+          }
+        },
+        {
+          "id": "experiment_proof",
+          "name": "Experiment proof",
+          "weight": 18,
+          "description": "MVP, prototype, trials, tests, retention, conversion, or validated learning.",
+          "requirements": {
+            "1": "A product test, research plan, prototype, demonstration or achieved experiment is described.",
+            "2": "Concrete prototype or demonstration; not presented as proof of achieved benefit.",
+            "3": "Reported test outcome with method, population or period and learning.",
+            "4": "Traceable repeated/comparative tests, with limitations and decisions connected to results."
+          }
+        },
+        {
+          "id": "repeatability",
+          "name": "Repeatability",
+          "weight": 16,
+          "description": "Repeatable GTM, channels, partnerships, distribution, and scalable customer acquisition.",
+          "requirements": {
+            "1": "An acquisition/distribution channel or scaling approach is identified.",
+            "2": "A concrete proposed sequence connects a specified channel or partnership to customer acquisition or distribution. Achieved repetition is not required at this level.",
+            "3": "Repeated conversions, retention or channel results are reported for the specified acquisition/distribution approach, with a period or cohort context. An overall customer count alone does not establish a repeatable channel.",
+            "4": "Traceable cohort/channel economics and repeated results with constraints and uncertainty."
+          }
+        }
+      ],
+      "weight": 20
+    },
+    {
+      "id": "narrative_emotion",
+      "name": "Narrative & Emotion",
+      "purpose": "Does the deck make the problem emotionally legible while still sounding confident and clear?",
+      "criteria": [
+        {
+          "id": "pain_urgency",
+          "name": "Pain and urgency",
+          "weight": 22,
+          "description": "Clear problem, pain, urgency, stakes, or cost of inaction.",
+          "requirements": {
+            "1": "An identifiable customer problem or consequence is described.",
+            "2": "Specific affected user, situation and consequence.",
+            "3": "The identified problem has concrete stakes or urgency supported by a reported observation, specific customer account or transparent quantified workload/cost example. This supports problem framing, not measured product effectiveness.",
+            "4": "Precise and well-supported problem stakes without exaggeration or manipulative unsupported claims."
+          }
+        },
+        {
+          "id": "customer_empathy",
+          "name": "Customer empathy",
+          "weight": 18,
+          "description": "Specific user/customer understanding and lived problem clarity.",
+          "requirements": {
+            "1": "An intended customer and a relevant need or situation are identified.",
+            "2": "An identifiable user is connected to a specific situation, task or constraint. An explicit account of workplace food ordering can establish a task and context without requiring an interview study.",
+            "3": "Specific observations or quotes explain real constraints and tradeoffs.",
+            "4": "Nuanced, well-supported account of differing user needs and limitations; identity or prestige does not confer credit."
+          }
+        },
+        {
+          "id": "story_flow",
+          "name": "Story flow",
+          "weight": 20,
+          "description": "Coherent arc from problem to solution, market, proof, team, and ask.",
+          "requirements": {
+            "1": "At least a basic connection between problem and proposed solution can be followed.",
+            "2": "Understandable problem-to-solution progression .",
+            "3": "Clear connected narrative with relevant proof and a comprehensible next step.",
+            "4": "Concise, coherent sequence connects claims, evidence and next steps without material contradiction."
+          }
+        },
+        {
+          "id": "confidence",
+          "name": "Investor confidence",
+          "weight": 20,
+          "description": "Credible tone, proof-backed confidence, traction narrative, and readiness.",
+          "requirements": {
+            "1": "Some substantive claims are supported or candidly qualified; the presentation does not fundamentally contradict the evidence it supplies.",
+            "2": "Claims and uncertainties are mostly distinguishable; support can remain limited.",
+            "3": "Main claims are supported and limitations are candid.",
+            "4": "Consistently proportionate, precise claims tied to traceable support; fame, identity and tone alone earn no credit."
+          }
+        },
+        {
+          "id": "clarity",
+          "name": "Clarity",
+          "weight": 20,
+          "description": "Plain explanation of what the product is, who it is for, and why it matters.",
+          "requirements": {
+            "1": "At least a basic product or service proposition can be identified.",
+            "2": "Product, intended user and promised benefit are identifiable.",
+            "3": "Plain, specific language explains what the offering is, who it is for and the benefit it promises. Technical implementation details and proof of achieved benefit are separate criteria and are not required for communication clarity.",
+            "4": "Precise concise explanation and coherent supporting examples make the proposition easy to understand."
+          }
+        }
+      ],
+      "weight": 20
+    },
+    {
+      "id": "risk_execution",
+      "name": "Risk & Execution",
+      "purpose": "Does the team show how it will execute, reduce risk, and defend the business?",
+      "criteria": [
+        {
+          "id": "gtm",
+          "name": "Go-to-market",
+          "weight": 24,
+          "description": "Sales channels, acquisition, launch motion, partnerships, and GTM sequence.",
+          "requirements": {
+            "1": "A proposed outreach/sales/acquisition method is named, such as direct outreach, a specific partner, referrals or a distribution channel. A customer segment or pricing plan alone does not qualify.",
+            "2": "Specified buyer, channel and acquisition sequence.",
+            "3": "Concrete operational plan with responsible roles, funnel assumptions and tests.",
+            "4": "Plan is supported by achieved channel evidence, with economics, constraints and feedback loops."
+          }
+        },
+        {
+          "id": "milestones",
+          "name": "Milestones",
+          "weight": 18,
+          "description": "Roadmap, timeline, use of funds, next milestones, and sequencing.",
+          "requirements": {
+            "1": "At least one future product, commercial or operational goal is identifiable.",
+            "2": "Specific ordered milestones and an indicative timeline.",
+            "3": "Measurable outcomes, ownership and dependencies form a credible sequence.",
+            "4": "Resource-linked sequence with measurable gates, contingencies and explicit assumptions."
+          }
+        },
+        {
+          "id": "feasibility",
+          "name": "Operational feasibility",
+          "weight": 18,
+          "description": "Technical, product, regulatory, supply, or delivery feasibility.",
+          "requirements": {
+            "1": "A proposed product or delivery function is identifiable.",
+            "2": "Concrete linked input, processing and output explain a plausible mechanism.",
+            "3": "Relevant prototype/test results address important delivery constraints.",
+            "4": "Traceable tests cover realistic operating conditions, failure cases and limitations."
+          }
+        },
+        {
+          "id": "risk_mitigation",
+          "name": "Risk mitigation",
+          "weight": 22,
+          "description": "Named risks, mitigation plan, compliance, privacy, IP, regulatory or clinical risk.",
+          "requirements": {
+            "1": "At least one material risk or control is identifiable.",
+            "2": "Named material risks with concrete planned responses, clearly labeled as plans.",
+            "3": "Reported implemented controls or tests address specified risks.",
+            "4": "Evidence covers controls, residual risk, ownership and monitoring; forecasts never count as completed mitigation."
+          }
+        },
+        {
+          "id": "defensibility",
+          "name": "Defensibility",
+          "weight": 18,
+          "description": "Moat, proprietary tech/data, differentiation, advantage, and durability.",
+          "requirements": {
+            "1": "A claimed competitive advantage or protective mechanism is identifiable.",
+            "2": "Concrete mechanism for an advantage and its limits.",
+            "3": "Specific evidence supports an advantage that is difficult to replicate.",
+            "4": "Traceable durable protection or switching/network/data advantage, with realistic competitive limits."
+          }
+        }
+      ],
+      "weight": 20
+    },
+    {
+      "id": "visual_deck_quality",
+      "name": "Visual Deck Quality",
+      "purpose": "Does the actual deck artifact communicate professionally through design, hierarchy, visual proof, and demo clarity?",
+      "criteria": [
+        {
+          "id": "slide_design",
+          "name": "Slide design",
+          "weight": 22,
+          "description": "Typography, spacing, layout quality, visual polish, and professional presentation.",
+          "requirements": {
+            "1": "The supplied artifact is sufficiently legible that its pitch can be followed.",
+            "2": "Mostly readable, coherent layout .",
+            "3": "Across the representative visible slides, main text is legible, headings and spacing establish a consistent reading order, and no recurring layout/contrast problem materially blocks understanding. Decorative polish is not required.",
+            "4": "Consistently purposeful, accessible layout; expensive imagery or brand prestige is unnecessary."
+          }
+        },
+        {
+          "id": "information_hierarchy",
+          "name": "Information hierarchy",
+          "weight": 22,
+          "description": "Whether the important facts are easy to scan, compare, and understand quickly.",
+          "requirements": {
+            "1": "At least some main messages can be identified visually.",
+            "2": "Main messages are identifiable .",
+            "3": "Clear emphasis and grouping make key facts easy to scan.",
+            "4": "Concise, consistent hierarchy supports rapid comparison without hiding qualifying details."
+          }
+        },
+        {
+          "id": "demo_quality",
+          "name": "Demo / product proof",
+          "weight": 20,
+          "description": "Product screenshots, mockups, workflow visuals, technical diagrams, or live proof quality.",
+          "requirements": {
+            "1": "At least one product screenshot, mockup, demo or explanatory workflow is shown.",
+            "2": "Product states or a workflow are identifiable and not materially misrepresented as achieved outcomes. A diagram can qualify; no special prototype label is required unless omission would materially mislead.",
+            "3": "Clear user input, processing and output shown in a coherent visual sequence.",
+            "4": "Readable end-to-end demonstration with realistic context and disclosed constraints; visuals alone do not prove outcome effectiveness."
+          }
+        },
+        {
+          "id": "visual_evidence",
+          "name": "Visual evidence",
+          "weight": 20,
+          "description": "Charts, customer proof, traction visuals, photos, partner logos, or real-world evidence.",
+          "requirements": {
+            "1": "At least one supporting visual, chart, logo or diagram is shown.",
+            "2": "Relevant labeled charts, workflow or evidence visuals; claims distinguished from observations.",
+            "3": "Readable labels, scales, contexts and sources support the intended comparison.",
+            "4": "Clear traceable visual argument with fair scales, qualifying context and no misleading inference."
+          }
+        },
+        {
+          "id": "brand_trust",
+          "name": "Brand trust",
+          "weight": 16,
+          "description": "Consistency, credibility, visual trust, and whether the deck feels investor-ready.",
+          "requirements": {
+            "1": "The artifact has understandable authorship or identity and does not materially misrepresent its own provenance.",
+            "2": "Mostly consistent presentation with identifiable authorship.",
+            "3": "Consistent presentation, candid labeling and source attribution support credibility.",
+            "4": "Exceptionally coherent, honest attribution and claim boundaries; famous logos, nationality or founder status do not grant credit."
+          }
+        }
+      ],
+      "weight": 20
+    }
+  ],
+  "anchor_status": "Four cumulative minimum evidence requirements per criterion; research operationalization, not human-calibrated.",
+  "scoring": "Each requirement is checked independently as met, not_met or unclear. Python takes the highest contiguous met level and computes weighted scores. Logical contradictions or unclear checks are unscored.",
+  "missingness": "Evidence absent from a fully inspected relevant source maps to anchor 0; unreadable/incomplete source or inapplicable modality remains unscored, never zero or silently renormalized.",
+  "revision_reason": "Clarify minimum boundaries and separate market sizing from milestones, communication from technical proof, and outcome rates from forecasts. Development-source tuning, not held-out validation."
+}

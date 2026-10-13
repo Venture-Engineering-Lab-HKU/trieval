@@ -1,5 +1,5 @@
 path,files,direct_files,bytes,text_lines,code_lines
-".",4187,9,227703081,1463252,217641
+".",4207,9,223181337,1469740,220078
 ".github",1,0,1529,55,0
 ".github/workflows",1,1,1529,55,0
 "apps",752,0,28203329,141664,100075
@@ -274,7 +274,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/lib/workspace/team-settings/client",2,2,20127,587,540
 "apps/web/src/lib/workspace/team-workspace",5,5,14345,357,318
 "apps/web/src/types",1,1,382,16,13
-"data",2597,1,92621552,767590,11326
+"data",2597,1,92632503,767766,11326
 "data/exports",25,1,32123387,251856,0
 "data/exports/a5-a8",10,1,3199187,8838,0
 "data/exports/a5-a8/cohort-work-final",8,8,2633404,8175,0
@@ -284,7 +284,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "data/exports/team-composition-codex-full-2026-08-11",13,8,13466560,192208,0
 "data/exports/team-composition-codex-full-2026-08-11/final",5,5,4623750,66056,0
 "data/interim",1,1,1,1,0
-"data/manifests",4,4,1855045,26615,0
+"data/manifests",4,4,1865996,26791,0
 "data/processed",2430,1,51702705,470236,0
 "data/processed/a5-a8",2428,0,48108458,470235,0
 "data/processed/a5-a8/slide-text-ocr-2026-08",2,2,101349,424,0
@@ -371,6 +371,8 @@ path,files,direct_files,bytes,text_lines,code_lines
 "data/raw/a5-a8/source-workspace/startup_pitch_deck_results/json",1,1,43866,547,0
 "data/raw/a5-a8/source-workspace/startup_pitch_deck_results/per_pair_markdown",5,5,45058,470,0
 "data/raw/a5-a8/source-workspace/stray_files",2,2,1391,26,0
+"data/raw/model-reliability",0,0,0,0,0
+"data/raw/model-reliability/public-pitches",0,0,0,0,0
 "data/samples",1,1,176,4,0
 "docs",17,1,100934,2708,0
 "docs/architecture",1,1,2032,53,0
@@ -388,16 +390,16 @@ path,files,direct_files,bytes,text_lines,code_lines
 "packages",4,0,1074,33,0
 "packages/brand-tokens",1,1,235,5,0
 "packages/evaluation-contracts",3,3,839,28,0
-"research",718,2,105603239,535766,98637
+"research",738,2,101070544,542078,101074
 "research/catalog",3,3,189138,593,0
 "research/literature",7,2,13924835,47,0
 "research/literature/papers",5,5,13922995,0,0
-"research/notebooks",3,3,10502520,4024,0
+"research/notebooks",3,3,5630434,3800,0
 "research/protocols",3,3,34002,592,0
 "research/reports",5,0,1930283,25206,12109
 "research/reports/experiment-history",2,2,691376,7509,5393
 "research/reports/team-composition-a8-visual-audit",3,3,1238907,17697,6716
-"research/studies",695,0,78903349,503408,86528
+"research/studies",715,0,79242740,509944,88965
 "research/studies/a5-a8",272,1,28086992,235589,46903
 "research/studies/a5-a8/evidence",50,1,1103821,15960,6064
 "research/studies/a5-a8/evidence/august-2026-team-data-intake",3,3,11529,220,0
@@ -487,8 +489,8 @@ path,files,direct_files,bytes,text_lines,code_lines
 "research/studies/blind-review/reports/pilot-results/p040-pdfkit-compatibility",3,3,32967,706,0
 "research/studies/blind-review/reports/pilot-results/ten-pair-concurrency-6",6,6,307140,6680,0
 "research/studies/blind-review/reports/submission",1,1,69439,325,0
-"research/studies/model-reliability",368,1,42143591,110674,22855
-"research/studies/model-reliability/evidence",134,2,2138371,40311,0
+"research/studies/model-reliability",388,1,42482982,117210,25292
+"research/studies/model-reliability/evidence",137,5,2232437,42837,0
 "research/studies/model-reliability/evidence/claude-ceiling",3,1,13599,420,0
 "research/studies/model-reliability/evidence/claude-ceiling/opus-vs-sonnet-two-deck",2,2,13378,408,0
 "research/studies/model-reliability/evidence/counterfactual",2,0,7324,221,0
@@ -562,9 +564,10 @@ path,files,direct_files,bytes,text_lines,code_lines
 "research/studies/model-reliability/evidence/rubric-independence/gpt-two-deck",2,2,23704,778,0
 "research/studies/model-reliability/evidence/run",1,1,197103,3677,0
 "research/studies/model-reliability/evidence/smoke-approved",1,1,2536,57,0
-"research/studies/model-reliability/pipelines",28,0,462888,10760,9882
+"research/studies/model-reliability/pipelines",45,0,696102,14579,12319
 "research/studies/model-reliability/pipelines/architecture-validation",2,2,32328,887,787
 "research/studies/model-reliability/pipelines/core",26,26,430560,9873,9095
+"research/studies/model-reliability/pipelines/pitch-panel",17,17,233214,3819,2437
 "research/studies/model-reliability/reports",205,0,39538429,59515,12973
 "research/studies/model-reliability/reports/evaluation-lab",5,5,204289,3843,0
 "research/studies/model-reliability/reports/published-pdfs",3,3,1955552,0,0

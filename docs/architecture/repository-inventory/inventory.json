@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T19:18:19.399Z",
-  "source_fingerprint": "3c9628946ed8267333df8de3c2f662c99b204cb162daa8a147c18125db343462",
+  "generated_at": "2026-10-13T11:12:32.781Z",
+  "source_fingerprint": "06938a9d2dd91b0221682087bccea25696541b66478edecb14ea5cd9d68bbcab",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,56 +17,28 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4187,
-    "folders": 647,
-    "bytes": 227703081,
-    "text_files": 4033,
-    "text_lines": 1463252,
-    "source_files": 819,
-    "code_lines": 217641
+    "files": 4207,
+    "folders": 650,
+    "bytes": 223181337,
+    "text_files": 4053,
+    "text_lines": 1469740,
+    "source_files": 834,
+    "code_lines": 220078
   },
   "excluded_listed_paths": [
     {
       "path": "data/raw/a5-a8/source-workspace/node_modules",
       "reason": "dependency, build, cache or temporary path"
-    },
-    {
-      "path": "research/notebooks/README.md",
-      "reason": "tracked path absent from working tree"
-    },
-    {
-      "path": "research/notebooks/evaluation_lab.py",
-      "reason": "tracked path absent from working tree"
-    },
-    {
-      "path": "research/notebooks/notebook_views.py",
-      "reason": "tracked path absent from working tree"
-    },
-    {
-      "path": "research/notebooks/requirements.txt",
-      "reason": "tracked path absent from working tree"
-    },
-    {
-      "path": "research/notebooks/setup_kernel.py",
-      "reason": "tracked path absent from working tree"
-    },
-    {
-      "path": "research/notebooks/test_evaluation_lab.py",
-      "reason": "tracked path absent from working tree"
-    },
-    {
-      "path": "research/notebooks/video_inputs.py",
-      "reason": "tracked path absent from working tree"
     }
   ],
   "folders": [
     {
       "path": ".",
-      "files": 4187,
+      "files": 4207,
       "direct_files": 9,
-      "bytes": 227703081,
-      "text_lines": 1463252,
-      "code_lines": 217641
+      "bytes": 223181337,
+      "text_lines": 1469740,
+      "code_lines": 220078
     },
     {
       "path": ".github",
@@ -2264,8 +2236,8 @@
       "path": "data",
       "files": 2597,
       "direct_files": 1,
-      "bytes": 92621552,
-      "text_lines": 767590,
+      "bytes": 92632503,
+      "text_lines": 767766,
       "code_lines": 11326
     },
     {
@@ -2344,8 +2316,8 @@
       "path": "data/manifests",
       "files": 4,
       "direct_files": 4,
-      "bytes": 1855045,
-      "text_lines": 26615,
+      "bytes": 1865996,
+      "text_lines": 26791,
       "code_lines": 0
     },
     {
@@ -3037,6 +3009,22 @@
       "code_lines": 0
     },
     {
+      "path": "data/raw/model-reliability",
+      "files": 0,
+      "direct_files": 0,
+      "bytes": 0,
+      "text_lines": 0,
+      "code_lines": 0
+    },
+    {
+      "path": "data/raw/model-reliability/public-pitches",
+      "files": 0,
+      "direct_files": 0,
+      "bytes": 0,
+      "text_lines": 0,
+      "code_lines": 0
+    },
+    {
       "path": "data/samples",
       "files": 1,
       "direct_files": 1,
@@ -3174,11 +3162,11 @@
     },
     {
       "path": "research",
-      "files": 718,
+      "files": 738,
       "direct_files": 2,
-      "bytes": 105603239,
-      "text_lines": 535766,
-      "code_lines": 98637
+      "bytes": 101070544,
+      "text_lines": 542078,
+      "code_lines": 101074
     },
     {
       "path": "research/catalog",
@@ -3208,8 +3196,8 @@
       "path": "research/notebooks",
       "files": 3,
       "direct_files": 3,
-      "bytes": 10502520,
-      "text_lines": 4024,
+      "bytes": 5630434,
+      "text_lines": 3800,
       "code_lines": 0
     },
     {
@@ -3246,11 +3234,11 @@
     },
     {
       "path": "research/studies",
-      "files": 695,
+      "files": 715,
       "direct_files": 0,
-      "bytes": 78903349,
-      "text_lines": 503408,
-      "code_lines": 86528
+      "bytes": 79242740,
+      "text_lines": 509944,
+      "code_lines": 88965
     },
     {
       "path": "research/studies/a5-a8",
@@ -3966,18 +3954,18 @@
     },
     {
       "path": "research/studies/model-reliability",
-      "files": 368,
+      "files": 388,
       "direct_files": 1,
-      "bytes": 42143591,
-      "text_lines": 110674,
-      "code_lines": 22855
+      "bytes": 42482982,
+      "text_lines": 117210,
+      "code_lines": 25292
     },
     {
       "path": "research/studies/model-reliability/evidence",
-      "files": 134,
-      "direct_files": 2,
-      "bytes": 2138371,
-      "text_lines": 40311,
+      "files": 137,
+      "direct_files": 5,
+      "bytes": 2232437,
+      "text_lines": 42837,
       "code_lines": 0
     },
     {
@@ -4566,11 +4554,11 @@
     },
     {
       "path": "research/studies/model-reliability/pipelines",
-      "files": 28,
+      "files": 45,
       "direct_files": 0,
-      "bytes": 462888,
-      "text_lines": 10760,
-      "code_lines": 9882
+      "bytes": 696102,
+      "text_lines": 14579,
+      "code_lines": 12319
     },
     {
       "path": "research/studies/model-reliability/pipelines/architecture-validation",
@@ -4587,6 +4575,14 @@
       "bytes": 430560,
       "text_lines": 9873,
       "code_lines": 9095
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel",
+      "files": 17,
+      "direct_files": 17,
+      "bytes": 233214,
+      "text_lines": 3819,
+      "code_lines": 2437
     },
     {
       "path": "research/studies/model-reliability/reports",
@@ -5954,11 +5950,11 @@
     {
       "path": "data/manifests/artifact-inventory.json",
       "category": "versioned data/manifests",
-      "bytes": 1114991,
+      "bytes": 1121721,
       "kind": "text",
-      "lines": 23211,
-      "nonblank_lines": 23211,
-      "sha256": "e253658a0c1211a91b18961c6ba2b854a3865538a56c6a7d06ffbfffd6b12a78",
+      "lines": 23365,
+      "nonblank_lines": 23365,
+      "sha256": "183c0a0c3aba92bc6f0ffd2daf0b7d949712dd0f634c58c4a3044e5d5391a74b",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -6565,11 +6561,11 @@
     {
       "path": "data/manifests/artifact-inventory.csv",
       "category": "versioned data/manifests",
-      "bytes": 735683,
+      "bytes": 739904,
       "kind": "text",
-      "lines": 3299,
-      "nonblank_lines": 3299,
-      "sha256": "5917bd73420ba7a9177a717f0255312768b3190f0130811b2730b4fd72538aac",
+      "lines": 3321,
+      "nonblank_lines": 3321,
+      "sha256": "4dd350ef708e0994b34ca4819c2589826fb918052a6a3c79b923342197dafb47",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -6836,19 +6832,6 @@
       "blank_lines": null
     },
     {
-      "path": "research/notebooks/3_multi_judge_test.ipynb",
-      "category": "research catalog/protocol/documentation",
-      "bytes": 5575182,
-      "kind": "text",
-      "lines": 2070,
-      "nonblank_lines": 2070,
-      "sha256": "85fc3d33f9f47ddb0ad19c89462c5b570184d63ee97ce5dd124e2cb4a8839ccb",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "research/studies/a5-a8/reports/manual-llm-pilot/repeast-2/kimi.md",
       "category": "published research report/artifact",
       "bytes": 92388,
@@ -6914,6 +6897,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/notebooks/3_multi_judge_test.ipynb",
+      "category": "research catalog/protocol/documentation",
+      "bytes": 703096,
+      "kind": "text",
+      "lines": 1846,
+      "nonblank_lines": 1846,
+      "sha256": "0fe2effa0906cd1fd72e173d3a57941046e0d4b8bdba0428073c858dbacd20dd",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/287b8cc533cd1521.json",
       "category": "versioned data/processed",
       "bytes": 76053,
@@ -6934,6 +6930,19 @@
       "lines": 1788,
       "nonblank_lines": 1551,
       "sha256": "59f1390e3864bbc40fe801e8135df34ccf839581c47e388e5325484672157947",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/evidence/pitch-panel-readiness-2026-10-13.json",
+      "category": "curated research evidence",
+      "bytes": 67804,
+      "kind": "text",
+      "lines": 1772,
+      "nonblank_lines": 1772,
+      "sha256": "5036cc55b91fdce5d85722d25280596e29485f0b123884f4275909d4c499319e",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -11737,6 +11746,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/compare_algorithms.py",
+      "category": "research pipeline",
+      "bytes": 38111,
+      "kind": "text",
+      "lines": 588,
+      "nonblank_lines": 519,
+      "sha256": "be1f1e85e377bc813a05de1fe94c6406adb6ae78e92511b0bcde786a374bf887",
+      "language": "Python",
+      "code_lines": 475,
+      "comment_lines": 44,
+      "blank_lines": 69
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/8d1b7f15d0756dd7.json",
       "category": "versioned data/processed",
       "bytes": 26237,
@@ -12537,6 +12559,19 @@
       "lines": 539,
       "nonblank_lines": 539,
       "sha256": "9f6a39e56357a0313b6df63359af9028a8f0a5f52ea7110459fbb44719db9ef8",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/evidence/phase1-agent-construction-2026-10-13.json",
+      "category": "curated research evidence",
+      "bytes": 16640,
+      "kind": "text",
+      "lines": 539,
+      "nonblank_lines": 539,
+      "sha256": "1563a9f21938929a0896e649737c52312b68866be721622a7558520434d68965",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -15325,6 +15360,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/full-rubric.json",
+      "category": "research pipeline",
+      "bytes": 19845,
+      "kind": "text",
+      "lines": 394,
+      "nonblank_lines": 394,
+      "sha256": "bf2b411e813ab52ca4055fec388ecad8e376fc8398a5b331921ff58f248b22dc",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/app/api/user/evaluation-profile-assistant/route.ts",
       "category": "web API handler",
       "bytes": 15439,
@@ -15702,6 +15750,32 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/full_rubric_benchmark.py",
+      "category": "research pipeline",
+      "bytes": 21694,
+      "kind": "text",
+      "lines": 369,
+      "nonblank_lines": 313,
+      "sha256": "f569eddde3c2e44e3f288d9fa24e77930b71b874121317b503b71fdba6b01117",
+      "language": "Python",
+      "code_lines": 273,
+      "comment_lines": 40,
+      "blank_lines": 56
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/criterion-requirements.json",
+      "category": "research pipeline",
+      "bytes": 21102,
+      "kind": "text",
+      "lines": 369,
+      "nonblank_lines": 369,
+      "sha256": "a52985813d110f6bcceb3ecea31d70fe17da0e9eb5bcfaf29dc2af7573620a01",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/app/api/shortlist/route.ts",
       "category": "web API handler",
       "bytes": 10615,
@@ -16038,6 +16112,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_opinion_diversity.py",
+      "category": "research pipeline",
+      "bytes": 21448,
+      "kind": "text",
+      "lines": 350,
+      "nonblank_lines": 313,
+      "sha256": "4185435caeee5ea881ad5ff01da5a9f9768440ec423c0a777bd1009b137f982a",
+      "language": "Python",
+      "code_lines": 280,
+      "comment_lines": 33,
+      "blank_lines": 37
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/ff5a891a7d208f25.json",
@@ -17262,6 +17349,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_phase1_agent.py",
+      "category": "research pipeline",
+      "bytes": 15418,
+      "kind": "text",
+      "lines": 281,
+      "nonblank_lines": 250,
+      "sha256": "96ff298b8d502c35225a680354583ca17da13b14be62df87c39a5bf04cab0418",
+      "language": "Python",
+      "code_lines": 245,
+      "comment_lines": 5,
+      "blank_lines": 31
+    },
+    {
       "path": "research/protocols/ai-evaluator-rescoring-pilot.md",
       "category": "research catalog/protocol/documentation",
       "bytes": 18892,
@@ -17299,6 +17399,19 @@
       "code_lines": 239,
       "comment_lines": 0,
       "blank_lines": 41
+    },
+    {
+      "path": "research/studies/model-reliability/README.md",
+      "category": "research catalog/protocol/documentation",
+      "bytes": 16014,
+      "kind": "text",
+      "lines": 279,
+      "nonblank_lines": 229,
+      "sha256": "404b5c9db37a81190cd4db7b17c9036194014f8d0fabdc771709ef99cb1662cf",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "apps/web/src/lib/evaluation/admin-results/use-admin-results.ts",
@@ -19056,6 +19169,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/refine_candidate.py",
+      "category": "research pipeline",
+      "bytes": 14739,
+      "kind": "text",
+      "lines": 222,
+      "nonblank_lines": 194,
+      "sha256": "deb02cd750e581cde63417563dbd119f2a4714d73e44cf5928e795626eb968e2",
+      "language": "Python",
+      "code_lines": 177,
+      "comment_lines": 17,
+      "blank_lines": 28
+    },
+    {
       "path": "apps/web/src/components/research/research-catalog-screen.tsx",
       "category": "web feature presentation",
       "bytes": 14579,
@@ -19154,6 +19280,19 @@
       "lines": 215,
       "nonblank_lines": 215,
       "sha256": "fa25d3e782f360896d385afa91e5f965bcde5b997503f6b72baf2a537d44672f",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/evidence/pitch-panel-algorithms-2026-10-13.json",
+      "category": "curated research evidence",
+      "bytes": 9622,
+      "kind": "text",
+      "lines": 215,
+      "nonblank_lines": 215,
+      "sha256": "7d35a2e5f9777212566f8c7a95e46d84e86edca96bf46b3b8c7828fe2ba17772",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -19392,6 +19531,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/confirm_judge_panel.py",
+      "category": "research pipeline",
+      "bytes": 12815,
+      "kind": "text",
+      "lines": 208,
+      "nonblank_lines": 182,
+      "sha256": "660cec15bbe4d265f75cc24258a1905db9ac10e704cd0f68fdecfcd3b94bbfa9",
+      "language": "Python",
+      "code_lines": 157,
+      "comment_lines": 25,
+      "blank_lines": 26
     },
     {
       "path": "apps/web/src/app/admin/human-assignments/page.tsx",
@@ -20785,6 +20937,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/confirm_visual_workflows.py",
+      "category": "research pipeline",
+      "bytes": 12157,
+      "kind": "text",
+      "lines": 168,
+      "nonblank_lines": 152,
+      "sha256": "79e1a2c39af7658edcbada60ae17651c3257a10bea3772033441fa34a2dc93bd",
+      "language": "Python",
+      "code_lines": 132,
+      "comment_lines": 20,
+      "blank_lines": 16
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/demo-5-pitch-codebook-gemini-2.5-flash/pair-cache/42ba4f68dff09d15.json",
       "category": "versioned data/processed",
       "bytes": 12044,
@@ -21381,6 +21546,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_pitch_harness.py",
+      "category": "research pipeline",
+      "bytes": 9308,
+      "kind": "text",
+      "lines": 161,
+      "nonblank_lines": 139,
+      "sha256": "d9fa655bd5d6de2cf462ff893a64ecd860dc3d5f08e6f30bd5adef3f1dfdf242",
+      "language": "Python",
+      "code_lines": 137,
+      "comment_lines": 2,
+      "blank_lines": 22
     },
     {
       "path": "data/raw/a5-a8/source-workspace/comparison_output/pitch_deck_comparison_output/comparison_dataset.csv",
@@ -22267,6 +22445,19 @@
       "blank_lines": 13
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/validate_workflow_claims.py",
+      "category": "research pipeline",
+      "bytes": 10892,
+      "kind": "text",
+      "lines": 148,
+      "nonblank_lines": 134,
+      "sha256": "c90bf2cf7d30aaa763bc59d0a4078ee53dfdf7fa3583179c1b0d5ded28cada0a",
+      "language": "Python",
+      "code_lines": 116,
+      "comment_lines": 18,
+      "blank_lines": 14
+    },
+    {
       "path": "apps/web/docs/ADMIN_MODERNIZATION_PLAN.md",
       "category": "documentation/instructions",
       "bytes": 4574,
@@ -22644,6 +22835,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_criterion_requirements.py",
+      "category": "research pipeline",
+      "bytes": 8196,
+      "kind": "text",
+      "lines": 135,
+      "nonblank_lines": 117,
+      "sha256": "449e745f46685e8c26d4028f1e395e3aea56aa4b6e4302d5db24dbcdf203d68a",
+      "language": "Python",
+      "code_lines": 98,
+      "comment_lines": 19,
+      "blank_lines": 18
+    },
+    {
       "path": "infra/supabase/migrations/33_cohort_rls_policies.sql",
       "category": "ordered database migration",
       "bytes": 5294,
@@ -22902,6 +23106,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/refine_opinion_responsibilities.py",
+      "category": "research pipeline",
+      "bytes": 8122,
+      "kind": "text",
+      "lines": 128,
+      "nonblank_lines": 118,
+      "sha256": "c7a8bc3f02841b42732ac31308335fa937409a94950039d31247e0558744ebe2",
+      "language": "Python",
+      "code_lines": 102,
+      "comment_lines": 16,
+      "blank_lines": 10
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/352e2a9a7a3f703d.json",
@@ -23448,6 +23665,19 @@
       "code_lines": 90,
       "comment_lines": 9,
       "blank_lines": 21
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_pitch_challenges.py",
+      "category": "research pipeline",
+      "bytes": 9760,
+      "kind": "text",
+      "lines": 119,
+      "nonblank_lines": 107,
+      "sha256": "4c9b8d0e07ba97c5d8286f02cf863ae8de270cb95e907e42f7355321f5000219",
+      "language": "Python",
+      "code_lines": 101,
+      "comment_lines": 6,
+      "blank_lines": 12
     },
     {
       "path": "apps/web/src/app/api/dev/gemini-direct-pdf-lab/route.ts",
@@ -25504,19 +25734,6 @@
       "blank_lines": null
     },
     {
-      "path": "research/studies/model-reliability/README.md",
-      "category": "research catalog/protocol/documentation",
-      "bytes": 3903,
-      "kind": "text",
-      "lines": 88,
-      "nonblank_lines": 69,
-      "sha256": "7e54f5312bf20d97ec48cedf91b7b659ec448f77b29e856449b75714d762e32c",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/f5afc7e62ae5fce7.json",
       "category": "versioned data/processed",
       "bytes": 2953,
@@ -25684,6 +25901,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/assess_opinion_results.py",
+      "category": "research pipeline",
+      "bytes": 5339,
+      "kind": "text",
+      "lines": 85,
+      "nonblank_lines": 76,
+      "sha256": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75",
+      "language": "Python",
+      "code_lines": 72,
+      "comment_lines": 4,
+      "blank_lines": 9
     },
     {
       "path": "apps/web/src/lib/evaluation/labs/client/use-quality-lab.ts",
@@ -34981,6 +35211,19 @@
       "blank_lines": null
     },
     {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_phase1_construction.py",
+      "category": "research pipeline",
+      "bytes": 2506,
+      "kind": "text",
+      "lines": 57,
+      "nonblank_lines": 50,
+      "sha256": "8f2ccb9bcddfb54d47e6e9e94f218322d769bab16ffd49363ca110ceae7b000e",
+      "language": "Python",
+      "code_lines": 46,
+      "comment_lines": 4,
+      "blank_lines": 7
+    },
+    {
       "path": "apps/web/src/lib/workspace/submissions/personal-directory-model.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 2170,
@@ -37085,6 +37328,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/replay_frozen_run.py",
+      "category": "research pipeline",
+      "bytes": 1762,
+      "kind": "text",
+      "lines": 37,
+      "nonblank_lines": 32,
+      "sha256": "47f24f04f2f85153d8f740047ddd183152b583ea640221e9eb8a8b6c60b43697",
+      "language": "Python",
+      "code_lines": 26,
+      "comment_lines": 6,
+      "blank_lines": 5
     },
     {
       "path": "apps/web/src/lib/workspace/team-settings/save-contracts.ts",

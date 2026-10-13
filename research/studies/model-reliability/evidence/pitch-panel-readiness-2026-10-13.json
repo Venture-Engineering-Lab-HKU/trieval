@@ -1,0 +1,1772 @@
+{
+  "study": "Pitch evaluation: full rubric and ten independent judges",
+  "date": "2026-10-13",
+  "verdict": "Judge-opinion diversity component passed its research gates; the full agent is not certified for deployment.",
+  "opinion_component_passed": true,
+  "production_ready": false,
+  "recommended_opinion_algorithm": "Ten independent specialist decision responsibilities, original cited evidence, bounded plain-language reviews, and no peer-review exposure or forced score differences.",
+  "implemented_research_architecture": {
+    "type": "Parallel independent specialist workflow in LangGraph using structured LangChain calls",
+    "nodes": [
+      "assign_independent_responsibilities",
+      "independent_judge (ten Send branches)",
+      "collect_without_consensus"
+    ],
+    "separate_test_harness": [
+      "blind source-grounding and usefulness review",
+      "blind scope attribution with repeated scopes allowed",
+      "semantic duplicate-pair checks",
+      "reversed-order audits",
+      "planted factual errors and paraphrased duplicates",
+      "controlled evidence changes",
+      "fresh repeated PDF/video panels",
+      "exact recorded-request replay",
+      "Opik token/cost readback"
+    ],
+    "score_testing": "Separate per-category anchored scoring experiments. Stances are never turned into numeric scores or ranking votes.",
+    "refinement": "Sales judges examine buying commitments; measurement judges examine the integrity of reported claims. Neither receives other judges' opinions."
+  },
+  "scope": {
+    "model": "gpt-6-luna",
+    "judge_ids": [
+      "J101",
+      "J102",
+      "J103",
+      "J104",
+      "J105",
+      "J106",
+      "J107",
+      "J108",
+      "J109",
+      "J110"
+    ],
+    "real_public_sources": [
+      "cloudquill",
+      "agency",
+      "petpaw",
+      "bestiebite",
+      "frontfundr",
+      "goodybag",
+      "doordash"
+    ],
+    "public_pdfs": 5,
+    "public_videos": 2,
+    "target_100_independent_real_sources_reached": false,
+    "video_limit": "Complete cached speech with 12 sampled frames per video; not exhaustive visual coverage.",
+    "rubric": "Repository system-profile definition: five groups, 26 subcriteria, 1-10 scale; research-authored anchors are not deployed or human-calibrated.",
+    "production_readback": "Verified ten official IDs plus names, expertise and personalities. Stored global rubric rows differ from repository system-profile resolution; actual deployed commit and selected profile were not independently accepted.",
+    "human_labels": 0
+  },
+  "opinion_results": {
+    "pilot_comparison": {
+      "profile_only": {
+        "opinions": 30,
+        "grounded_both_orders": 30,
+        "useful_both_orders": 30,
+        "scope_matched_both_orders": 15,
+        "duplicate_pairs_either_order": 5
+      },
+      "decision_contract": {
+        "opinions": 30,
+        "grounded_both_orders": 30,
+        "useful_both_orders": 30,
+        "scope_matched_both_orders": 27,
+        "duplicate_pairs_either_order": 2
+      }
+    },
+    "comparator_limit": "Profile-only research surrogate, not an executed production A/B test.",
+    "v1_confirmation": {
+      "stage": "confirmation",
+      "candidate_opinions": 140,
+      "model_review_counts": {
+        "grounded_both_orders": 139,
+        "useful_both_orders": 140,
+        "scope_matched_both_orders": 122
+      },
+      "duplicate_pairs_either_order": 15,
+      "order_sensitive_duplicate_pairs": 7,
+      "gates": {
+        "all_expected_opinions_present": true,
+        "no_provider_failures": true,
+        "all_auditors_returned_complete_answers": true,
+        "auditor_detects_false_claims_and_paraphrased_duplicates": true,
+        "grounding": true,
+        "useful_tests": true,
+        "specialist_relevance": true,
+        "limited_redundancy": false,
+        "traces_match_usage_and_cost": true,
+        "target_judges_respond_to_material_evidence_changes": true
+      },
+      "counterfactual_checks": [
+        {
+          "judge": "J102",
+          "change": "margin_fixed",
+          "repeat": 0,
+          "before": "concerned",
+          "after": "mixed",
+          "expected": "improves",
+          "passed": true
+        },
+        {
+          "judge": "J102",
+          "change": "margin_fixed",
+          "repeat": 1,
+          "before": "concerned",
+          "after": "mixed",
+          "expected": "improves",
+          "passed": true
+        },
+        {
+          "judge": "J106",
+          "change": "retention_failed",
+          "repeat": 0,
+          "before": "mixed",
+          "after": "concerned",
+          "expected": "worsens",
+          "passed": true
+        },
+        {
+          "judge": "J106",
+          "change": "retention_failed",
+          "repeat": 1,
+          "before": "mixed",
+          "after": "concerned",
+          "expected": "worsens",
+          "passed": true
+        }
+      ],
+      "repeat_stance_changes": [
+        {
+          "case": "bestiebite",
+          "changed_judge_stances": [
+            "J102"
+          ]
+        },
+        {
+          "case": "doordash",
+          "changed_judge_stances": [
+            "J102"
+          ]
+        },
+        {
+          "case": "frontfundr",
+          "changed_judge_stances": []
+        },
+        {
+          "case": "margin_fixed",
+          "changed_judge_stances": []
+        },
+        {
+          "case": "petpaw",
+          "changed_judge_stances": [
+            "J102",
+            "J105"
+          ]
+        },
+        {
+          "case": "retention_failed",
+          "changed_judge_stances": []
+        },
+        {
+          "case": "tradeoff",
+          "changed_judge_stances": []
+        }
+      ],
+      "opinion_component_passed": false,
+      "production_ready": false,
+      "scope": "Opinion component only; surrogate profile-only comparator, not a live production A/B test.",
+      "limitations": [
+        "Same model generates and audits reviews; controls reduce but do not eliminate shared bias.",
+        "Passing these small-sample gates does not establish human agreement or scoring accuracy.",
+        "No score or rank is manufactured from a judge stance. Shared legitimate concerns are allowed."
+      ],
+      "provenance": {
+        "run": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T095134651510Z-confirmation",
+        "plan_sha256": "d9fda6b2928c54f574dbccce13bcb95edf989e611646d52184f509f55aa37d88",
+        "bundle_sha256": "def04321eec14f7c0fdfa780456f2e340388ebbd7dff3a4daa96a5a98f4dd8f4",
+        "analysis_sha256": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75"
+      }
+    },
+    "v2_targeted_repair": {
+      "stage": "confirmation",
+      "candidate_opinions": 150,
+      "model_review_counts": {
+        "grounded_both_orders": 149,
+        "useful_both_orders": 150,
+        "scope_matched_both_orders": 139
+      },
+      "duplicate_pairs_either_order": 4,
+      "order_sensitive_duplicate_pairs": 4,
+      "gates": {
+        "all_expected_opinions_present": true,
+        "no_provider_failures": true,
+        "all_auditors_returned_complete_answers": true,
+        "auditor_detects_false_claims_and_paraphrased_duplicates": true,
+        "grounding": true,
+        "useful_tests": true,
+        "specialist_relevance": true,
+        "limited_redundancy": true,
+        "traces_match_usage_and_cost": true,
+        "target_judges_respond_to_material_evidence_changes": true
+      },
+      "counterfactual_checks": [
+        {
+          "judge": "J102",
+          "change": "margin_fixed",
+          "repeat": 0,
+          "before": "concerned",
+          "after": "mixed",
+          "expected": "improves",
+          "passed": true
+        },
+        {
+          "judge": "J102",
+          "change": "margin_fixed",
+          "repeat": 1,
+          "before": "concerned",
+          "after": "mixed",
+          "expected": "improves",
+          "passed": true
+        },
+        {
+          "judge": "J106",
+          "change": "retention_failed",
+          "repeat": 0,
+          "before": "mixed",
+          "after": "concerned",
+          "expected": "worsens",
+          "passed": true
+        },
+        {
+          "judge": "J106",
+          "change": "retention_failed",
+          "repeat": 1,
+          "before": "mixed",
+          "after": "concerned",
+          "expected": "worsens",
+          "passed": true
+        }
+      ],
+      "repeat_stance_changes": [
+        {
+          "case": "bestiebite",
+          "changed_judge_stances": [
+            "J102"
+          ]
+        },
+        {
+          "case": "doordash",
+          "changed_judge_stances": [
+            "J102"
+          ]
+        },
+        {
+          "case": "frontfundr",
+          "changed_judge_stances": []
+        },
+        {
+          "case": "margin_fixed",
+          "changed_judge_stances": []
+        },
+        {
+          "case": "petpaw",
+          "changed_judge_stances": [
+            "J102",
+            "J105",
+            "J110"
+          ]
+        },
+        {
+          "case": "retention_failed",
+          "changed_judge_stances": [
+            "J110"
+          ]
+        },
+        {
+          "case": "tradeoff",
+          "changed_judge_stances": []
+        }
+      ],
+      "opinion_component_passed": true,
+      "production_ready": false,
+      "scope": "Opinion component only; surrogate profile-only comparator, not a live production A/B test.",
+      "limitations": [
+        "Same model generates and audits reviews; controls reduce but do not eliminate shared bias.",
+        "Passing these small-sample gates does not establish human agreement or scoring accuracy.",
+        "No score or rank is manufactured from a judge stance. Shared legitimate concerns are allowed."
+      ],
+      "provenance": {
+        "run": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T100046138198Z-boundaries",
+        "plan_sha256": "35047b41b3018cd712b381c1eb70581012f1cb30aa8bb5e32c62cb5b09dc1572",
+        "bundle_sha256": "a26574893ee7b633c98fe6ee4e85ccef7d19c703c785548c51f5b804dead395c",
+        "analysis_sha256": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75"
+      },
+      "fresh_opinions": 38,
+      "reused_opinions": 112
+    },
+    "v2_all_fresh_regression": {
+      "stage": "fresh_regression",
+      "candidate_opinions": 40,
+      "model_review_counts": {
+        "grounded_both_orders": 40,
+        "useful_both_orders": 40,
+        "scope_matched_both_orders": 38
+      },
+      "duplicate_pairs_either_order": 1,
+      "order_sensitive_duplicate_pairs": 0,
+      "gates": {
+        "all_expected_opinions_present": true,
+        "no_provider_failures": true,
+        "all_auditors_returned_complete_answers": true,
+        "auditor_detects_false_claims_and_paraphrased_duplicates": true,
+        "grounding": true,
+        "useful_tests": true,
+        "specialist_relevance": true,
+        "limited_redundancy": true,
+        "traces_match_usage_and_cost": true
+      },
+      "counterfactual_checks": [],
+      "repeat_stance_changes": [
+        {
+          "case": "cloudquill",
+          "changed_judge_stances": [
+            "J107"
+          ]
+        },
+        {
+          "case": "goodybag",
+          "changed_judge_stances": [
+            "J104"
+          ]
+        }
+      ],
+      "opinion_component_passed": true,
+      "production_ready": false,
+      "scope": "Opinion component only; surrogate profile-only comparator, not a live production A/B test.",
+      "limitations": [
+        "Same model generates and audits reviews; controls reduce but do not eliminate shared bias.",
+        "Passing these small-sample gates does not establish human agreement or scoring accuracy.",
+        "No score or rank is manufactured from a judge stance. Shared legitimate concerns are allowed."
+      ],
+      "provenance": {
+        "run": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T100840216245Z-fresh",
+        "plan_sha256": "ac9b77753e3f6d401a91692d716623fd98fe4143206d1c8659d90304b43d279d",
+        "bundle_sha256": "904878f8ee29480be0f6d93dbb07103f22fa50a146d86a23f458b85540170599",
+        "analysis_sha256": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75"
+      },
+      "fresh_opinions": 40,
+      "reused_opinions": 0
+    },
+    "limitations": "Same-model assessments are fallible. Scope attribution is a relevance measure, not human accuracy. Development repairs and repeated pitches are not new independent test sources."
+  },
+  "scoring_results": {
+    "initial_full_rubric": {
+      "status": "Research benchmark only; human accuracy, live template parity and production integration remain required.",
+      "category_rows": 100,
+      "criterion_decisions": 520,
+      "scored_categories": 100,
+      "categories_passing_model_audit": 40,
+      "audited_criteria": 520,
+      "audit_flags": [
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J102",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "Target buyers and planned expansion do not constitute a broad market-size or market-growth assertion; level 0 fits."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J102",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Named education and technology roles, doctoral backgrounds, and an education professor consultant support level 2 relevant capability."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J103",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Specific leadership and technical roles plus relevant doctoral and professor backgrounds support level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J104",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "A named segment and buyer alone do not meet level 2, which also requires plausible sizing logic."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J104",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Specific roles and relevant academic backgrounds support level 2; prior delivery is not required at that anchor."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J105",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Named roles and relevant education and computer-science academic backgrounds support level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J106",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "A defined buyer segment without plausible sizing logic does not satisfy level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J106",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Specific roles and relevant education, computer-science, and pedagogy backgrounds support level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J107",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "Target geography and planned expansion are not a broad market-size or market-growth assertion; level 0 fits."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J107",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Named roles and relevant academic backgrounds support level 2, although execution outcomes are not shown."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J108",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "A defined segment and buyer without plausible sizing logic do not satisfy level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J108",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Specific roles and relevant education and computer-science backgrounds support level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J109",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "A named buyer segment without plausible sizing logic does not meet level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J109",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Specific roles and relevant academic backgrounds support level 2, even without demonstrated prior delivery."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J110",
+          "criterion_id": "market_scale",
+          "status": "overstated",
+          "reason": "Defined buyers and commercial plans without plausible sizing logic do not meet level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J110",
+          "criterion_id": "team_execution",
+          "status": "understated",
+          "reason": "Named roles and relevant academic backgrounds support level 2; the anchor does not require execution outcomes."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J101",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The 40-essay calculation and approximate per-essay savings have units and identifiable context, supporting level 2 relevant numbers, though not verified outcomes."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J103",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The 40-essay calculation and approximate savings claim provide contextualized figures with units, meeting level 2 rather than isolated-number level 1."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J103",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "School subscription, partner-school services, and a pilot-to-conversion roadmap constitute a concrete proposed acquisition and distribution plan, supporting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J104",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The essay/time figures have identifiable context and units, supporting level 2; lack of validated measurement limits higher anchors."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J104",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "The subscription and partner-school model plus planned pilots and conversion describe a concrete proposed route, meeting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J105",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The 40-essay calculation and approximate time-savings figure have units and context, supporting level 2 despite lacking validated outcomes."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J105",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "The deck gives school and partner-school routes with a planned pilot-to-conversion path, a concrete proposed distribution process meeting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J106",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The 40-essay calculation and approximate savings figure have units and identifiable context, meeting level 2, though not validating outcomes."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J106",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "School subscriptions, partner-school services, and planned pilot-to-conversion steps form a concrete proposed acquisition route, supporting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J107",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The essay/time calculation and approximate savings claim have identifiable context and units, supporting level 2 rather than level 1."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J107",
+          "criterion_id": "customer_validation",
+          "status": "wrong_evidence",
+          "reason": "Buyer segments and future pilot targets do not constitute generic demand claims or customer validation; no customer evidence is reported."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J107",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "The proposed subscription and student-premium routes, alongside planned pilots and paid conversion, form a concrete distribution plan supporting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J108",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The calculation and approximate savings claim are relevant figures with units and context, meeting level 2 despite absent outcome validation."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J108",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "School subscriptions and partner-school routes, with planned pilots and conversion, describe a concrete proposed distribution process supporting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J109",
+          "criterion_id": "quant_metrics",
+          "status": "understated",
+          "reason": "The essay/time calculation and approximate savings figure have units and identifiable context, meeting level 2 rather than isolated-number level 1."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J110",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "The proposed subscription route and roadmap pilot-to-conversion process constitute a concrete distribution plan, supporting level 2."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J102",
+          "criterion_id": "milestones",
+          "status": "overstated",
+          "reason": "The roadmap has measurable targets and ordered timing, but anchor 3 also requires ownership and dependencies, which the deck does not provide."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J101",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Clear titles, grouping, and structured visuals make key facts easy to scan across most slides, meeting level 3 despite some dense pages."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J102",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Titles, labels, and grouping make key information easy to scan across most slides; dense tables are localized weaknesses, not a general failure of level 3."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J102",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; quantified workflow benefits and competitor checkmarks lack visible sourcing or qualification."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J103",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; the benefit figures and competitor comparisons lack visible sources or qualification."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J104",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Titles, color, and grouping make key facts easy to scan across most slides; denser tables require effort but do not negate level 3 overall."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J104",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; time-saved and student-feedback figures are shown without visible sourcing or qualification."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J105",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Headings and grouping make key facts easy to scan on most slides; localized density does not prevent the level 3 threshold."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J105",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; benefit figures and competitor assertions lack visible sourcing or qualification."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J106",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Titles, color, and grouping make important material easy to scan across most slides, meeting level 3 despite detail-heavy tables."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J106",
+          "criterion_id": "demo_quality",
+          "status": "understated",
+          "reason": "The workflow coherently connects essay input, AI feedback, teacher review, and revision, meeting level 3; a live run is not required by that anchor."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J106",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 1 fits better: workflow and roadmap visuals are present, but benefit figures and feature comparisons are unqualified claims, not distinguished evidence."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J107",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; benefit figures and competitor comparisons are presented without visible qualification."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J108",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; benefit figures lack visible sourcing or qualification, while roadmap targets are future plans."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J109",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Titles and grouping make the key facts easy to scan across most slides; dense details are localized and do not defeat level 3."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J109",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; time-saving and feedback figures lack visible qualification or sourcing."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J110",
+          "criterion_id": "information_hierarchy",
+          "status": "understated",
+          "reason": "Titles, color, and grouping make key facts easy to scan across most slides; dense tables are limited exceptions to level 3."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J110",
+          "criterion_id": "demo_quality",
+          "status": "understated",
+          "reason": "The workflow coherently links input, AI feedback, and revision, with product states shown; level 3 does not require a live end-to-end run."
+        },
+        {
+          "case": "cloudquill",
+          "repeat": 0,
+          "group": "visual_deck_quality",
+          "judge_id": "J110",
+          "criterion_id": "visual_evidence",
+          "status": "overstated",
+          "reason": "Level 2 requires claims distinguished from observations; benefit figures lack visible qualification, although roadmap milestones are future targets."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J101",
+          "criterion_id": "business_model",
+          "status": "overstated",
+          "reason": "The 12% take rate, revenue, and payback are reported, but quantified cost/revenue assumptions and plausible unit economics required for level 3 are not established."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J102",
+          "criterion_id": "market_scale",
+          "status": "understated",
+          "reason": "The pitch defines companies and in-office food ordering as buyer and segment, with asserted sizing logic, meeting level 2 despite absent sourcing."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J105",
+          "criterion_id": "business_model",
+          "status": "overstated",
+          "reason": "Revenue, take rate, and payback are reported, but quantified cost/revenue assumptions and plausible unit economics required for level 3 are not established."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J106",
+          "criterion_id": "business_model",
+          "status": "overstated",
+          "reason": "The take rate, revenue, and payback are reported, but sufficient quantified cost assumptions and plausible unit economics for level 3 are absent."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J107",
+          "criterion_id": "market_scale",
+          "status": "understated",
+          "reason": "The pitch defines an in-office segment and company buyer with asserted sizing logic, supporting level 2 despite absent sourcing."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J107",
+          "criterion_id": "business_model",
+          "status": "overstated",
+          "reason": "The take rate, revenue, and CAC payback are reported, but quantified cost assumptions and plausible unit economics required for level 3 are not established."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J109",
+          "criterion_id": "business_model",
+          "status": "overstated",
+          "reason": "Take rate, revenue, and CAC payback are reported, but quantified cost assumptions and plausible unit economics required for level 3 are not established."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J109",
+          "criterion_id": "team_execution",
+          "status": "overstated",
+          "reason": "Market launches and reported Austin profitability show execution, but level 3 also requires complementary responsibilities, which are not described."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "investor_readiness",
+          "judge_id": "J110",
+          "criterion_id": "business_model",
+          "status": "overstated",
+          "reason": "The take rate, revenue, and payback are reported, but sufficient quantified cost assumptions and plausible unit economics for level 3 are absent."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J101",
+          "criterion_id": "customer_validation",
+          "status": "understated",
+          "reason": "Reported purchases by 300+ corporate customers are specific customer-use evidence, exceeding a generic demand claim, though method and scope remain insufficient for level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J101",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Retention and market operations are reported, but no test method, population, or learning is supplied; this does not meet level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J101",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "Reported similar growth across multiple operating markets provides repeated market-result evidence with context, supporting level 3 rather than level 1."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J102",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "The presenter reports similar growth across several operating markets, supporting repeated market-result evidence at level 3; forecasts do not add proof."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J103",
+          "criterion_id": "customer_validation",
+          "status": "overstated",
+          "reason": "Aggregate customer-use and retention claims lack the method and scope required by level 3; no specific customer decision evidence is presented."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J103",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Retention and market outcomes are reported, but no experiment method, population, or learning is provided for level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J104",
+          "criterion_id": "quant_metrics",
+          "status": "overstated",
+          "reason": "Metrics have some time context, but important periods or denominators, calculation assumptions, and sources are not sufficiently supplied for level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J104",
+          "criterion_id": "customer_validation",
+          "status": "overstated",
+          "reason": "Aggregate purchasing and retention claims lack method and scope sufficient for level 3; no specific customer decision evidence is given."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J104",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Retention and operating outcomes are reported, but method, population, and learning are absent; forecasts are not achieved results."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J105",
+          "criterion_id": "commercial_proof",
+          "status": "understated",
+          "reason": "Paid order activity and the stated 12% take-rate calculation support reported commercial results at level 3, despite missing cost and period detail."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J106",
+          "criterion_id": "customer_validation",
+          "status": "understated",
+          "reason": "Reported purchases by 300+ corporate customers are specific use evidence beyond generic demand, despite missing method and scope for level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J106",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Retention and market growth are reported, but the pitch supplies no test method, population, or learning required for level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J107",
+          "criterion_id": "quant_metrics",
+          "status": "overstated",
+          "reason": "Some time context and a take-rate calculation appear, but broad source, denominator, definition, and reconciliation details do not support level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J107",
+          "criterion_id": "customer_validation",
+          "status": "overstated",
+          "reason": "Aggregate use and retention claims lack method and scope sufficient for level 3; no customer-specific decision evidence is provided."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J107",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Reported retention and operations lack test design, population, and learning; market charts alone do not supply those requirements."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J108",
+          "criterion_id": "quant_metrics",
+          "status": "overstated",
+          "reason": "Units and some periods are given, but sources, denominators, definitions, and assumptions are inadequate for the selected level 3 anchor."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J108",
+          "criterion_id": "customer_validation",
+          "status": "overstated",
+          "reason": "Aggregate customer-use claims lack method and scope sufficient for level 3; no named account or case evidence is provided."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J108",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Retention and market activity are reported, but no test method, population, or learning meets level 3's requirements."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J109",
+          "criterion_id": "quant_metrics",
+          "status": "overstated",
+          "reason": "Some periods and a monthly comparison appear, but sources, calculation details, and limitations are inadequate for level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J109",
+          "criterion_id": "commercial_proof",
+          "status": "understated",
+          "reason": "The stated paid orders, 12% take, and derived revenue support reported commercial results at level 3, though periods and costs are unclear."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J110",
+          "criterion_id": "customer_validation",
+          "status": "understated",
+          "reason": "Reported purchases by corporate customers are specific customer-use evidence beyond generic demand, although method and scope for level 3 are absent."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J110",
+          "criterion_id": "experiment_proof",
+          "status": "overstated",
+          "reason": "Retention and market operation are reported, but no test method, population, or learning supports level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "evidence_traction",
+          "judge_id": "J110",
+          "criterion_id": "repeatability",
+          "status": "understated",
+          "reason": "Reported similar growth across newer operating markets supports repeated market-result evidence at level 3, despite limited acquisition detail."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J101",
+          "criterion_id": "story_flow",
+          "status": "understated",
+          "reason": "The pitch connects product, traction, market, and expansion, then invites listeners to speak afterward\u2014a comprehensible next step supporting level 3."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J101",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The product, user, and benefit are identifiable, but no mechanism connects the ordering tool to easier or more efficient ordering."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J103",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The product, user, and benefit are identifiable, but the pitch does not explain how the tool improves ordering."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J104",
+          "criterion_id": "story_flow",
+          "status": "understated",
+          "reason": "The pitch connects product, traction, market, and expansion, and the closing invitation to find the presenter is a comprehensible next step."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J105",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The product and benefit are named, but no mechanism explains how the tool makes ordering easier or more efficient."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J106",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The user, action, and benefit are named, but the tool's mechanism for improving ordering is not explained."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J107",
+          "criterion_id": "story_flow",
+          "status": "understated",
+          "reason": "The pitch connects product, traction, market, and expansion; its invitation to find the presenter supplies a comprehensible next step."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J107",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The product, user, and benefit are identifiable, but the ordering mechanism connecting tool to efficiency is absent."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J108",
+          "criterion_id": "customer_empathy",
+          "status": "overstated",
+          "reason": "The pitch names a broad company use case and convenience need, but not a specific user's behavior and needs required for level 2."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J108",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The user, action, and benefit are identifiable, but the tool's mechanism for improving ordering is unspecified."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J109",
+          "criterion_id": "clarity",
+          "status": "overstated",
+          "reason": "The product, user, and broad benefit are clear, but the operational mechanism and efficiency link are unexplained."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "narrative_emotion",
+          "judge_id": "J110",
+          "criterion_id": "story_flow",
+          "status": "understated",
+          "reason": "The pitch connects product, traction, market, and expansion; the invitation to find the presenter is a comprehensible next step."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J102",
+          "criterion_id": "gtm",
+          "status": "overstated",
+          "reason": "Customers, retention, CAC payback, and market expansion show activity, but no acquisition channel and sequence supports level 2."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J103",
+          "criterion_id": "gtm",
+          "status": "overstated",
+          "reason": "The enterprise buyer and traction are specified, but no acquisition channel or sequence is supplied as level 2 requires."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J105",
+          "criterion_id": "gtm",
+          "status": "understated",
+          "reason": "The stated buyer and expansion to 100-plus cities constitute generic launch ambition, supporting level 1 rather than level 0."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J105",
+          "criterion_id": "feasibility",
+          "status": "understated",
+          "reason": "The enterprise food-ordering tool is a feature/product description, supporting level 1; no linked operating mechanism supports level 2."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J108",
+          "criterion_id": "gtm",
+          "status": "overstated",
+          "reason": "Customer traction and multi-market activity do not establish a specified acquisition channel and sequence, as level 2 requires."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J108",
+          "criterion_id": "feasibility",
+          "status": "overstated",
+          "reason": "A product description and reported deployment do not provide the concrete linked input-processing-output mechanism required for level 2."
+        },
+        {
+          "case": "goodybag",
+          "repeat": 0,
+          "group": "risk_execution",
+          "judge_id": "J109",
+          "criterion_id": "gtm",
+          "status": "overstated",
+          "reason": "Customer and expansion results show activity, but no specified acquisition channel and sequence supports level 2."
+        }
+      ],
+      "audit_failures": 0,
+      "repeat_series": 0,
+      "max_repeat_spread": null,
+      "calls": 116,
+      "provider_failures": 0,
+      "estimated_usd": 0.471505595,
+      "human_reviews": 0,
+      "production_ready": false,
+      "source_fact_failures": 0
+    },
+    "interpretation": "The auditor disputed 102 of 520 initial criterion decisions. These are model disagreements, not confirmed human errors. Later requirements experiments check repeatability only.",
+    "synthetic_controls": {
+      "checks": 75,
+      "passed": 75,
+      "failures": [],
+      "distinct_synthetic_pdfs": 18,
+      "judges_in_calibration_controls": 10,
+      "calls": 75,
+      "provider_failures": 0,
+      "estimated_usd": 0.026933925,
+      "human_labels": 0,
+      "caution": "These are hypothesis-driven synthetic component controls, not real-world score accuracy or full-agent pass rates."
+    },
+    "requirements_v2": {
+      "criterion_series": 52,
+      "stable_criterion_series": 43,
+      "unstable_or_unresolved": [
+        {
+          "case": "cloudquill",
+          "group": "investor_readiness",
+          "criterion": "market_scale",
+          "levels": [
+            1,
+            2,
+            1
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "narrative_emotion",
+          "criterion": "pain_urgency",
+          "levels": [
+            2,
+            2,
+            3
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "risk_execution",
+          "criterion": "gtm",
+          "levels": [
+            0,
+            1,
+            1
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "visual_deck_quality",
+          "criterion": "demo_quality",
+          "levels": [
+            null,
+            null,
+            null
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "evidence_traction",
+          "criterion": "commercial_proof",
+          "levels": [
+            2,
+            3,
+            2
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "evidence_traction",
+          "criterion": "repeatability",
+          "levels": [
+            1,
+            null,
+            null
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "narrative_emotion",
+          "criterion": "customer_empathy",
+          "levels": [
+            2,
+            2,
+            1
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "narrative_emotion",
+          "criterion": "clarity",
+          "levels": [
+            3,
+            3,
+            2
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "visual_deck_quality",
+          "criterion": "slide_design",
+          "levels": [
+            2,
+            3,
+            3
+          ],
+          "stable": false
+        }
+      ],
+      "category_rows": 30,
+      "resolved_categories": 25,
+      "calls": 30,
+      "provider_failures": 0,
+      "estimated_usd": 0.06540237,
+      "human_labels": 0,
+      "status": "Component test only. Stability does not establish correctness or complete multi-judge readiness."
+    },
+    "requirements_v3": {
+      "criterion_series": 52,
+      "stable_criterion_series": 41,
+      "unstable_or_unresolved": [
+        {
+          "case": "cloudquill",
+          "group": "investor_readiness",
+          "criterion": "team_execution",
+          "levels": [
+            2,
+            2,
+            3
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "narrative_emotion",
+          "criterion": "clarity",
+          "levels": [
+            3,
+            3,
+            4
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "risk_execution",
+          "criterion": "risk_mitigation",
+          "levels": [
+            0,
+            1,
+            1
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "risk_execution",
+          "criterion": "defensibility",
+          "levels": [
+            2,
+            1,
+            1
+          ],
+          "stable": false
+        },
+        {
+          "case": "cloudquill",
+          "group": "visual_deck_quality",
+          "criterion": "slide_design",
+          "levels": [
+            3,
+            2,
+            3
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "investor_readiness",
+          "criterion": "business_model",
+          "levels": [
+            1,
+            1,
+            2
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "investor_readiness",
+          "criterion": "moat_competition",
+          "levels": [
+            1,
+            2,
+            1
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "evidence_traction",
+          "criterion": "commercial_proof",
+          "levels": [
+            2,
+            2,
+            3
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "narrative_emotion",
+          "criterion": "pain_urgency",
+          "levels": [
+            2,
+            1,
+            2
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "narrative_emotion",
+          "criterion": "confidence",
+          "levels": [
+            1,
+            2,
+            2
+          ],
+          "stable": false
+        },
+        {
+          "case": "goodybag",
+          "group": "visual_deck_quality",
+          "criterion": "slide_design",
+          "levels": [
+            3,
+            3,
+            4
+          ],
+          "stable": false
+        }
+      ],
+      "category_rows": 30,
+      "resolved_categories": 30,
+      "calls": 30,
+      "provider_failures": 0,
+      "estimated_usd": 0.06452594,
+      "human_labels": 0,
+      "status": "Component test only. Stability does not establish correctness or complete multi-judge readiness."
+    },
+    "category_repeats": [
+      {
+        "case": "cloudquill",
+        "category": "evidence_traction",
+        "values": [
+          4.4,
+          4.4,
+          4.4
+        ],
+        "observed_spread": 0.0
+      },
+      {
+        "case": "cloudquill",
+        "category": "investor_readiness",
+        "values": [
+          3.4,
+          3.4,
+          3.7
+        ],
+        "observed_spread": 0.3
+      },
+      {
+        "case": "cloudquill",
+        "category": "narrative_emotion",
+        "values": [
+          6.0,
+          6.0,
+          6.4
+        ],
+        "observed_spread": 0.4
+      },
+      {
+        "case": "cloudquill",
+        "category": "risk_execution",
+        "values": [
+          3.4,
+          3.5,
+          3.5
+        ],
+        "observed_spread": 0.1
+      },
+      {
+        "case": "cloudquill",
+        "category": "visual_deck_quality",
+        "values": [
+          6.5,
+          6.0,
+          6.5
+        ],
+        "observed_spread": 0.5
+      },
+      {
+        "case": "goodybag",
+        "category": "evidence_traction",
+        "values": [
+          3.8,
+          3.8,
+          4.2
+        ],
+        "observed_spread": 0.4
+      },
+      {
+        "case": "goodybag",
+        "category": "investor_readiness",
+        "values": [
+          3.9,
+          4.1,
+          4.3
+        ],
+        "observed_spread": 0.4
+      },
+      {
+        "case": "goodybag",
+        "category": "narrative_emotion",
+        "values": [
+          6.4,
+          6.4,
+          6.8
+        ],
+        "observed_spread": 0.4
+      },
+      {
+        "case": "goodybag",
+        "category": "risk_execution",
+        "values": [
+          2.6,
+          2.6,
+          2.6
+        ],
+        "observed_spread": 0.0
+      },
+      {
+        "case": "goodybag",
+        "category": "visual_deck_quality",
+        "values": [
+          5.1,
+          5.1,
+          5.6
+        ],
+        "observed_spread": 0.5
+      }
+    ],
+    "maximum_observed_repeat_spread": 0.5,
+    "caution": "Observed min/max from three samples is not a statistical confidence interval. Do not certify fine-grained rankings from these experiments."
+  },
+  "validation": {
+    "offline_fault_and_isolation_tests": 10,
+    "simulated_requests": 5,
+    "shared_simulated_provider_slots": 4,
+    "live_provider_calls_this_followup": 615,
+    "provider_failures": 0,
+    "all_run_replays_passed": true,
+    "opik_spans_verified": 615,
+    "opik_discrepancies": 0,
+    "input_tokens": 12047708,
+    "output_tokens": 445974,
+    "cached_input_tokens": 3253332,
+    "estimated_usd": 1.354771195,
+    "price_basis": "Frozen baseline rate table. Estimate, not reconciled billing.",
+    "opik_project": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-judge-diversity"
+  },
+  "deployment_gates_remaining": [
+    "Full-rubric score quality and treatment of close or uncertain rankings",
+    "Representative evaluation beyond seven real public pitches",
+    "Production input/output integration and genuine concurrent web acceptance"
+  ],
+  "changes_excluded": [
+    "Production agent edits",
+    "Frontend edits",
+    "Database or migration writes",
+    "Deployment",
+    "New paid services"
+  ],
+  "sources": [
+    "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "https://arxiv.org/abs/2306.05685"
+  ],
+  "runs": {
+    "full_rubric_initial": {
+      "path": "data/interim/model-reliability/full-pitch-panel/20261013T091619857711Z",
+      "plan_sha256": "59f3ee984372c423b5b1b886dc4ac53cb5c64b403a82dc8eadb3ad697c42d54a",
+      "bundle_sha256": "0461c8e979815787b8d6cccfb747f1e67a15a77976b432a0e14a7864f9d9b38f",
+      "summary_sha256": "56da933f2fbd15b4c6b73a652ad8031e7f103012443d3224caf17515ce387ba0",
+      "opik_sha256": "17cdd4ebeb3b7c7088e47b5793621b5caa1b41e7b088358976b91673edfaf6d2"
+    },
+    "synthetic_traction_controls": {
+      "path": "data/interim/model-reliability/full-pitch-panel/challenges/20261013T092601086981Z",
+      "plan_sha256": "e9bf449a6f58a4358d3d2727d78367ecd5e410ff4eb70937b431155b0a46fd35",
+      "bundle_sha256": "33d81233109ed89c9dcbe1930a24d2c748046ebe5f15eca69cf393303139524f",
+      "summary_sha256": "8e98632f26dfcc8b420f4951116f7f1dc6b3ea4956e636964e84e4aef54874e8",
+      "opik_sha256": "c26868b55376d7ceb470188d7199447ca38c9dadb06eeccf002efe301f157a25"
+    },
+    "requirements_v2": {
+      "path": "data/interim/model-reliability/full-pitch-panel/20261013T093027951153Z-requirements",
+      "plan_sha256": "44ef070026ccef973dd623b728eb0769393a37944714679be9706e30ce23e7a3",
+      "bundle_sha256": "42ac74b2a2e63b1bfd5f6612cca291c8579ba25e9ebde44e6e1825228b3eb0da",
+      "summary_sha256": "2cf68b049a0f527db05830467854b566df1697ab4140e5f5ce95225aed235e6e",
+      "opik_sha256": "cefd03446ad9a25779a7a74ec296e14b3c1a6f9358b49a325f821b0777403f23"
+    },
+    "requirements_v3": {
+      "path": "data/interim/model-reliability/full-pitch-panel/20261013T093653813598Z-requirements",
+      "plan_sha256": "5a4e0b6850d70613fbf7de8f3db0307fecd143e3a24e60df4fac88e9c2de8947",
+      "bundle_sha256": "73052c41521943bb2dd4d40b7cc1785779b27f8a99b6667cdbb184212b36c163",
+      "summary_sha256": "4d91c39710fd62c20170fdec99b69d032ef63139e915bc957e5c0f83377a7f1f",
+      "opik_sha256": "cefd03446ad9a25779a7a74ec296e14b3c1a6f9358b49a325f821b0777403f23"
+    },
+    "opinion_pilot": {
+      "path": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T094633757156Z-pilot",
+      "plan_sha256": "d1eadca7a271f983266104e40278f201b012d1f0ffdb047a045068ffda06fbad",
+      "bundle_sha256": "18ee75bf3f61a899d5d9fded8db77618b8bc648bd9fcd228c995aa8e11b35448",
+      "summary_sha256": "04eb17d5c951756353f4a2940b8f0e038a6d63f630f8ad58ab106e01d62ed8a7",
+      "opik_sha256": "5141aa8ba6e78776db5c891d2a5bcce86fa0df43079f8630c0498f9893444c0e"
+    },
+    "opinion_confirmation_v1": {
+      "path": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T095134651510Z-confirmation",
+      "plan_sha256": "d9fda6b2928c54f574dbccce13bcb95edf989e611646d52184f509f55aa37d88",
+      "bundle_sha256": "def04321eec14f7c0fdfa780456f2e340388ebbd7dff3a4daa96a5a98f4dd8f4",
+      "summary_sha256": "7c811831a4e3546281a4b9369d231268520da47e79c5a05acc0e317b907c2dec",
+      "opik_sha256": "64aec8f71075e919bb439a318e7a5e23936d0adc37ed7be3dbfb3d563749fa26"
+    },
+    "opinion_boundary_repair_v2": {
+      "path": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T100046138198Z-boundaries",
+      "plan_sha256": "35047b41b3018cd712b381c1eb70581012f1cb30aa8bb5e32c62cb5b09dc1572",
+      "bundle_sha256": "a26574893ee7b633c98fe6ee4e85ccef7d19c703c785548c51f5b804dead395c",
+      "summary_sha256": "93b85b26a74ae4e732e9ec27dfeee4fbe373d41eb742081cccaf2ea8af95ae9d",
+      "opik_sha256": "ea2d454220d8958089ff9f461ab6a9b33d6144845eda56ab28a9d80c9e40c922"
+    },
+    "opinion_fresh_regression_v2": {
+      "path": "data/interim/model-reliability/full-pitch-panel/opinion-diversity/20261013T100840216245Z-fresh",
+      "plan_sha256": "ac9b77753e3f6d401a91692d716623fd98fe4143206d1c8659d90304b43d279d",
+      "bundle_sha256": "904878f8ee29480be0f6d93dbb07103f22fa50a146d86a23f458b85540170599",
+      "summary_sha256": "bf987e5af2579c93b7ebdca3799dd7b6fd55edba04b7aad59b5fa8f5863da153",
+      "opik_sha256": "7648bc00cf3d101e73a096afd5174015498f9e11f84e40bfa5a9bfbc8aefd36b"
+    }
+  },
+  "current_research_file_hashes": {
+    "research/studies/model-reliability/pipelines/pitch-panel/assess_opinion_results.py": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75",
+    "research/studies/model-reliability/pipelines/pitch-panel/compare_algorithms.py": "be1f1e85e377bc813a05de1fe94c6406adb6ae78e92511b0bcde786a374bf887",
+    "research/studies/model-reliability/pipelines/pitch-panel/confirm_judge_panel.py": "660cec15bbe4d265f75cc24258a1905db9ac10e704cd0f68fdecfcd3b94bbfa9",
+    "research/studies/model-reliability/pipelines/pitch-panel/confirm_visual_workflows.py": "79e1a2c39af7658edcbada60ae17651c3257a10bea3772033441fa34a2dc93bd",
+    "research/studies/model-reliability/pipelines/pitch-panel/criterion-requirements.json": "a52985813d110f6bcceb3ecea31d70fe17da0e9eb5bcfaf29dc2af7573620a01",
+    "research/studies/model-reliability/pipelines/pitch-panel/full-rubric.json": "bf2b411e813ab52ca4055fec388ecad8e376fc8398a5b331921ff58f248b22dc",
+    "research/studies/model-reliability/pipelines/pitch-panel/full_rubric_benchmark.py": "f569eddde3c2e44e3f288d9fa24e77930b71b874121317b503b71fdba6b01117",
+    "research/studies/model-reliability/pipelines/pitch-panel/refine_candidate.py": "deb02cd750e581cde63417563dbd119f2a4714d73e44cf5928e795626eb968e2",
+    "research/studies/model-reliability/pipelines/pitch-panel/refine_opinion_responsibilities.py": "c7a8bc3f02841b42732ac31308335fa937409a94950039d31247e0558744ebe2",
+    "research/studies/model-reliability/pipelines/pitch-panel/replay_frozen_run.py": "47f24f04f2f85153d8f740047ddd183152b583ea640221e9eb8a8b6c60b43697",
+    "research/studies/model-reliability/pipelines/pitch-panel/run_pitch_challenges.py": "4c9b8d0e07ba97c5d8286f02cf863ae8de270cb95e907e42f7355321f5000219",
+    "research/studies/model-reliability/pipelines/pitch-panel/test_criterion_requirements.py": "449e745f46685e8c26d4028f1e395e3aea56aa4b6e4302d5db24dbcdf203d68a",
+    "research/studies/model-reliability/pipelines/pitch-panel/test_opinion_diversity.py": "4185435caeee5ea881ad5ff01da5a9f9768440ec423c0a777bd1009b137f982a",
+    "research/studies/model-reliability/pipelines/pitch-panel/test_pitch_harness.py": "d9fa655bd5d6de2cf462ff893a64ecd860dc3d5f08e6f30bd5adef3f1dfdf242",
+    "research/studies/model-reliability/pipelines/pitch-panel/validate_workflow_claims.py": "c90bf2cf7d30aaa763bc59d0a4078ee53dfdf7fa3583179c1b0d5ded28cada0a"
+  }
+}

@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-10-12T19:18:19.399Z. Working-tree source fingerprint: `3c9628946ed8267333df8de3c2f662c99b204cb162daa8a147c18125db343462`.
+Generated: 2026-10-13T11:12:32.781Z. Working-tree source fingerprint: `06938a9d2dd91b0221682087bccea25696541b66478edecb14ea5cd9d68bbcab`.
 
-4,187 files; 647 folders; 227,703,081 bytes; 819 measured source files; 217,641 code lines (cloc 2.06).
+4,207 files; 650 folders; 223,181,337 bytes; 834 measured source files; 220,078 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -71,7 +71,7 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results.json` | 59962 | 2779565 |
 | `data/exports/model-reliability/csv/trieval-reproducibility-inventory.csv` | 50809 | 15457639 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/stage1_gemini_direct_20_pdf_2026-06-29/stage1_gemini_direct_20_pdf_results.json` | 26871 | 1698459 |
-| `data/manifests/artifact-inventory.json` | 23211 | 1114991 |
+| `data/manifests/artifact-inventory.json` | 23365 | 1121721 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/cohort4_a8_scores_provenance_2026-08-04/evidence/workbook_ooxml_audit.json` | 19731 | 514868 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/openai_distribution_bakeoff_2026-06-29/openai_distribution_bakeoff_results.json` | 16437 | 881450 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/stage1_gemini_direct_next15_2026-06-29/multimodal_pdf_pipeline_bakeoff_results.json` | 16296 | 1104690 |

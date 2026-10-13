@@ -10,8 +10,8 @@
   ],
   "totals": {
     "collections": 15,
-    "files": 3298,
-    "bytes": 183661344
+    "files": 3320,
+    "bytes": 199406536
   },
   "collections": [
     {
@@ -46,15 +46,15 @@
       "id": "model-reliability-pipelines",
       "directory": "research/studies/model-reliability/pipelines",
       "classification": "research-code",
-      "files": 28,
-      "bytes": 462888
+      "files": 45,
+      "bytes": 696102
     },
     {
       "id": "model-reliability-evidence",
       "directory": "research/studies/model-reliability/evidence",
       "classification": "curated-evidence",
-      "files": 134,
-      "bytes": 2138371
+      "files": 137,
+      "bytes": 2232437
     },
     {
       "id": "model-reliability-reports",
@@ -95,8 +95,8 @@
       "id": "raw-structured-data",
       "directory": "data/raw",
       "classification": "raw-data",
-      "files": 135,
-      "bytes": 6937623
+      "files": 137,
+      "bytes": 22355535
     },
     {
       "id": "processed-data",
@@ -18252,6 +18252,20 @@
       "sha256": "54271459534265f93074405edf01eea157c0a3b7b827a2388b4d52d7b1f1349f"
     },
     {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/bestiebite.pdf",
+      "bytes": 2552063,
+      "sha256": "038f2788cb91f6205919778f58893f79fb39e80ae746e41a8561ff383a47b9a3"
+    },
+    {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/frontfundr.pdf",
+      "bytes": 12865849,
+      "sha256": "5a08901270a4b08ecc79ac3cce6ae3b6d5566d733dbcefb67bd24474da3ea529"
+    },
+    {
       "collection": "legacy-documentation",
       "classification": "documentation",
       "path": "docs/archive/legacy-vcdeck/CLAUDE.md",
@@ -21341,6 +21355,27 @@
     {
       "collection": "model-reliability-evidence",
       "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/phase1-agent-construction-2026-10-13.json",
+      "bytes": 16640,
+      "sha256": "1563a9f21938929a0896e649737c52312b68866be721622a7558520434d68965"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/pitch-panel-algorithms-2026-10-13.json",
+      "bytes": 9622,
+      "sha256": "7d35a2e5f9777212566f8c7a95e46d84e86edca96bf46b3b8c7828fe2ba17772"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/pitch-panel-readiness-2026-10-13.json",
+      "bytes": 67804,
+      "sha256": "5036cc55b91fdce5d85722d25280596e29485f0b123884f4275909d4c499319e"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
       "path": "research/studies/model-reliability/evidence/provider-pilot/budget-ledger.json",
       "bytes": 884,
       "sha256": "a2693bacbaf4ae665189860e7ec785b451f5747e99800045afc576f60bdf19b1"
@@ -21771,6 +21806,125 @@
       "path": "research/studies/model-reliability/pipelines/core/validate-trieval-final-report.mjs",
       "bytes": 7787,
       "sha256": "73bf535b88b50e004e8983405c4b2d5966bb917a1fb21fdc52b965bff2ec65ba"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/assess_opinion_results.py",
+      "bytes": 5339,
+      "sha256": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/compare_algorithms.py",
+      "bytes": 38111,
+      "sha256": "be1f1e85e377bc813a05de1fe94c6406adb6ae78e92511b0bcde786a374bf887"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/confirm_judge_panel.py",
+      "bytes": 12815,
+      "sha256": "660cec15bbe4d265f75cc24258a1905db9ac10e704cd0f68fdecfcd3b94bbfa9"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/confirm_visual_workflows.py",
+      "bytes": 12157,
+      "sha256": "79e1a2c39af7658edcbada60ae17651c3257a10bea3772033441fa34a2dc93bd"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/criterion-requirements.json",
+      "bytes": 21102,
+      "sha256": "a52985813d110f6bcceb3ecea31d70fe17da0e9eb5bcfaf29dc2af7573620a01"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/full_rubric_benchmark.py",
+      "bytes": 21694,
+      "sha256": "f569eddde3c2e44e3f288d9fa24e77930b71b874121317b503b71fdba6b01117"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/full-rubric.json",
+      "bytes": 19845,
+      "sha256": "bf2b411e813ab52ca4055fec388ecad8e376fc8398a5b331921ff58f248b22dc"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/refine_candidate.py",
+      "bytes": 14739,
+      "sha256": "deb02cd750e581cde63417563dbd119f2a4714d73e44cf5928e795626eb968e2"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/refine_opinion_responsibilities.py",
+      "bytes": 8122,
+      "sha256": "c7a8bc3f02841b42732ac31308335fa937409a94950039d31247e0558744ebe2"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/replay_frozen_run.py",
+      "bytes": 1762,
+      "sha256": "47f24f04f2f85153d8f740047ddd183152b583ea640221e9eb8a8b6c60b43697"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_phase1_construction.py",
+      "bytes": 2506,
+      "sha256": "8f2ccb9bcddfb54d47e6e9e94f218322d769bab16ffd49363ca110ceae7b000e"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_pitch_challenges.py",
+      "bytes": 9760,
+      "sha256": "4c9b8d0e07ba97c5d8286f02cf863ae8de270cb95e907e42f7355321f5000219"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_criterion_requirements.py",
+      "bytes": 8196,
+      "sha256": "449e745f46685e8c26d4028f1e395e3aea56aa4b6e4302d5db24dbcdf203d68a"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_opinion_diversity.py",
+      "bytes": 21448,
+      "sha256": "4185435caeee5ea881ad5ff01da5a9f9768440ec423c0a777bd1009b137f982a"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_phase1_agent.py",
+      "bytes": 15418,
+      "sha256": "96ff298b8d502c35225a680354583ca17da13b14be62df87c39a5bf04cab0418"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/test_pitch_harness.py",
+      "bytes": 9308,
+      "sha256": "d9fa655bd5d6de2cf462ff893a64ecd860dc3d5f08e6f30bd5adef3f1dfdf242"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/validate_workflow_claims.py",
+      "bytes": 10892,
+      "sha256": "c90bf2cf7d30aaa763bc59d0a4078ee53dfdf7fa3583179c1b0d5ded28cada0a"
     },
     {
       "collection": "model-reliability-reports",

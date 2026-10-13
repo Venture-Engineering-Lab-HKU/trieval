@@ -1,0 +1,215 @@
+{
+  "study": "Ten-judge pitch PDF/video algorithm comparison",
+  "date": "2026-10-13",
+  "verdict": "Pilot candidate; scoring accuracy and meaningful judge diversity remain unvalidated by humans.",
+  "production_ready": false,
+  "recommended_candidate": "Shared source-verified facts; independent judge perspectives; claim-specific verification; deterministic rubric anchors.",
+  "architecture": {
+    "type": "Parallel independent judges with evidence verification and deterministic scoring",
+    "sequence": [
+      "Extract source claims from PDFs/video frames and speech",
+      "Reconcile omissions against the original source",
+      "Verify visual/textual workflow claims",
+      "Run ten independent judges separately for each criterion with shared facts and original sources",
+      "Verify any claimed mitigation before upgrading its score",
+      "Calculate rubric scores; leave conflicts or failed checks unresolved"
+    ],
+    "judges_share": [
+      "source evidence",
+      "verified factual context",
+      "rubric"
+    ],
+    "judges_do_not_share": [
+      "other judge interpretations",
+      "other judge scores"
+    ],
+    "offline_harness": [
+      "synthetic factual and diagram controls",
+      "repeat checks",
+      "reversed-order same-model audits",
+      "exact request replay",
+      "token and cost trace readback"
+    ]
+  },
+  "scope": {
+    "public_pitch_pdfs": 3,
+    "public_pitch_videos": 2,
+    "judge_profiles": 10,
+    "criteria": [
+      "solution_fit",
+      "evidence_strength"
+    ],
+    "sources": [
+      "cloudquill",
+      "goodybag",
+      "agency",
+      "doordash",
+      "petpaw"
+    ],
+    "synthetic_factual_pdf_controls": 6,
+    "synthetic_diagram_pdf_controls": 3,
+    "model": "gpt-6-luna",
+    "human_reviews": 0,
+    "new_specialist_opinions": 100,
+    "fresh_final_candidate_opinions": 100,
+    "earlier_rescoring": "Intermediate variants reused original judge opinions explicitly; final panel contains fresh opinions but reuses verified source facts."
+  },
+  "results": {
+    "factual_controls": {
+      "passed": 6,
+      "total": 6
+    },
+    "risk_mitigation_controls": {
+      "passed": 9,
+      "total": 9,
+      "distinct_cases": 3,
+      "repeats_each": 3
+    },
+    "workflow_controls": {
+      "passed": 24,
+      "total": 24,
+      "distinct_cases": 8,
+      "repeats_each": 3
+    },
+    "source_score_repeatability": {
+      "stable_source_criterion_series": 10,
+      "source_criterion_series": 10,
+      "derived_judge_rows": 100,
+      "caution": "The 100 derived judge rows share the same five source fact checks; these are not 100 independent accuracy tests."
+    },
+    "fresh_final_panel": {
+      "judgments": 100,
+      "resolved": 100,
+      "checks_passed_in_both_orders": {
+        "grounded": 100,
+        "consistent_with_reported_facts": 100,
+        "answers_judge_question": 100
+      },
+      "source_conflicts": 0,
+      "audit_issues": [],
+      "caution": "Same-model checks are advisory and can share biases; they do not establish human agreement or distinct useful perspectives."
+    },
+    "rejected_prompt_upgrade": {
+      "reason": "No clear quality improvement under blind reversed-order comparison.",
+      "pairwise_verdicts": {
+        "new": 38,
+        "old": 30,
+        "tie": 1,
+        "neither": 0,
+        "order_sensitive": 31
+      },
+      "caution": "100 paired judge/criterion items are clustered within five sources, not independent submissions."
+    },
+    "known_errors_corrected": [
+      "Reader omission no longer automatically invalidates an observed claim",
+      "A real processing diagram receives workflow credit",
+      "A benefit slogan or repeated user action does not count as processing",
+      "Forecasts and partially addressed risks do not qualify for score upgrades",
+      "Fresh judge explanations receive the verified factual context"
+    ]
+  },
+  "cost_and_tracing": {
+    "new_calls_total": 339,
+    "provider_failures": 0,
+    "estimated_usd": 0.53642411,
+    "input_tokens": 4003043,
+    "cached_input_tokens": 451016,
+    "output_tokens": 175872,
+    "pricing_basis": "Frozen baseline per-token price configuration; estimate, not billing invoice.",
+    "opik_spans_verified": 339,
+    "opik_discrepancies": 0,
+    "opik_url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-pitch-algorithms",
+    "excludes": "Earlier baseline calls and original video download/transcription costs"
+  },
+  "limitations": [
+    "Five development sources already used for diagnosis; no unseen-source confirmation.",
+    "Only selected PDF pages, twelve frames per video and cached speech were tested, not exhaustive input coverage.",
+    "Only two criteria; no full-production-rubric or overall venture-ranking validation.",
+    "All model reviews use the same model. No human scoring accuracy target or labels exist.",
+    "Three repeated factual checks do not establish reproducibility of every judge opinion.",
+    "Scores can legitimately match across judges under the shared rubric; more differentiated useful feedback remains a human-review question.",
+    "Facts are source-reported claims, not externally verified business outcomes."
+  ],
+  "next_gate": "Review the prepared examples for factual correctness, rubric score appropriateness and useful differences between judges before expanding to held-out inputs and the full rubric.",
+  "human_review_examples": "data/interim/model-reliability/pitch-panel-algorithms/20261013T085736970923Z-fresh-panel/human-review.json",
+  "phases": [
+    {
+      "run": "data/interim/model-reliability/pitch-panel-algorithms/20261013T083636722448Z",
+      "calls": 155,
+      "estimated_usd": 0.25333829,
+      "summary_sha256": "3004d304e7086c373e8627b6e06ac3c46f8bafb14fd609087a03cec4c048d981",
+      "bundle_sha256": "151aa6ca1f6513b9eb786f7386b2da71149c2a589212b0be94d4c1651ac7a207",
+      "plan_sha256": "ba2fdc1566a34cd2ee53565bfdfb8b347b7d79509d72b41ec2188c4999524020",
+      "tracing": {
+        "expected": 155,
+        "found": 155,
+        "discrepancies": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-pitch-algorithms"
+      }
+    },
+    {
+      "run": "data/interim/model-reliability/pitch-panel-algorithms/20261013T084508503855Z-focused",
+      "calls": 24,
+      "estimated_usd": 0.019435445,
+      "summary_sha256": "dda2111d0e38fa2886809d4cb18b46d1e0626fe7e623ba7ecc2cb3e7a3e2d6f3",
+      "bundle_sha256": "687ab936424b3c5ef9aa7deddd4bd4e73b56c7d030b11e7b04300c9022c1cb36",
+      "plan_sha256": "b0d1e98037c44e0e7feada7d1e481a7799925d7b30a529addbcbc19a84f0702f",
+      "tracing": {
+        "expected": 24,
+        "found": 24,
+        "discrepancies": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-pitch-algorithms"
+      }
+    },
+    {
+      "run": "data/interim/model-reliability/pitch-panel-algorithms/20261013T084917887044Z-visual",
+      "calls": 24,
+      "estimated_usd": 0.0119387,
+      "summary_sha256": "593ca684d890fb33835e53d3951852c63d5a1c8726cd700dba94e37cd525a3d8",
+      "bundle_sha256": "580877a3b23c5b60a17523f5fc3f487a95093f8eafa1379738a14ffc354392a7",
+      "plan_sha256": "3bc5123eb01ebb90ffc22696798eb3371cb1c83ae7c6444a346a7b10909263af",
+      "tracing": {
+        "expected": 24,
+        "found": 24,
+        "discrepancies": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-pitch-algorithms"
+      }
+    },
+    {
+      "run": "data/interim/model-reliability/pitch-panel-algorithms/20261013T085215480462Z-verified",
+      "calls": 16,
+      "estimated_usd": 0.018992675,
+      "summary_sha256": "2936d1afea46aad3733c198bfdad59be3dcfb699e8424f005c81b1bf11bc8358",
+      "bundle_sha256": "f322af95b346849be5ad01f0403755cd680cb59c8cbb19fc3511eabd6f648229",
+      "plan_sha256": "6a673fc508f48846e2800793b1a929061702ff2bc0a00a625e8fab2bdc3b6869",
+      "tracing": {
+        "expected": 16,
+        "found": 16,
+        "discrepancies": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-pitch-algorithms"
+      }
+    },
+    {
+      "run": "data/interim/model-reliability/pitch-panel-algorithms/20261013T085736970923Z-fresh-panel",
+      "calls": 120,
+      "estimated_usd": 0.232719,
+      "summary_sha256": "e65f8c1c1da80929d984395c13c871a63b2606a94df772e1e7bd9e23d16284a7",
+      "bundle_sha256": "57164c006e29fa338dc8f3ac5faf70e414cb43c7659c274e6f004dd22a629563",
+      "plan_sha256": "3d9c9ece9dbfc51e616794a5cdf26787c3191b61be4677091e068a0d2cc66dce",
+      "tracing": {
+        "expected": 120,
+        "found": 120,
+        "discrepancies": [],
+        "url": "https://www.comet.com/opik/hku/redirect/projects?name=trieval-pitch-algorithms"
+      }
+    }
+  ],
+  "pipelines": {
+    "research/studies/model-reliability/pipelines/pitch-panel/compare_algorithms.py": "be1f1e85e377bc813a05de1fe94c6406adb6ae78e92511b0bcde786a374bf887",
+    "research/studies/model-reliability/pipelines/pitch-panel/confirm_judge_panel.py": "660cec15bbe4d265f75cc24258a1905db9ac10e704cd0f68fdecfcd3b94bbfa9",
+    "research/studies/model-reliability/pipelines/pitch-panel/confirm_visual_workflows.py": "79e1a2c39af7658edcbada60ae17651c3257a10bea3772033441fa34a2dc93bd",
+    "research/studies/model-reliability/pipelines/pitch-panel/refine_candidate.py": "deb02cd750e581cde63417563dbd119f2a4714d73e44cf5928e795626eb968e2",
+    "research/studies/model-reliability/pipelines/pitch-panel/validate_workflow_claims.py": "c90bf2cf7d30aaa763bc59d0a4078ee53dfdf7fa3583179c1b0d5ded28cada0a"
+  },
+  "method_reference": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+}
