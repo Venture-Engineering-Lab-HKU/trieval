@@ -462,7 +462,7 @@ test('editing heights and review footer use shell tokens; wizard pane minimums c
   assert.doesNotMatch(source('components/settings/profiles/profile-editor-screen.tsx'), /100dvh-9\.5rem|100dvh-72px/)
   assert.doesNotMatch(source('app/user/reviews/[id]/page.tsx'), /bottom-\[calc\(4\.75rem/)
   const wizard = source('components/submissions/submission-wizard.tsx')
-  assert.match(wizard, /@6xl:grid-cols-\[minmax\(0,0\.65fr\)_minmax\(0,1\.35fr\)\]/)
+  assert.match(wizard, /sm:grid-cols-3/)
   assert.doesNotMatch(wizard, /minmax\(680px/)
 })
 
@@ -483,8 +483,8 @@ test('reviewer assignment and comparison column breakpoints account for desktop 
   // Declared grid budget, not a claim about browser/intrinsic text measurement.
   const columnsAndGaps = 140 + 220 + 80 + 80 + 110 + 120 + 6 * 16
   const insets = 2 * 32 + 2 * 24 + 2 * 20
-  assert.ok(1536 - 240 - insets - columnsAndGaps >= 200)
-  assert.ok(1280 - 240 - insets - columnsAndGaps < 100)
+  assert.ok(1536 - 260 - insets - columnsAndGaps >= 200)
+  assert.ok(1280 - 260 - insets - columnsAndGaps < 100)
 })
 
 const css = source('app/globals.css')
@@ -517,7 +517,7 @@ test('stylesheet compiles with the installed Tailwind/animation CSS and generate
 
 test('single CSS authority defines actual fonts, widths, semantic statuses, focus and reduced-motion rules', () => {
   assert.doesNotMatch(css, /font-geist|Wise Sans/)
-  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', '100rem'], ['navigation-rail-width', '15rem']]) assert.ok(css.includes(`--${name}: ${value};`))
+  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', '100rem'], ['navigation-rail-width', '16.25rem'], ['navigation-rail-collapsed-width', '4.8125rem']]) assert.ok(css.includes(`--${name}: ${value};`))
   assert.match(css, /prefers-reduced-motion: reduce/)
   assert.match(css, /:focus-visible/)
   assert.match(css, /\.trieval-dialog::backdrop/)
@@ -546,7 +546,17 @@ test('declared flat text/status token pairs meet AA text contrast without claimi
 })
 
 test('migrated navigation data/client and shared layout primitives introduce no provider, server-auth or business database access', () => {
-  for (const file of ['lib/workspace/navigation/model.ts', 'lib/workspace/navigation/client.ts', 'components/layout/page-frame.tsx', 'components/layout/page-header.tsx', 'components/layout/page-state.tsx', 'components/layout/navigation.tsx', 'components/ui/dialog.tsx', 'components/ui/dialog-lifecycle.ts']) {
+  for (const file of ['lib/workspace/navigation/model.ts', 'lib/workspace/navigation/client.ts', 'components/layout/page-frame.tsx', 'components/layout/page-header.tsx', 'components/layout/page-state.tsx', 'components/layout/navigation.tsx', 'components/layout/navigation/desktop-sidebar.tsx', 'components/layout/navigation/mobile-navigation.tsx', 'components/layout/navigation/navigation-list.tsx', 'components/layout/navigation/navigation-icons.ts', 'components/ui/dialog.tsx', 'components/ui/dialog-lifecycle.ts']) {
     assert.doesNotMatch(source(file), /from ['"](?:@\/lib\/supabase|@\/lib\/server-auth|@\/lib\/llm)|\.from\(/)
+  }
+})
+
+test('new desktop navigation uses Tailwind/CVA composition without parallel global component CSS', () => {
+  assert.doesNotMatch(css, /\.trieval-(?:desktop-sidebar|navigation-brand|navigation-account|navigation-group)/)
+  const list = source('components/layout/navigation/navigation-list.tsx')
+  assert.match(list, /\bcva\(/)
+  for (const file of ['components/layout/navigation/desktop-sidebar.tsx', 'components/layout/navigation/mobile-navigation.tsx', 'components/layout/navigation/navigation-list.tsx']) {
+    const implementation = source(file)
+    assert.doesNotMatch(implementation, /\.module\.css|styled-components|style=\{\{/)
   }
 })

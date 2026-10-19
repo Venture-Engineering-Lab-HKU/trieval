@@ -21,6 +21,7 @@ export function SubmissionsHero({
   actions,
   children,
   tone = 'light',
+  variant = 'surface',
 }: {
   eyebrow?: ReactNode
   title: string
@@ -28,6 +29,7 @@ export function SubmissionsHero({
   actions?: ReactNode
   children?: ReactNode
   tone?: 'light' | 'dark'
+  variant?: 'surface' | 'plain'
 }) {
   return (
     <UserPageHeader
@@ -36,6 +38,7 @@ export function SubmissionsHero({
       description={description}
       actions={actions}
       tone={tone}
+      variant={variant}
     >
       {children}
     </UserPageHeader>

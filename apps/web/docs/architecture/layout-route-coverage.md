@@ -160,7 +160,7 @@ Interior patterns:
 | `/user/new-submission` | personal | Submissions | No | Wizard; labeled team/profile/setup, shared material/judge/progress and explicit reviewer reads |
 | `/user/reviews` | personal | My reviews | Yes | Review queue; shared cards and error/retry states |
 | `/user/reviews/[id]` | personal | My reviews | No | Review reading/form; labeled rubric/feedback, native decision, draft/final actions |
-| `/user/settings` | personal | Account settings | Yes | Settings; labeled account/security forms and explicit membership recovery |
+| `/user/settings` | personal | Settings | Yes | Settings; labeled account/security forms and explicit membership recovery |
 | `/user/submissions` | personal | Submissions | Yes | Directory; owned grouped view/read recovery, actor-keyed state and original login redirect |
 | `/user/submissions/[id]` | personal | Submissions | Yes | Report + Version; shared setup/progress and reviewer recovery; personal commands retained |
 | `/user/team-submissions` | personal | Submissions | Yes | Directory; labeled accessible-version filters/cards, auth-aware recovery and original conditional report links |

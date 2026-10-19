@@ -9,16 +9,14 @@ import { PageLoader } from '@/components/layout/page-loader'
 import { PageLoadingSkeleton, SkeletonList } from '@/components/layout/page-loading-skeleton'
 import { CreateTeamDialog } from '@/components/teams/workspace/create-team-dialog'
 import { TeamDataError } from '@/components/teams/workspace/team-workspace-ui'
-import { ContentState } from '@/components/layout/content-state'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/components/layout/auth-provider'
 import { fetchUserTeamCohorts, type UserTeamCohortRow } from '@/lib/workspace/user-team-cohorts-client'
 import { TeamRowCard } from '@/components/teams/workspace/team-row-card'
-import {
-  SubmissionsHero,
-  SubmissionsPageShell,
-  SubmissionsStatsGrid,
-} from '@/components/submissions/submissions-overview'
+import { SubmissionsEmptyState, SubmissionsHero, SubmissionsPageShell } from '@/components/submissions/submissions-overview'
+import { DirectoryToolbar } from '@/components/layout/directory-toolbar'
+import { DataList, DataListItem, DataListItems } from '@/components/ui/data-list'
+import { filterTeamDirectory, summarizeTeamDirectory, type TeamDirectoryFilter } from '@/lib/workspace/teams/team-directory-model'
 
 
 export default function UserTeamsPage() {
@@ -32,6 +30,8 @@ export default function UserTeamsPage() {
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [createError, setCreateError] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<TeamDirectoryFilter>('all')
 
   const openCreate = () => { setCreateError(null); setShowCreateModal(true) }
 
@@ -89,10 +89,8 @@ export default function UserTeamsPage() {
     }
   }
 
-  const totals = useMemo(() => ({
-    teams: cohorts.length,
-    managed: cohorts.filter((cohort) => cohort.can_manage).length,
-  }), [cohorts])
+  const totals = useMemo(() => summarizeTeamDirectory(cohorts), [cohorts])
+  const visibleTeams = useMemo(() => filterTeamDirectory(cohorts, query, filter), [cohorts, filter, query])
 
   if (authLoading) return <PageLoader label="Loading teams" />
   if (!user) return null
@@ -105,41 +103,48 @@ export default function UserTeamsPage() {
   }
 
   return (
-    <SubmissionsPageShell>
+    <SubmissionsPageShell maxWidthClassName="max-w-[90rem]">
       <SubmissionsHero
-        title="My teams"
-        description="Open teams you manage or have joined from one place."
+        title="Teams"
+        variant="plain"
         actions={(
           <Button type="button" onClick={openCreate}>
             <Plus className="size-4" />
             New team
           </Button>
         )}
-      >
-        {!loadError ? <SubmissionsStatsGrid
-          columnsClassName="grid-cols-2"
-          items={[
-            { label: 'Teams', value: totals.teams },
-            { label: 'Managed by you', value: totals.managed },
-          ]}
-        /> : null}
-      </SubmissionsHero>
+      />
 
       {loadError ? <TeamDataError message={cohorts.length ? `${loadError}. Previously loaded teams may be out of date.` : loadError} onRetry={() => void load()} /> : null}
 
-      <section>
+      <DirectoryToolbar
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel="Search teams"
+        activeFilter={filter}
+        onFilterChange={(value) => setFilter(value as TeamDirectoryFilter)}
+        filters={[
+          { value: 'all', label: 'All', count: totals.all },
+          { value: 'manager', label: 'Manager', count: totals.manager },
+          { value: 'member', label: 'Team member', count: totals.member },
+        ]}
+      />
+
+      <DataList viewportFill footer={<><span>{visibleTeams.length} of {cohorts.length}</span><span>{filter === 'all' ? 'All teams' : filter === 'manager' ? 'Managed by you' : 'Memberships'}</span></>}>
         {!loadError && cohorts.length === 0 ? (
-          <ContentState kind="empty" level={2} title="No teams yet" description="Create a team for shared submissions, or accept an invitation to join an existing team." action={
+          <SubmissionsEmptyState title="No teams yet" description="Create a team for shared submissions, or accept an invitation to join an existing team." action={
             <Button type="button" onClick={openCreate}><Plus className="size-4" />New team</Button>
           } />
+        ) : visibleTeams.length === 0 ? (
+          <SubmissionsEmptyState title="No matching teams" description="Change the search or filter to see more teams." />
         ) : (
-          <div className="grid gap-4">
-            {cohorts.map((cohort) => (
-              <TeamRowCard key={cohort.cohort_id} cohort={cohort} />
+          <DataListItems label="Teams">
+            {visibleTeams.map((cohort) => (
+              <DataListItem key={cohort.cohort_id}><TeamRowCard cohort={cohort} /></DataListItem>
             ))}
-          </div>
+          </DataListItems>
         )}
-      </section>
+      </DataList>
 
       {showCreateModal ? (
         <CreateTeamDialog

@@ -85,25 +85,28 @@ export function ModalChoice({
   description,
   onClick,
   disabled = false,
+  selected = false,
 }: {
   icon: ReactNode
   title: string
   description: string
   onClick: () => void
   disabled?: boolean
+  selected?: boolean
 }) {
   return (
     <Button variant="ghost" size="sm"
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="inline-block h-auto min-w-0 whitespace-normal min-h-[132px] rounded-[var(--radius-control)] bg-muted/40 p-4 text-left shadow-sm transition hover:bg-success-surface disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-muted/40 sm:min-h-[176px] sm:rounded-[var(--radius-control)]"
+      aria-pressed={selected}
+      className={cn('grid h-auto min-w-0 grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3 whitespace-normal rounded-[var(--radius-control)] border p-3 text-left transition hover:bg-success-surface disabled:cursor-not-allowed disabled:opacity-50', selected ? 'border-foreground bg-muted' : 'border-border bg-card')}
     >
-      <span className="grid min-w-0 size-10 place-items-center rounded-[var(--radius-control)] bg-primary text-primary-foreground">
+      <span className="grid size-8 place-items-center rounded-[0.45rem] bg-primary text-primary-foreground">
         {icon}
       </span>
-      <span className="mt-4 block text-lg font-semibold leading-tight text-foreground">{title}</span>
-      <span className="mt-2 block text-sm font-semibold leading-6 text-muted-foreground">{description}</span>
+      <span className="block min-w-0"><span className="block text-sm font-bold leading-tight text-foreground">{title}</span>
+      <span className="mt-1 block text-xs leading-5 text-muted-foreground">{description}</span></span>
     </Button>
   )
 }

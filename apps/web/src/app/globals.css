@@ -49,35 +49,36 @@
 }
 
 :root {
-  --font-app-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-app-sans: var(--font-brand-sans), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-app-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --radius: 1rem;
+  --radius: 0.75rem;
   --radius-control: 0.75rem;
-  --radius-panel: 1.5rem;
+  --radius-panel: 1.25rem;
   --space-section: 1.5rem;
   --width-form: 30rem;
   --width-reading: 55rem;
   --width-standard: 80rem;
   --width-editor: 90rem;
   --width-wide: 100rem;
-  --navigation-rail-width: 15rem;
+  --navigation-rail-width: 16.25rem;
+  --navigation-rail-collapsed-width: 4.8125rem;
   --layer-header: 40;
   --layer-popover: 45;
   --layer-modal: 50;
   --layer-toast: 70;
-  --shadow-overlay: 0 24px 70px rgba(14, 15, 12, 0.22);
-  --background: #fbfcf8;
-  --foreground: #0e0f0c;
+  --shadow-overlay: 0 24px 70px rgba(14, 15, 12, 0.2);
+  --background: #fbfbf8;
+  --foreground: #10110f;
   --card: #ffffff;
   --card-foreground: #0e0f0c;
   --popover: #ffffff;
   --popover-foreground: #0e0f0c;
-  --primary: #9fe870;
+  --primary: #91e66a;
   --primary-foreground: #163300;
-  --secondary: #e2f6d5;
+  --secondary: #def3d4;
   --secondary-foreground: #0e0f0c;
-  --muted: #e8ebe6;
-  --muted-foreground: #454745;
+  --muted: #f0f1ed;
+  --muted-foreground: #6a7068;
   --accent: #cdffad;
   --accent-foreground: #0e0f0c;
   --destructive: #d03238;
@@ -86,9 +87,9 @@
   --success-surface: #e6f4ec;
   --warning: #ffd11a;
   --warning-foreground: #0e0f0c;
-  --border: rgba(14, 15, 12, 0.12);
-  --input: rgba(14, 15, 12, 0.16);
-  --ring: #163300;
+  --border: #dfe1dc;
+  --input: #d5d8d2;
+  --ring: #10110f;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -182,9 +183,7 @@
 
   .trieval-page {
     @apply min-h-screen px-6 py-8;
-    background:
-      radial-gradient(circle at 12% 12%, rgba(226, 246, 213, 0.8), transparent 28rem),
-      linear-gradient(180deg, #fbfcf8 0%, #ffffff 48%, #f4f6f0 100%);
+    background: var(--background);
   }
 
   .trieval-container {
@@ -207,9 +206,8 @@
 
   .trieval-panel {
     @apply border bg-white;
-    border-color: rgba(14, 15, 12, 0.12);
-    border-radius: 30px;
-    box-shadow: rgba(14, 15, 12, 0.12) 0 0 0 1px;
+    border-color: var(--border);
+    border-radius: var(--radius-panel);
   }
 
   .trieval-focus-ring {
@@ -227,6 +225,8 @@
     --app-bottom-nav-height: 0px;
     --app-content-height: calc(100dvh - var(--app-header-height) - var(--app-bottom-nav-height));
     min-width: 0;
+    min-height: 100dvh;
+    background: var(--background);
   }
   .trieval-app[data-context="public"] { --app-header-height: 0px; }
   .trieval-app[data-bottom-nav="true"] { --app-bottom-nav-height: calc(4.75rem + env(safe-area-inset-bottom)); }
@@ -241,7 +241,7 @@
     height: var(--app-header-height);
     padding-inline: var(--page-gutter);
     border-bottom: 1px solid var(--border);
-    background: var(--background);
+    background: var(--card);
   }
   .trieval-app-main {
     min-width: 0;
@@ -249,19 +249,6 @@
     padding-bottom: var(--app-bottom-nav-height);
     scroll-margin-top: calc(var(--app-header-height) + 1rem);
   }
-  .trieval-navigation-rail { display: none; }
-  .trieval-nav-link {
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    padding: 0.625rem 0.75rem;
-    border-radius: var(--radius-control);
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-  .trieval-nav-link:hover { background: var(--secondary); color: var(--foreground); }
-  .trieval-nav-link--active, .trieval-nav-link--active:hover { background: var(--foreground); color: var(--background); }
   .trieval-bottom-navigation {
     position: fixed;
     inset-inline: 0;
@@ -306,7 +293,7 @@
   .trieval-width-editor { max-width: var(--width-editor); }
   .trieval-width-wide { max-width: var(--width-wide); }
   .trieval-page-header { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--card); }
-  .trieval-page-title { font-size: 1.5rem; line-height: 2rem; font-weight: 700; }
+  .trieval-page-title { font-size: 1.625rem; line-height: 2rem; font-weight: 750; letter-spacing: -0.035em; }
   .trieval-page-description { color: var(--muted-foreground); }
   .trieval-page-header--dark { background: var(--foreground); color: var(--background); }
   .trieval-page-header--dark .trieval-page-description { color: var(--background); }
@@ -352,21 +339,10 @@
     .trieval-bottom-navigation { display: none; }
   }
   @media (min-width: 1280px) {
-    .trieval-app { --page-gutter: 2rem; }
-    .trieval-navigation-rail {
-      position: fixed;
-      top: var(--app-header-height);
-      bottom: 0;
-      left: 0;
-      z-index: var(--layer-header);
-      display: block;
-      width: var(--navigation-rail-width);
-      overflow-y: auto;
-      padding: 1.5rem 0.75rem;
-      border-right: 1px solid var(--border);
-      background: var(--card);
+    .trieval-app {
+      --page-gutter: 2.25rem;
+      --page-block-gap: 1.75rem;
+      --app-header-height: 0px;
     }
-    .trieval-app[data-has-rail="true"] .trieval-app-main,
-    .trieval-app[data-has-rail="true"] .trieval-shell-notice { margin-left: var(--navigation-rail-width); }
   }
 }

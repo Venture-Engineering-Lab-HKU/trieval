@@ -4,7 +4,6 @@ import { TeamSettingsPanel } from '@/components/teams/team-settings-panel'
 import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 import {
   Panel,
-  SectionHeader,
   TeamDetailShell,
   TeamManagerOnly,
   TeamNotFound,
@@ -25,11 +24,6 @@ export default function TeamSettingsPage() {
 
   return (
     <TeamDetailShell cohort={cohort} active="settings">
-      <SectionHeader
-        title="Setup"
-        description="Choose the evaluation profile and submission rules used by this team."
-      />
-
       <Panel
         title="Evaluation setup"
         description="Assign an existing profile to this team. Create or edit profiles from Evaluation Profiles, then return here to select one."

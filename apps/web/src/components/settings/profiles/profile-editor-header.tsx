@@ -6,7 +6,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { NEW_PROFILE_ID } from '@/lib/profiles/editor-contracts'
-import { Copy, LibraryBig, Plus, Save, Trash2 } from 'lucide-react'
+import { Copy, Plus, Save, Trash2 } from 'lucide-react'
 
 type Props = Pick<
   ProfileEditorController,
@@ -42,23 +42,17 @@ export function ProfileWorkbenchHeader({
 }: Props) {
   return (
     <header className="shrink-0 px-1">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            <LibraryBig className="size-4" />
-            Evaluation profiles
-            <span className="rounded-[var(--radius-control)] bg-secondary px-2 py-0.5 tracking-normal">{profiles.length} profiles</span>
-            <span className="rounded-[var(--radius-control)] bg-secondary px-2 py-0.5 tracking-normal">{payload.systemJudges.length} judge starters</span>
+          <h1 className="text-2xl font-black leading-tight tracking-[-0.04em] text-foreground">{draft.name || 'New template'}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] font-medium text-muted-foreground">
+            <strong className="text-foreground">{lockedSystem ? 'Ready-made' : 'Mine'}</strong>
+            <span>{draft.metrics.length} criteria</span>
+            <span>{lockedSystem ? payload.systemJudges.length : draft.judges.length} judges</span>
+            <span>{draft.promptTemplate.trim() ? 'Prompt ready' : 'Prompt incomplete'}</span>
           </div>
-          <h1 className="mt-2 text-xl font-semibold leading-tight text-foreground sm:text-2xl md:text-3xl">
-            Reviewer setup workbench
-          </h1>
         </div>
-        <div className="hidden shrink-0 flex-wrap gap-2 rounded-[var(--radius-control)] bg-card p-1 shadow-sm md:flex">
-          <Button variant="outline" onClick={() => setCreateModalOpen(true)} className="rounded-[var(--radius-control)]">
-            <Plus className="size-4" />
-            New profile
-          </Button>
+        <div className="hidden shrink-0 flex-wrap gap-2 md:flex">
           <Button variant="outline" onClick={() => setScoutDrawerOpen(true)} className="rounded-[var(--radius-control)]">
             {lockedSystem ? 'Ask Scout' : 'Edit with Scout'}
           </Button>
@@ -73,13 +67,12 @@ export function ProfileWorkbenchHeader({
             <>
               {draft.profile_id ? (
                 <Button variant="outline" className="rounded-[var(--radius-control)]" onClick={() => setDeleteModalOpen(true)} disabled={saving}>
-                  <Trash2 className="size-4" />
                   Delete
                 </Button>
               ) : null}
               <Button className="rounded-[var(--radius-control)]" onClick={saveProfile} disabled={saving}>
                 <Save className="size-4" />
-                Save profile
+                Save template
               </Button>
             </>
           )}
@@ -106,7 +99,7 @@ export function ProfileWorkbenchHeader({
         <div className="grid min-w-0 grid-cols-2 gap-2 md:hidden">
           <Button variant="outline" onClick={() => setCreateModalOpen(true)} className="rounded-[var(--radius-control)]">
             <Plus className="size-4" />
-            New profile
+              New template
           </Button>
           <Button variant="outline" onClick={() => setScoutDrawerOpen(true)} className="rounded-[var(--radius-control)]">
             {lockedSystem ? 'Ask Scout' : 'Edit with Scout'}
@@ -128,7 +121,7 @@ export function ProfileWorkbenchHeader({
               ) : null}
               <Button className={cn('rounded-[var(--radius-control)]', !draft.profile_id && 'col-span-2')} onClick={saveProfile} disabled={saving}>
                 <Save className="size-4" />
-                Save profile
+                Save template
               </Button>
             </>
           )}

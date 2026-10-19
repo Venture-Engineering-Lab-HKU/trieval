@@ -471,9 +471,9 @@ export default function UserNewSubmissionPage() {
           assignmentIds.push(payload.assignment_id)
         }
         if (assignmentIds.length > 1) {
-          toast.success(`Created ${assignmentIds.length} human reviews. Opening the first one.`)
+          toast.success(`Created ${assignmentIds.length} human reviews.`)
         }
-        router.push(`/user/reviews/${assignmentIds[0]}?return_to=${encodeURIComponent('/user')}`)
+        setPhase('setup')
         return
       }
       setPhase('setup')
@@ -655,8 +655,8 @@ export default function UserNewSubmissionPage() {
             compactOnMobile
             steps={[
               { label: 'Add material', detail: 'Upload files, import a shared Google Drive file, paste a link, or choose an example.' },
-              { label: 'Choose profile and settings', detail: 'Independent submissions choose a profile after upload; team submissions use the team profile.' },
-              { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
+              { label: 'Set up evaluation', detail: 'Choose a template, evaluation type, and judge panel.' },
+              { label: 'Report', detail: 'Follow progress and open the completed report.' },
             ]}
           />
         }
@@ -672,71 +672,45 @@ export default function UserNewSubmissionPage() {
                 <p>{teamContextsError}</p>
               </div>
             ) : null}
-            <SubmissionFormSection title="Team (optional)">
-              <Field label="Team (optional)">
-                {(control) => <NativeSelect {...control}
-                  value={selectedTeamId}
-                  onChange={(event) => setSelectedTeamId(event.target.value)}
-                >
-                  <option value="independent">No team — submit independently</option>
-                  {teamContexts.map((team) => (
-                    <option key={team.team_id} value={team.team_id}>
-                      {team.name}
-                    </option>
-                  ))}
-                </NativeSelect>}
-              </Field>
-              {selectedTeam ? (
-                <p className="text-sm text-muted-foreground">
-                  {selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode
-                    ? `Locked to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)} evaluation.`
-                    : 'You can choose AI, human, or hybrid evaluation.'}
-                </p>
-              ) : null}
-            </SubmissionFormSection>
-
-            <SubmissionFormSection
-              title="Evaluation type"
-              description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by your team.` : undefined}
-            >
-              <SubmissionOptionCards
-                label="Evaluation type"
-                value={evaluationType}
-                onChange={(mode) => {
-                  if (!lockedMode) setEvaluationType(mode)
-                }}
-                compactMobile
-                options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
-                  value: item,
-                  label: formatEvaluationMode(item),
-                  description:
-                    item === 'ai'
-                      ? 'Automated panel evaluation.'
-                      : item === 'human'
-                        ? 'Queue this submission for human review.'
-                        : 'Blend automated scoring with human review.',
-                }))}
-              />
-            </SubmissionFormSection>
-
-            <div className="space-y-2 sm:space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="text-sm font-semibold sm:text-base">Material</div>
-                {shelfItems.length > 0 ? (
-                  <span className="text-xs font-semibold text-muted-foreground">
-                    · {shelfItems.length} added
-                  </span>
-                ) : null}
-              </div>
-              <PitchInputShelf
-                items={shelfItems}
-                onChange={setShelfItems}
-                onExtractingChange={setShelfPreparing}
-                enableGoogleDrive
-              />
+            <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
+              <section className="min-w-0 space-y-4">
+                <div><h2 className="text-lg font-bold">Material</h2><p className="mt-1 text-sm font-medium text-muted-foreground">Add one or more pitch files, Drive items, video links, or examples.</p></div>
+                <PitchInputShelf
+                  items={shelfItems}
+                  onChange={setShelfItems}
+                  onExtractingChange={setShelfPreparing}
+                  enableGoogleDrive
+                />
+                {shelfItems.length > 0 ? <p className="text-xs font-semibold text-muted-foreground">{shelfItems.length} material {shelfItems.length === 1 ? 'item' : 'items'} added</p> : null}
+              </section>
+              <aside className="min-w-0 space-y-6 rounded-[var(--radius-panel)] bg-muted/40 p-5">
+                <h2 className="text-lg font-bold">Settings</h2>
+                <SubmissionFormSection title="Team">
+                  <Field label="Team (optional)">
+                    {(control) => <NativeSelect {...control} value={selectedTeamId} onChange={(event) => setSelectedTeamId(event.target.value)}>
+                      <option value="independent">No team — submit independently</option>
+                      {teamContexts.map((team) => <option key={team.team_id} value={team.team_id}>{team.name}</option>)}
+                    </NativeSelect>}
+                  </Field>
+                  {selectedTeam ? <p className="text-xs font-medium text-muted-foreground">{selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode ? `Locked to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)} evaluation.` : 'You can choose AI, human, or hybrid evaluation.'}</p> : null}
+                </SubmissionFormSection>
+                <SubmissionFormSection title="Evaluation type" description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by your team.` : undefined}>
+                  <SubmissionOptionCards
+                    label="Evaluation type"
+                    value={evaluationType}
+                    onChange={(mode) => { if (!lockedMode) setEvaluationType(mode) }}
+                    compactMobile
+                    options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
+                      value: item,
+                      label: formatEvaluationMode(item),
+                      description: item === 'ai' ? 'Automated panel evaluation.' : item === 'human' ? 'Queue for human review.' : 'Blend automated and human review.',
+                    }))}
+                  />
+                </SubmissionFormSection>
+              </aside>
             </div>
 
-            <div className="flex min-w-0 flex-wrap items-center gap-3 border-t border-border pt-4">
+            <div className="flex min-w-0 flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
               <Button
                 type="submit"
                 disabled={submitting || shelfPreparing}
@@ -767,17 +741,16 @@ export default function UserNewSubmissionPage() {
       <SubmissionWizardPage
         sidebar={
           <SubmissionWizardSidebar
-            eyebrow="Human review"
-            title="Your submission is in the queue."
+            eyebrow="Submitted for human review"
+            title="Your material is in the queue"
             description="Human reviewers will be assigned to evaluate the submitted material. You will be notified when their assessment is ready."
             currentStep={3}
             stepCount={3}
             tone="green"
             steps={[
-              { label: 'Submitted', detail: 'Your material has been received and queued for review.' },
-              { label: 'Assignment', detail: 'A reviewer panel will be assigned by the program team.' },
-              { label: 'Review', detail: 'Human reviewers evaluate the material using the active rubric.' },
-              { label: 'Report ready', detail: 'You will see scores and feedback on your submission page.' },
+              { label: 'Add material', detail: 'Material received' },
+              { label: 'Set up evaluation', detail: 'Human review selected' },
+              { label: 'Review', detail: 'In the queue' },
             ]}
           />
         }
@@ -787,14 +760,21 @@ export default function UserNewSubmissionPage() {
           title="Submission received"
           description="Your material has been submitted for human review. There is nothing else you need to do right now."
         >
-          <div className="flex min-h-[340px] flex-col items-center justify-center p-4 text-center sm:min-h-[460px]">
-            <div className="grid size-20 place-items-center rounded-full bg-success-surface">
-              <CheckCircle2 className="size-10 text-success" />
+          <div className="grid min-h-[32rem] gap-5 @4xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
+            <div className="flex min-w-0 flex-col justify-center p-4 sm:p-8">
+              <div className="grid size-14 place-items-center rounded-full bg-success-surface"><CheckCircle2 className="size-7 text-success" /></div>
+              <h3 className="mt-5 text-2xl font-bold">Submission received</h3>
+              <p className="mt-2 max-w-xl text-base font-medium leading-6 text-muted-foreground">Your material is in the human review queue. There is nothing else to do right now. We&apos;ll let you know when the reviewers&apos; assessment is ready.</p>
+              <ol className="mt-8 divide-y divide-border">{[
+                ['Submitted', 'Your material has been received and queued', 'Done'],
+                ['Assignment', 'The program team assigns a reviewer panel', 'Next'],
+                ['Review', 'Reviewers evaluate the material with the active rubric', 'Waiting'],
+                ['Report ready', 'Scores and feedback appear on your submission page', 'Waiting'],
+              ].map(([label, detail, status], index) => <li key={label} className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 py-3"><span className={`grid size-7 place-items-center rounded-full text-xs font-bold ${index === 0 ? 'bg-primary text-primary-foreground' : index === 1 ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground'}`}>{index + 1}</span><span><strong className="block text-sm">{label}</strong><span className="block text-xs font-medium text-muted-foreground">{detail}</span></span><strong className="text-xs">{status}</strong></li>)}</ol>
             </div>
-            <Button type="button" onClick={goToSubmission} className="mt-6">
-              Go to submission
-            </Button>
+            <aside className="min-w-0 rounded-[var(--radius-panel)] border border-border p-5"><div className="flex items-center justify-between"><h3 className="text-lg font-bold">Submissions</h3><span className="text-xs font-semibold text-muted-foreground">{shelfItems.length} {shelfItems.length === 1 ? 'submission' : 'submissions'}</span></div><ul className="mt-4 divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="flex items-center gap-3 py-3"><span className="grid size-9 place-items-center rounded-[var(--radius-control)] bg-muted text-[0.65rem] font-bold">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0 flex-1"><strong className="block truncate text-xs">{getShelfItemName(item)}</strong><span className="mt-0.5 block text-xs font-medium text-muted-foreground">Ready for review</span></span><span className="text-xs font-semibold text-muted-foreground">In queue</span></li>)}</ul></aside>
           </div>
+          <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><span className="text-xs font-semibold text-muted-foreground">Human review · usually takes a few days</span><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => router.push('/user/submissions')}>Back to submissions</Button><Button type="button" onClick={goToSubmission}>Go to submission</Button></div></footer>
         </SubmissionWizardSurface>
       </SubmissionWizardPage>
     )
@@ -806,21 +786,21 @@ export default function UserNewSubmissionPage() {
       <SubmissionWizardPage
         sidebar={
           <SubmissionWizardSidebar
-            eyebrow="Evaluation setup"
-            title="Choose profile and evaluation settings."
+            eyebrow="New submission"
+            title="Choose who judges it"
             description="Independent submissions choose the reusable review setup here; team submissions use the team profile."
             currentStep={2}
             stepCount={3}
             steps={[
-              { label: 'Read material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
+              { label: 'Add material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
               {
-                label: 'Judge panel',
+                label: 'Set up evaluation',
                 detail: usesDefaultPitchTemplate
                   ? 'Your selected judges score the same shared evidence through their own review profiles.'
                   : 'The configured judges score the same evidence using your active rubric.',
               },
               {
-                label: 'Report ready',
+                label: 'Report',
                 detail: usesDefaultPitchTemplate
                   ? 'You get judge-owned category scores, evidence, reasoning, concerns, and actions without a panel aggregate.'
                   : 'You get the report defined by the active evaluation profile.',
@@ -834,7 +814,13 @@ export default function UserNewSubmissionPage() {
           title="Set up evaluation"
           description={`Evaluating ${shelfItems.length} submission${shelfItems.length !== 1 ? 's' : ''}`}
         >
-          <div className="space-y-8">
+          <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
+            <aside className="min-w-0 rounded-[var(--radius-panel)] bg-muted/40 p-5 @4xl:order-2">
+              <h3 className="text-lg font-bold">Material</h3>
+              <p className="mt-1 text-xs font-medium text-muted-foreground">Ready for evaluation</p>
+              <ul className="mt-4 divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="py-3 first:pt-0"><p className="break-words text-sm font-bold">{getShelfItemName(item)}</p><p className="mt-1 text-xs font-medium text-muted-foreground">{item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.file.type || 'Uploaded file'}</p></li>)}</ul>
+            </aside>
+            <div className="min-w-0 space-y-8 @4xl:order-1">
             {selectedTeamId === 'independent' ? (
               <>
                 {profileError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Evaluation profiles could not be loaded. Venture Pitch Review remains available.</p> : null}
@@ -988,6 +974,7 @@ export default function UserNewSubmissionPage() {
                 Skip for now
               </Button>
             </div>
+            </div>
           </div>
         </SubmissionWizardSurface>
       </SubmissionWizardPage>
@@ -1002,13 +989,13 @@ export default function UserNewSubmissionPage() {
     <SubmissionWizardPage
       sidebar={
         <SubmissionWizardSidebar
-          eyebrow={failed ? 'Needs attention' : done ? 'Complete' : 'Evaluating'}
+          eyebrow="New submission"
           title={
             failed
               ? 'Evaluation could not complete.'
               : done
                 ? 'Your report is ready.'
-                : 'Judges are reviewing your submission.'
+                : 'Your report is being prepared'
           }
           description={
             failed
@@ -1022,17 +1009,11 @@ export default function UserNewSubmissionPage() {
           currentStep={3}
           stepCount={3}
           tone={done ? 'green' : 'dark'}
-          steps={jobEvents.length > 0
-            ? jobEvents.slice(0, 4).map((event) => ({
-              label: event.step.replace(/_/g, ' '),
-              detail: event.message,
-            }))
-            : [
-              { label: 'Preparing', detail: 'The system is preparing the evaluation run.' },
-              { label: 'Evidence', detail: 'Submitted material is being organized for the panel.' },
-              { label: 'Scoring', detail: 'Judges score the same evidence using the active rubric.' },
-              { label: 'Report', detail: 'The report becomes available on your submission page.' },
-            ]}
+          steps={[
+            { label: 'Add material', detail: 'Material received and prepared.' },
+            { label: 'Set up evaluation', detail: 'Template and judge panel configured.' },
+            { label: 'Report', detail: jobEvents.at(-1)?.message || 'The evaluation report is being prepared.' },
+          ]}
         />
       }
     >
@@ -1040,8 +1021,12 @@ export default function UserNewSubmissionPage() {
         eyebrow={failed ? 'Failed' : done ? 'Complete' : 'Running'}
         title={done ? 'Report ready' : failed ? 'Evaluation stopped' : activeJob?.current_step?.replace(/_/g, ' ') || 'Preparing'}
         description={failed ? 'Retry the evaluation or return to the submission page.' : 'Track the live progress of the evaluation run.'}
-        actions={
-          <div className="flex flex-wrap gap-3">
+      >
+        <div className="grid min-h-[30rem] gap-5 @4xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
+          <SubmissionCreationProgress job={activeJob} events={jobEvents} />
+          <aside className="min-w-0 rounded-[var(--radius-panel)] border border-border p-5"><div className="flex items-center justify-between"><h3 className="text-lg font-bold">Submissions</h3><span className="text-xs font-semibold text-muted-foreground">{shelfItems.length} total</span></div><ul className="mt-4 divide-y divide-border">{shelfItems.map((item, index) => <li key={item.id} className="flex items-center gap-3 py-3"><span className="grid size-9 place-items-center rounded-[var(--radius-control)] bg-muted text-[0.65rem] font-bold">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0 flex-1"><strong className="block truncate text-xs">{getShelfItemName(item)}</strong><span className="mt-0.5 block text-xs font-medium text-muted-foreground">{index === 0 && !done && !failed ? 'Evaluating' : done ? 'Ready' : failed ? 'Needs attention' : 'Queued'}</span></span></li>)}</ul></aside>
+        </div>
+        <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><span className="text-xs font-semibold text-muted-foreground">{done ? 'Your report is ready' : failed ? 'Evaluation needs attention' : 'The first report usually takes a few minutes'}</span><div className="flex flex-wrap gap-3">
             {failed ? (
               <>
                 <Button type="button" onClick={handleRetry} disabled={retryingJob}>
@@ -1061,10 +1046,7 @@ export default function UserNewSubmissionPage() {
                 View submission
               </Button>
             )}
-          </div>
-        }
-      >
-        <SubmissionCreationProgress job={activeJob} events={jobEvents} />
+          </div></footer>
       </SubmissionWizardSurface>
     </SubmissionWizardPage>
   )

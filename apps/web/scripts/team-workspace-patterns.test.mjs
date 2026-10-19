@@ -360,10 +360,10 @@ function pageHtml(suffix, changes = {}) {
   return render(loadWebSource(`app/user/teams/[id]/${suffix}page.tsx`, pageOverrides(context(changes))).default)
 }
 for (const [suffix, title] of [['', 'Overview'], ['submissions/', 'Submissions'], ['analysis/', 'Analysis'], ['members/', 'People'], ['settings/', 'Setup']]) {
-  test(`${title} page adopts one shared page heading and common loading/root failure states`, () => {
+  test(`${title} page adopts one team heading, selected tab and common loading/root failure states`, () => {
     const html = pageHtml(suffix)
     assert.equal((html.match(/<h1\b/g) || []).length, 1)
-    assert.match(html, new RegExp(`<h2\\b[^>]*>${title}</h2>`))
+    assert.match(html, new RegExp(`aria-current="page"[^>]*>${title}</a>`))
     assert.match(html, /trieval-width-wide/)
     assert.match(pageHtml(suffix, { cohortLoading: true }), /role="status"/)
     const failed = pageHtml(suffix, { cohort: null, cohortError: 'Access unavailable' })

@@ -48,14 +48,14 @@ function nodes(value) {
   return [value, ...['children', 'actions', 'action'].flatMap(key => nodes(value.props[key]))]
 }
 
-test('dashboard common frame, hierarchy, lists and single-anchor actions preserve navigation and card facts', () => {
+test('dashboard common frame, hierarchy, lists and compact actions preserve navigation and facts', () => {
   const html = render(Screen, screenProps())
   associations(html); assert.equal((html.match(/<h1\b/g) || []).length, 1); assert.doesNotMatch(html, /<main|<a[^>]*><button|<button[^>]*><a/)
-  for (const title of ['Workspace shortcuts', 'Recent submissions', 'Assigned reviews', 'Teams', 'Team operations']) assert.ok(html.includes('>' + title + '</h2>'))
-  for (const href of ['/user/new-submission', '/user/submissions', '/user/reviews', '/user/teams', '/user/evaluation-profiles', '/user/human-review', '/user/submissions/s1', '/user/reviews/r1', '/user/teams/c1', '/user/team-submissions/d1']) assert.ok(html.includes('href="' + href + '"'), href)
+  for (const title of ['Needs you', 'Latest results', 'Teams', 'Team operations']) assert.ok(html.includes('>' + title + '</h2>'))
+  for (const href of ['/user/submissions', '/user/reviews', '/user/teams/c1', '/user/human-review', '/user/submissions/s1', '/user/reviews/r1', '/user/team-submissions/d1']) assert.ok(html.includes('href="' + href + '"'), href)
   for (const label of ['Recent submissions', 'Assigned reviews', 'Managed teams', 'Recent team activity']) assert.ok(html.includes('<ul aria-label="' + label + '"'))
   assert.match(html, /3 members \/ Locked to HYBRID/); assert.match(html, /Pitch panel \/ /); assert.match(html, /Start review/); assert.match(html, /Not scored/)
-  assert.match(html, /Open reviews \(latest 6\)/); assert.doesNotMatch(html, /Member team m1/)
+  assert.match(html, /Reports ready/); assert.doesNotMatch(html, /Member team m1/)
 })
 for (const source of sources) for (const state of ['loading', 'unavailable']) test('independent source has truthful count/state and recovery without suppressing unrelated sections: ' + source + '/' + state, () => {
   const reads = readyReads({ [source]: { state, value: null, error: 'Fixture source unavailable' } })
@@ -64,7 +64,7 @@ for (const source of sources) for (const state of ['loading', 'unavailable']) te
   assert.equal(html.includes('Try again: ' + contracts.dashboardSourceLabels[source]), state === 'unavailable')
   assert.doesNotMatch(html, /No submissions yet|No review assignments|No team context yet|No recent completed activity/)
   for (const other of ['submissions', 'reviews', 'managedTeams', 'analytics'].filter(other => other !== source)) assert.ok(html.includes(other === 'submissions' ? 'Pitch s1' : other === 'reviews' ? 'Review pitch r1' : other === 'managedTeams' ? 'Team c1' : 'Activity pitch d1'))
-  if (source === 'submissions' || source === 'reviews' || source === 'managedTeams' || source === 'pendingRequests') assert.ok(html.includes(state === 'loading' ? '>Loading<' : '>Unavailable<'))
+  if (source === 'submissions' || source === 'reviews' || source === 'managedTeams') assert.ok(html.includes(state === 'loading' ? '>Loading<' : '>Unavailable<'))
 })
 test('successful empty sources show distinct empty sections and real zero counts, not unavailable', () => {
   const reads = readyReads(Object.fromEntries(sources.map(source => [source, { state: 'ready', value: source === 'analytics' ? { recentActivity: [] } : [], error: null }])))
@@ -80,15 +80,15 @@ test('each rendered recovery control forwards only its own source; Scout action 
     assert.equal(interior.props.action.props['aria-label'], 'Try again: ' + contracts.dashboardSourceLabels[feedback.props.source])
     interior.props.action.props.onClick()
   }
-  assert.deepEqual(retried, sources)
+  assert.deepEqual(retried, ['submissions', 'reviews', 'pendingRequests', 'analytics', 'managedTeams', 'memberships'])
   nodes(tree).find(node => node.type?.name === 'Button' && node.props.onClick)?.props.onClick()
-  assert.deepEqual(retried, [...sources, 'scout'])
+  assert.deepEqual(retried, ['submissions', 'reviews', 'pendingRequests', 'analytics', 'managedTeams', 'memberships', 'scout'])
 })
 test('all pending sources present named loading counts and source states, not a false zero/empty workspace', () => {
   const html = render(Screen, screenProps(contracts.initialDashboardReads(true)))
   assert.equal((html.match(/data-state="loading"/g) || []).length, 6)
   assert.doesNotMatch(html, /No submissions yet|No review assignments|No team context yet|No recent completed activity|>0<|Try again/)
-  assert.match(html, /Ask Scout/); assert.match(html, /href="\/user\/new-submission"/)
+  assert.match(html, /Ask Scout/)
 })
 test('non-admin analytics is explicitly not requested rather than empty or forbidden; no retry or recent-activity link', () => {
   const html = render(Screen, screenProps(readyReads({ analytics: { state: 'not-requested', value: null, error: null } })))
@@ -298,7 +298,6 @@ test('dashboard pane queries, wrapping content, theme tokens and focus controls 
   const candidates = [...source.matchAll(/[\w@:[\]().%#/,\-]+/g)].map(match => match[0])
   const compiler = await compile('@theme { --container-sm: 24rem; --container-lg: 32rem; --container-3xl: 48rem; --container-5xl: 64rem; --color-primary: #163300; --color-ring: #163300; --color-card: #ffffff; --color-border: #eeeeee; --radius-panel: 1rem; } @tailwind utilities;')
   const css = compiler.build(candidates)
-  for (const width of ['24rem', '32rem', '48rem', '64rem']) assert.match(css, new RegExp('@container[^}]*' + width))
   for (const token of ['card', 'border', 'ring']) assert.ok(css.includes('var(--color-' + token + ')'))
-  assert.ok(css.includes('minmax(0,1.15fr)')); assert.ok(css.includes('minmax(0,0.85fr)')); assert.ok(css.includes('minmax(0,0.45fr)'))
+  assert.ok(css.includes('minmax(0,1fr)')); assert.ok(css.includes('6.75rem'))
 })

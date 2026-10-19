@@ -1,5 +1,7 @@
 import type { AccessibleDeckRow, PersonalSubmissionRow } from './personal-directory-contracts'
 
+export type OwnSubmissionStatusFilter = 'all' | 'evaluating' | 'completed' | 'failed'
+
 export function modeLabel(mode?: string | null) {
   if (mode === 'human') return 'Human'
   if (mode === 'hybrid') return 'AI + Human'
@@ -21,6 +23,47 @@ export function summarizeOwnSubmissions(rows: PersonalSubmissionRow[]) {
     submissions: rows.length,
     versions: versionCount,
     readyReports,
+  }
+}
+
+export function ownSubmissionStatusFilter(status: string): OwnSubmissionStatusFilter {
+  if (status === 'assigned' || status === 'evaluating') return 'evaluating'
+  if (status === 'completed') return 'completed'
+  if (status === 'failed') return 'failed'
+  return 'all'
+}
+
+export function summarizeOwnSubmissionFilters(rows: PersonalSubmissionRow[]) {
+  return {
+    all: rows.length,
+    evaluating: rows.filter(row => ownSubmissionStatusFilter(row.latest_status) === 'evaluating').length,
+    completed: rows.filter(row => ownSubmissionStatusFilter(row.latest_status) === 'completed').length,
+    failed: rows.filter(row => ownSubmissionStatusFilter(row.latest_status) === 'failed').length,
+  }
+}
+
+export function filterOwnSubmissions(rows: PersonalSubmissionRow[], query: string, statusFilter: OwnSubmissionStatusFilter) {
+  const normalized = query.trim().toLowerCase()
+  return rows.filter(row => {
+    const statusMatches = statusFilter === 'all' || ownSubmissionStatusFilter(row.latest_status) === statusFilter
+    const queryMatches = !normalized || [row.title, row.track, row.team_context?.name, ...row.branches.map(branch => branch.branch_name)]
+      .some(value => value?.toLowerCase().includes(normalized))
+    return statusMatches && queryMatches
+  })
+}
+
+export function paginateOwnSubmissions(rows: PersonalSubmissionRow[], page: number, pageSize: number) {
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize))
+  const currentPage = Math.min(Math.max(0, page), totalPages - 1)
+  const firstItem = rows.length ? currentPage * pageSize + 1 : 0
+  const lastItem = Math.min((currentPage + 1) * pageSize, rows.length)
+  return {
+    rows: rows.slice(currentPage * pageSize, currentPage * pageSize + pageSize),
+    currentPage,
+    totalPages,
+    firstItem,
+    lastItem,
+    totalItems: rows.length,
   }
 }
 

@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react'
 import { UploadCloud } from 'lucide-react'
 import { PageFrame } from '@/components/layout/page-frame'
-import { PageHeader } from '@/components/layout/page-header'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -18,7 +17,7 @@ export function SubmissionWizardPage({ sidebar, children, className }: {
   sidebar: ReactNode; children: ReactNode; className?: string
 }) {
   return <PageFrame width="wide" contentClassName="@container min-w-0">
-    <div className={cn('grid min-w-0 items-start gap-6 @6xl:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)]', className)}>{sidebar}{children}</div>
+    <div className={cn('grid min-w-0 gap-6', className)}>{sidebar}{children}</div>
   </PageFrame>
 }
 
@@ -26,16 +25,15 @@ export function SubmissionWizardSidebar({ eyebrow, title, description, steps, cu
   eyebrow: string; title: string; description: string; steps: WizardStep[]; currentStep?: number; stepCount?: number; tone?: 'dark' | 'green'; compactOnMobile?: boolean
 }) {
   const count = stepCount || steps.length
-  return <section className="min-w-0 space-y-4" data-tone={tone} data-compact={compactOnMobile || undefined}>
-    <PageHeader eyebrow={eyebrow} title={title} description={description}>
-      {currentStep ? <p role="status" aria-live="polite" className="text-sm font-semibold text-muted-foreground">Step {currentStep} of {count}</p> : null}
-    </PageHeader>
-    {steps.length ? <details className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 text-card-foreground">
-      <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Workflow overview</summary>
-      {/* These are explanatory/job stages, not necessarily the numbered wizard
-          phases (some callers pass four stages for a three-phase wizard). */}
-      <ol className="mt-3 space-y-3">{steps.map((step, index) => <li key={step.label} className="flex min-w-0 gap-3 rounded-[var(--radius-control)] bg-muted/40 p-3"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-success-surface text-sm font-semibold text-success" aria-hidden="true">{index + 1}</span><div className="min-w-0"><p className="break-words text-sm font-semibold">{step.label}</p><p className="mt-1 break-words text-sm leading-5 text-muted-foreground">{step.detail}</p></div></li>)}</ol>
-    </details> : null}
+  return <section className="min-w-0" data-tone={tone} data-compact={compactOnMobile || undefined}>
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"><div><h1 className="text-2xl font-bold md:text-3xl">{eyebrow}</h1><p className="mt-1 text-sm font-semibold text-muted-foreground">{title}</p></div>{currentStep ? <p role="status" aria-live="polite" className="text-xs font-semibold text-muted-foreground">Step {currentStep} of {count}</p> : null}</div>
+    <p className="sr-only">{description}</p>
+    {steps.length ? <ol className="mt-5 grid min-w-0 gap-2 sm:grid-cols-3">{steps.slice(0, count).map((step, index) => {
+      const stepNumber = index + 1
+      const active = currentStep === stepNumber
+      const complete = Boolean(currentStep && stepNumber < currentStep)
+      return <li key={step.label} className={cn('flex min-w-0 items-center gap-3 border-t-2 pt-3', active ? 'border-foreground' : complete ? 'border-primary' : 'border-border')}><span className={cn('grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold', active || complete ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')} aria-hidden="true">{stepNumber}</span><div className="min-w-0"><p className={cn('truncate text-sm font-bold', !active && !complete && 'text-muted-foreground')}>{step.label}</p><p className="truncate text-xs font-medium text-muted-foreground">{step.detail}</p></div></li>
+    })}</ol> : null}
   </section>
 }
 
@@ -43,7 +41,7 @@ export function SubmissionWizardSurface({ eyebrow, title, description, actions, 
   eyebrow: string; title: string; description?: string; actions?: ReactNode; children: ReactNode
 }) {
   return <section className="@container min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 text-card-foreground sm:p-6">
-    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{eyebrow}</p>
+    <p className="mb-2 text-xs font-semibold text-muted-foreground">{eyebrow}</p>
     <SectionHeading title={title} description={description} actions={actions} />
     <div className="mt-6 min-w-0">{children}</div>
   </section>

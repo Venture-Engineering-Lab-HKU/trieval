@@ -36,25 +36,42 @@ export function TeamDetailShell({ cohort, active, actions, children }: {
   children: ReactNode
 }) {
   const visibleSections = cohort.can_manage ? sections : sections.filter(section => section.key === 'overview' || section.key === 'submissions')
+  const reviewMode = cohort.evaluation_mode_policy === 'locked' && cohort.locked_evaluation_mode
+    ? `${cohort.locked_evaluation_mode.charAt(0).toUpperCase()}${cohort.locked_evaluation_mode.slice(1)} review`
+    : 'Flexible review'
+  const closes = cohort.submission_closes_at
+    ? `Submissions close ${new Date(cohort.submission_closes_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`
+    : null
   return (
-    <PageFrame width="wide">
+    <PageFrame width="wide" contentClassName="@container min-w-0 space-y-4">
       <PageHeader
-        eyebrow={<span className="inline-flex flex-wrap items-center gap-2">Team workspace <StatePill tone="good">{accessLabel(cohort)}</StatePill></span>}
+        eyebrow={<Button asChild variant="ghost" size="sm" className="-ml-2 h-8 px-2 text-muted-foreground"><Link href="/user/teams"><ArrowLeft className="size-4" /><span className="sr-only">Back to teams</span></Link></Button>}
         title={cohort.name}
-        description={cohort.description?.trim() || undefined}
+        description={(
+          <span className="block">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-foreground">
+              <strong>{accessLabel(cohort)}</strong>
+              {typeof cohort.member_count === 'number' ? <span>{cohort.member_count} members</span> : null}
+              <span>{reviewMode}</span>
+              {closes ? <span>{closes}</span> : null}
+            </span>
+            {cohort.description ? <span className="mt-1 block max-w-3xl text-xs leading-5 text-muted-foreground">{cohort.description}</span> : null}
+          </span>
+        )}
         actions={actions}
+        variant="plain"
       >
-        <Button asChild variant="link" className="mb-3 h-auto min-h-11 px-0">
-          <Link href="/user/teams"><ArrowLeft className="size-4" />Back to my teams</Link>
-        </Button>
-        <nav aria-label="Team navigation" className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius)] bg-muted/50 p-2">
+        <nav aria-label="Team navigation" className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] bg-muted p-1">
           {visibleSections.map(section => (
             <Link
               key={section.key}
               href={`/user/teams/${cohort.cohort_id}${section.suffix}`}
               prefetch
               aria-current={active === section.key ? 'page' : undefined}
-              className={cn('trieval-nav-link shrink-0', active === section.key && 'trieval-nav-link--active')}
+              className={cn(
+                'shrink-0 rounded-[0.5rem] px-4 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground',
+                active === section.key && 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
+              )}
             >{section.label}</Link>
           ))}
         </nav>
@@ -76,7 +93,7 @@ export function Panel({ title, description, actions, children, className }: {
   className?: string
 }) {
   return (
-    <section className={cn('min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 text-card-foreground sm:p-6', className)}>
+    <section className={cn('min-w-0 rounded-[var(--radius-control)] border border-border bg-card p-4 text-card-foreground', className)}>
       {title ? <SectionHeading title={title} description={description} actions={actions} level={3} className="mb-4" /> : (
         (description || actions) ? <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><p className="text-sm text-muted-foreground">{description}</p>{actions}</div> : null
       )}
@@ -89,10 +106,11 @@ export function MetricTile({ label, value, detail, tone = 'default' }: {
   label: string; value: ReactNode; detail?: string; tone?: 'default' | 'accent'
 }) {
   return (
-    <div className={cn('min-w-0 rounded-[var(--radius)] border p-4', tone === 'accent' ? 'border-transparent bg-primary text-primary-foreground' : 'border-border bg-card text-card-foreground')}>
-      <div className="break-words text-xs font-semibold">{label}</div>
-      <div className="mt-2 break-words text-2xl font-semibold leading-tight">{value}</div>
-      {detail ? <div className="mt-2 text-xs leading-5">{detail}</div> : null}
+    <div className={cn('min-w-0 border-border bg-card p-3 text-card-foreground', tone === 'accent' && 'text-foreground')}>
+      <div className="break-words text-[0.6875rem] font-semibold text-muted-foreground">{label}</div>
+      <div className="mt-1 flex flex-wrap items-baseline gap-2 break-words text-2xl font-black leading-none tracking-[-0.04em]">{value}
+        {detail ? <span className="text-[0.6875rem] font-medium tracking-normal text-muted-foreground">{detail}</span> : null}
+      </div>
     </div>
   )
 }
@@ -106,7 +124,7 @@ export function StatePill({ children, tone = 'neutral' }: {
     warn: 'bg-warning text-warning-foreground',
     bad: 'bg-danger-surface text-foreground',
   }
-  return <span className={cn('inline-flex max-w-full items-center rounded-full px-3 py-1 text-xs font-semibold', tones[tone])}>{children}</span>
+  return <span className={cn('inline-flex max-w-full items-center rounded-[0.4rem] px-2 py-1 text-[0.6875rem] font-bold', tones[tone])}>{children}</span>
 }
 
 export function EmptyState({ message }: { message: string }) {

@@ -55,8 +55,8 @@ const teamVersionProps = (patch = {}) => ({
 })
 const adminProps = (patch = {}) => ({
   profiles: [{ profile_id: 'p1', name: 'Original', description: 'Original guidance' }, { profile_id: 'p2', name: 'Alternative', purpose: 'Changed purpose' }],
-  selectedProfileId: 'p1', currentProfileId: 'p1', starting: false,
-  onProfileChange: noop, onCancel: noop, onStart: noop, ...patch,
+  selectedProfileId: 'p1', currentProfileId: 'p1', starting: false, reuseJudges: true,
+  onProfileChange: noop, onReuseJudgesChange: noop, onCancel: noop, onStart: noop, ...patch,
 })
 test('action dialog has one associated h2/description, native modality and close-button clearance', () => {
   const html = render(actionDialog, { label: 'New version', eyebrow: 'Version', title: 'Add revised evidence', description: 'Separate history', onClose: noop, children: 'Form' })
@@ -139,7 +139,7 @@ test('fresh-judge checkbox has an implicit visible label, associated description
 test('admin version wrapper retains its distinct copy and no fresh-judge option', () => {
   const props = teamVersionProps()
   const html = render(adminVersion, { ...props, adding: true })
-  assert.match(html, /Add a revised pitch/)
+  assert.match(html, /Add a revised version/)
   assert.match(html, /Version 2, investor revision/)
   assert.match(html, /Optional short note for the version history/)
   assert.doesNotMatch(html, /Use fresh judges/)
@@ -210,7 +210,7 @@ test('failed progress delegates retry/close and preserves retry lock', () => {
   controls[0].props.onClick(); controls[1].props.onClick()
   assert.deepEqual(events, ['retry', 'close'])
 })
-for (const changed of [false, true]) test('admin setup keeps profile/current-report distinction and no manual judge selector changed=' + changed, () => {
+for (const changed of [false, true]) test('admin setup keeps profile/current-report distinction and explicit panel choice changed=' + changed, () => {
   const html = render(adminSetup, adminProps({ selectedProfileId: changed ? 'p2' : 'p1' }))
   assert.equal(html.includes('Current report profile'), !changed)
   assert.equal(html.includes('instead of reusing the previous panel'), changed)
@@ -218,7 +218,9 @@ for (const changed of [false, true]) test('admin setup keeps profile/current-rep
   const id = html.match(/<select[^>]*id="([^"]+)"/)[1]
   assert.ok(html.includes('for="' + id + '"'))
   assert.match(html, /Original · current report/)
-  assert.doesNotMatch(html, /Manual evaluation judges|Choose judges|Use fresh judges/)
+  assert.match(html, /Use the current panel/)
+  assert.match(html, /Use fresh judges/)
+  assert.doesNotMatch(html, /Manual evaluation judges|Choose judges/)
 })
 test('admin setup callbacks preserve profile/start/cancel; busy does not disable cancellation', () => {
   const events = []

@@ -1,10 +1,14 @@
 'use client'
 
+import { useState } from 'react'
+
 import type { ProfileEditorController } from '@/lib/profiles/client/use-profile-editor'
 import type { ProfileDraft, ProfilesPayload } from '@/lib/profiles/editor-contracts'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Field } from '@/components/ui/field'
 import { ModalChoice, ProfileModal } from './profile-editor-parts'
-import { AlertTriangle, Check, Copy, FileText, Plus, Trash2, UserRound } from 'lucide-react'
+import { AlertTriangle, Copy, FileText, Plus, Trash2 } from 'lucide-react'
 
 type Props = Pick<
   ProfileEditorController,
@@ -22,9 +26,66 @@ type Props = Pick<
   | 'copyProfile'
   | 'addBlankJudge'
   | 'addTemplateJudge'
-  | 'addAllOfficialJudges'
   | 'deleteProfile'
 > & { draft: ProfileDraft; payload: ProfilesPayload }
+
+function NewTemplateDialog({ systemProfile, selectedProfile, onClose, startBlank, copyProfile }: {
+  systemProfile?: ProfilesPayload['profiles'][number]
+  selectedProfile?: ProfilesPayload['profiles'][number]
+  onClose: () => void
+  startBlank: (name?: string) => void
+  copyProfile: (profile: ProfilesPayload['profiles'][number], name?: string) => void
+}) {
+  const [source, setSource] = useState<'blank' | 'default' | 'current'>('default')
+  const [name, setName] = useState('')
+  const create = () => {
+    if (source === 'blank') startBlank(name)
+    else if (source === 'default' && systemProfile) copyProfile(systemProfile, name)
+    else if (source === 'current' && selectedProfile) copyProfile(selectedProfile, name)
+  }
+  return <ProfileModal eyebrow="New template" title="New template" description="Choose a starting point. Scout opens beside it so you can shape it straight away." onClose={onClose}
+    footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button onClick={create} disabled={!name.trim() || (source === 'default' && !systemProfile) || (source === 'current' && !selectedProfile)}>Create template</Button></>}>
+    <div className="grid min-w-0 gap-2">
+      <ModalChoice icon={<Plus className="size-4" />} title="Start from scratch" description="Empty rubric, prompt and judge group." selected={source === 'blank'} onClick={() => setSource('blank')} />
+      <ModalChoice icon={<FileText className="size-4" />} title="Start from the default" description="Copy the default criteria, prompt and ready-made judges." selected={source === 'default'} onClick={() => setSource('default')} disabled={!systemProfile} />
+      <ModalChoice icon={<Copy className="size-4" />} title="Copy this template" description="Start from the template currently open in the editor." selected={source === 'current'} onClick={() => setSource('current')} disabled={!selectedProfile} />
+      <div className="mt-2"><Field label="Template name" required>{control => <Input {...control} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Series A deck" />}</Field></div>
+    </div>
+  </ProfileModal>
+}
+
+function AddJudgesDialog({ payload, draft, onClose, addBlankJudge, addTemplateJudge }: {
+  payload: ProfilesPayload
+  draft: ProfileDraft
+  onClose: () => void
+  addBlankJudge: () => void
+  addTemplateJudge: (judge: ProfilesPayload['systemJudges'][number]) => void
+}) {
+  const alreadyAdded = new Set(draft.judges.map(judge => judge.source_judge_id).filter(Boolean))
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const toggle = (id: string) => setSelectedIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])
+  const addSelected = () => {
+    payload.systemJudges.filter(judge => selectedIds.includes(judge.judge_id)).forEach(judge => addTemplateJudge(judge))
+    onClose()
+  }
+  return <ProfileModal eyebrow="Judge group" title="Add judges" description="Start from ready-made judges or write one yourself. You can edit everything after." onClose={onClose} maxWidthClassName="max-w-[760px]"
+    footer={<><span className="mr-auto text-xs font-semibold text-muted-foreground">{selectedIds.length} selected</span><Button variant="outline" onClick={onClose}>Cancel</Button><Button onClick={addSelected} disabled={selectedIds.length === 0}>Add judges</Button></>}>
+    <Button type="button" variant="ghost" onClick={() => { addBlankJudge(); onClose() }} className="block h-auto w-full whitespace-normal rounded-[var(--radius-control)] border border-border p-3 text-left hover:bg-muted">
+      <strong className="block text-sm">Write a new judge</strong><span className="mt-1 block text-xs font-normal text-muted-foreground">Blank judge with your own lens and instructions.</span>
+    </Button>
+    <h3 className="mt-4 text-xs font-black">Ready-made judges</h3>
+    <div className="mt-2 grid min-w-0 gap-2 sm:grid-cols-2">
+      {payload.systemJudges.map(judge => {
+        const added = alreadyAdded.has(judge.judge_id)
+        const checked = added || selectedIds.includes(judge.judge_id)
+        return <label key={judge.judge_id} className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-control)] border border-border p-3 has-[:checked]:border-foreground has-[:checked]:bg-muted">
+          <input type="checkbox" className="mt-0.5 size-4 accent-primary" checked={checked} disabled={added} onChange={() => toggle(judge.judge_id)} />
+          <span className="min-w-0"><strong className="block text-xs">{judge.name}</strong><span className="mt-0.5 block text-[0.6875rem] text-muted-foreground">{judge.role_label || judge.title || 'Ready-made judge'}{added ? ' · already added' : ''}</span></span>
+        </label>
+      })}
+    </div>
+  </ProfileModal>
+}
 
 export function ProfileEditorDialogs({
   saving,
@@ -43,147 +104,19 @@ export function ProfileEditorDialogs({
   copyProfile,
   addBlankJudge,
   addTemplateJudge,
-  addAllOfficialJudges,
   deleteProfile,
 }: Props) {
   return (
     <>
-      {createModalOpen ? (
-        <ProfileModal
-          eyebrow="Create profile"
-          title="How do you want to start?"
-          description="Choose a starting point. Scout opens next to the editable profile so you can shape the rubric, evaluator prompt, and judges immediately."
-          onClose={() => setCreateModalOpen(false)}
-          footer={
-            <Button variant="outline" onClick={() => setCreateModalOpen(false)} className="rounded-[var(--radius-control)]">
-              Cancel
-            </Button>
-          }
-        >
-          <div className="grid min-w-0 gap-3 lg:grid-cols-3">
-            <ModalChoice
-              icon={<Plus className="size-5" />}
-              title="Start from scratch"
-              description="Empty rubric, prompt, and judge group. Best for creating a review beyond the default venture profile."
-              onClick={startBlank}
-            />
-            <ModalChoice
-              icon={<FileText className="size-5" />}
-              title="Start from default"
-              description="Copy Venture Pitch Review with 5 rubric metrics, one evaluator prompt, and the 10 ready-made judges."
-              onClick={() => {
-                if (systemProfile) copyProfile(systemProfile)
-              }}
-              disabled={!systemProfile}
-            />
-            <ModalChoice
-              icon={<Copy className="size-5" />}
-              title="Copy selected profile"
-              description="Use the currently open profile as the starting point, then edit the copy."
-              onClick={() => {
-                if (selectedProfile) copyProfile(selectedProfile)
-              }}
-              disabled={!selectedProfile}
-            />
-          </div>
-        </ProfileModal>
-      ) : null}
+      {createModalOpen ? <NewTemplateDialog systemProfile={systemProfile} selectedProfile={selectedProfile} onClose={() => setCreateModalOpen(false)} startBlank={startBlank} copyProfile={copyProfile} /> : null}
 
-      {judgeModalOpen && !lockedSystem ? (
-        <ProfileModal
-          eyebrow="Judge group"
-          title="Add judges to this profile"
-          description="Create judges for this profile or start from ready-made examples. Everything you add here can be edited."
-          onClose={() => setJudgeModalOpen(false)}
-          maxWidthClassName="max-w-[1080px]"
-          footer={
-            <>
-              <div className="mr-auto rounded-[var(--radius-control)] bg-success-surface px-4 py-2 text-sm font-semibold text-success">
-                {draft.judges.length} judges in group
-              </div>
-              <Button variant="outline" onClick={() => setJudgeModalOpen(false)} className="rounded-[var(--radius-control)]">
-                Done
-              </Button>
-            </>
-          }
-        >
-          <div className="grid min-w-0 gap-4 @5xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-start">
-            <div className="rounded-[var(--radius-control)] bg-primary p-4 text-primary-foreground">
-              <div className="grid min-w-0 size-10 place-items-center rounded-[var(--radius-control)] bg-primary text-success">
-                <UserRound className="size-6" />
-              </div>
-              <h3 className="mt-4 text-xl font-semibold">Create a new judge</h3>
-              <p className="mt-2 text-sm font-semibold leading-6 text-primary-foreground/70">
-                Start with blank fields, then define the judge lens, expertise, personality, and scoring behavior.
-              </p>
-              <Button
-                className="mt-5 rounded-[var(--radius-control)] bg-card text-foreground hover:bg-primary"
-                onClick={() => {
-                  addBlankJudge()
-                  setJudgeModalOpen(false)
-                }}
-              >
-                <Plus className="size-4" />
-                Create from scratch
-              </Button>
-            </div>
-
-            <div className="rounded-[var(--radius-control)] bg-muted/40 p-4 shadow-sm">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="text-xl font-semibold">Ready-made judge starters</h3>
-                  <p className="mt-1 max-w-2xl text-sm font-semibold leading-6 text-muted-foreground">
-                    Add ready-made judges to this profile, then edit their role, expertise, and judging style.
-                  </p>
-                </div>
-                <Button variant="outline" onClick={addAllOfficialJudges} className="rounded-[var(--radius-control)]">
-                  <Copy className="size-4" />
-                  Add all
-                </Button>
-              </div>
-
-              <div className="mt-4 grid min-w-0 gap-2 md:grid-cols-2 xl:grid-cols-3">
-                {payload.systemJudges.map((judge) => {
-                  const alreadyAdded = draft.judges.some((item) => item.source_judge_id === judge.judge_id)
-                  return (
-                    <article key={judge.judge_id} className="rounded-[var(--radius-control)] bg-card p-3 shadow-sm">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="text-sm font-semibold">{judge.name}</div>
-                          <div className="mt-1 min-h-10 text-xs font-semibold leading-5 text-muted-foreground">
-                            {judge.role_label || judge.title || 'Ready-made judge'}
-                          </div>
-                        </div>
-                        {alreadyAdded ? (
-                          <span className="grid min-w-0 size-7 shrink-0 place-items-center rounded-[var(--radius-control)] bg-success-surface text-success">
-                            <Check className="size-4" />
-                          </span>
-                        ) : null}
-                      </div>
-                      <Button
-                        variant={alreadyAdded ? 'secondary' : 'outline'}
-                        size="sm"
-                        className="mt-3 w-full rounded-[var(--radius-control)]"
-                        onClick={() => addTemplateJudge(judge)}
-                        disabled={alreadyAdded}
-                      >
-                        {alreadyAdded ? <Check className="size-3.5" /> : <Plus className="size-3.5" />}
-                        {alreadyAdded ? 'Added' : 'Add judge'}
-                      </Button>
-                    </article>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </ProfileModal>
-      ) : null}
+      {judgeModalOpen && !lockedSystem ? <AddJudgesDialog payload={payload} draft={draft} onClose={() => setJudgeModalOpen(false)} addBlankJudge={addBlankJudge} addTemplateJudge={addTemplateJudge} /> : null}
 
       {deleteModalOpen && draft.profile_id && !lockedSystem ? (
         <ProfileModal
-          eyebrow="Delete profile"
-          title={`Delete ${draft.name || 'this profile'}?`}
-          description="This removes the profile and its profile-owned judges. Past evaluation reports keep their saved snapshots."
+          eyebrow="Delete template"
+          title={`Delete ${draft.name || 'this template'}?`}
+          description="This removes the template and its own judges. Past reports keep their saved copy."
           onClose={() => setDeleteModalOpen(false)}
           maxWidthClassName="max-w-[620px]"
           footer={
@@ -193,7 +126,7 @@ export function ProfileEditorDialogs({
               </Button>
               <Button variant="destructive" onClick={deleteProfile} disabled={saving} className="rounded-[var(--radius-control)]">
                 <Trash2 className="size-4" />
-                Delete profile
+                Delete template
               </Button>
             </>
           }

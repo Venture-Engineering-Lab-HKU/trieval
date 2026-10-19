@@ -8,11 +8,16 @@ export type PageHeaderProps = {
   actions?: ReactNode
   children?: ReactNode
   tone?: 'light' | 'dark'
+  variant?: 'surface' | 'plain'
 }
 
-export function PageHeader({ eyebrow, title, description, actions, children, tone = 'light' }: PageHeaderProps) {
+export function PageHeader({ eyebrow, title, description, actions, children, tone = 'light', variant = 'surface' }: PageHeaderProps) {
   return (
-    <header className={cn('trieval-page-header', tone === 'dark' && 'trieval-page-header--dark')}>
+    <header className={cn(
+      'trieval-page-header',
+      tone === 'dark' && 'trieval-page-header--dark',
+      variant === 'plain' && 'border-0 bg-transparent p-0'
+    )}>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           {eyebrow ? <div className="mb-2 text-xs font-semibold uppercase tracking-wide">{eyebrow}</div> : null}

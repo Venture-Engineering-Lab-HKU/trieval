@@ -4,13 +4,12 @@ import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
 import { ArrowRight, BarChart3, FilePlus2, Settings2, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { StatStrip } from '@/components/ui/stat-strip'
 import { ContentState } from '@/components/layout/content-state'
 import { TeamSubmissionRow } from '@/components/teams/workspace/team-submission-row'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
 import {
-  MetricTile,
   Panel,
-  SectionHeader,
   TeamDataError,
   TeamDetailShell,
   TeamNotFound,
@@ -72,17 +71,12 @@ export default function UserTeamOverviewPage() {
         </Button>
       }
     >
-      <SectionHeader
-        title="Overview"
-        description="The quickest view of this team’s submissions and current work."
-      />
-
-      {submissionsReady && !submissionsError ? <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MetricTile label="Submissions" value={summary.total} detail="All team materials" tone="accent" />
-        <MetricTile label="In progress" value={summary.inProgress} detail="Assigned or evaluating" />
-        <MetricTile label="Reports ready" value={summary.reports} detail="Results available" />
-        <MetricTile label="Needs attention" value={summary.needsAttention} detail="Failed evaluations" />
-      </section> : null}
+      {submissionsReady && !submissionsError ? <StatStrip items={[
+        { label: 'Submissions', value: summary.total, detail: 'all team materials' },
+        { label: 'In progress', value: summary.inProgress, detail: 'assigned or evaluating' },
+        { label: 'Reports ready', value: summary.reports },
+        { label: 'Needs attention', value: summary.needsAttention, detail: 'failed evaluations', tone: summary.needsAttention ? 'danger' : 'default' },
+      ]} /> : null}
 
       {submissionsLoading && submissionsReady ? <ContentState kind="loading" description="Refreshing submissions…" /> : null}
 

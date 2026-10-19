@@ -8,11 +8,11 @@ export type NavigationActor = { userId: string | null; profile: Profile | null }
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: '/user', label: 'Workspace', group: 'work' },
   { href: '/user/submissions', label: 'Submissions', group: 'work', matches: ['/user/team-submissions', '/user/new-submission'] },
-  { href: '/user/teams', label: 'Teams', group: 'work' },
   { href: '/user/reviews', label: 'My reviews', group: 'work' },
   { href: '/user/human-review', label: 'Review requests', group: 'work' },
+  { href: '/user/teams', label: 'Teams', group: 'work' },
   { href: '/user/evaluation-profiles', label: 'Templates', group: 'configure' },
-  { href: '/user/settings', label: 'Account settings', group: 'configure' },
+  { href: '/user/settings', label: 'Settings', group: 'configure' },
   { href: '/admin/submissions', label: 'Submissions', group: 'operations', matches: ['/admin/decks', '/admin/new-submission', '/admin/upload', '/admin/upload-video'] },
   { href: '/admin/teams', label: 'Teams', group: 'operations' },
   { href: '/admin/human-assignments', label: 'Human review', group: 'operations' },

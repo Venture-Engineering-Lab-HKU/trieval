@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, ClipboardCheck, FileText, Scale, Sparkles } from 'lucide-react'
+import { ArrowUpRight, FileText, Scale, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -27,56 +27,14 @@ export function ReviewQueueCard({
   actionLabel: string
 }) {
   return (
-    <article className="@container min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card sm:rounded-[var(--radius-panel)] lg:rounded-[var(--radius-panel)]">
-      <div className="grid gap-4 p-4 sm:p-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] @4xl:items-center">
-        <div className="min-w-0">
-          <div className="flex items-center gap-3">
-            <div className="grid size-11 shrink-0 place-items-center rounded-full bg-success-surface text-success">
-              <ClipboardCheck className="size-5" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="break-words text-base font-semibold sm:text-lg lg:text-xl">{title}</h3>
-              <p className="mt-1 break-words text-sm font-semibold text-muted-foreground">{subtitle}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 rounded-[var(--radius-control)] bg-muted/40 p-3 ">
-          <div>
-            <div className="text-[10px] font-bold uppercase text-muted-foreground lg:text-xs">Assignment</div>
-            <div className="mt-1">
-              <Badge variant="outline" className="max-w-full break-words rounded-full border-border bg-card px-2.5 py-0.5 text-xs font-semibold capitalize text-foreground lg:bg-muted/40">
-                {statusLabel}
-              </Badge>
-            </div>
-          </div>
-
-          <div>
-            <div className="text-[10px] font-bold uppercase text-muted-foreground lg:text-xs">Material</div>
-            <div className="mt-1 text-sm font-semibold">{secondaryStatusLabel}</div>
-          </div>
-
-          <div>
-            <div className="text-[10px] font-bold uppercase text-muted-foreground lg:text-xs">Review</div>
-            <div className="mt-1 text-sm font-semibold">{metricLabel}</div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-start @4xl:justify-end">
-          {fileUrl ? (
-            <Button asChild size="sm" variant="outline" className="rounded-full">
-              <a href={fileUrl} target="_blank" rel="noreferrer">
-                Material
-              </a>
-            </Button>
-          ) : null}
-          <Button asChild size="sm" className="rounded-full">
-            <Link href={href}>
-              {actionLabel}
-              <ArrowUpRight className="ml-1 size-4" />
-            </Link>
-          </Button>
-        </div>
+    <article className="grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-x-4 gap-y-1 rounded-[0.875rem] px-3 py-2.5 transition-colors hover:bg-muted/50 md:min-h-13 md:grid-cols-[minmax(13rem,1fr)_minmax(7rem,0.45fr)_minmax(6rem,0.4fr)_minmax(6rem,auto)_2rem]">
+      <div className="col-start-1 min-w-0 md:col-auto"><h3 className="break-words text-sm font-bold">{title}</h3><p className="mt-0.5 break-words text-[0.6875rem] text-muted-foreground">{subtitle}</p></div>
+      <span className="col-start-1 text-xs font-semibold text-muted-foreground capitalize md:col-auto">{metricLabel}</span>
+      <span className="col-start-1 text-xs font-semibold text-muted-foreground md:col-auto">{secondaryStatusLabel}</span>
+      <span className={cn('col-start-1 text-xs font-bold capitalize md:col-auto md:text-right', statusLabel === 'completed' ? 'text-success' : 'text-foreground')}>{statusLabel}</span>
+      <div className="col-start-2 row-start-1 row-end-5 flex items-center justify-end gap-1 md:col-auto md:row-auto">
+        {fileUrl ? <Button asChild size="icon-sm" variant="ghost"><a href={fileUrl} target="_blank" rel="noreferrer" aria-label={`Open material for ${title}`}><FileText className="size-3.5" /></a></Button> : null}
+        <Button asChild size="icon-sm" className="rounded-full"><Link href={href} aria-label={`${actionLabel}: ${title}`}><ArrowUpRight className="size-3.5" /></Link></Button>
       </div>
     </article>
   )

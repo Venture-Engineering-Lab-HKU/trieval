@@ -20,8 +20,8 @@ function nodes(value) {
   if (Array.isArray(value)) return value.flatMap(nodes)
   if (!React.isValidElement(value)) return []
   // Expand this hook-free feature view only; this is not a React renderer.
-  if (value.type?.name === 'HumanAssignmentForm') return [value, ...nodes(value.type(value.props))]
-  return [value, ...['children', 'action', 'actions', 'metadata', 'eyebrow'].flatMap(key => nodes(value.props[key]))]
+  if (value.type?.name === 'HumanAssignmentForm' || value.type?.name === 'ReviewRequestDetail' || value.type?.name === 'ScoreStepper') return [value, ...nodes(value.type(value.props))]
+  return [value, ...['children', 'action', 'actions', 'metadata', 'eyebrow', 'assignmentForm'].flatMap(key => nodes(value.props[key]))]
 }
 function text(value) {
   if (value == null || typeof value === 'boolean') return ''
@@ -42,28 +42,30 @@ function field(tree, label) {
 }
 const render = (Component, props) => renderToStaticMarkup(React.createElement(Component, props))
 const metric = (patch = {}) => ({ id: 'proof', name: 'Evidence', description: 'Validate sources', weight: 50, order: 1, max_score: 10, ...patch })
-const manualProps = (patch = {}) => ({ metrics: [metric()], scores: { proof: 0 }, feedbackPros: '', feedbackCons: '', feedbackRecommendations: '', decision: 'pass', saving: false, existingEvaluation: false, onScoreChange: noop, onProsChange: noop, onConsChange: noop, onRecommendationsChange: noop, onDecisionChange: noop, onSubmit: noop, onSaveDraft: noop, onBack: noop, ...patch })
+const manualProps = (patch = {}) => ({ metrics: [metric()], scores: { proof: 0 }, feedbackPros: '', feedbackCons: '', feedbackRecommendations: '', decision: 'pass', saving: false, existingEvaluation: false, onScoreChange: noop, onProsChange: noop, onConsChange: noop, onRecommendationsChange: noop, onDecisionChange: noop, onSubmit: noop, onSaveDraft: noop, ...patch })
 const manual = loadWebSource('components/evaluation/manual-review-form.tsx')
 
-test('manual form associates every slider and feedback control with a visible label/help', () => {
+test('manual form associates every score stepper and feedback control with a label/help', () => {
   const html = render(manual.ManualReviewForm, manualProps({ metrics: [metric(), metric({ id: 'team', name: 'Team', max_score: 7 })] }))
   const ids = [...html.matchAll(/<(?:input|textarea)[^>]*id="([^"]+)"[^>]*>/g)].map(match => match[1])
   assert.equal(ids.length, 5)
   assert.equal(new Set(ids).size, 5)
   for (const id of ids) assert.ok(html.includes(`for="${id}"`), id)
   for (const control of html.matchAll(/<(?:input|textarea)[^>]*id="[^"]+"[^>]*>/g)) assert.match(control[0], /aria-describedby="[^"]+-hint"/)
-  assert.match(html, /Score: Evidence/)
-  assert.match(html, /Required for final submission/)
-  assert.doesNotMatch(html, /required=""/)
+  assert.match(html, /Evidence score/)
+  assert.match(html, /Enter a score from 0 to 10/)
+  assert.equal((html.match(/required=""/g) || []).length, 3)
 })
 for (const [title, patch, min, max, value] of [
   ['ten-point default and zero', {}, 0, 10, 0],
   ['seven-point default', { max_score: 7 }, 1, 7, 1],
   ['custom lower bound', { min_score: 2, max_score: 20 }, 2, 20, 2],
   ['missing maximum', { max_score: undefined }, 1, 7, 1],
-]) test('manual slider preserves ' + title, () => {
+]) test('manual score stepper preserves ' + title, () => {
   const html = render(manual.ManualReviewForm, manualProps({ metrics: [metric(patch)], scores: title.includes('zero') ? { proof: 0 } : {} }))
-  assert.match(html, new RegExp(`type="range"[^>]*min="${min}"[^>]*max="${max}"[^>]*step="0.1"[^>]*value="${value}"`))
+  assert.match(html, new RegExp(`type="number"[^>]*min="${min}"[^>]*max="${max}"[^>]*step="0.1"[^>]*value="${value}"`))
+  assert.match(html, /Decrease Evidence score/)
+  assert.match(html, /Increase Evidence score/)
 })
 test('decision uses one named native radio group and exposes the selected value', () => {
   const html = render(manual.ManualReviewForm, manualProps({ decision: 'fail' }))
@@ -75,22 +77,22 @@ test('decision uses one named native radio group and exposes the selected value'
   assert.match(radios[1], /checked=""/)
   assert.doesNotMatch(html, /role="tab/)
 })
-test('busy manual form announces work and disables save/final without blocking existing back action', () => {
+test('busy manual form announces work and disables save/final', () => {
   const html = render(manual.ManualReviewForm, manualProps({ saving: true }))
   assert.match(html, /aria-busy="true"/)
-  assert.equal((html.match(/disabled=""/g) || []).length, 2)
-  assert.match(html, /Saving\.\.\./)
-  assert.match(html, /Back to workspace/)
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Save draft/)
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Saving/)
+  assert.match(html, /Saving…/)
 })
-test('manual view delegates numeric scores, feedback, decisions and save/back once', () => {
+test('manual view delegates numeric scores, feedback, decisions and save once', () => {
   const events = []
   const view = loadWebSource('components/evaluation/manual-review-form.tsx', { react: { ...React, useId: () => 'manual-fixture' } }).ManualReviewForm
-  const tree = view(manualProps({ onScoreChange: (...args) => events.push(args), onProsChange: value => events.push(['pros', value]), onConsChange: value => events.push(['cons', value]), onRecommendationsChange: value => events.push(['recommendations', value]), onDecisionChange: value => events.push(['decision', value]), onSaveDraft: () => events.push(['draft']), onBack: () => events.push(['back']) }))
-  nodes(field(tree, 'Score: Evidence')).find(node => node.type === 'input').props.onChange({ target: { value: '4.2' } })
+  const tree = view(manualProps({ onScoreChange: (...args) => events.push(args), onProsChange: value => events.push(['pros', value]), onConsChange: value => events.push(['cons', value]), onRecommendationsChange: value => events.push(['recommendations', value]), onDecisionChange: value => events.push(['decision', value]), onSaveDraft: () => events.push(['draft']) }))
+  nodes(tree).find(node => node.type === 'input' && node.props['aria-label'] === 'Evidence score').props.onChange({ target: { value: '4.2' } })
   for (const [label, value] of [['Strengths', 'strength'], ['Weaknesses', 'weakness'], ['Recommendations', 'next']]) field(tree, label).props.onChange({ target: { value } })
   nodes(tree).find(node => node.type === 'input' && node.props.value === 'fail').props.onChange()
-  action(tree, 'Save draft'); action(tree, 'Back to workspace')
-  assert.deepEqual(events, [['proof', 4.2], ['pros', 'strength'], ['cons', 'weakness'], ['recommendations', 'next'], ['decision', 'fail'], ['draft'], ['back']])
+  action(tree, 'Save draft')
+  assert.deepEqual(events, [['proof', 4.2], ['pros', 'strength'], ['cons', 'weakness'], ['recommendations', 'next'], ['decision', 'fail'], ['draft']])
 })
 
 function reviewFixture(fetcher, { authenticated = true, authLoading = false, returnTo = '/user/reviews', params = { id: 'a1' }, queue = false } = {}) {
@@ -137,12 +139,15 @@ for (const failure of ['HTTP', 'network', 'malformed']) test('queue distinguishe
 test('queue retains pending/active/completed counts, relation fallback, links and status formatting', async () => {
   const assignments = ['pending', 'evaluating', 'completed'].map((status, i) => ({ ...detail().assignment, assignment_id: `a${i}`, status, decks: [detail().assignment.decks] }))
   const { fixture } = reviewFixture(() => response({ data: assignments }), { queue: true })
-  const tree = await fixture.settle()
-  assert.deepEqual(find(tree, 'SubmissionsStatsGrid').props.items.map(item => item.value), [2, 1, 1])
-  const cards = nodes(tree).filter(node => node.type?.name === 'ReviewQueueCard')
-  assert.deepEqual(cards.map(card => card.props.href), ['/user/reviews/a0', '/user/reviews/a1', '/user/reviews/a2'])
-  assert.deepEqual(cards.map(card => card.props.actionLabel), ['Start review', 'Start review', 'View review'])
+  let tree = await fixture.settle()
+  assert.deepEqual(find(tree, 'DirectoryToolbar').props.filters.map(item => item.count), [2, 1])
+  let cards = nodes(tree).filter(node => String(node.props.href || '').startsWith('/user/reviews/'))
+  assert.deepEqual(cards.map(card => card.props.href), ['/user/reviews/a0', '/user/reviews/a1'])
+  assert.deepEqual(cards.map(card => card.props.actionLabel), ['Start review', 'Start review'])
   assert.equal(cards[0].props.title, 'Pitch')
+  find(tree, 'DirectoryToolbar').props.onFilterChange('submitted'); tree = await fixture.settle()
+  cards = nodes(tree).filter(node => String(node.props.href || '').startsWith('/user/reviews/'))
+  assert.deepEqual(cards.map(card => [card.props.href, card.props.actionLabel]), [['/user/reviews/a2', 'View review']])
   fixture.unmount()
 })
 test('manual route retains ordering, lower bounds, submitted-over-draft precedence and zero', async () => {
@@ -245,27 +250,30 @@ function humanFixture(fetcher = () => undefined) {
   return { fixture, calls, events }
 }
 function chooseSubmission(tree, title) {
-  const node = nodes(tree).find(node => node.props['aria-pressed'] !== undefined && text(node).includes(title))
-  assert.ok(node, 'Missing submission: ' + title)
-  node.props.onClick()
+  const detail = find(tree, 'ReviewRequestDetail')
+  assert.ok(detail, 'Missing review request detail')
+  if (!String(detail.props.title).includes(title)) detail.props.onNext()
 }
 test('human management filters human/hybrid when present but retains the all-deck fallback and search selection', async () => {
   for (const [rows, count] of [[[deck('d1', 'ai'), deck('d2', 'hybrid')], 1], [[deck('d1', 'ai'), deck('d2', 'ai')], 2]]) {
     const { fixture } = humanFixture(url => url === '/api/decks' ? response({ data: rows }) : undefined)
     let tree = await fixture.settle()
-    assert.equal(nodes(tree).filter(node => node.props['aria-pressed'] !== undefined).length, count)
-    field(tree, 'Search review submissions').props.onChange({ target: { value: 'no-match' } }); tree = await fixture.settle()
-    assert.match(text(tree), /No submissions match the search/)
-    assert.doesNotMatch(text(tree), /No submission selected/)
+    const detail = find(tree, 'ReviewRequestDetail')
+    assert.equal(detail.props.total, count)
+    assert.equal(detail.props.position, 1)
+    if (count > 1) { detail.props.onNext(); tree = await fixture.settle(); assert.equal(find(tree, 'ReviewRequestDetail').props.title, 'Second team') }
     fixture.unmount()
   }
 })
 for (const [path, title] of [['/api/decks', 'Review submissions unavailable'], ['/api/admin/evaluators', 'Evaluator list unavailable'], ['/api/human-assignment-requests?status=pending', 'Approval requests unavailable'], ['/api/admin/human-assignments?deck_id=d1', 'Assignments unavailable']]) test('human management exposes independent read failure: ' + path, async () => {
   const { fixture } = humanFixture(url => url === path ? response({ error: 'Denied' }, false) : undefined)
   const tree = await fixture.settle()
-  assert.ok(nodes(tree).some(node => node.props.title === title))
+  if (path === '/api/decks') assert.equal(find(tree, 'PageState').props.title, title)
+  else if (path === '/api/admin/evaluators') assert.equal(find(tree, 'ReviewRequestDetail').props.evaluatorUnavailable, true)
+  else if (path.includes('human-assignment-requests?')) assert.equal(find(tree, 'ReviewRequestDetail').props.approvalUnavailable, true)
+  else assert.equal(find(tree, 'ReviewRequestDetail').props.assignmentState, 'unavailable')
   if (path.includes('human-assignments?')) assert.doesNotMatch(text(tree), /No human assignments yet/)
-  if (path !== '/api/decks') assert.match(text(tree), /First team/)
+  if (path !== '/api/decks') assert.equal(find(tree, 'ReviewRequestDetail').props.title, 'First team')
   fixture.unmount()
 })
 test('human assignment dialog uses native labeled selects and retains optional panel/default values', async () => {
@@ -336,7 +344,7 @@ test('failed approval leaves the request visible with no follow-up writes or ref
   await action(tree, 'Approve'); tree = await fixture.settle()
   assert.equal(calls.length, start + 1)
   assert.equal(nodes(tree).find(node => node.props.onClick && text(node) === 'Approve').props.disabled, false)
-  assert.match(text(tree), /Requested team/)
+  assert.equal(find(tree, 'ReviewRequestDetail').props.approvals.length, 1)
   assert.deepEqual(events, [['error', 'Already decided']])
   fixture.unmount()
 })
@@ -344,12 +352,11 @@ test('a slower assignment read cannot replace another selected submission', asyn
   const first = deferred()
   const { fixture } = humanFixture(url => url === '/api/decks' ? response([deck(), deck('d2')]) : url.endsWith('deck_id=d1') ? first.promise : url.endsWith('deck_id=d2') ? response({ data: [{ assignment_id: 'a2', panel_name: 'Second panel', status: 'pending' }] }) : undefined)
   let tree = await fixture.settle()
-  assert.equal(nodes(tree).some(node => node.props.kind === 'loading'), true)
+  assert.equal(find(tree, 'ReviewRequestDetail').props.assignmentState, 'loading')
   chooseSubmission(tree, 'Second team'); tree = await fixture.settle()
-  assert.match(text(tree), /Second panel/)
+  assert.equal(find(tree, 'ReviewRequestDetail').props.assignments[0].panel, 'Second panel')
   first.resolve(response({ data: [{ assignment_id: 'a1', panel_name: 'Old panel', status: 'pending' }] })); await tick(); tree = await fixture.settle()
-  assert.match(text(tree), /Second panel/)
-  assert.doesNotMatch(text(tree), /Old panel/)
+  assert.equal(find(tree, 'ReviewRequestDetail').props.assignments[0].panel, 'Second panel')
   fixture.unmount()
 })
 test('assignment command finishing after selection switch refreshes approvals without clobbering current assignments', async () => {
@@ -362,8 +369,8 @@ test('assignment command finishing after selection switch refreshes approvals wi
   chooseSubmission(tree, 'Second team'); tree = await fixture.settle()
   const start = calls.length
   pendingWrite.resolve(response({})); await command; tree = await fixture.settle()
-  assert.match(text(tree), /Second panel/)
-  assert.equal(nodes(tree).some(node => node.props.kind === 'loading'), false)
+  assert.equal(find(tree, 'ReviewRequestDetail').props.assignments[0].panel, 'Second panel')
+  assert.equal(find(tree, 'ReviewRequestDetail').props.assignmentState, 'ready')
   assert.deepEqual(calls.slice(start).map(([url]) => url), ['/api/human-assignment-requests?status=pending'])
   fixture.unmount()
 })
@@ -390,8 +397,8 @@ test('human request network/JSON failures do not erase otherwise available submi
   for (const failedResponse of [() => { throw new Error('Offline') }, () => ({ ok: true, json: async () => { throw new Error('Invalid JSON') } })]) {
     const { fixture } = humanFixture(url => url === '/api/human-assignment-requests?status=pending' ? failedResponse() : undefined)
     const tree = await fixture.settle()
-    assert.match(text(tree), /First team/)
-    assert.ok(nodes(tree).some(node => node.props.title === 'Approval requests unavailable'))
+    assert.equal(find(tree, 'ReviewRequestDetail').props.title, 'First team')
+    assert.equal(find(tree, 'ReviewRequestDetail').props.approvalUnavailable, true)
     fixture.unmount()
   }
 })
@@ -520,7 +527,7 @@ test('review presentations contain no data/mutation/SDK responsibilities and pre
   assert.match(source('app/user/reviews/[id]/page.tsx'), /if \(draft\) return/)
 })
 test('container queries and semantic surfaces compile with the installed Tailwind toolchain', async () => {
-  const files = ['app/user/human-review/page.tsx', 'app/user/reviews/[id]/page.tsx', 'components/evaluation/manual-review-form.tsx', 'components/evaluation/review-workspace.tsx', 'components/admin/comparison/comparison-group-screen.tsx', 'components/admin/comparison/group-analytics.tsx', 'components/admin/comparison/reviewer-report.tsx', 'components/admin/comparison/deck-results-drawer.tsx']
+  const files = ['app/user/human-review/page.tsx', 'app/user/reviews/[id]/page.tsx', 'components/evaluation/manual-review-form.tsx', 'components/evaluation/review-request-detail.tsx', 'components/evaluation/review-workspace.tsx', 'components/admin/comparison/comparison-group-screen.tsx', 'components/admin/comparison/group-analytics.tsx', 'components/admin/comparison/reviewer-report.tsx', 'components/admin/comparison/deck-results-drawer.tsx']
   const candidates = [...new Set(files.flatMap(file => source(file).match(/[\w@:/()[\].,%#-]+/g) || []))]
   const compiler = await compile(source('app/globals.css'), {
     base: path.join(root, 'src/app'),
@@ -536,7 +543,7 @@ test('container queries and semantic surfaces compile with the installed Tailwin
     },
   })
   const css = compiler.build(candidates)
-  for (const candidate of ['@5xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]', '@6xl:block', '@4xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]']) assert.ok(css.includes(candidate.replace(/[@:[\](),.%]/g, '\\$&')), candidate)
+  for (const candidate of ['@4xl:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)]', '@4xl:grid-cols-[minmax(0,1.25fr)_minmax(19rem,0.75fr)]', 'bg-success-surface']) assert.ok(css.includes(candidate.replace(/[@:[\](),.%]/g, '\\$&')), candidate)
   assert.match(css, /@container \(width >= 64rem\)/)
   assert.ok(css.includes('background-color: var(--success-surface)'), 'semantic success surface utility')
   assert.doesNotMatch(css, /@apply\b|@import\b/)

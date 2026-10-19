@@ -7,14 +7,15 @@ import { PageLoader } from '@/components/layout/page-loader'
 import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { PageState } from '@/components/layout/page-state'
 import { Button } from '@/components/ui/button'
+import { DataList, DataListItem, DataListItems } from '@/components/ui/data-list'
+import { DirectoryToolbar } from '@/components/layout/directory-toolbar'
 import { authFetch } from '@/lib/api-client'
 import { ReviewQueueCard } from '@/components/evaluation/review-workspace'
+import { filterPersonalReviews, personalReviewDeck, personalReviewTeamName, summarizePersonalReviews, type PersonalReviewFilter } from '@/lib/workspace/reviews/personal-review-model'
 import {
   SubmissionsEmptyState,
   SubmissionsHero,
   SubmissionsPageShell,
-  SubmissionsSection,
-  SubmissionsStatsGrid,
 } from '@/components/submissions/submissions-overview'
 
 type EvaluatorAssignment = {
@@ -42,15 +43,6 @@ type EvaluatorAssignment = {
       }[]
 }
 
-function teamName(teams: { team_name: string } | { team_name: string }[] | undefined): string {
-  if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown team'
-  return teams?.team_name || 'Unknown team'
-}
-
-function asDeck(item: EvaluatorAssignment['decks']) {
-  return Array.isArray(item) ? item[0] : item
-}
-
 function formatStatusLabel(status: EvaluatorAssignment['status']) {
   return status.replace('_', ' ')
 }
@@ -60,6 +52,8 @@ export default function EvaluatorPage() {
   const { loading: authLoading, user } = useAuth()
   const [loading, setLoading] = useState(true)
   const [assignments, setAssignments] = useState<EvaluatorAssignment[]>([])
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<PersonalReviewFilter>('todo')
 
   const [loadError, setLoadError] = useState<string | null>(null)
   const [reloadIndex, setReloadIndex] = useState(0)
@@ -92,17 +86,8 @@ export default function EvaluatorPage() {
     return () => { cancelled = true }
   }, [authLoading, router, user, reloadIndex])
 
-  const stats = useMemo(() => {
-    const pending = assignments.filter((assignment) => assignment.status === 'pending').length
-    const active = assignments.filter((assignment) => assignment.status === 'evaluating').length
-    const completed = assignments.filter((assignment) => assignment.status === 'completed').length
-
-    return [
-      { label: 'Open queue', value: pending + active },
-      { label: 'In progress', value: active },
-      { label: 'Completed', value: completed, tone: 'success' as const },
-    ]
-  }, [assignments])
+  const stats = useMemo(() => summarizePersonalReviews(assignments), [assignments])
+  const filteredAssignments = useMemo(() => filterPersonalReviews(assignments, query, filter), [assignments, query, filter])
 
   if (authLoading) {
     return <PageLoader label="Opening review queue" />
@@ -130,43 +115,49 @@ export default function EvaluatorPage() {
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
       <SubmissionsHero
-        eyebrow="Human review"
-        title="Review queue"
-        description="Review assigned materials and submit consistent rubric-backed evaluations."
-      >
-        <SubmissionsStatsGrid items={stats} />
-      </SubmissionsHero>
-
-      <SubmissionsSection
-        title="Assigned reviews"
-        description="Your human-evaluation queue stays in one place so new, active, and completed reviews follow the same pattern."
-      >
+        title="My reviews"
+        variant="plain"
+      />
+      <DirectoryToolbar
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel="Search assigned reviews"
+        activeFilter={filter}
+        onFilterChange={(value) => setFilter(value as PersonalReviewFilter)}
+        filters={[
+          { value: 'todo', label: 'To do', count: stats.todo },
+          { value: 'submitted', label: 'Submitted', count: stats.submitted },
+        ]}
+      />
+      <h2 className="sr-only">Assigned reviews</h2>
+      <DataList viewportFill footer={assignments.length ? <span>{filteredAssignments.length} of {assignments.length}</span> : undefined}>
         {assignments.length === 0 ? (
           <SubmissionsEmptyState
             title="No assignments yet"
             description="New review work will appear here once material is assigned to your panel."
           />
+        ) : filteredAssignments.length === 0 ? (
+          <SubmissionsEmptyState title="No matching reviews" description="Try another search or review status." />
         ) : (
-          <div className="space-y-3">
-            {assignments.map((assignment) => {
-              const deck = asDeck(assignment.decks)
+          <DataListItems label="Assigned reviews">
+            {filteredAssignments.map((assignment) => {
+              const deck = personalReviewDeck(assignment)
               return (
-                <ReviewQueueCard
-                  key={assignment.assignment_id}
+                <DataListItem key={assignment.assignment_id}><ReviewQueueCard
                   href={`/user/reviews/${assignment.assignment_id}`}
-                  title={teamName(deck?.teams)}
+                  title={personalReviewTeamName(assignment)}
                   subtitle={`${deck?.version || 'submission'} • ${assignment.panel_name || 'Human panel'}`}
                   statusLabel={formatStatusLabel(assignment.status)}
                   secondaryStatusLabel={deck?.status || 'Unknown'}
                   metricLabel={deck?.requested_evaluation_mode || 'human'}
-                  fileUrl={deck?.file_url}
+                  fileUrl={deck?.file_url || undefined}
                   actionLabel={assignment.status === 'completed' ? 'View review' : 'Start review'}
-                />
+                /></DataListItem>
               )
             })}
-          </div>
+          </DataListItems>
         )}
-      </SubmissionsSection>
+      </DataList>
     </SubmissionsPageShell>
   )
 }

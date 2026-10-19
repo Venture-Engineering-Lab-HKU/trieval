@@ -541,19 +541,20 @@ export function PitchInputShelf({
       {/* Preview modality, Escape and focus restoration share the dialog owner. */}
       {previewUrl && (
         <Dialog label={`Preview ${previewName}`} onClose={() => setPreviewUrl(null)} closeOnBackdrop
-          className="flex h-[min(85dvh,900px)] w-[min(896px,calc(100vw-1.5rem))] flex-col overflow-hidden">
+          className="flex h-[min(46rem,calc(100dvh-2rem))] w-[min(68rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden">
           <header className="flex min-w-0 items-center justify-between gap-3 border-b border-border p-4">
             <h2 className="min-w-0 break-words text-base font-semibold">{previewName}</h2>
             <Button type="button" variant="ghost" size="icon" onClick={() => setPreviewUrl(null)} aria-label="Close preview">
               <X className="size-4" aria-hidden="true" />
             </Button>
           </header>
-          {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
+          <div className="min-h-0 flex flex-1 bg-muted/40 p-4">{previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
             <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
             </div>
-          ) : <iframe src={previewUrl} className="min-h-0 w-full flex-1" title={previewName} />}
+          ) : <iframe src={previewUrl} className="min-h-0 w-full flex-1 rounded-[var(--radius-control)] bg-card" title={previewName} />}</div>
+          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Preview this material before adding it.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setPreviewUrl(null)}>Cancel</Button><Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewUrl); if (example) handleAddExample(example); setPreviewUrl(null) }}>Use this example</Button></div></footer>
         </Dialog>
       )}
 
@@ -584,8 +585,8 @@ export function PitchInputShelf({
               className={cn(
                 'h-auto min-h-11 max-w-full whitespace-normal break-words px-3 py-2 text-sm',
                 activeTab === tab
-                  ? 'border-primary bg-primary text-success'
-                  : 'border-border bg-card text-muted-foreground hover:border-primary hover:bg-success-surface hover:text-foreground'
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground'
               )}
             >
               {tab === 'upload'
@@ -671,15 +672,15 @@ export function PitchInputShelf({
                     className={cn(
                       'flex min-w-0 flex-wrap items-center gap-3 rounded-[var(--radius-panel)] border px-4 py-3',
                       isAdded
-                        ? 'border-primary bg-primary'
+                        ? 'border-primary bg-success-surface'
                         : 'border-border bg-muted/40'
                     )}
                   >
                     <div className="min-w-0 flex-1">
-                      <p className={cn('text-sm font-semibold', isAdded ? 'text-success' : 'text-foreground')}>
+                      <p className="text-sm font-semibold text-foreground">
                         {example.name}
                       </p>
-                      <p className={cn('text-xs font-semibold', isAdded ? 'text-success' : 'text-muted-foreground')}>
+                      <p className="text-xs font-semibold text-muted-foreground">
                         {example.description}
                       </p>
                     </div>

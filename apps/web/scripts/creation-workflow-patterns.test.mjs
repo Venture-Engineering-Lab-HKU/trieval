@@ -64,7 +64,7 @@ test('virtual system profile exposes the official ten-judge panel', () => {
   ])
 })
 
-test('wizard has one page heading, section hierarchy, complete explanatory disclosure and truthful phase count', () => {
+test('wizard has one page heading, section hierarchy, visible stepper and truthful phase count', () => {
   const html = render(wizard.SubmissionWizardPage, {
     sidebar: React.createElement(wizard.SubmissionWizardSidebar, { eyebrow: 'New', title: 'Create a submission', description: 'Add material', currentStep: 2, stepCount: 3, steps: ['Read', 'Panel', 'Score', 'Report'].map(label => ({ label, detail: label + ' details' })) }),
     children: React.createElement(wizard.SubmissionWizardSurface, { eyebrow: 'Setup', title: 'Configure evaluation' }, React.createElement(wizard.SubmissionFormSection, { title: 'Review settings' }, 'Fields')),
@@ -73,8 +73,8 @@ test('wizard has one page heading, section hierarchy, complete explanatory discl
   assert.match(html, /<h2[^>]*>Configure evaluation/)
   assert.match(html, /<h3[^>]*>Review settings/)
   assert.match(html, /Step 2 of 3/)
-  assert.match(html, /<details[\s\S]*<summary[^>]*>Workflow overview/)
-  assert.equal((html.match(/<li\b/g) || []).length, 4)
+  assert.match(html, /<ol/)
+  assert.equal((html.match(/<li\b/g) || []).length, 3)
   assert.doesNotMatch(html, /aria-current|class="[^"]*\bhidden\b|<main|#163300/)
 })
 test('wizard summary preserves values with native definition terms', () => {
@@ -384,12 +384,13 @@ for (const role of ['user', 'admin']) test(role + ' all evaluations failed stays
   assert.equal(nodes(tree).find(node => text(node) === 'Start evaluation').props.disabled, false)
   assert.ok(c.events.some(([kind, message]) => kind === 'error' && /Queue denied/.test(message)))
 })
-test('personal locked-human team retains self-review redirect, not admin human acknowledgement', async () => {
+test('personal locked-human team retains self-review creation and shows the submitted receipt', async () => {
   const c = routeFixture('user', { teams: [{ team_id: 't1', name: 'Managed team', can_manage: true, evaluation_mode_policy: 'locked', locked_evaluation_mode: 'human' }] })
-  await addAndCreate(c, [example()])
+  const tree = await addAndCreate(c, [example()])
   assert.equal(c.calls.find(call => call.url === '/api/user/submissions').body.requested_evaluation_mode, 'human')
   assert.deepEqual(c.calls.find(call => call.url === '/api/human-assignments/self').body, { deck_id: 'b1', panel_name: 'Self review' })
-  assert.ok(c.events.some(([kind, url]) => kind === 'push' && url === '/user/reviews/self1?return_to=%2Fuser'))
+  assert.equal(find(tree, 'SubmissionWizardSurface').props.title, 'Submission received')
+  assert.equal(c.events.filter(([kind]) => kind === 'push').length, 0)
   assert.equal(c.calls.filter(call => /\/evaluate$/.test(call.url)).length, 0)
 })
 test('admin locked-human team retains acknowledgement and does not self-assign', async () => {

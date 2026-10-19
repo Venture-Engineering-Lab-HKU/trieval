@@ -10,11 +10,10 @@ import { Textarea } from '@/components/ui/textarea'
 import { Field } from '@/components/ui/field'
 import { NativeSelect } from '@/components/ui/native-select'
 import { ContentState } from '@/components/layout/content-state'
+import { StatStrip } from '@/components/ui/stat-strip'
 import {
   EmptyState,
-  MetricTile,
   Panel,
-  SectionHeader,
   StatePill,
   TeamDataError,
   TeamDetailShell,
@@ -119,18 +118,18 @@ export default function TeamMembersPage() {
 
   return (
     <TeamDetailShell cohort={cohort} active="members">
-      <SectionHeader title="People" description="Submitters and evaluators assigned to this team." />
       {membersLoading && membersReady ? <ContentState kind="loading" description="Refreshing people and invitations…" /> : null}
 
-      {membersReady && !membersError ? <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MetricTile label="People" value={summary.total} detail="Active team roster" tone="accent" />
-        <MetricTile label="Submitters" value={summary.entrepreneurs} detail="Submission owners" />
-        <MetricTile label="Evaluators" value={summary.evaluators} detail="Assigned reviewers" />
-        <MetricTile label="Pending invites" value={invitationsReady && !invitationsError ? summary.pendingInvites : '—'} detail="Awaiting signup" />
-      </section> : null}
+      {membersReady && !membersError ? <StatStrip items={[
+        { label: 'People', value: summary.total, detail: 'active roster' },
+        { label: 'Submitters', value: summary.entrepreneurs },
+        { label: 'Evaluators', value: summary.evaluators },
+        { label: 'Pending invites', value: invitationsReady && !invitationsError ? summary.pendingInvites : '—', detail: 'awaiting sign-up' },
+      ]} /> : null}
 
-      <Panel title="Invite people" description="Add submitters or evaluators by email. Multiple emails are supported.">
-        <form onSubmit={inviteMembers} aria-busy={inviting} className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_180px_auto] lg:items-start">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.8fr)] lg:items-start">
+      <Panel className="lg:col-start-2 lg:row-start-1" title="Invite people" description="Add submitters or evaluators by email.">
+        <form onSubmit={inviteMembers} aria-busy={inviting} className="grid gap-4">
           <Field label="Email addresses" required hint="Separate multiple emails with spaces, commas or semicolons.">
             {control => <Textarea {...control}
               value={inviteEmails}
@@ -150,7 +149,7 @@ export default function TeamMembersPage() {
               <option value="evaluator">Evaluator</option>
             </NativeSelect>}
           </Field>
-          <Button type="submit" className="min-h-11 w-full lg:mt-7 lg:w-auto" disabled={inviting || parseEmails(inviteEmails).length === 0}>
+          <Button type="submit" className="min-h-10 w-full" disabled={inviting || parseEmails(inviteEmails).length === 0}>
             {inviting ? 'Sending...' : 'Send invite'}
           </Button>
         </form>
@@ -158,6 +157,7 @@ export default function TeamMembersPage() {
       </Panel>
 
       <Panel
+        className="lg:col-start-1 lg:row-span-2 lg:row-start-1"
         title="Member list"
         description={membersReady ? `${filteredMembers.length} visible member${filteredMembers.length === 1 ? '' : 's'}` : 'Team roster'}
         actions={
@@ -180,9 +180,9 @@ export default function TeamMembersPage() {
         ) : filteredMembers.length === 0 ? (
           <ContentState kind={query.trim() ? 'no-matches' : 'empty'} description={query.trim() ? 'No members match this search.' : 'No members yet. Invite submitters or evaluators to this team.'} />
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-2">
             {filteredMembers.map((member) => (
-              <article key={member.member_id} className="rounded-[var(--radius)] bg-muted/40 p-4">
+              <article key={member.member_id} className="rounded-[var(--radius-control)] border border-border bg-background p-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h4 className="break-words text-sm font-semibold">
@@ -212,7 +212,7 @@ export default function TeamMembersPage() {
         )}
       </Panel>
 
-      <Panel title="Pending invitations">
+      <Panel className="lg:col-start-2 lg:row-start-2" title="Pending invitations">
         {invitationsError ? <TeamDataError message={invitations.length ? `${invitationsError}. Previously loaded invitations may be out of date.` : invitationsError} onRetry={() => void loadMembers(true)} /> : null}
         {invitationsError && invitations.length === 0 ? null : !invitationsReady ? <ContentState kind="loading" description="Loading invitations…" /> : invitations.length === 0 ? (
           <EmptyState message="No pending invitations." />
@@ -236,6 +236,7 @@ export default function TeamMembersPage() {
           </div>
         )}
       </Panel>
+      </div>
     </TeamDetailShell>
   )
 }

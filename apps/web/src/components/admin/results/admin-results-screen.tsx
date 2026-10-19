@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { RefreshCw, UsersRound } from 'lucide-react'
@@ -18,6 +19,7 @@ import { AdminResultsHeader } from './admin-results-header'
 import { AddVersionModal } from './add-version-modal'
 import { ReEvaluationModal } from './re-evaluation-modal'
 import { RawDataModal } from './raw-data-modal'
+import { EvaluationProgressDialog } from './evaluation-progress-dialog'
 
 type Props = {
   deckId: string
@@ -28,6 +30,7 @@ type Props = {
 
 export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateRequested }: Props) {
   const router = useRouter()
+  const [progressDismissed, setProgressDismissed] = useState(false)
   const {
     deck,
     versions,
@@ -38,6 +41,7 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
     showReEvaluation,
     evaluationProfiles,
     selectedReEvaluationProfileId,
+    reuseReEvaluationJudges,
     addingVersion,
     assignmentCount,
     pendingAiAssignmentCount,
@@ -72,7 +76,11 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
     setShowRawData,
     setShowReEvaluation,
     setSelectedReEvaluationProfileId,
+    setReuseReEvaluationJudges,
   } = useAdminResults({ deckId, authorized, autoGenerateRequested, navigate: url => router.push(url) })
+  useEffect(() => {
+    if (deck?.status !== 'evaluating') setProgressDismissed(false)
+  }, [deck?.status])
   if (checking) return <PageLoader label="Checking access" />
   if (!authorized) return null
   if (loading) return <PageLoader label="Loading results" />
@@ -305,7 +313,9 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
           selectedProfileId={selectedReEvaluationProfileId}
           currentProfileId={currentReportProfileId}
           starting={reEvaluating}
+          reuseJudges={reuseReEvaluationJudges}
           onProfileChange={setSelectedReEvaluationProfileId}
+          onReuseJudgesChange={setReuseReEvaluationJudges}
           onCancel={() => setShowReEvaluation(false)}
           onStart={handleReEvaluate}
         />
@@ -319,6 +329,10 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
           evaluations={evaluations}
           onClose={() => setShowRawData(false)}
         />
+      ) : null}
+
+      {deck.status === 'evaluating' && !progressDismissed ? (
+        <EvaluationProgressDialog versionLabel={selectedVersionName} onClose={() => setProgressDismissed(true)} />
       ) : null}
     </PageFrame>
   )

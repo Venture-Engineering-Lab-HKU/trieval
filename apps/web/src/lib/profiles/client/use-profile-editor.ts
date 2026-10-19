@@ -148,22 +148,24 @@ export function useProfileEditor(authorized: boolean) {
     setScoutDrawerOpen(true)
   }
 
-  const startBlank = () => {
+  const startBlank = (name?: string) => {
     if (!current() || writing.current) return
     generation.current++
     draftEpoch.current = {}
     setSelectedProfileId(NEW_PROFILE_ID)
-    setDraft(newBlankDraft())
+    const next = newBlankDraft()
+    setDraft(name?.trim() ? { ...next, name: name.trim() } : next)
     setScoutPanelKey((current) => current + 1)
     enterScoutEditMode()
   }
 
-  const copyProfile = (profile: EvaluationProfile) => {
+  const copyProfile = (profile: EvaluationProfile, name?: string) => {
     if (!current() || !payload || writing.current) return
     generation.current++
     draftEpoch.current = {}
     setSelectedProfileId(NEW_PROFILE_ID)
-    setDraft(copyDraftFromProfile(profile, payload))
+    const next = copyDraftFromProfile(profile, payload)
+    setDraft(name?.trim() ? { ...next, name: name.trim() } : next)
     setScoutPanelKey((current) => current + 1)
     enterScoutEditMode()
   }

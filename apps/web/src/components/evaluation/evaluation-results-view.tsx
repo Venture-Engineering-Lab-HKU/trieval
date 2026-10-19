@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Info } from 'lucide-react'
+import { ArrowUpRight, Info, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
+import { Dialog } from '@/components/ui/dialog'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
 import {
@@ -543,6 +544,100 @@ function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
   )
 }
 
+function scoreTone(score?: number | null) {
+  if (score === null || score === undefined) return 'text-muted-foreground'
+  if (score >= 7) return 'text-success'
+  if (score < 5) return 'text-destructive'
+  return 'text-foreground'
+}
+
+function JudgeComparisonDialog({ reports, onClose }: { reports: EvaluationResultsReport[]; onClose: () => void }) {
+  const rubrics = sortRubrics([...new Map(reports.flatMap(report => reportRubrics(report)).map(rubric => [rubric.id, rubric])).values()])
+  return <Dialog label="Compare all judges" onClose={onClose} closeOnBackdrop className="w-[min(72rem,calc(100vw-2rem))] max-w-none overflow-hidden p-0">
+    <div className="flex max-h-[min(44rem,calc(100dvh-2rem))] flex-col">
+      <header className="flex items-start justify-between gap-5 border-b border-border px-6 py-5">
+        <div><h2 className="text-xl font-bold">Compare all judges</h2><p className="mt-1 text-sm font-medium text-muted-foreground">Each judge&apos;s score in every rubric. Judges score separately, so there is no combined panel score.</p></div>
+        <Button type="button" variant="ghost" size="icon" onClick={onClose} aria-label="Close comparison"><X className="size-4" /></Button>
+      </header>
+      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+        <table className="w-max min-w-full border-collapse text-left text-sm">
+          <thead><tr className="border-b border-border text-xs text-muted-foreground"><th className="sticky left-0 bg-card py-3 pr-8">Rubric</th>{reports.map((report, index) => <th key={report.evaluation_id} className="px-4 py-3 font-semibold">{reviewerName(report, index)}</th>)}</tr></thead>
+          <tbody>
+            {rubrics.map(rubric => <tr key={rubric.id} className="border-b border-border last:border-0">
+              <th className="sticky left-0 min-w-52 bg-card py-4 pr-8 font-bold">{rubric.name}</th>
+              {reports.map(report => {
+                const score = reportRubrics(report).find(item => item.id === rubric.id)?.score
+                return <td key={`${rubric.id}-${report.evaluation_id}`} className={cn('px-4 py-4 text-base font-bold', scoreTone(score))}>{formatScore(score)}</td>
+              })}
+            </tr>)}
+            <tr className="border-t border-foreground"><th className="sticky left-0 bg-card py-4 pr-8 font-bold">Average</th>{reports.map(report => <td key={report.evaluation_id} className={cn('px-4 py-4 text-base font-bold', scoreTone(report.overall_score))}>{formatScore(report.overall_score)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <footer className="flex items-center justify-between gap-4 border-t border-border px-6 py-4 text-xs font-semibold text-muted-foreground"><span>Green 7 and above · black 5 to 7 · red below 5</span><Button type="button" variant="outline" onClick={onClose}>Close</Button></footer>
+    </div>
+  </Dialog>
+}
+
+function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRubric, selectedRubricId, improvements, onReportSelect, onRubricSelect, onOpenProfile }: {
+  reports: EvaluationResultsReport[]
+  selectedReport: EvaluationResultsReport
+  selectedIndex: number
+  selectedRubric: RubricView | null
+  selectedRubricId: string | null
+  improvements: PitchImprovement[]
+  onReportSelect: (id: string) => void
+  onRubricSelect: (id: string) => void
+  onOpenProfile: () => void
+}) {
+  const [comparisonOpen, setComparisonOpen] = useState(false)
+  const rubrics = reportRubrics(selectedReport)
+  const strengths = selectedRubric ? rubricStrengthItems(selectedRubric) : reportStrengthItems(selectedReport)
+  const concerns = selectedRubric ? rubricConcernItems(selectedRubric) : reportConcernItems(selectedReport)
+  const actions = selectedRubric ? rubricActionItems(selectedRubric) : reportActionItems(selectedReport)
+  const biggestAsk = actions[0] || concerns[0] || 'No next action returned.'
+  const references = selectedRubric?.slideReferences.map(evidenceReferenceLabel).filter(Boolean) || []
+
+  return <div className="min-w-0 @container space-y-5">
+    <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-panel)] border border-border bg-card p-1.5" role="tablist" aria-label="Judge reports">
+      {reports.map((report, index) => <Button key={report.evaluation_id} type="button" role="tab" aria-selected={report.evaluation_id === selectedReport.evaluation_id} variant={report.evaluation_id === selectedReport.evaluation_id ? 'outline' : 'ghost'} className="shrink-0" onClick={() => onReportSelect(report.evaluation_id)}>{reviewerName(report, index)} <span className={scoreTone(report.overall_score)}>{formatScore(report.overall_score)}</span></Button>)}
+      <span className="ml-auto shrink-0 px-3 text-xs font-semibold text-muted-foreground">{selectedIndex + 1} of {reports.length}</span>
+    </div>
+
+    <section className="grid min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card @5xl:grid-cols-[18.75rem_minmax(0,1fr)]">
+      <aside className="border-b border-border p-6 @5xl:border-b-0 @5xl:border-r">
+        <div className="flex items-center gap-4"><ScoreRing score={selectedReport.overall_score} scale={10} size="size-24" /><div><h2 className="text-3xl font-bold">{reviewerName(selectedReport, selectedIndex)}</h2><p className="mt-1 text-sm font-bold text-success">{selectedReport.pass_fail ? 'Would back it' : 'Would pass'}</p><p className="text-xs font-medium text-muted-foreground">Average of {rubrics.length} scores</p></div></div>
+        <div className="mt-6 space-y-1"><p className="text-sm font-bold">{firstText(selectedReport.judge_title, selectedReport.panel_name, selectedReport.assignment_type === 'human' ? 'Human reviewer' : 'Reviewer')}</p><p className="text-sm font-medium leading-5 text-muted-foreground">{firstText(selectedReport.judge_personality, selectedReport.judge_expertise, 'Independent evaluation')}</p></div>
+        <blockquote className="mt-5 text-base font-bold leading-6">“{selectedReport.comments || selectedReport.feedback_pros || selectedReport.feedback_cons || 'No comment returned.'}”</blockquote>
+        <div className="mt-6 border-t border-border pt-5"><p className="text-xs font-semibold text-muted-foreground">Biggest ask</p><p className="mt-2 text-base font-bold leading-6">{biggestAsk}</p><p className="mt-4 text-xs font-semibold text-muted-foreground">From {selectedRubric?.name || 'this review'}</p></div>
+      </aside>
+
+      <div className="min-w-0 p-6">
+        <div className="flex items-center justify-between gap-4"><p className="text-xs font-bold text-muted-foreground">{reviewerName(selectedReport, selectedIndex)}&apos;s scores</p><Button type="button" variant="link" size="sm" onClick={() => setComparisonOpen(true)}>Compare all judges</Button></div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 @4xl:grid-cols-5" role="tablist" aria-label="Evaluation categories">
+          {rubrics.map(rubric => <Button key={rubric.id} type="button" role="tab" aria-selected={rubric.id === selectedRubricId} onClick={() => onRubricSelect(rubric.id)} variant="ghost" className={cn('h-auto min-h-16 justify-start whitespace-normal rounded-[var(--radius-control)] border px-2.5 py-2 text-left', rubric.id === selectedRubricId ? 'border-foreground bg-muted/40' : 'border-transparent hover:bg-muted/40')}><ScoreRing score={rubric.score} scale={10} size="size-10" /><span className="text-xs font-bold leading-4">{rubric.name}</span></Button>)}
+        </div>
+        {selectedRubric ? <div className="mt-4 border-t border-border pt-5">
+          <p className="text-xs font-semibold text-muted-foreground">{selectedRubric.name} · {recommendationLabel(selectedRubric.recommendation) || scoreLabel(selectedRubric.score)}</p>
+          <h3 className="mt-2 max-w-4xl text-xl font-bold leading-7">{selectedRubric.takeaway}</h3>
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            <div><p className="text-xs font-bold text-success">Strengths</p><p className="mt-2 text-sm font-medium leading-5">{strengths[0] || 'No strength returned.'}</p></div>
+            <div className="border-border md:border-l md:pl-5"><p className="text-xs font-bold text-destructive">Concerns</p><p className="mt-2 text-sm font-medium leading-5">{concerns[0] || 'No concern returned.'}</p></div>
+            <div className="border-border md:border-l md:pl-5"><p className="text-xs font-bold">Actions</p><p className="mt-2 text-sm font-medium leading-5">{actions[0] || 'No action returned.'}</p></div>
+          </div>
+          <div className="mt-5 border-t border-border pt-4"><p className="text-xs font-bold text-muted-foreground">Sub-scores</p><div className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(selectedRubric.criterionScores).map(([name, score]) => <div key={name} className="grid grid-cols-[minmax(0,1fr)_4rem_2rem] items-center gap-2"><span className="truncate text-xs font-semibold text-muted-foreground">{humanizeKey(name)}</span><span className="h-1 overflow-hidden rounded-full bg-muted"><span className="block h-full bg-foreground" style={{ width: `${scorePercent(score, 10)}%` }} /></span><strong className="text-right text-xs">{formatScore(score)}</strong></div>)}</div></div>
+          <div className="mt-5 flex flex-wrap gap-2">{references.length ? <Button type="button" variant="outline">Evidence · {references.join(', ')}</Button> : null}<Button type="button" variant="outline" onClick={onOpenProfile}>Judge profile</Button></div>
+        </div> : null}
+      </div>
+    </section>
+
+    <section aria-labelledby="action-plan-heading"><h2 id="action-plan-heading" className="text-2xl font-bold">Action plan</h2><p className="mt-1 text-sm font-medium text-muted-foreground">What to change before your next version, most important first. Drawn from all {reports.length} reviews.</p>
+      <ol className="mt-4 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card divide-y divide-border">{improvements.length ? improvements.map((improvement, index) => <li key={improvement.id} className="grid gap-4 p-5 sm:grid-cols-[2rem_minmax(0,1fr)_minmax(10rem,0.35fr)_2rem] sm:items-center"><span className="text-2xl font-bold">{index + 1}</span><div><p className="text-sm font-bold">{improvement.action}</p>{improvement.reason ? <p className="mt-1 text-sm font-medium leading-5 text-muted-foreground">{improvement.reason}</p> : null}</div><div><p className={cn('text-xs font-bold', improvement.priority === 'High' ? 'text-destructive' : 'text-foreground')}>{improvement.priority} priority</p><p className="mt-1 text-xs font-semibold text-muted-foreground">{improvement.categoryName}</p></div><span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"><ArrowUpRight className="size-4" /></span></li>) : <li className="p-5 text-sm font-medium text-muted-foreground">No grounded improvement recommendations were returned.</li>}</ol>
+    </section>
+    {comparisonOpen ? <JudgeComparisonDialog reports={reports} onClose={() => setComparisonOpen(false)} /> : null}
+  </div>
+}
+
 export function EvaluationResultsView({
   reports,
   selectedReportId,
@@ -590,6 +685,24 @@ export function EvaluationResultsView({
     return (
       <ContentState kind="empty" level={2} title="Evaluation report" description="No evaluations have been generated yet." />
     )
+  }
+
+  if (judgeOwned && selectedReport) {
+    return <>
+      {header}
+      <JudgeOwnedResults
+        reports={reports}
+        selectedReport={selectedReport}
+        selectedIndex={selectedIndex}
+        selectedRubric={selectedRubric}
+        selectedRubricId={selectedRubricId}
+        improvements={pitchImprovements}
+        onReportSelect={selectReport}
+        onRubricSelect={setSelectedRubricId}
+        onOpenProfile={() => setProfileOpen(true)}
+      />
+      {profileOpen ? <JudgeProfileDialog report={selectedReport} index={selectedIndex} onClose={() => setProfileOpen(false)} /> : null}
+    </>
   }
 
   return (

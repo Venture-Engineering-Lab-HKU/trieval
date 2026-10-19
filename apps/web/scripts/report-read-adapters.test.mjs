@@ -522,13 +522,13 @@ test('judge-owned report presents one prioritized improvement summary without ch
     result({ evaluation_id: 'review-2', raw_response, visual_evidence }),
   ] })
 
-  assert.match(markup, /How to improve this pitch/)
-  assert.match(markup, /Start with these evidence-grounded changes/)
+  assert.match(markup, /Action plan/)
+  assert.match(markup, /What to change before your next version/)
   assert.equal((markup.match(/Provide stronger evidence for Customer traction/g) || []).length >= 1, true)
   assert.match(markup, /High priority/)
-  assert.match(markup, /Why:.*Add interviews or pilot results/)
+  assert.match(markup, /Add interviews or pilot results/)
   assert.match(markup, /Page 2/)
-  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /How to improve this pitch/)
+  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /Action plan/)
 })
 
 test('actual submission report, criteria and evidence views preserve retained historical presentation paths', () => {

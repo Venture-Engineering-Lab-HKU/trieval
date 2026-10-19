@@ -104,6 +104,36 @@ test('directory views forward raw controls and read-only retry', () => {
 test('personal statistics preserve branch counts and non-null scores including zero, not status-based reports', () => {
   assert.deepEqual(model.summarizeOwnSubmissions([submission('one', { latest_status: 'uploaded', latest_score: 0, branches: [branch('a'), branch('b')] }), submission('two', { latest_status: 'completed', latest_score: null })]), { submissions: 2, versions: 3, readyReports: 1 })
 })
+test('personal submission filter counts preserve source truth and group only explicit evaluation states', () => {
+  const rows = [
+    submission('uploaded', { latest_status: 'uploaded' }),
+    submission('assigned', { latest_status: 'assigned' }),
+    submission('evaluating', { latest_status: 'evaluating' }),
+    submission('completed', { latest_status: 'completed' }),
+    submission('failed', { latest_status: 'failed' }),
+  ]
+  assert.deepEqual(model.summarizeOwnSubmissionFilters(rows), { all: 5, evaluating: 2, completed: 1, failed: 1 })
+  assert.deepEqual(model.filterOwnSubmissions(rows, '', 'evaluating').map(row => row.submission_id), ['assigned', 'evaluating'])
+})
+test('personal submission search is normalized, conjunctive with status and preserves source order', () => {
+  const rows = [
+    submission('first', { title: 'Alpha pitch', latest_status: 'completed' }),
+    submission('second', { title: 'Beta pitch', latest_status: 'completed', team_context: { name: 'Alpha team' } }),
+    submission('third', { title: 'Alpha later', latest_status: 'failed' }),
+  ]
+  assert.deepEqual(model.filterOwnSubmissions(rows, '  alpha  ', 'completed').map(row => row.submission_id), ['first', 'second'])
+  assert.deepEqual(model.filterOwnSubmissions(rows, '', 'all'), rows)
+})
+test('personal submission pagination clamps invalid pages and reports truthful item bounds', () => {
+  const rows = Array.from({ length: 12 }, (_, index) => submission(`s${index + 1}`))
+  assert.deepEqual(model.paginateOwnSubmissions(rows, 1, 10), {
+    rows: rows.slice(10), currentPage: 1, totalPages: 2, firstItem: 11, lastItem: 12, totalItems: 12,
+  })
+  assert.equal(model.paginateOwnSubmissions(rows, 99, 10).currentPage, 1)
+  assert.deepEqual(model.paginateOwnSubmissions([], -4, 10), {
+    rows: [], currentPage: 0, totalPages: 1, firstItem: 0, lastItem: 0, totalItems: 0,
+  })
+})
 test('accessible summary counts deck records and status completion/in-review independently of scores', () => {
   assert.deepEqual(model.summarizeAccessibleDecks(['uploaded', 'assigned', 'evaluating', 'completed', 'failed', 'legacy'].map((status, index) => deck('d' + index, { status, average_score: status === 'uploaded' ? 5 : null }))), { total: 6, completed: 1, inReview: 2 })
 })
@@ -259,8 +289,18 @@ for (const kind of ['own', 'accessible']) for (const pause of ['signout', 'loadi
   await c.fixture.settle(); pending.resolve(response(envelope(kind, []))); await tick(); await c.fixture.settle(); assert.equal(c.props().readState, 'ready')
 })
 test('pure views/models own no session, role, network, effects or download commands', () => {
-  for (const file of ['components/submissions/personal/personal-submission-directory-screen.tsx', 'components/submissions/personal/accessible-submission-directory-screen.tsx', 'components/submissions/personal/accessible-deck-card.tsx', 'lib/workspace/submissions/personal-directory-model.ts'])
+  for (const file of ['components/submissions/personal/personal-submission-directory-screen.tsx', 'components/submissions/personal/accessible-submission-directory-screen.tsx', 'components/submissions/personal/accessible-deck-card.tsx', 'components/submissions/directory/submission-directory-row.tsx', 'lib/workspace/submissions/personal-directory-model.ts'])
     assert.doesNotMatch(readFileSync(path.resolve(import.meta.dirname, '../src', file), 'utf8'), /supabase|authFetch|fetch\(|useAuth|useEffect|useState|useRouter|createObjectURL/)
+})
+test('new directory presentation stays in Tailwind/CVA components rather than global component selectors', () => {
+  const globals = readFileSync(path.resolve(import.meta.dirname, '../src/app/globals.css'), 'utf8')
+  assert.doesNotMatch(globals, /\.trieval-(?:directory|data-list|submission-row|segmented-filter)/)
+  for (const file of ['components/layout/directory-toolbar.tsx', 'components/ui/data-list.tsx', 'components/ui/segmented-filter.tsx', 'components/submissions/directory/submission-directory-row.tsx']) {
+    const implementation = readFileSync(path.resolve(import.meta.dirname, '../src', file), 'utf8')
+    assert.doesNotMatch(implementation, /\.module\.css|styled-components|style=\{\{/)
+  }
+  for (const file of ['components/ui/data-list.tsx', 'components/ui/segmented-filter.tsx'])
+    assert.match(readFileSync(path.resolve(import.meta.dirname, '../src', file), 'utf8'), /\bcva\(/)
 })
 test('personal pane queries and shared semantic tones compile without a parallel palette', async () => {
   const source = ['components/submissions/personal/personal-submission-directory-screen.tsx', 'components/submissions/personal/accessible-submission-directory-screen.tsx', 'components/submissions/personal/accessible-deck-card.tsx', 'lib/workspace/submissions/personal-directory-model.ts'].map(file => readFileSync(path.resolve(import.meta.dirname, '../src', file), 'utf8')).join('\n')

@@ -1,5 +1,40 @@
 # TriEval web design: preservation and approval contract
 
+## Owner-approved design-language amendment — 2026-10-19
+
+The owner subsequently supplied the 27-state **TriEval redesign** HTML artifact
+in the product-design conversation and explicitly approved implementation after
+reviewing the proposed shared-component architecture. That later direction
+supersedes the earlier top-navbar preservation requirement for authenticated web
+workspace surfaces.
+
+The approved target uses a persistent left sidebar with expanded and folded
+desktop states, a compact Inter-based hierarchy, warm white surfaces, thin grey
+borders, lime emphasis, dense directory rows, and standardized centered modal
+widths. It covers Workspace, Submissions, reviews, review requests, Teams,
+Templates, Settings, submission reports, report dialogs, and the submission
+creation workflow. Public landing and authentication surfaces are not included
+in this approval.
+
+Implementation must remain a design-system migration rather than a collection
+of page-specific recreations:
+
+- keep one application shell, navigation model, button system, native dialog
+  lifecycle, page-state system, and token authority;
+- implement shared directory, filter, progress, and modal composition patterns
+  before migrating their consumers;
+- keep feature semantics, authorization, controllers, reads, writes, score
+  provenance, and truthful loading/error/empty states unchanged;
+- do not invent mockup-only data such as score deltas or notification counts
+  when the production contracts do not provide it; and
+- review desktop fidelity against the supplied states while treating responsive
+  tablet/mobile adaptations as derived work requiring the same interaction and
+  accessibility standards.
+
+The historical record below remains useful context for why visual approval must
+be explicit. Where it conflicts with this amendment for authenticated workspace
+surfaces, this amendment is the current owner decision.
+
 ## Authority and scope
 
 This document records the earlier web design and the required direction for
@@ -217,3 +252,31 @@ For future approved UI work:
 [shell]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/layout/app-shell.tsx
 [submissions]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/submissions/submissions-overview.tsx
 [workspace]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/app/user/page.tsx
+
+## Approved October 2026 design extension
+
+The owner subsequently supplied `TriEval redesign (1).html`, identified the
+last 23 boards as the new target, and explicitly authorized implementation.
+That approval supersedes the baseline only for the following surfaces:
+
+- manual review scoring and submitted-review states;
+- human review-request detail and evaluator assignment;
+- team overview, submissions, analysis, people, and setup tabs;
+- template rubric, prompt, judges, details, Scout, create, add-judges, and
+  delete states;
+- signed-out/signed-in landing, sign-in/error, and sign-up/invite states.
+
+These screens use the supplied compact, evidence-first language: dense flat
+panels, small supporting type, restrained borders, lime primary actions, a
+persistent desktop rail for authenticated workspaces, and split dark/light
+authentication pages. This is a scoped extension, not blanket approval to
+redesign unrelated routes. Existing authorization, data reads/writes,
+evaluation semantics, unavailable states, and responsive accessibility remain
+production contracts.
+
+Implementation must continue to use the Tailwind token system and reusable
+feature primitives. Shared components own repeated stat strips, team shells,
+template libraries, review details, auth framing, and evidence previews;
+route files continue to own data and commands. Browser-based visual acceptance
+remains unverified until browser execution is explicitly authorized under the
+repository policy.

@@ -113,7 +113,7 @@ export default function UserSettingsPage() {
     )
   }
 
-  return <AccountSettingsScreen email={user?.email || ''} named={Boolean(profile?.full_name)}
+  return <AccountSettingsScreen email={user?.email || ''}
     fullName={fullName} organization={organization} password={password} saving={saving}
     teams={teams} teamsState={teamsState} onFullNameChange={setFullName} onOrganizationChange={setOrganization}
     onPasswordChange={setPassword} onSaveProfile={saveProfile} onUpdatePassword={updatePassword} onRetryTeams={() => void loadTeams()} />

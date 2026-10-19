@@ -6,14 +6,11 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ManualReviewForm } from '@/components/evaluation/manual-review-form'
-import { ReportPageHeader } from '@/components/submissions/report-page-header'
 import { PageLoader } from '@/components/layout/page-loader'
 import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { PageState } from '@/components/layout/page-state'
 import {
   SubmissionsPageShell,
-  SubmissionsSection,
-  SubmissionsStatsGrid,
 } from '@/components/submissions/submissions-overview'
 import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
@@ -90,10 +87,6 @@ function getTeamName(teams: { team_name: string } | { team_name: string }[] | un
   if (!teams) return 'Unknown team'
   if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown team'
   return teams.team_name || 'Unknown team'
-}
-
-function formatStatusLabel(status: string) {
-  return status.replace('_', ' ')
 }
 
 export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ id: string }> }) {
@@ -242,21 +235,6 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     await persistReview(false)
   }
 
-  const stats = useMemo(() => {
-    if (!assignment || !deck) return []
-
-    return [
-      { label: 'Assignment', value: formatStatusLabel(assignment.status) },
-      { label: 'Submission status', value: deck.status || 'Unknown' },
-      { label: 'Rubric', value: `${metrics.length} metrics` },
-      {
-        label: existingEvaluation ? 'Submitted score' : 'Decision target',
-        value: existingEvaluation ? existingEvaluation.overall_score.toFixed(1) : decision === 'pass' ? 'Pass' : 'Fail',
-        tone: 'success' as const,
-      },
-    ]
-  }, [assignment, deck, existingEvaluation, metrics.length, decision])
-
   if (authLoading) return <PageLoader label="Opening manual review" />
   if (!user) return null
   if (loading) return <PageLoadingSkeleton label="Loading assignment and rubric" maxWidthClassName="max-w-[1440px]" statCount={4}><SkeletonPanel rows={6} /></PageLoadingSkeleton>
@@ -264,26 +242,29 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
 
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-      <div className="@container min-w-0 space-y-6">
-      <ReportPageHeader
-        title={existingEvaluation ? 'Update submitted evaluation' : 'Manual evaluation'}
-        description={`${getTeamName(deck.teams)} • ${deck.version} • ${assignment.panel_name || 'Human panel'}`}
-        backHref={returnHref} backLabel="Back to workspace"
-        actions={deck.file_url ? <Button asChild variant="outline"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)}</a></Button> : undefined}
-      ><SubmissionsStatsGrid items={stats} columnsClassName="grid-cols-2 @3xl:grid-cols-4" /></ReportPageHeader>
-
-      <p className="text-sm text-muted-foreground @6xl:hidden">{deck.file_url ? 'Open the submitted material above while scoring. An inline preview is available when there is room beside the form.' : 'A submission file is not attached to this assignment.'}</p>
-
-      <div className="@container grid min-w-0 min-w-0 gap-5 @6xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <section className="hidden min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card @6xl:block">
-          <div className="border-b border-border px-5 py-4">
-            <h2 className="text-lg font-semibold">Submission {materialTitle(deck.content_type)}</h2>
-            <p className="mt-1 text-sm font-semibold text-muted-foreground">
-              Review the source file alongside the scoring form.
+      <div className="@container flex min-h-0 flex-col gap-4 trieval-workspace-inset-height">
+        <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button asChild variant="ghost" size="icon-sm"><Link href={returnHref} aria-label="Back to reviews">←</Link></Button>
+              <h1 className="text-2xl font-black leading-tight tracking-[-0.04em]">{getTeamName(deck.teams)}</h1>
+            </div>
+            <p className="ml-10 mt-1 flex flex-wrap gap-x-3 text-[0.6875rem] font-medium text-muted-foreground">
+              <strong className="capitalize text-foreground">{existingEvaluation ? 'Submitted' : assignment.status.replace('_', ' ')}</strong>
+              <span>{deck.version}</span><span>{assignment.panel_name || 'Human panel'}</span><span>{metrics.length} rubric metrics</span>
             </p>
           </div>
+          {deck.file_url ? <Button asChild variant="outline" size="sm"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)} ↗</a></Button> : null}
+        </header>
+
+        <div className="grid min-h-0 min-w-0 flex-1 gap-3 @4xl:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)]">
+        <section className="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-[var(--radius-control)] border border-border bg-card">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+            <h2 className="text-xs font-black">{materialTitle(deck.content_type)} <span className="font-medium text-muted-foreground">· submitted material</span></h2>
+            <span className="text-[0.6875rem] font-semibold text-muted-foreground">Preview</span>
+          </div>
           {deck.file_url && isImageContentType(deck.content_type) ? (
-            <div className="flex h-[min(760px,65vh)] items-center justify-center bg-primary p-4">
+            <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={deck.file_url}
@@ -295,33 +276,30 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             <iframe
               src={deck.file_url}
               title="Submission PDF"
-              className="h-[min(760px,65vh)] w-full bg-muted"
+              className="min-h-[32rem] flex-1 w-full bg-muted"
             />
           ) : (
-            <div className="grid min-w-0 h-[520px] place-items-center p-8 text-center">
+            <div className="grid min-h-[32rem] flex-1 place-items-center bg-muted p-8 text-center">
               <p className="text-sm font-semibold text-muted-foreground">A submission file is not attached to this assignment.</p>
             </div>
           )}
         </section>
 
-        <SubmissionsSection
-          title={existingEvaluation ? 'Update your review' : 'Complete your review'}
-          description={
-            existingEvaluation
-              ? 'Update your submitted scores, feedback, and decision.'
-              : 'Score each rubric dimension, then add structured feedback so every manual review follows the same format.'
-          }
-        >
+        <section className="min-h-0 min-w-0 overflow-y-auto rounded-[var(--radius-control)] border border-border bg-card px-4 pt-4">
+          <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
+            <div><h2 className="text-sm font-black">{existingEvaluation ? 'Update your review' : 'Your review'}</h2><p className="mt-1 text-[0.6875rem] text-muted-foreground">Scores, feedback, and decision</p></div>
+            <span className="text-[0.6875rem] font-semibold">{metrics.length} metrics</span>
+          </div>
           <ManualReviewForm metrics={metrics} scores={scoreDraft} onScoreChange={(id, value) => setScoreDraft(prev => ({ ...prev, [id]: value }))}
             feedbackPros={feedbackPros} feedbackCons={feedbackCons} feedbackRecommendations={feedbackRecommendations}
             onProsChange={setFeedbackPros} onConsChange={setFeedbackCons} onRecommendationsChange={setFeedbackRecommendations}
             decision={decision} onDecisionChange={setDecision} saving={saving} existingEvaluation={Boolean(existingEvaluation)}
-            onSubmit={handleSubmit} onSaveDraft={() => void persistReview(true)} onBack={() => router.push(returnHref)} />
+            onSubmit={handleSubmit} onSaveDraft={() => void persistReview(true)} />
 
           {existingEvaluation ? (
-            <div className="mt-6 rounded-[var(--radius-panel)] border border-border bg-muted/40 p-5">
-              <h3 className="text-lg font-semibold">Other evaluator reviews</h3>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">
+            <div className="mb-4 mt-5 rounded-[var(--radius-control)] border border-border bg-muted/40 p-4">
+              <h3 className="text-sm font-black">Other evaluator reviews</h3>
+              <p className="mt-1 text-xs text-muted-foreground">
                 Visible after you submit your own review.
               </p>
               <div className="mt-4 space-y-3">
@@ -331,19 +309,19 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
                   peerEvaluations.map((review) => (
                     <div key={review.evaluation_id} className="rounded-[var(--radius-control)] bg-card p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="font-semibold">Score {Number(review.overall_score).toFixed(1)}</div>
+                        <div className="font-black">{Number(review.overall_score).toFixed(1)}</div>
                         <Badge variant="outline" className="rounded-full bg-card">
                           {review.pass_fail ? 'Pass' : 'Fail'}
                         </Badge>
                       </div>
-                      <p className="mt-3 text-sm font-semibold text-muted-foreground">{review.feedback_recommendations || 'No recommendations provided.'}</p>
+                      <p className="mt-2 text-xs text-muted-foreground">{review.feedback_recommendations || 'No recommendations provided.'}</p>
                     </div>
                   ))
                 )}
               </div>
             </div>
           ) : null}
-        </SubmissionsSection>
+        </section>
       </div>
       </div>
     </SubmissionsPageShell>

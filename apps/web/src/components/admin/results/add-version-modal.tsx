@@ -18,8 +18,8 @@ export function AddVersionModal({
 }) {
   return (
     <SubmissionVersionForm name={branchName} notes={branchNotes} file={branchFile} inputRef={inputRef} adding={adding}
-      title="Add a revised pitch"
-      description="Upload the revised file here; it will be tracked as another version of this submission."
+      title="Add a revised version"
+      description="Each version is tracked separately, so you can compare results over time."
       nameHint="Use a label that makes comparison easy." notesHint="Optional short note for the version history."
       namePlaceholder="Version 2, investor revision..." notesPlaceholder="Updated traction, pricing, customer proof..."
       fileDescription="Upload the revised PDF or image file."

@@ -4,12 +4,11 @@ import Link from 'next/link'
 import { useEffect } from 'react'
 import { DeferredChart } from '@/components/ui/deferred-chart'
 import { ContentState } from '@/components/layout/content-state'
+import { StatStrip } from '@/components/ui/stat-strip'
 import {
   EmptyState,
   ExportCsvButton,
-  MetricTile,
   Panel,
-  SectionHeader,
   StatePill,
   TeamDataError,
   TeamDetailShell,
@@ -66,23 +65,18 @@ export default function TeamAnalysisPage() {
       active="analysis"
       actions={<ExportCsvButton cohortId={cohort.cohort_id} />}
     >
-      <SectionHeader
-        title="Analysis"
-        description="Evaluation results and patterns from completed reports."
-      />
-
       {!analyticsReady && !analyticsError ? <ContentState kind="loading" description="Loading analysis…" /> : null}
       {analyticsLoading && analyticsReady ? <ContentState kind="loading" description="Refreshing analysis…" /> : null}
       {analyticsError ? <TeamDataError message={analytics ? `${analyticsError}. Previously loaded analysis may be out of date.` : analyticsError} onRetry={() => void loadAnalytics(true)} /> : null}
 
       {analytics ? (
         <>
-          {!analyticsError ? <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <MetricTile label="Mean score" value={formatScore(analytics?.averageScore)} detail={`Scale / ${scoreScaleMax}`} tone="accent" />
-            <MetricTile label="Reports in sample" value={analytics?.totalReports ?? 0} detail={analytics.coverage ? `${analytics.coverage.reportsAvailable} available in team scope` : 'Latest returned reports'} />
-            <MetricTile label="Recommended" value={formatPercent(analytics?.recommendedRate)} detail="Decision rate" />
-            <MetricTile label="Evaluators" value={analytics?.evaluatorCount ?? 0} detail="Team evaluator memberships" />
-          </section> : null}
+          {!analyticsError ? <StatStrip items={[
+            { label: 'Mean score', value: formatScore(analytics?.averageScore), detail: `out of ${scoreScaleMax}` },
+            { label: 'Reports in sample', value: analytics?.totalReports ?? 0, detail: analytics.coverage ? `of ${analytics.coverage.reportsAvailable} available` : 'latest reports' },
+            { label: 'Recommended', value: formatPercent(analytics?.recommendedRate), detail: 'decision rate' },
+            { label: 'Evaluators', value: analytics?.evaluatorCount ?? 0, detail: 'on this team' },
+          ]} /> : null}
 
           <section aria-label="Analysis coverage" className="rounded-[var(--radius-control)] border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
             <p>Scores and decision rates use the latest {analytics.coverage?.reportLimit ?? 200} reports, not lifetime totals. {analytics.coverage ? `${analytics.coverage.reportsReturned} of ${analytics.coverage.reportsAvailable} reports are included.` : 'Coverage totals are unavailable for this response.'}</p>
@@ -111,10 +105,10 @@ export default function TeamAnalysisPage() {
             </Panel>
 
             <Panel title="Evaluation health" description="A compact view of result consistency.">
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-                <MetricTile label="Score spread" value={formatScore(analytics?.scoreStdDev, 2)} detail="Standard deviation" />
-                <MetricTile label="Pass rate" value={formatPercent(analytics?.passRate)} detail="Across completed reports" />
-              </div>
+              <StatStrip className="grid-cols-2 lg:grid-cols-2" items={[
+                { label: 'Score spread', value: formatScore(analytics?.scoreStdDev, 2), detail: 'standard deviation' },
+                { label: 'Pass rate', value: formatPercent(analytics?.passRate), detail: 'across reports' },
+              ]} />
             </Panel>
           </section>
 

@@ -4,7 +4,7 @@ import type { EvaluationProfile } from '@/lib/profiles/editor-contracts'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { LibraryBig, Plus, Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 
 export function ProfileLibraryPanel({
   profiles,
@@ -25,26 +25,22 @@ export function ProfileLibraryPanel({
 }) {
   return (
     <aside className="h-full min-h-0">
-      <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-control)] bg-card shadow-sm">
-        <div className="shrink-0 p-4">
+      <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-control)] border border-border bg-card">
+        <div className="shrink-0 p-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                <LibraryBig className="size-4" />
-                Library
-              </div>
-              <h2 className="mt-1 text-2xl font-semibold leading-none">Profiles</h2>
+              <h2 className="text-sm font-black">Templates</h2>
             </div>
             <Button size="icon-sm" onClick={onCreate} aria-label="Create profile" className="size-9 rounded-[var(--radius-control)]">
               <Plus className="size-4" />
             </Button>
           </div>
-          <label className="mt-4 flex h-10 items-center gap-2 rounded-[var(--radius-control)] bg-muted px-3 shadow-sm">
+          <label className="mt-3 flex h-9 items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3">
             <Search className="size-4 shrink-0 text-muted-foreground" />
             <Input aria-label="Search profiles"
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
-              placeholder="Search profiles"
+              placeholder="Search"
               className="min-w-0 flex-1 bg-transparent"
             />
           </label>
@@ -65,28 +61,18 @@ export function ProfileLibraryPanel({
                 aria-pressed={active}
                 onClick={() => onSelect(profile)}
                 className={["inline-block h-auto min-w-0 whitespace-normal", cn(
-                  'group relative w-full rounded-[var(--radius-control)] px-3 py-3 text-left transition',
+                  'group relative w-full rounded-[0.5rem] px-3 py-2.5 text-left transition',
                   active
-                    ? 'bg-primary text-primary-foreground shadow-sm'
-                    : 'text-foreground hover:bg-secondary'
+                    ? 'bg-muted text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
+                    : 'text-foreground hover:bg-muted'
                 )].join(" ")}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="min-w-0 text-sm font-semibold leading-5">{profile.name}</span>
-                  <span className={cn(
-                    'shrink-0 rounded-[var(--radius-control)] px-2 py-1 text-[10px] font-semibold uppercase',
-                    active ? 'bg-card/10 text-primary-foreground' : 'bg-secondary text-muted-foreground'
-                  )}
-                  >
-                    {profile.source_type === 'system' ? 'Default' : 'Custom'}
-                  </span>
-                </div>
+                <span className="block min-w-0 text-xs font-semibold leading-5">{profile.name}</span>
                 <p className={cn(
-                  'mt-2 line-clamp-3 text-xs font-semibold leading-5',
-                  active ? 'text-primary-foreground/65' : 'text-muted-foreground'
+                  'mt-0.5 line-clamp-2 text-[0.625rem] font-medium leading-4 text-muted-foreground'
                 )}
                 >
-                  {profile.purpose || profile.description || 'Reusable evaluation setup.'}
+                  {profile.source_type === 'system' ? 'Ready-made' : 'Mine'} · {profile.judge_selection === 'manual' ? 'Choose judges' : 'Judge pool'}
                 </p>
               </Button>
             )

@@ -5,12 +5,11 @@ import { useEffect, useMemo } from 'react'
 import { FilePlus2 } from 'lucide-react'
 import { TeamSubmissionRow } from '@/components/teams/workspace/team-submission-row'
 import { Button } from '@/components/ui/button'
+import { StatStrip } from '@/components/ui/stat-strip'
 import { ContentState } from '@/components/layout/content-state'
 import {
   ExportCsvButton,
-  MetricTile,
   Panel,
-  SectionHeader,
   TeamDataError,
   TeamDetailShell,
   TeamNotFound,
@@ -65,17 +64,12 @@ export default function TeamSubmissionsPage() {
         </div>
       }
     >
-      <SectionHeader
-        title="Submissions"
-        description="Documents, images, videos, and other submitted materials with their evaluation progress."
-      />
-
-      {submissionsReady && !submissionsError ? <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MetricTile label="Submissions" value={summary.total} detail="All materials" tone="accent" />
-        <MetricTile label="In progress" value={summary.inProgress} detail="Assigned or evaluating" />
-        <MetricTile label="Reports ready" value={summary.reportReady} detail="Results available" />
-        <MetricTile label="Needs attention" value={summary.failed} detail="Failed evaluations" />
-      </section> : null}
+      {submissionsReady && !submissionsError ? <StatStrip items={[
+        { label: 'Submissions', value: summary.total, detail: 'all materials' },
+        { label: 'In progress', value: summary.inProgress, detail: 'assigned or evaluating' },
+        { label: 'Reports ready', value: summary.reportReady },
+        { label: 'Needs attention', value: summary.failed, detail: 'failed evaluations', tone: summary.failed ? 'danger' : 'default' },
+      ]} /> : null}
 
       {submissionsLoading && submissionsReady ? <ContentState kind="loading" description="Refreshing submissions…" /> : null}
 
@@ -83,7 +77,7 @@ export default function TeamSubmissionsPage() {
         <TeamDataError message={submissions.length ? `${submissionsError}. Previously loaded submissions may be out of date.` : submissionsError} onRetry={() => void loadSubmissions(true)} />
       ) : null}
 
-      <Panel>
+      <Panel title="All submissions">
         {submissionsError && submissions.length === 0 ? null : !submissionsReady ? (
           <ContentState kind="loading" description="Loading submissions…" />
         ) : submissions.length === 0 ? (

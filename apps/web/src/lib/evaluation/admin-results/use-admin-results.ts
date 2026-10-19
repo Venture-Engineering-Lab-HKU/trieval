@@ -36,6 +36,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
   const [showReEvaluation, setShowReEvaluation] = useState(false)
   const [evaluationProfiles, setEvaluationProfiles] = useState<EvaluationProfileOption[]>([SYSTEM_PROFILE_OPTION])
   const [selectedReEvaluationProfileId, setSelectedReEvaluationProfileId] = useState(SYSTEM_PROFILE_ID)
+  const [reuseReEvaluationJudges, setReuseReEvaluationJudges] = useState(true)
   const [addingVersion, setAddingVersion] = useState(false)
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt-oss-120b')
   const [assignmentCount, setAssignmentCount] = useState(0)
@@ -139,7 +140,13 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
       ? currentReportProfileId
       : SYSTEM_PROFILE_ID
     setSelectedReEvaluationProfileId(availableProfileId)
+    setReuseReEvaluationJudges(true)
     setShowReEvaluation(true)
+  }
+
+  const selectReEvaluationProfile = (profileId: string) => {
+    setSelectedReEvaluationProfileId(profileId)
+    if (profileId !== currentReportProfileId) setReuseReEvaluationJudges(false)
   }
 
   const handleReEvaluate = async () => {
@@ -149,7 +156,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
       const payload = await client.reEvaluate(deck.deck_id, selectedLLMProvider, {
         profileId: selectedReEvaluationProfileId,
         depth: 'detailed',
-        useSameJudges: selectedReEvaluationProfileId === currentReportProfileId,
+        useSameJudges: reuseReEvaluationJudges,
       })
       setShowReEvaluation(false)
       toast.success(payload.message || 'Re-evaluation started')
@@ -232,6 +239,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     showReEvaluation,
     evaluationProfiles,
     selectedReEvaluationProfileId,
+    reuseReEvaluationJudges,
     addingVersion,
     selectedLLMProvider,
     assignmentCount,
@@ -267,7 +275,8 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     setShowVersionsPanel,
     setShowRawData,
     setShowReEvaluation,
-    setSelectedReEvaluationProfileId,
+    setSelectedReEvaluationProfileId: selectReEvaluationProfile,
+    setReuseReEvaluationJudges,
   }
 }
 

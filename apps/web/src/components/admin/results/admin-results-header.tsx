@@ -1,7 +1,6 @@
-import { Braces, Download, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
+import { Braces, ChevronDown, Download, FileText, Plus, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { ReportPageHeader, SubmissionStateBadge } from '@/components/submissions/report-page-header'
+import { ReportToolbarHeader } from '@/components/submissions/report-toolbar-header'
 import type { AdminResultsController } from '@/lib/evaluation/admin-results/use-admin-results'
 import type { DeckWithTeam } from '@/lib/evaluation/admin-results/contracts'
 import type { adminResultsHeading } from '@/lib/evaluation/admin-results/read'
@@ -35,17 +34,10 @@ export function AdminResultsHeader({
   selectedReportModeLabel,
 }: Props) {
   return (
-    <ReportPageHeader title={deckTitle} backHref="/admin/submissions" backLabel="Current results"
-      metadata={<>
-        <Badge variant="outline">{selectedVersionName}</Badge>
-        <Badge variant="outline">{selectedReportModeLabel}</Badge>
-        <Badge variant="outline">Team: {teamName}</Badge>
-        <SubmissionStateBadge status={deck.status} />
-      </>}
-      actions={<>
-        <Button type="button" variant="outline" onClick={openAddVersionModal}><Plus className="size-4" />New version</Button>
-        <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}><FileText className="size-4" />Deck</Button>
-        <Button type="button" variant="outline" onClick={() => setShowVersionsPanel(true)}><Layers3 className="size-4" />Versions</Button>
+    <ReportToolbarHeader title={deckTitle} backHref="/admin/submissions" status={deck.status === 'completed' ? 'Evaluated' : deck.status} metadata={<><span>{selectedReportModeLabel}</span><span>{teamName}</span></>} actions={<>
+        <Button type="button" variant="outline" onClick={() => setShowVersionsPanel(true)}>{selectedVersionName}<ChevronDown className="size-4" /></Button>
+        <Button type="button" variant="outline" size="icon" onClick={openAddVersionModal} aria-label="Add new version"><Plus className="size-4" /></Button>
+        <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}><FileText className="size-4" />Material</Button>
         {evaluations.length > 0 && <>
           <Button type="button" variant="outline" onClick={() => setShowRawData(true)}><Braces className="size-4" />Raw data</Button>
           <Button type="button" variant="outline" onClick={exportToCSV}><Download className="size-4" />Export</Button>

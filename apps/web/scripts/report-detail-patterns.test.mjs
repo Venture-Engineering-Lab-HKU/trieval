@@ -94,9 +94,10 @@ test('personal formatted status remains distinct from standalone raw status', ()
   assert.doesNotMatch(html, />waiting_for_review</)
 })
 test('reading actions are single, common controls with no mobile-only hidden copy', () => {
+  const value = reading.SubmissionReadingHeader(headerProps())
   const html = render(reading.SubmissionReadingHeader, headerProps())
-  for (const label of ['New version', 'Material', 'Versions', 'Raw data', 'Export', 'Re-evaluate']) {
-    assert.equal((html.match(new RegExp('>' + label + '</button>', 'g')) || []).length, 1, label)
+  for (const label of ['New version', 'Material', 'Revision one', 'Raw data', 'Export', 'Re-evaluate']) {
+    assert.equal(nodes(value).filter(node => typeof node.props.onClick === 'function' && text(node) === label).length, 1, label)
   }
   assert.doesNotMatch(html, /md:hidden|hidden[^"]*md:flex|<details|More/)
   assert.equal((html.match(/data-slot="button"/g) || []).length, 7)
@@ -105,7 +106,7 @@ test('reading callbacks remain view-only and call each owner exactly once', () =
   const calls = []
   const props = headerProps(Object.fromEntries(['onNewVersion', 'onMaterial', 'onVersions', 'onRawData', 'onExport', 'onEvaluation'].map(key => [key, () => calls.push(key)])))
   const value = reading.SubmissionReadingHeader(props)
-  for (const label of ['New version', 'Material', 'Versions', 'Raw data', 'Export', 'Re-evaluate']) click(value, label)
+  for (const label of ['New version', 'Material', 'Revision one', 'Raw data', 'Export', 'Re-evaluate']) click(value, label)
   assert.deepEqual(calls, ['onNewVersion', 'onMaterial', 'onVersions', 'onRawData', 'onExport', 'onEvaluation'])
 })
 test('no selected version disables material and does not invent report or evaluation actions', () => {
@@ -344,7 +345,8 @@ test('raw data retains its original schema and clipboard bytes, independent of p
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard: { writeText: async value => { copied = value } } } })
   t.after(() => { if (previous) Object.defineProperty(globalThis, 'navigator', previous); else delete globalThis.navigator })
   const version = branch({ source_type: 'upload', request_notes: 'Context' }), selected = report()
-  click(shared.SubmissionRawDataModal({ title: 'Pitch', branch: version, selectedReport: selected, onClose: noop }), 'Copy')
+  const modal = shared.SubmissionRawDataModal({ title: 'Pitch', branch: version, selectedReport: selected, onClose: noop })
+  click(modal.type(modal.props), 'Copy')
   assert.equal(copied, JSON.stringify({ submission: { title: 'Pitch', selected_version: version.branch_name, status: version.status, file_url: version.file_url, content_type: version.content_type, source_type: version.source_type, requested_evaluation_mode: version.requested_evaluation_mode, request_notes: version.request_notes }, selected_report: selected, reports: version.reports }, null, 2))
 })
 

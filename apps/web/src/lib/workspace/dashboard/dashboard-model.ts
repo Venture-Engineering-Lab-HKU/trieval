@@ -23,6 +23,12 @@ export function formatDate(value?: string | null) {
   return new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 }
 
+export function dashboardSubmissionDetail(submission: DashboardData['submissions'][number]) {
+  const latest = submission.branches.at(-1)
+  const version = latest?.branch_name ? `Latest version: ${latest.branch_name}` : 'No version label'
+  return `${version} · ${formatBranchStatus(submission.latest_status)}`
+}
+
 export function modeLabel(team: TeamRow | TeamContext) {
   if (team.evaluation_mode_policy === 'locked' && team.locked_evaluation_mode) {
     return `Locked to ${team.locked_evaluation_mode.toUpperCase()}`
@@ -53,6 +59,36 @@ export function summarizeDashboard(data: DashboardData) {
     openReviews,
     managedPeople,
   }
+}
+
+export function dashboardScoreSeries(data: DashboardData) {
+  const months = new Map<string, { label: string; total: number; count: number }>()
+  for (const row of data.submissions) {
+    if (row.latest_score === null || !Number.isFinite(row.latest_score)) continue
+    const date = new Date(row.updated_at)
+    if (Number.isNaN(date.getTime())) continue
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+    const current = months.get(key) || { label: date.toLocaleDateString(undefined, { month: 'short' }), total: 0, count: 0 }
+    current.total += row.latest_score
+    current.count += 1
+    months.set(key, current)
+  }
+  return [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-6).map(([key, value]) => ({
+    key,
+    label: value.label,
+    value: value.total / value.count,
+  }))
+}
+
+export function dashboardStatusSeries(data: DashboardData) {
+  const counts = new Map<string, number>()
+  for (const row of data.submissions) {
+    const label = formatBranchStatus(row.latest_status)
+    counts.set(label, (counts.get(label) || 0) + 1)
+  }
+  return [...counts.entries()].map(([label, value]) => ({ label, value }))
+    .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label))
+    .slice(0, 5)
 }
 
 export function dashboardAssistantVisibleState(data: DashboardData, stats: ReturnType<typeof summarizeDashboard>) {
