@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { LineChart } from 'recharts'
+import { BarChart } from 'recharts'
 import ts from 'typescript'
 import { loadWebSource } from './test-support/load-web-source.mjs'
 import { hookCommandFixture } from './test-support/hook-command-fixture.mjs'
@@ -76,17 +76,17 @@ test('team cards distinguish unknown member counts from known zero and keep a si
   }
 })
 
-test('submission rows share destinations and preserve score scale/zero, unknown review counts and compact status', () => {
+test('submission rows share destinations and preserve raw score/date and compact status', () => {
   const { TeamSubmissionRow } = loadWebSource('components/teams/workspace/team-submission-row.tsx')
   const html = render(TeamSubmissionRow, { cohortId: 'team-1', submission: deck })
   assert.match(html, /href="\/user\/teams\/team-1\/submissions\/deck-1"/)
-  assert.ok(html.includes('0.0 / 5'))
-  assert.match(html, /Reviews<\/dt><dd[^>]*>0<\/dd>/)
+  assert.match(html, />0\.0<\/span>/)
+  assert.match(html, /<time[^>]*dateTime="2026-01-02"[^>]*>Jan 2<\/time>/)
   assert.equal((html.match(/<a\b/g) || []).length, 1)
   assert.doesNotMatch(html, /<button\b/)
   const unknown = render(TeamSubmissionRow, { cohortId: 'team-1', submission: { ...deck, average_score: null, evaluation_count: undefined } })
-  assert.ok(unknown.includes('Not ready'))
-  assert.match(unknown, /Reviews<\/dt><dd[^>]*>—<\/dd>/)
+  assert.ok(unknown.includes('Report ready'))
+  assert.match(unknown, /<time[^>]*>Jan 2<\/time>/)
   const compact = render(TeamSubmissionRow, { cohortId: 'team-1', submission: deck, compact: true })
   assert.match(compact, /<h4\b/)
   assert.ok(compact.includes('Report ready'))
@@ -403,11 +403,11 @@ test('analysis failure never manufactures zero metrics; valid empty analytics an
   assert.ok(pageHtml('analysis/').includes('No completed reports yet'))
   const populated = pageHtml('analysis/', { analytics: { ...analytics, scoreTrend: [{ date: '2026-01-02', avgScore: 0, reports: 2 }, { date: '2026-01-03', avgScore: null, reports: 0 }] } })
   assert.match(populated, /<details\b/)
-  assert.match(populated, /<summary[^>]*>View score trend data/)
+  assert.match(populated, /<summary[^>]*aria-label="View score trend data"[^>]*>View data/)
   assert.match(populated, /<caption[^>]*>Daily score trend, scale \/ 5<\/caption>/)
   assert.match(populated, /<th scope="row"[^>]*>2026-01-02<\/th><td[^>]*>0\.0<\/td><td[^>]*>2<\/td>/)
   assert.match(populated, /2026-01-03<\/th><td[^>]*>-<\/td><td[^>]*>0<\/td>/)
-  assert.match(source('components/teams/workspace/team-score-trend-plot.tsx'), /<LineChart accessibilityLayer=\{false\}/)
+  assert.match(source('components/teams/workspace/team-score-trend-plot.tsx'), /<BarChart accessibilityLayer=\{false\}/)
   // Recharts omits the actual plot during SSR. Inspect the real route's chart
   // props and static table; do not infer generated SVG/focus behavior from SSR.
   const fixture = hookCommandFixture('app/user/teams/[id]/analysis/page.tsx', 'default', {}, pageOverrides(context({ analytics: { ...analytics, scoreTrend: [{ date: '2026-01-02', avgScore: 0, reports: 2 }] } })))
@@ -415,7 +415,7 @@ test('analysis failure never manufactures zero metrics; valid empty analytics an
   const deferred = nodes(fixture.render()).find(node => node.type?.name === 'DeferredChart')
   assert.ok(deferred)
   const { TeamScoreTrendPlot } = loadWebSource('components/teams/workspace/team-score-trend-plot.tsx')
-  const chart = nodes(TeamScoreTrendPlot(deferred.props.chartProps)).find(node => node.type === LineChart)
+  const chart = nodes(TeamScoreTrendPlot(deferred.props.chartProps)).find(node => node.type === BarChart)
   assert.ok(chart)
   assert.equal(chart.props.accessibilityLayer, false)
   assert.deepEqual(chart.props.data, [{ date: '2026-01-02', avgScore: 0, reports: 2 }])

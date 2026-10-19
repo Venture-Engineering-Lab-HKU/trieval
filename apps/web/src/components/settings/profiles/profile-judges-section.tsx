@@ -29,7 +29,7 @@ export function ProfileJudgesSection({ payload, draft, lockedSystem, judgeGroupR
       <aside className="border-b border-border bg-muted/40 p-3 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-2"><div><h2 className="text-xs font-black">Judge group</h2><p className="mt-0.5 text-[0.625rem] text-muted-foreground">{judgeGroupReady ? `Ready · ${draft.judges.length} judges` : `${draft.judges.length} judges · 3 minimum`}</p></div></div>
         <div className="mt-2 space-y-1">{draft.judges.map((item, index) => <Button key={`${item.custom_judge_id || item.source_judge_id || 'new'}-${index}`} type="button" variant="ghost" aria-pressed={selectedIndex === index} onClick={() => setSelectedIndex(index)} className={`h-auto w-full justify-start whitespace-normal rounded-[0.45rem] px-2.5 py-2 text-left ${selectedIndex === index ? 'bg-card shadow-[inset_0_0_0_1px_var(--foreground)] hover:bg-card' : 'hover:bg-card'}`}><span><strong className="block text-xs">{item.name || `Judge ${index + 1}`}</strong><span className="block text-[0.625rem] font-normal text-muted-foreground">{item.role_label || item.title || 'Custom judge'}</span></span></Button>)}</div>
-        <Button type="button" variant="outline" size="sm" className="mt-3 w-full" onClick={() => setJudgeModalOpen(true)}><Plus className="size-3.5" />Add judges</Button>
+        <Button type="button" variant="outline" size="sm" data-open-judges="true" className="mt-3 w-full" onClick={() => setJudgeModalOpen(true)}><Plus className="size-3.5" />Add judges</Button>
       </aside>
 
       <div className="min-w-0 p-3">

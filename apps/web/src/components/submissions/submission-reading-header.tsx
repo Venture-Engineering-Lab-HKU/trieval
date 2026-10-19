@@ -18,7 +18,7 @@ export function SubmissionReadingHeader({ title, backHref, backLabel, branch, re
       metadata={<><span>{reportModeLabel}</span><span>{teamLabel}</span><span className="sr-only">{backLabel}</span></>}
       actions={<>
         <Button type="button" variant="outline" onClick={onVersions}>{branch?.branch_name || 'Version'}<ChevronDown className="size-4" /></Button>
-        <Button type="button" variant="outline" onClick={onNewVersion}><Plus className="size-4" />New version</Button>
+        <Button type="button" variant="outline" onClick={onNewVersion} aria-label="New version" className="xl:size-10 xl:p-0 2xl:h-10 2xl:w-auto 2xl:px-4"><Plus className="size-4" /><span className="xl:sr-only 2xl:not-sr-only">New version</span></Button>
         <Button type="button" variant="outline" onClick={onMaterial} disabled={!branch?.file_url}><FileText className="size-4" />{isVideoUrl(branch) ? 'Video' : 'Material'}</Button>
         {branch && branch.reports.length > 0 ? <>
           <Button type="button" variant="outline" onClick={onRawData}><Braces className="size-4" />Raw data</Button>

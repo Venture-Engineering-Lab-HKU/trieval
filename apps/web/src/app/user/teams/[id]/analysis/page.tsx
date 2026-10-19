@@ -9,7 +9,6 @@ import {
   EmptyState,
   ExportCsvButton,
   Panel,
-  StatePill,
   TeamDataError,
   TeamDetailShell,
   TeamManagerOnly,
@@ -22,12 +21,6 @@ import {
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
 
 const loadScoreTrend = () => import('@/components/teams/workspace/team-score-trend-plot').then(module => ({ default: module.TeamScoreTrendPlot }))
-
-function decisionTone(decision: string): 'good' | 'warn' | 'bad' {
-  if (decision === 'recommended') return 'good'
-  if (decision === 'partial') return 'warn'
-  return 'bad'
-}
 
 function decisionLabel(value?: string | null) {
   if (value === 'recommended') return 'Recommended'
@@ -78,20 +71,19 @@ export default function TeamAnalysisPage() {
             { label: 'Evaluators', value: analytics?.evaluatorCount ?? 0, detail: 'on this team' },
           ]} /> : null}
 
-          <section aria-label="Analysis coverage" className="rounded-[var(--radius-control)] border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-            <p>Scores and decision rates use the latest {analytics.coverage?.reportLimit ?? 200} reports, not lifetime totals. {analytics.coverage ? `${analytics.coverage.reportsReturned} of ${analytics.coverage.reportsAvailable} reports are included.` : 'Coverage totals are unavailable for this response.'}</p>
-            <p className="mt-2">Reviewer details are paged with count checks; legacy evaluations use at most {analytics.coverage?.legacyLimit ?? 1000} rows. {analytics.coverage ? `${analytics.coverage.legacyReturned} of ${analytics.coverage.legacyAvailable} legacy evaluations are included.` : ''} Score scales are not normalized. Sources are independent reads, not one database snapshot.</p>
-          </section>
-
-          <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
-            <Panel className="min-w-0" title="Score trend" description="Daily average from completed reports.">
+          <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
+            <Panel className="min-w-0">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-lg font-bold">Score trend</h2>
+                <p className="text-xs font-semibold text-muted-foreground">Average of completed reports, by week</p>
+              </div>
               {!analytics?.scoreTrend?.length ? (
                 <EmptyState message="Score trends will appear after reports are completed." />
               ) : (
                 <div className="space-y-3">
-                  <DeferredChart load={loadScoreTrend} chartProps={{ data: analytics.scoreTrend, scoreScaleMax }} label="Score trend" className="h-[220px] rounded-[var(--radius)] bg-muted/40 p-1 sm:h-[260px] sm:p-3" />
-                  <details className="min-w-0 rounded-[var(--radius)] border border-border p-4">
-                    <summary className="cursor-pointer rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">View score trend data</summary>
+                  <DeferredChart load={loadScoreTrend} chartProps={{ data: analytics.scoreTrend, scoreScaleMax }} label="Score trend" className="h-[19rem] p-1 sm:p-3" />
+                  <details className="min-w-0 border-t border-border pt-3">
+                    <summary className="cursor-pointer rounded-sm text-right text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label="View score trend data">View data</summary>
                     <div className="mt-4 overflow-x-auto">
                       <table className="w-full text-left text-sm">
                         <caption className="sr-only">Daily score trend, scale / {scoreScaleMax}</caption>
@@ -102,17 +94,17 @@ export default function TeamAnalysisPage() {
                   </details>
                 </div>
               )}
+              <p className="mt-3 text-xs font-semibold text-muted-foreground">Uses the latest {analytics.coverage?.reportLimit ?? 200} reports, not lifetime totals. Score scales are not normalised.</p>
             </Panel>
 
-            <Panel title="Evaluation health" description="A compact view of result consistency.">
-              <StatStrip className="grid-cols-2 lg:grid-cols-2" items={[
-                { label: 'Score spread', value: formatScore(analytics?.scoreStdDev, 2), detail: 'standard deviation' },
-                { label: 'Pass rate', value: formatPercent(analytics?.passRate), detail: 'across reports' },
-              ]} />
-            </Panel>
-          </section>
-
-          <Panel title="Recent reports" description="Latest completed evaluations for this team.">
+            <div className="grid min-w-0 content-start gap-4">
+              <Panel title="Evaluation health">
+                <StatStrip className="min-h-0 grid-cols-2 lg:grid-cols-2 [&>div]:p-3" items={[
+                  { label: 'Score spread', value: formatScore(analytics?.scoreStdDev, 2), detail: 'standard deviation' },
+                  { label: 'Pass rate', value: formatPercent(analytics?.passRate), detail: 'across reports' },
+                ]} />
+              </Panel>
+              <Panel title="Recent reports">
             {!analytics?.recentReports?.length ? (
               <EmptyState message="No completed reports yet." />
             ) : (
@@ -121,19 +113,21 @@ export default function TeamAnalysisPage() {
                   <Link
                     key={report.report_id}
                     href={`/user/teams/${cohort.cohort_id}/submissions/${report.deck_id}`}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-[var(--radius)] bg-muted/40 p-3.5 transition hover:bg-secondary sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-4"
+                    className="grid grid-cols-[minmax(0,1fr)_auto_2rem] items-center gap-3 border-b border-border py-3 transition last:border-0 hover:bg-muted/40"
                   >
                     <div className="min-w-0">
                       <div className="break-words text-sm font-semibold">{report.team_name || 'Submission report'}</div>
                       <div className="mt-1 text-xs font-semibold text-muted-foreground">Updated {formatDate(report.created_at)}</div>
                     </div>
-                    <div className="text-right text-sm font-semibold sm:text-left">{formatScore(report.average_score)} / {scoreScaleMax}</div>
-                    <StatePill tone={decisionTone(report.decision)}>{decisionLabel(report.decision)}</StatePill>
+                    <div className="text-right text-sm font-semibold sm:text-left">{formatScore(report.average_score)}</div>
+                    <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground" aria-label={decisionLabel(report.decision)}>↗</span>
                   </Link>
                 ))}
               </div>
             )}
-          </Panel>
+              </Panel>
+            </div>
+          </section>
         </>
       ) : null}
     </TeamDetailShell>

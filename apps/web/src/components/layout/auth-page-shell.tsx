@@ -19,22 +19,22 @@ export function AuthPageShell({
   children: ReactNode
 }) {
   return (
-    <section className="trieval-auth grid min-h-[100svh] min-w-0 bg-background text-foreground lg:grid-cols-[minmax(0,44%)_minmax(0,56%)]">
-      <aside className="hidden min-w-0 flex-col overflow-hidden bg-foreground px-10 py-8 text-background lg:flex xl:px-14">
-        <Link href="/" className="w-fit rounded-sm text-xl font-black leading-none tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+    <section className="trieval-auth grid min-h-[100svh] min-w-0 bg-card text-foreground lg:h-[100svh] lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] lg:overflow-hidden">
+      <aside className="relative hidden min-w-0 flex-col overflow-hidden bg-foreground px-14 pb-12 pt-9 text-background lg:flex">
+        <Link href="/" className="z-10 w-fit rounded-sm text-[1.75rem] font-black leading-none tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           TriEval
         </Link>
 
-        <div className="mt-6 flex min-h-0 flex-1 items-center justify-center"><EvidencePreview variant="auth" /></div>
+        <div className="absolute left-12 top-[5.375rem]"><EvidencePreview variant="auth" /></div>
 
-        <div className="pb-4">
-          <h2 className="max-w-md text-4xl font-black leading-[0.95] tracking-[-0.05em] xl:text-5xl">{title}</h2>
-          <p className="mt-4 max-w-md text-sm leading-6 text-background/65">{description}</p>
+        <div className="mt-auto">
+          <h2 className="max-w-[32.5rem] text-[3.375rem] font-black leading-[3.5rem] tracking-[-0.045em]">{title}</h2>
+          <p className="mt-[1.125rem] max-w-[26.25rem] text-[1.0625rem] font-semibold leading-[1.625rem] text-background/65">{description}</p>
         </div>
 
-        <ol className="flex flex-wrap items-center gap-5 border-t border-background/20 pt-6 text-sm font-medium">
+        <ol className="mt-7 flex flex-wrap items-center gap-[1.125rem] border-t border-background/15 pt-[1.375rem] text-[0.9375rem] font-bold">
           {['Upload', 'Review', 'Decide'].map((stage, index) => (
-            <li key={stage} className="flex items-center gap-5">
+            <li key={stage} className="flex items-center gap-[1.125rem]">
               {index > 0 ? <ArrowRight aria-hidden="true" className="size-4 text-primary" /> : null}
               {stage}
             </li>
@@ -42,12 +42,12 @@ export function AuthPageShell({
         </ol>
       </aside>
 
-      <div className="relative flex min-w-0 items-center justify-center px-6 pb-12 pt-28 sm:px-10 sm:py-24 lg:px-12 xl:px-16">
-        <div className="absolute inset-x-6 top-6 flex items-center justify-between gap-4 sm:inset-x-10 lg:inset-x-12 lg:top-8 lg:justify-end xl:inset-x-16">
+      <div className="relative flex min-w-0 items-center justify-center px-6 pb-12 pt-28 sm:px-10 sm:py-24 lg:px-14 lg:py-8">
+        <div className="absolute inset-x-6 top-6 flex items-center justify-between gap-4 sm:inset-x-10 lg:inset-x-14 lg:top-8 lg:justify-end">
           <Link href="/" className="rounded-sm text-xl font-black leading-none tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:hidden">
             TriEval
           </Link>
-          <Button asChild variant="ghost" className="rounded-full text-muted-foreground hover:bg-muted">
+          <Button asChild variant="ghost" className="h-10 rounded-[0.75rem] px-3.5 text-[0.9375rem] font-bold text-muted-foreground hover:bg-muted">
             <Link href="/">
               <ArrowLeft aria-hidden="true" className="size-4" />
               Back to home
@@ -72,11 +72,11 @@ export function AuthFormSurface({
   footer: ReactNode
 }) {
   return (
-    <div className="w-full max-w-[var(--width-form)]">
-      <h1 className="text-4xl font-black leading-tight tracking-[-0.05em]">{title}</h1>
-      <p className="mt-2 text-sm leading-6 text-foreground">{description}</p>
-      <div className="mt-7">{children}</div>
-      <div className="mt-6 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">
+    <div className="w-full max-w-[27.5rem]">
+      <h1 className="text-5xl font-black leading-[3.25rem] tracking-[-0.035em]">{title}</h1>
+      <p className="mt-2.5 text-base font-semibold leading-6 text-muted-foreground">{description}</p>
+      <div className="mt-9">{children}</div>
+      <div className="mt-8 border-t border-foreground/10 pt-6 text-[0.9375rem] font-semibold leading-6 text-muted-foreground">
         {footer}
       </div>
     </div>
@@ -97,14 +97,14 @@ export function AuthInput({
   const isPassword = type === 'password'
 
   return (
-    <Field id={id} label={label} hint={hint}>
+    <Field id={id} label={label} hint={hint} labelClassName="text-[0.9375rem] font-extrabold" hintClassName="font-semibold">
       {(control) => (
         <div className="relative">
           <Input
             {...control}
             {...props}
             type={isPassword && showPassword ? 'text' : type}
-            className={cn('h-11 px-3 text-sm font-normal', isPassword && 'pr-12', className)}
+            className={cn('h-14 rounded-[0.875rem] px-4 text-base font-medium', isPassword && 'pr-14', className)}
           />
           {isPassword ? (
             <Button

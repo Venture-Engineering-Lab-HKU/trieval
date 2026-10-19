@@ -41,10 +41,12 @@ export function DashboardWorkspaceScreen({ data, reads, stats, onRetrySource, on
   const teamsReady = reads.managedTeams.state === 'ready' && reads.memberships.state === 'ready'
   const hasTeamAccess = data.managedTeams.length > 0 || data.memberships.length > 0
   const recentTeamActivity = data.analytics?.recentActivity.slice(0, 3) || []
+  const visibleReviews = data.reviews.slice(0, 3)
+  const visibleRequests = data.pendingRequests.slice(0, Math.max(0, 3 - visibleReviews.length))
 
   return (
-    <PageFrame width="wide" contentClassName="space-y-4">
-      <PageHeader variant="plain" title="Workspace" actions={<Button type="button" variant="outline" size="sm" onClick={onAskScout}><MessageCircle className="size-3.5" />Ask Scout</Button>} />
+    <PageFrame width="wide" className="xl:h-[100dvh] xl:overflow-hidden" contentClassName="space-y-4 xl:grid xl:h-full xl:grid-rows-[auto_auto_minmax(0,1fr)_13.375rem] xl:gap-4 xl:space-y-0">
+      <PageHeader variant="plain" title="Workspace" actions={<Button type="button" variant="outline" onClick={onAskScout} className="h-10 rounded-xl px-3.5 text-sm font-bold"><MessageCircle className="size-4" />Ask Scout</Button>} />
 
       <dl className="grid min-w-0 grid-cols-2 divide-x divide-y divide-border overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card sm:grid-cols-4 sm:divide-y-0">
         <DashboardStat label="Average score" value={reads.submissions.state === 'ready' ? averageScore === null ? '—' : averageScore.toFixed(1) : countValue(reads.submissions, 0)} suffix={averageScore === null ? undefined : 'avg'} />
@@ -53,26 +55,26 @@ export function DashboardWorkspaceScreen({ data, reads, stats, onRetrySource, on
         <DashboardStat label="Teams" value={teamsReady ? data.managedTeams.length + data.memberships.length : reads.managedTeams.state === 'loading' || reads.memberships.state === 'loading' ? 'Loading' : 'Unavailable'} />
       </dl>
 
-      {reads.submissions.state === 'ready' ? <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+      {reads.submissions.state === 'ready' ? <div className="grid min-h-[22rem] min-w-0 gap-4 lg:grid-cols-2 xl:min-h-0">
         <DashboardChartPanel title="Average score by month"><DashboardVerticalBars rows={scoreRows} /></DashboardChartPanel>
         <DashboardChartPanel title="Submission status"><DashboardHorizontalBars rows={statusRows} /></DashboardChartPanel>
       </div> : <DashboardChartPanel title="Submission insights"><ReadFeedback source="submissions" read={reads.submissions} onRetry={onRetrySource} /></DashboardChartPanel>}
 
-      <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-        <DataList className="min-h-56" footer={<Button asChild variant="link" size="sm" className="ml-auto"><Link href="/user/reviews">All reviews</Link></Button>}>
-          <div className="flex items-center justify-between px-5 pb-2 pt-4"><h2 className="text-xs font-bold">Needs you</h2></div>
+      <div className="grid min-w-0 gap-4 lg:grid-cols-2 xl:min-h-0">
+        <DataList className="min-h-56 xl:min-h-0">
+          <div className="flex min-h-12 items-center justify-between gap-4 px-[1.375rem] pt-1"><h2 className="text-base font-extrabold">Needs you</h2><Button asChild variant="link" size="sm" className="h-auto p-0 text-xs font-bold text-primary-foreground"><Link href="/user/reviews">All reviews</Link></Button></div>
           <ReadFeedback source="reviews" read={reads.reviews} onRetry={onRetrySource}>
-            {data.reviews.length ? <DataListItems label="Assigned reviews">{data.reviews.slice(0, 4).map(review => <DataListItem key={review.assignment_id}><DashboardWorkItem href={`/user/reviews/${review.assignment_id}`} title={teamNameFromReview(review)} detail={`${review.panel_name || 'Human panel'} / ${formatDate(review.assigned_at)}`} status={reviewActionLabel(review.status)} /></DataListItem>)}</DataListItems>
+            {data.reviews.length ? <DataListItems label="Assigned reviews">{visibleReviews.map(review => <DataListItem key={review.assignment_id}><DashboardWorkItem href={`/user/reviews/${review.assignment_id}`} title={teamNameFromReview(review)} detail={`${review.panel_name || 'Human panel'} / ${formatDate(review.assigned_at)}`} status={reviewActionLabel(review.status)} /></DataListItem>)}</DataListItems>
               : <ContentState kind="empty" title="No review assignments" description="Assigned reviews will appear here." />}
           </ReadFeedback>
           <ReadFeedback source="pendingRequests" read={reads.pendingRequests} onRetry={onRetrySource}>
-            {data.pendingRequests.slice(0, 2).map(request => <div key={request.request_id} className="px-2.5"><DashboardWorkItem href="/user/human-review" title={request.panel_name || 'Review request'} detail={formatDate(request.requested_at)} status={request.status} /></div>)}
+            {visibleRequests.map(request => <div key={request.request_id} className="px-2.5"><DashboardWorkItem href="/user/human-review" title={request.panel_name || 'Review request'} detail={formatDate(request.requested_at)} status={request.status} /></div>)}
           </ReadFeedback>
         </DataList>
 
-        <DataList className="min-h-56" footer={<Button asChild variant="link" size="sm" className="ml-auto"><Link href="/user/submissions">All submissions</Link></Button>}>
-          <div className="flex items-center justify-between px-5 pb-2 pt-4"><h2 className="text-xs font-bold">Latest results</h2></div>
-          {reads.submissions.state === 'ready' ? data.submissions.length ? <DataListItems label="Recent submissions">{data.submissions.slice(0, 4).map(submission => <DataListItem key={submission.submission_id}><DashboardWorkItem href={`/user/submissions/${submission.submission_id}`} title={submission.title} detail={dashboardSubmissionDetail(submission)} status={submission.latest_score === null ? 'Not scored' : submission.latest_score.toFixed(2)} tone={submission.latest_score === null ? 'default' : 'success'} /></DataListItem>)}</DataListItems>
+        <DataList className="min-h-56 xl:min-h-0">
+          <div className="flex min-h-12 items-center justify-between gap-4 px-[1.375rem] pt-1"><h2 className="text-base font-extrabold">Latest results</h2><Button asChild variant="link" size="sm" className="h-auto p-0 text-xs font-bold text-primary-foreground"><Link href="/user/submissions">All submissions</Link></Button></div>
+          {reads.submissions.state === 'ready' ? data.submissions.length ? <DataListItems label="Recent submissions">{data.submissions.slice(0, 3).map(submission => <DataListItem key={submission.submission_id}><DashboardWorkItem href={`/user/submissions/${submission.submission_id}`} title={submission.title} detail={dashboardSubmissionDetail(submission)} status={submission.latest_score === null ? 'Not scored' : submission.latest_score.toFixed(2)} tone={submission.latest_score === null ? 'default' : 'success'} /></DataListItem>)}</DataListItems>
             : <ContentState kind="empty" title="No submissions yet" description="Add material to begin an evaluation." action={<Button asChild size="sm"><Link href="/user/new-submission">New submission</Link></Button>} /> : null}
           <ReadFeedback source="analytics" read={reads.analytics} onRetry={onRetrySource}>
             {recentTeamActivity.length ? <DataListItems label="Recent team activity">{recentTeamActivity.map(item => <DataListItem key={item.deck_id}><DashboardWorkItem href={`/user/team-submissions/${item.deck_id}`} title={item.team_name} detail={`${item.version || 'Version'} · ${formatDate(item.created_at)}`} status={item.status} /></DataListItem>)}</DataListItems> : null}

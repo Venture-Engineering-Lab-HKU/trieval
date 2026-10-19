@@ -83,9 +83,9 @@ function SignupForm() {
           </p>
         )}
       >
-        <form className="space-y-4" onSubmit={handleSignup} aria-describedby={errorMessage ? 'signup-error' : undefined}>
+        <form className="space-y-[1.375rem]" onSubmit={handleSignup} aria-describedby={errorMessage ? 'signup-error' : undefined}>
           {errorMessage ? (
-            <div id="signup-error" role="alert" className="flex gap-2 rounded-[var(--radius-control)] border border-destructive/30 bg-danger-surface p-3 text-xs font-semibold text-destructive">
+            <div id="signup-error" role="alert" className="flex gap-3 rounded-[var(--radius-control)] border border-destructive/30 bg-card px-4 py-3.5 text-[0.9375rem] font-bold leading-[1.375rem] text-destructive">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -134,7 +134,7 @@ function SignupForm() {
             required
           />
 
-          <Button type="submit" size="lg" className="mt-2 h-11 w-full rounded-[var(--radius-control)] text-sm" disabled={submitting}>
+          <Button type="submit" size="lg" className="mt-1.5 h-14 w-full rounded-[var(--radius-control)] text-[1.0625rem] font-extrabold transition-transform hover:scale-[1.02]" disabled={submitting}>
             {submitting ? 'Creating account' : inviteLabel ? 'Join team' : 'Create account'}
             {submitting ? <BranchLoaderIcon sizeClassName="size-5" /> : <ArrowRight aria-hidden="true" className="size-5" />}
           </Button>

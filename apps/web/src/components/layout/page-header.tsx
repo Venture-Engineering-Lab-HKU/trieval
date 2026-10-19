@@ -16,7 +16,7 @@ export function PageHeader({ eyebrow, title, description, actions, children, ton
     <header className={cn(
       'trieval-page-header',
       tone === 'dark' && 'trieval-page-header--dark',
-      variant === 'plain' && 'border-0 bg-transparent p-0'
+      variant === 'plain' && 'border-0 bg-transparent p-0 [&_.trieval-page-title]:text-[1.625rem] [&_.trieval-page-title]:font-black [&_.trieval-page-title]:leading-8'
     )}>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">

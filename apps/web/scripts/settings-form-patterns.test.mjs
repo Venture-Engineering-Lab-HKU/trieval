@@ -130,19 +130,20 @@ for (const mode of ['choice', 'ai', 'human', 'hybrid']) test('team policy labels
   assert.match(html, /type="datetime-local"/)
   assert.doesNotMatch(html, /required=""|<button[^>]*class="[^\"]*rounded-full|#[a-f0-9]{6}/)
 })
-for (const saving of [false, true]) for (const savingProfile of [false, true]) test('team profile and workflow retain separate busy locks: ' + saving + '/' + savingProfile, () => {
-  const tree = workflow(workflowProps({ saving, savingProfile }))
-  assert.equal(button(tree, 'Save profile').disabled, savingProfile)
-  assert.equal(button(tree, 'Save submission rules').disabled, saving)
-  assert.ok(nodes(tree).some(node => node.props.href === '/user/evaluation-profiles'))
+for (const saving of [false, true]) for (const savingProfile of [false, true]) test('team profile and workflow expose one combined save lock: ' + saving + '/' + savingProfile, () => {
+  const props = workflowProps({ saving, savingProfile })
+  const tree = workflow(props)
+  assert.equal(button(tree, 'Save submission rules').disabled, saving || savingProfile)
+  assert.ok(render(workflow, props).includes('href="/user/evaluation-profiles"'))
 })
-test('team view forwards raw dates/profile and policy values and preserves existing save commands', () => {
+test('team view forwards raw dates/profile and policy values and runs both save commands', async () => {
   const events = []
   const tree = workflow(workflowProps({ evaluationModePolicy: 'locked', setSelectedProfileId: value => events.push(value), setLockedEvaluationMode: value => events.push(value),
     setEvaluationModePolicy: value => events.push(value), setSubmissionOpensAt: value => events.push(value), setSubmissionClosesAt: value => events.push(value), saveWorkflow: () => events.push('workflow'), saveTeamProfile: () => events.push('profile') }))
-  for (const [label, value] of [['Assigned evaluation profile', 'p2'], ['Locked review type', 'hybrid'], ['Opens', '2026-11-01T10:20'], ['Closes', '']]) field(tree, label).props.onChange({ target: { value } })
-  find(tree, 'OptionCards').props.onChange('entrepreneur_choice')
-  button(tree, 'Save profile').onClick(); button(tree, 'Save submission rules').onClick()
+  for (const [label, value] of [['Evaluation template', 'p2'], ['Locked review type', 'hybrid'], ['Opens', '2026-11-01T10:20'], ['Closes', '']]) field(tree, label).props.onChange({ target: { value } })
+  button(tree, 'Submitters chooseAI, human or hybrid at upload').onClick()
+  button(tree, 'Save submission rules').onClick()
+  await tick()
   assert.deepEqual(events, ['p2', 'hybrid', '2026-11-01T10:20', '', 'entrepreneur_choice', 'profile', 'workflow'])
 })
 test('team screen failed reads hide editable settings and delegate retry without exposing dormant tabs', () => {

@@ -3,7 +3,6 @@
 import { TeamSettingsPanel } from '@/components/teams/team-settings-panel'
 import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 import {
-  Panel,
   TeamDetailShell,
   TeamManagerOnly,
   TeamNotFound,
@@ -24,17 +23,12 @@ export default function TeamSettingsPage() {
 
   return (
     <TeamDetailShell cohort={cohort} active="settings">
-      <Panel
-        title="Evaluation setup"
-        description="Assign an existing profile to this team. Create or edit profiles from Evaluation Profiles, then return here to select one."
-      >
-        <TeamSettingsPanel
-          cohort={cohort}
-          onCohortUpdate={updateCohort}
-          activeTab="workflow"
-          hideTabs
-        />
-      </Panel>
+      <TeamSettingsPanel
+        cohort={cohort}
+        onCohortUpdate={updateCohort}
+        activeTab="workflow"
+        hideTabs
+      />
     </TeamDetailShell>
   )
 }

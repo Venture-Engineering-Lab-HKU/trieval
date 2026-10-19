@@ -30,14 +30,14 @@ export function HumanAssignmentForm({ decks, evaluators, deckId, evaluatorId, pa
   submitLabel?: string
   busyLabel?: string
 }) {
-  return <Dialog label="Assign evaluator" onClose={onClose} className="max-w-[560px]">
+  return <Dialog label="Assign evaluator" onClose={onClose} className="max-w-[640px]">
     <section className="min-w-0 bg-card text-card-foreground" aria-busy={submitting}>
       <div className="flex items-start justify-between gap-4 border-b border-border p-4 sm:p-5">
         <div>
-          <h2 className="text-lg font-bold">Assign evaluator</h2>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">Give a reviewer access to score this submission.</p>
+          <h2 className="text-xl font-black">Assign evaluator</h2>
+          <p className="mt-1 text-sm font-semibold leading-5 text-muted-foreground">Give a reviewer access to score this submission.</p>
         </div>
-        <Button type="button" variant="outline" size="icon" onClick={onClose} aria-label="Close assignment form"><X className="size-5" /></Button>
+        <Button type="button" variant="ghost" size="icon" onClick={onClose} aria-label="Close assignment form"><X className="size-5" /></Button>
       </div>
       <div className="min-w-0 space-y-4 p-4 sm:p-5">
         <Field label={deckLabel}>{control => <NativeSelect {...control} value={deckId} onChange={event => onDeckChange(event.target.value)}>

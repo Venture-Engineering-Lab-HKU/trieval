@@ -299,5 +299,5 @@ test('dashboard pane queries, wrapping content, theme tokens and focus controls 
   const compiler = await compile('@theme { --container-sm: 24rem; --container-lg: 32rem; --container-3xl: 48rem; --container-5xl: 64rem; --color-primary: #163300; --color-ring: #163300; --color-card: #ffffff; --color-border: #eeeeee; --radius-panel: 1rem; } @tailwind utilities;')
   const css = compiler.build(candidates)
   for (const token of ['card', 'border', 'ring']) assert.ok(css.includes('var(--color-' + token + ')'))
-  assert.ok(css.includes('minmax(0,1fr)')); assert.ok(css.includes('6.75rem'))
+  assert.ok(css.includes('minmax(0,1fr)')); assert.ok(source.includes('13.375rem'))
 })

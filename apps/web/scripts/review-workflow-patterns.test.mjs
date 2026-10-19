@@ -154,7 +154,7 @@ test('manual route retains ordering, lower bounds, submitted-over-draft preceden
   const { fixture } = reviewFixture(() => response(detail({ metrics: [metric({ id: 'last', order: 3 }), metric({ id: 'first', order: 1, max_score: 7 }), metric({ id: 'custom', order: 2, min_score: 2 })], existingEvaluation: { evaluation_id: 'e1', overall_score: 0, pass_fail: false, criterion_scores: { last: 0 }, feedback_pros: 'Submitted' }, draft: { criterion_scores: { last: 8 }, feedback_pros: 'Draft', pass_fail: true } })))
   const tree = await fixture.settle(), props = find(tree, 'ManualReviewForm').props
   assert.deepEqual(props.metrics.map(row => row.id), ['first', 'custom', 'last'])
-  assert.deepEqual(props.scores, { first: 1, custom: 2, last: 0 })
+  assert.deepEqual(props.scores, { first: null, custom: null, last: 0 })
   assert.equal(props.feedbackPros, 'Submitted')
   assert.equal(props.decision, 'fail')
   assert.equal(props.existingEvaluation, true)
@@ -543,7 +543,7 @@ test('container queries and semantic surfaces compile with the installed Tailwin
     },
   })
   const css = compiler.build(candidates)
-  for (const candidate of ['@4xl:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)]', '@4xl:grid-cols-[minmax(0,1.25fr)_minmax(19rem,0.75fr)]', 'bg-success-surface']) assert.ok(css.includes(candidate.replace(/[@:[\](),.%]/g, '\\$&')), candidate)
+  for (const candidate of ['@4xl:grid-cols-[minmax(0,1.02fr)_minmax(24rem,0.98fr)]', '@4xl:grid-cols-[minmax(0,1.35fr)_minmax(24rem,1fr)]', 'bg-success-surface']) assert.ok(css.includes(candidate.replace(/[@:[\](),.%]/g, '\\$&')), candidate)
   assert.match(css, /@container \(width >= 64rem\)/)
   assert.ok(css.includes('background-color: var(--success-surface)'), 'semantic success surface utility')
   assert.doesNotMatch(css, /@apply\b|@import\b/)

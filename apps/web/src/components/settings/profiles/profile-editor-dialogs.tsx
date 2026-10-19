@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/ui/field'
 import { ModalChoice, ProfileModal } from './profile-editor-parts'
-import { AlertTriangle, Copy, FileText, Plus, Trash2 } from 'lucide-react'
+import { Copy, FileText, Plus, Trash2 } from 'lucide-react'
 
 type Props = Pick<
   ProfileEditorController,
@@ -62,13 +62,16 @@ function AddJudgesDialog({ payload, draft, onClose, addBlankJudge, addTemplateJu
   addTemplateJudge: (judge: ProfilesPayload['systemJudges'][number]) => void
 }) {
   const alreadyAdded = new Set(draft.judges.map(judge => judge.source_judge_id).filter(Boolean))
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => payload.systemJudges
+    .filter(judge => !alreadyAdded.has(judge.judge_id))
+    .slice(0, 2)
+    .map(judge => judge.judge_id))
   const toggle = (id: string) => setSelectedIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])
   const addSelected = () => {
     payload.systemJudges.filter(judge => selectedIds.includes(judge.judge_id)).forEach(judge => addTemplateJudge(judge))
     onClose()
   }
-  return <ProfileModal eyebrow="Judge group" title="Add judges" description="Start from ready-made judges or write one yourself. You can edit everything after." onClose={onClose} maxWidthClassName="max-w-[760px]"
+  return <ProfileModal eyebrow="Judge group" title="Add judges" description="Start from ready-made judges or write one yourself. You can edit everything after." onClose={onClose} maxWidthClassName="max-w-[640px]"
     footer={<><span className="mr-auto text-xs font-semibold text-muted-foreground">{selectedIds.length} selected</span><Button variant="outline" onClick={onClose}>Cancel</Button><Button onClick={addSelected} disabled={selectedIds.length === 0}>Add judges</Button></>}>
     <Button type="button" variant="ghost" onClick={() => { addBlankJudge(); onClose() }} className="block h-auto w-full whitespace-normal rounded-[var(--radius-control)] border border-border p-3 text-left hover:bg-muted">
       <strong className="block text-sm">Write a new judge</strong><span className="mt-1 block text-xs font-normal text-muted-foreground">Blank judge with your own lens and instructions.</span>
@@ -116,9 +119,9 @@ export function ProfileEditorDialogs({
         <ProfileModal
           eyebrow="Delete template"
           title={`Delete ${draft.name || 'this template'}?`}
-          description="This removes the template and its own judges. Past reports keep their saved copy."
+          description="This removes the template and its own judges."
           onClose={() => setDeleteModalOpen(false)}
-          maxWidthClassName="max-w-[620px]"
+          maxWidthClassName="max-w-[480px]"
           footer={
             <>
               <Button variant="outline" onClick={() => setDeleteModalOpen(false)} disabled={saving} className="rounded-[var(--radius-control)]">
@@ -131,12 +134,7 @@ export function ProfileEditorDialogs({
             </>
           }
         >
-          <div className="flex gap-3 rounded-[var(--radius-control)] bg-warning/20 p-4 text-warning-foreground shadow-sm">
-            <AlertTriangle className="mt-0.5 size-5 shrink-0" />
-            <p className="text-sm font-semibold leading-6">
-              If a team or draft submission is using this profile, choose a different profile there before running a new evaluation.
-            </p>
-          </div>
+          <p className="text-sm font-semibold leading-6">Past reports keep their saved copy of the template. Teams using it will need a new template.</p>
         </ProfileModal>
       ) : null}
     </>

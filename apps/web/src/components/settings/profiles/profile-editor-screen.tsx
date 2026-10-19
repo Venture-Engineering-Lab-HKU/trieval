@@ -15,7 +15,6 @@ import { ProfileRubricSection } from './profile-rubric-section'
 import { ProfileInstructionsSection } from './profile-instructions-section'
 import { ProfileJudgesSection } from './profile-judges-section'
 import { ProfileWorkbenchHeader } from './profile-editor-header'
-import { ProfileEditorTitleBar } from './profile-editor-title-bar'
 import { ProfileEditorDialogs } from './profile-editor-dialogs'
 import { ProfileLibraryPanel } from './profile-library-panel'
 import { PageHeader } from '@/components/layout/page-header'
@@ -129,7 +128,7 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
             </DataListItems>
           )}
         </DataList>
-      </> : <div className="flex min-h-0 flex-col trieval-workspace-inset-height gap-3">
+      </> : <div className="flex min-h-0 flex-col trieval-workspace-inset-height gap-[1.125rem]">
           <ProfileWorkbenchHeader
             saving={saving}
             payload={payload}
@@ -145,10 +144,34 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
             selectProfile={selectProfile}
             copyProfile={copyProfile}
             saveProfile={saveProfile}
+            onBack={() => setWorkspaceOpen(false)}
           />
-        <div className="grid min-h-0 min-w-0 flex-1 gap-3 @5xl:grid-cols-[13.5rem_minmax(0,1fr)]">
+        <div className="shrink-0 max-w-full overflow-x-auto">
+          <div className="inline-flex min-w-max gap-1 rounded-xl bg-muted p-1">
+            {editorTabs.map((tab) => (
+              <Button variant="ghost" size="sm"
+                key={tab.key}
+                type="button"
+                data-profile-tab={tab.key}
+                aria-pressed={editorTab === tab.key}
+                onClick={() => setEditorTab(tab.key)}
+                className={cn(
+                  'h-10 shrink-0 rounded-lg px-3 text-left transition',
+                  editorTab === tab.key
+                    ? 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
+                    : 'text-muted-foreground hover:bg-card hover:text-foreground'
+                )}
+              >
+                <span className="text-sm font-bold">{tab.label}</span>
+                <span className="ml-2 text-xs font-semibold text-muted-foreground">{tab.helper}</span>
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div className="grid min-h-0 min-w-0 flex-1 gap-4 @5xl:grid-cols-[15rem_minmax(0,1fr)]">
           <ProfileLibraryPanel
             profiles={directoryProfiles}
+            payload={payload}
             totalProfiles={profiles.length}
             query={profileSearch}
             onQueryChange={setProfileSearch}
@@ -156,38 +179,8 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
             onSelect={selectProfile}
             onCreate={() => setCreateModalOpen(true)}
           />
-          <section className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-[var(--radius-control)] border border-border bg-card">
-            <ProfileEditorTitleBar
-              draft={draft}
-              lockedSystem={lockedSystem}
-              setDraft={setDraft}
-            />
-
-            <div className="shrink-0 border-y border-border bg-muted px-2 py-1">
-              <div className="flex max-w-full gap-1 overflow-x-auto">
-              {editorTabs.map((tab) => (
-                <Button variant="ghost" size="sm"
-                  key={tab.key}
-                  type="button"
-                  aria-pressed={editorTab === tab.key}
-                  onClick={() => setEditorTab(tab.key)}
-                  className={["inline-block h-auto min-w-0 whitespace-normal", cn(
-                    'shrink-0 rounded-[0.5rem] px-3 py-2 text-left transition',
-                    editorTab === tab.key
-                      ? 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
-                      : 'text-muted-foreground hover:bg-card hover:text-foreground'
-                  )].join(" ")}
-                >
-                  <span className="text-sm font-semibold">{tab.label}</span>
-                  <span className="ml-2 hidden text-[0.6875rem] font-medium text-muted-foreground sm:inline">
-                    {tab.helper}
-                  </span>
-                </Button>
-              ))}
-              </div>
-            </div>
-
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          <section className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card">
+            <div className="min-h-0 flex-1 overflow-y-auto p-6">
               {editorTab === 'details' ? (
                 <ProfileDetailsSection draft={draft} lockedSystem={lockedSystem} setDraft={setDraft} />
               ) : null}

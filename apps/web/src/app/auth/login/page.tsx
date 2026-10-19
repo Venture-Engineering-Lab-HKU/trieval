@@ -61,7 +61,7 @@ export default function LoginPage() {
   return (
     <AuthPageShell
       title="Pick up where you left off."
-      description="Your submissions, reviews, and decisions. Together in one workspace."
+      description="Your submissions, reviews and decisions. Together in one workspace."
     >
       <AuthFormSurface
         title="Sign in"
@@ -75,9 +75,9 @@ export default function LoginPage() {
           </p>
         )}
       >
-        <form className="space-y-4" onSubmit={handleLogin} aria-describedby={errorMessage ? 'login-error' : undefined}>
+        <form className="space-y-[1.375rem]" onSubmit={handleLogin} aria-describedby={errorMessage ? 'login-error' : undefined}>
           {errorMessage ? (
-            <div id="login-error" role="alert" className="flex gap-2 rounded-[var(--radius-control)] border border-destructive/30 bg-danger-surface p-3 text-xs font-semibold text-destructive">
+            <div id="login-error" role="alert" className="flex gap-3 rounded-[var(--radius-control)] border border-destructive/30 bg-card px-4 py-3.5 text-[0.9375rem] font-bold leading-[1.375rem] text-destructive">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -111,7 +111,7 @@ export default function LoginPage() {
             required
           />
 
-          <Button type="submit" size="lg" className="mt-2 h-11 w-full rounded-[var(--radius-control)] text-sm" disabled={submitting}>
+          <Button type="submit" size="lg" className="mt-1.5 h-14 w-full rounded-[var(--radius-control)] text-[1.0625rem] font-extrabold transition-transform hover:scale-[1.02]" disabled={submitting}>
             {submitting ? 'Signing in' : 'Open workspace'}
             {submitting ? <BranchLoaderIcon sizeClassName="size-5" /> : <ArrowRight aria-hidden="true" className="size-5" />}
           </Button>

@@ -20,30 +20,32 @@ export default function HomePage() {
   const signedIn = Boolean(user && dashboardHref)
 
   return (
-    <section aria-labelledby="landing-title" className="trieval-landing min-h-[100svh] bg-background px-6 py-7 text-foreground sm:px-10 lg:px-12">
-      <header><Link href="/" className="text-xl font-black tracking-[-0.04em]">TriEval</Link></header>
-      <div className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-[90rem] items-center gap-12 py-12 lg:grid-cols-[minmax(0,0.54fr)_minmax(28rem,0.46fr)] lg:gap-16">
-        <div className="min-w-0">
-          <h1 id="landing-title" className="trieval-display text-[clamp(3.6rem,7.2vw,7.8rem)]">
+    <section aria-labelledby="landing-title" className="trieval-landing relative min-h-[100svh] overflow-hidden bg-background text-foreground lg:grid lg:h-[100svh] lg:grid-cols-[minmax(0,1fr)_40rem]">
+      <div className="relative z-10 flex min-w-0 flex-col px-6 py-7 sm:px-10 lg:px-0 lg:pb-11 lg:pl-14 lg:pt-9">
+        <header><Link href="/" className="text-[1.875rem] font-black leading-none tracking-[-0.01em]">TriEval</Link></header>
+        <div className="flex flex-1 flex-col justify-center py-12 lg:py-0">
+          <h1 id="landing-title" className="trieval-display text-[clamp(3.6rem,9vw,7.25rem)] lg:text-[7.25rem] lg:leading-[6.625rem] lg:tracking-[-0.055em]">
             Every score.<br />Backed by<br />evidence.
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-7 text-foreground sm:text-lg">Evaluate documents, images, and video with your rubric. Bring automated and human reviews together.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild className="h-12 rounded-[0.55rem] px-5">
+          <p className="mt-[1.875rem] max-w-[32.5rem] text-lg font-semibold leading-[1.875rem] text-muted-foreground lg:text-xl">Evaluate documents, images, and video with your rubric. Bring automated and human reviews together.</p>
+          <div className="mt-[2.125rem] flex flex-wrap gap-3">
+            <Button asChild className="h-14 rounded-[0.875rem] px-6 text-[1.0625rem] font-extrabold transition-transform hover:scale-[1.04]">
               <Link href={signedIn && dashboardHref ? dashboardHref : '/auth/signup'}>{signedIn ? 'Open workspace' : 'Start an evaluation'}<ArrowRight className="size-4" /></Link>
             </Button>
-            {!signedIn ? <Button asChild variant="outline" className="h-12 rounded-[0.55rem] px-5"><Link href="/auth/login">Sign in</Link></Button> : null}
+            {!signedIn ? <Button asChild variant="outline" className="h-14 rounded-[0.875rem] px-6 text-[1.0625rem] font-bold"><Link href="/auth/login">Sign in</Link></Button> : null}
           </div>
-          <ol aria-label="Evaluation workflow" className="mt-10 flex max-w-md items-center gap-5 border-t border-border pt-5 text-xs font-bold">
-            {['Upload', 'Review', 'Decide'].map((step, index) => <li key={step} className="flex items-center gap-5">{index > 0 ? <ArrowRight className="size-3 text-muted-foreground" /> : null}{step}</li>)}
+          <ol aria-label="Evaluation workflow" className="mt-[2.875rem] flex max-w-[32.5rem] items-center gap-[1.375rem] border-t border-foreground/10 pt-6 text-base font-bold">
+            {['Upload', 'Review', 'Decide'].map((step, index) => <li key={step} className="flex items-center gap-[1.375rem]">{index > 0 ? <ArrowRight className="size-4 text-[#9da19a]" /> : null}{step}</li>)}
           </ol>
         </div>
-        <aside aria-label="Example evaluation" className="min-w-0">
-          <p className="mb-3 text-xs text-muted-foreground">Example evaluation</p>
-          <h2 className="mb-5 text-2xl font-black tracking-[-0.04em]">From score to source</h2>
-          <EvidencePreview />
-        </aside>
       </div>
+      <aside aria-label="Example evaluation report" className="relative hidden min-w-0 lg:block">
+        <div className="absolute left-6 top-[7.125rem]">
+          <p className="text-sm font-bold text-muted-foreground">Example evaluation</p>
+          <h2 className="mt-1 text-[1.625rem] font-black leading-[1.875rem] tracking-[-0.02em]">From score to source</h2>
+        </div>
+        <div className="absolute left-6 top-[12.625rem]"><EvidencePreview /></div>
+      </aside>
     </section>
   )
 }

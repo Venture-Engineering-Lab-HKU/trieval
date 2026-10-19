@@ -30,6 +30,7 @@ type AssignmentPayload = {
         status: string
         file_url?: string
         content_type?: string | null
+        branch_name?: string | null
         requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
         teams: { team_name: string } | { team_name: string }[]
       }
@@ -39,6 +40,7 @@ type AssignmentPayload = {
         status: string
         file_url?: string
         content_type?: string | null
+        branch_name?: string | null
         requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
         teams: { team_name: string } | { team_name: string }[]
       }[]
@@ -100,7 +102,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   const [assignment, setAssignment] = useState<AssignmentPayload | null>(null)
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [existingEvaluation, setExistingEvaluation] = useState<ExistingEvaluationPayload | null>(null)
-  const [scoreDraft, setScoreDraft] = useState<Record<string, number>>({})
+  const [scoreDraft, setScoreDraft] = useState<Record<string, number | null>>({})
   const [feedbackPros, setFeedbackPros] = useState('')
   const [feedbackCons, setFeedbackCons] = useState('')
   const [feedbackRecommendations, setFeedbackRecommendations] = useState('')
@@ -148,14 +150,11 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         setExistingEvaluation(payload.existingEvaluation || null)
         setPeerEvaluations(payload.peerEvaluations || [])
 
-        const initialScores: Record<string, number> = {}
+        const initialScores: Record<string, number | null> = {}
         for (const metric of orderedMetrics) {
           const existingScore = payload.existingEvaluation?.criterion_scores?.[metric.id]
             ?? payload.draft?.criterion_scores?.[metric.id]
-          initialScores[metric.id] =
-            typeof existingScore === 'number'
-              ? existingScore
-              : (metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1))
+          initialScores[metric.id] = typeof existingScore === 'number' ? existingScore : null
         }
         setScoreDraft(initialScores)
 
@@ -196,6 +195,11 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
 
     if (!draft && (!feedbackPros.trim() || !feedbackCons.trim() || !feedbackRecommendations.trim())) {
       toast.error('Please fill in strengths, weaknesses, and recommendations')
+      return
+    }
+
+    if (!draft && metrics.some(metric => typeof scoreDraft[metric.id] !== 'number')) {
+      toast.error('Please score every rubric metric')
       return
     }
 
@@ -247,21 +251,24 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <Button asChild variant="ghost" size="icon-sm"><Link href={returnHref} aria-label="Back to reviews">←</Link></Button>
-              <h1 className="text-2xl font-black leading-tight tracking-[-0.04em]">{getTeamName(deck.teams)}</h1>
+              <h1 className="text-[1.875rem] font-black leading-8 tracking-[-0.04em]">{getTeamName(deck.teams)}</h1>
             </div>
             <p className="ml-10 mt-1 flex flex-wrap gap-x-3 text-[0.6875rem] font-medium text-muted-foreground">
-              <strong className="capitalize text-foreground">{existingEvaluation ? 'Submitted' : assignment.status.replace('_', ' ')}</strong>
-              <span>{deck.version}</span><span>{assignment.panel_name || 'Human panel'}</span><span>{metrics.length} rubric metrics</span>
+              <strong className="capitalize text-foreground">{existingEvaluation ? 'Submitted' : assignment.status === 'evaluating' ? 'In progress' : assignment.status.replace('_', ' ')}</strong>
+              <span>{deck.branch_name || (deck.version === 'after' ? 'Version 2' : 'Version 1')}</span>
+              <span>{assignment.panel_name || 'Human panel'}</span>
+              <span className="capitalize">Submission {deck.status.replace('_', ' ')}</span>
+              <span>{metrics.length} rubric metrics</span>
             </p>
           </div>
           {deck.file_url ? <Button asChild variant="outline" size="sm"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)} ↗</a></Button> : null}
         </header>
 
-        <div className="grid min-h-0 min-w-0 flex-1 gap-3 @4xl:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)]">
-        <section className="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-[var(--radius-control)] border border-border bg-card">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-            <h2 className="text-xs font-black">{materialTitle(deck.content_type)} <span className="font-medium text-muted-foreground">· submitted material</span></h2>
-            <span className="text-[0.6875rem] font-semibold text-muted-foreground">Preview</span>
+        <div className="grid min-h-0 min-w-0 flex-1 gap-4 @4xl:grid-cols-[minmax(0,1.02fr)_minmax(24rem,0.98fr)]">
+        <section className="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card">
+          <div className="flex min-h-[4.25rem] items-center justify-between gap-3 border-b border-border px-5 py-3">
+            <h2 className="text-sm font-black">{materialTitle(deck.content_type)} <span className="font-semibold text-muted-foreground">· submitted material</span></h2>
+            <span className="text-xs font-semibold text-muted-foreground">Preview</span>
           </div>
           {deck.file_url && isImageContentType(deck.content_type) ? (
             <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
@@ -285,10 +292,13 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           )}
         </section>
 
-        <section className="min-h-0 min-w-0 overflow-y-auto rounded-[var(--radius-control)] border border-border bg-card px-4 pt-4">
-          <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
-            <div><h2 className="text-sm font-black">{existingEvaluation ? 'Update your review' : 'Your review'}</h2><p className="mt-1 text-[0.6875rem] text-muted-foreground">Scores, feedback, and decision</p></div>
-            <span className="text-[0.6875rem] font-semibold">{metrics.length} metrics</span>
+        <section className="min-h-0 min-w-0 overflow-y-auto rounded-[var(--radius-panel)] border border-border bg-card px-5 pt-4">
+          <div className="mb-2 flex min-h-9 items-center justify-between gap-3 border-b border-border pb-3">
+            <h2 className="text-base font-black">{existingEvaluation ? 'Update your review' : 'Your review'}</h2>
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-semibold">{metrics.filter(metric => typeof scoreDraft[metric.id] === 'number').length} of {metrics.length} scored</span>
+              <span className="h-1.5 w-20 overflow-hidden rounded-full bg-muted" aria-hidden="true"><span className="block h-full bg-primary" style={{ width: `${metrics.length ? (metrics.filter(metric => typeof scoreDraft[metric.id] === 'number').length / metrics.length) * 100 : 0}%` }} /></span>
+            </div>
           </div>
           <ManualReviewForm metrics={metrics} scores={scoreDraft} onScoreChange={(id, value) => setScoreDraft(prev => ({ ...prev, [id]: value }))}
             feedbackPros={feedbackPros} feedbackCons={feedbackCons} feedbackRecommendations={feedbackRecommendations}

@@ -9,22 +9,22 @@ import { Field } from '@/components/ui/field'
 function ScoreStepper({ id, label, value, min, max, onChange }: {
   id: string
   label: string
-  value: number
+  value: number | null
   min: number
   max: number
-  onChange: (value: number) => void
+  onChange: (value: number | null) => void
 }) {
   const clamp = (next: number) => Math.min(max, Math.max(min, Math.round(next * 10) / 10))
   return (
     <div className="flex shrink-0 items-center gap-1" role="group" aria-label={label}>
-      <Button type="button" variant="outline" size="icon-sm" className="size-8" onClick={() => onChange(clamp(value - 0.5))} disabled={value <= min} aria-label={`Decrease ${label}`}>−</Button>
+      <Button type="button" variant="outline" size="icon-sm" className="size-9" onClick={() => onChange(clamp((value ?? min) - 0.5))} disabled={value === null || value <= min} aria-label={`Decrease ${label}`}>−</Button>
       <label htmlFor={id} className="sr-only">{label}</label>
-      <input id={id} type="number" min={min} max={max} step="0.1" value={value}
-        onChange={(event) => onChange(clamp(Number(event.target.value)))}
-        className="h-8 w-14 rounded-[0.5rem] border border-foreground bg-card px-1 text-center text-sm font-black tabular-nums outline-none"
+      <input id={id} type="number" min={min} max={max} step="0.1" value={value ?? ''} placeholder="—"
+        onChange={(event) => onChange(event.target.value === '' ? null : clamp(Number(event.target.value)))}
+        className="h-9 w-16 rounded-[0.5rem] border border-foreground bg-card px-1 text-center text-sm font-black tabular-nums outline-none placeholder:text-muted-foreground"
         aria-label={label} aria-describedby={`${id}-hint`} />
       <span id={`${id}-hint`} className="sr-only">Enter a score from {min} to {max}.</span>
-      <Button type="button" variant="outline" size="icon-sm" className="size-8" onClick={() => onChange(clamp(value + 0.5))} disabled={value >= max} aria-label={`Increase ${label}`}>+</Button>
+      <Button type="button" variant="outline" size="icon-sm" className="size-9" onClick={() => onChange(value === null ? min : clamp(value + 0.5))} disabled={value !== null && value >= max} aria-label={`Increase ${label}`}>+</Button>
     </div>
   )
 }
@@ -32,8 +32,8 @@ function ScoreStepper({ id, label, value, min, max, onChange }: {
 // Presentation only. The route owns drafts, final validation, persistence and redirects.
 export function ManualReviewForm({ metrics, scores, onScoreChange, feedbackPros, feedbackCons, feedbackRecommendations, onProsChange, onConsChange, onRecommendationsChange, decision, onDecisionChange, saving, existingEvaluation, onSubmit, onSaveDraft }: {
   metrics: EvaluationMetric[]
-  scores: Record<string, number>
-  onScoreChange: (id: string, value: number) => void
+  scores: Record<string, number | null>
+  onScoreChange: (id: string, value: number | null) => void
   feedbackPros: string
   feedbackCons: string
   feedbackRecommendations: string
@@ -48,24 +48,26 @@ export function ManualReviewForm({ metrics, scores, onScoreChange, feedbackPros,
   onSaveDraft: () => void
 }) {
   const prefix = useId()
+  const missingScores = metrics.filter(metric => typeof scores[metric.id] !== 'number').length
+  const missingFeedback = [feedbackPros, feedbackCons, feedbackRecommendations].filter(value => !value.trim()).length
   return (
     <form className="min-w-0" onSubmit={onSubmit} aria-busy={saving}>
       <section aria-labelledby={`${prefix}-scores`}>
         <h3 id={`${prefix}-scores`} className="text-sm font-black">Scores</h3>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">Use the rubric scale for every metric. The weight of each score is shown beside its name.</p>
-        <div className="mt-3 divide-y divide-border border-y border-border">
+        <p className="mt-1 text-xs font-semibold leading-5 text-muted-foreground">1 to 10 for each metric. Each one carries its configured share of the score.</p>
+        <div className="mt-2 divide-y divide-border">
           {metrics.map((metric) => {
             const min = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
             const max = metric.max_score ?? 7
-            const value = scores[metric.id] ?? min
+            const value = Object.prototype.hasOwnProperty.call(scores, metric.id) ? scores[metric.id] : min
             return (
-              <div key={metric.id} className="grid min-w-0 gap-3 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+              <div key={metric.id} className="grid min-h-[5.45rem] min-w-0 gap-3 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-xs font-bold">{metric.name}</h4>
-                    <span className="text-[0.625rem] font-semibold text-muted-foreground">{metric.weight}%</span>
+                    <h4 className="text-xs font-bold text-muted-foreground">{metric.name}</h4>
+                    <span className="text-xs font-semibold text-muted-foreground">{metric.weight}%</span>
                   </div>
-                  {metric.description ? <p className="mt-1 text-[0.6875rem] leading-4 text-muted-foreground">{metric.description}</p> : null}
+                  {metric.description ? <p className="mt-1 max-w-[20rem] text-xs font-semibold leading-5 text-muted-foreground">{metric.description}</p> : null}
                 </div>
                 <ScoreStepper id={`${prefix}-metric-${metric.id}`} label={`${metric.name} score`} value={value} min={min} max={max} onChange={(next) => onScoreChange(metric.id, next)} />
               </div>
@@ -92,7 +94,7 @@ export function ManualReviewForm({ metrics, scores, onScoreChange, feedbackPros,
       </div>
 
       <div className="sticky bottom-0 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card py-3">
-        <span className="text-[0.6875rem] text-muted-foreground">{metrics.length} rubric scores · structured feedback required</span>
+        <span className="text-xs font-semibold text-muted-foreground">{missingScores} score{missingScores === 1 ? '' : 's'} and {missingFeedback} feedback field{missingFeedback === 1 ? '' : 's'} left</span>
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="sm" onClick={onSaveDraft} disabled={saving}>Save draft</Button>
           <Button type="submit" size="sm" disabled={saving}>{saving ? 'Saving…' : existingEvaluation ? 'Update review' : 'Submit review'}</Button>

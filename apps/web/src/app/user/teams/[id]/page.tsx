@@ -84,7 +84,7 @@ export default function UserTeamOverviewPage() {
         <TeamDataError message={submissions.length ? `${submissionsError}. Previously loaded submissions may be out of date.` : submissionsError} onRetry={() => void loadSubmissions(true)} />
       ) : null}
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
         <Panel
           title="Recent submissions"
           description="Latest materials added to this team."
@@ -121,40 +121,31 @@ export default function UserTeamOverviewPage() {
         </Panel>
 
         <div className="grid content-start gap-4">
-          <Panel title="Team workflow" description="Rules applied when new materials are submitted.">
-            <dl className="grid gap-3">
-              <div className="rounded-[var(--radius)] bg-muted/40 p-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Evaluation mode</dt>
-                <dd className="mt-1 text-sm font-semibold">{reviewMode}</dd>
-              </div>
-              <div className="rounded-[var(--radius)] bg-muted/40 p-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">People</dt>
-                <dd className="mt-1 text-sm font-semibold">{cohort.member_count ?? '—'} team members</dd>
-              </div>
+          <Panel title="Team workflow">
+            <dl className="divide-y divide-border">
+              <div className="flex items-center justify-between gap-4 py-3"><dt className="text-sm font-semibold text-muted-foreground">Evaluation mode</dt><dd className="text-right text-sm font-bold">{reviewMode}</dd></div>
+              <div className="flex items-center justify-between gap-4 py-3"><dt className="text-sm font-semibold text-muted-foreground">Template</dt><dd className="text-right text-sm font-bold"><Link href={`/user/teams/${cohort.cohort_id}/settings`}>View setup</Link></dd></div>
+              <div className="flex items-center justify-between gap-4 py-3"><dt className="text-sm font-semibold text-muted-foreground">Submission window</dt><dd className="text-right text-sm font-bold">{cohort.submission_opens_at ? new Date(cohort.submission_opens_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : 'Open'} to {cohort.submission_closes_at ? new Date(cohort.submission_closes_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : 'open'}</dd></div>
+              <div className="flex items-center justify-between gap-4 py-3"><dt className="text-sm font-semibold text-muted-foreground">People</dt><dd className="text-right text-sm font-bold">{cohort.member_count ?? '—'} team members</dd></div>
             </dl>
           </Panel>
 
           {cohort.can_manage ? (
-            <Panel className="hidden md:block" title="Manage this team" description="Manager tools stay separate from everyday submission work.">
-              <div className="grid gap-2">
-                <Button asChild variant="outline" className="justify-between">
-                  <Link href={`/user/teams/${cohort.cohort_id}/analysis`}>
-                    <span className="inline-flex items-center gap-2"><BarChart3 className="size-4" />Analysis</span>
-                    <ArrowRight className="size-4" />
+            <Panel className="hidden md:block" title="Manage this team">
+              <div className="divide-y divide-border">
+                {[
+                  { href: `/user/teams/${cohort.cohort_id}/analysis`, label: 'Analysis', description: 'Scores and patterns from reports', Icon: BarChart3 },
+                  { href: `/user/teams/${cohort.cohort_id}/members`, label: 'People', description: 'Invite submitters and evaluators', Icon: UsersRound },
+                  { href: `/user/teams/${cohort.cohort_id}/settings`, label: 'Setup', description: 'Template, review type and dates', Icon: Settings2 },
+                ].map(({ href, label, description, Icon }) => (
+                  <Link key={href} href={href} className="flex items-center justify-between gap-4 py-3 hover:bg-muted/40">
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2 text-sm font-bold"><Icon className="sr-only size-4" />{label}</span>
+                      <span className="mt-0.5 block text-xs font-semibold text-muted-foreground">{description}</span>
+                    </span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary"><ArrowRight className="size-4 -rotate-45" /></span>
                   </Link>
-                </Button>
-                <Button asChild variant="outline" className="justify-between">
-                  <Link href={`/user/teams/${cohort.cohort_id}/members`}>
-                    <span className="inline-flex items-center gap-2"><UsersRound className="size-4" />People</span>
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" className="justify-between">
-                  <Link href={`/user/teams/${cohort.cohort_id}/settings`}>
-                    <span className="inline-flex items-center gap-2"><Settings2 className="size-4" />Setup</span>
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
+                ))}
               </div>
             </Panel>
           ) : (

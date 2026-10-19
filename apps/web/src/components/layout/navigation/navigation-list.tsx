@@ -6,11 +6,11 @@ import { navigationIconFor, navigationItemLabel } from './navigation-icons'
 import { cn } from '@/lib/utils'
 
 const navigationLinkVariants = cva(
-  'flex min-h-11 w-full items-center gap-3.5 rounded-[var(--radius-control)] px-3 py-2.5 text-left text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  'flex h-11 w-full items-center gap-3.5 rounded-[var(--radius-control)] px-3 text-left text-[0.9375rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
   {
     variants: {
       active: {
-        true: 'bg-secondary text-primary-foreground hover:bg-secondary',
+        true: 'bg-secondary font-extrabold text-primary-foreground hover:bg-secondary',
         false: '',
       },
       collapsed: {
@@ -48,10 +48,10 @@ export function NavigationList({ controller, mobile = false, collapsed = false }
                     onClick={mobile ? closeMenu : undefined}
                     aria-current={active ? 'page' : undefined}
                     aria-label={collapsed ? label : undefined}
-                    title={collapsed ? label : undefined}
-                    className={navigationLinkVariants({ active, collapsed })}
+                    data-tooltip={collapsed ? label : undefined}
+                    className={cn(navigationLinkVariants({ active, collapsed }), collapsed && 'trieval-navigation-tip')}
                   >
-                    <Icon aria-hidden="true" className="size-[1.125rem] shrink-0 stroke-[1.8]" />
+                    <Icon aria-hidden="true" className="size-5 shrink-0 stroke-[1.8]" />
                     {collapsed ? null : <span className="min-w-0 break-words">{label}</span>}
                   </Link>
                 </li>

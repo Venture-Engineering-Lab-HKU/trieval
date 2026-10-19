@@ -5,7 +5,6 @@ import type { ReactNode } from 'react'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageFrame } from '@/components/layout/page-frame'
-import { PageHeader } from '@/components/layout/page-header'
 import { PageState } from '@/components/layout/page-state'
 import { ContentState } from '@/components/layout/content-state'
 import { SectionHeading } from '@/components/layout/section-heading'
@@ -44,38 +43,38 @@ export function TeamDetailShell({ cohort, active, actions, children }: {
     : null
   return (
     <PageFrame width="wide" contentClassName="@container min-w-0 space-y-4">
-      <PageHeader
-        eyebrow={<Button asChild variant="ghost" size="sm" className="-ml-2 h-8 px-2 text-muted-foreground"><Link href="/user/teams"><ArrowLeft className="size-4" /><span className="sr-only">Back to teams</span></Link></Button>}
-        title={cohort.name}
-        description={(
-          <span className="block">
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-foreground">
-              <strong>{accessLabel(cohort)}</strong>
+      <header className="flex min-w-0 flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 items-start gap-3">
+          <Button asChild variant="ghost" size="icon" className="mt-0.5 size-7 shrink-0 text-muted-foreground">
+            <Link href="/user/teams"><ArrowLeft className="size-4" /><span className="sr-only">Back to teams</span></Link>
+          </Button>
+          <div className="min-w-0">
+            <h1 className="break-words text-[1.875rem] font-black leading-8 tracking-[-0.04em]">{cohort.name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-muted-foreground">
+              <strong className="text-foreground">{accessLabel(cohort)}</strong>
               {typeof cohort.member_count === 'number' ? <span>{cohort.member_count} members</span> : null}
               <span>{reviewMode}</span>
               {closes ? <span>{closes}</span> : null}
-            </span>
-            {cohort.description ? <span className="mt-1 block max-w-3xl text-xs leading-5 text-muted-foreground">{cohort.description}</span> : null}
-          </span>
-        )}
-        actions={actions}
-        variant="plain"
-      >
-        <nav aria-label="Team navigation" className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] bg-muted p-1">
-          {visibleSections.map(section => (
-            <Link
-              key={section.key}
-              href={`/user/teams/${cohort.cohort_id}${section.suffix}`}
-              prefetch
-              aria-current={active === section.key ? 'page' : undefined}
-              className={cn(
-                'shrink-0 rounded-[0.5rem] px-4 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground',
-                active === section.key && 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
-              )}
-            >{section.label}</Link>
-          ))}
-        </nav>
-      </PageHeader>
+            </div>
+            {cohort.description ? <span className="sr-only">{cohort.description}</span> : null}
+          </div>
+        </div>
+        {actions ? <div className="shrink-0">{actions}</div> : null}
+      </header>
+      <nav aria-label="Team navigation" className="inline-flex max-w-full min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] bg-muted p-1 align-top">
+        {visibleSections.map(section => (
+          <Link
+            key={section.key}
+            href={`/user/teams/${cohort.cohort_id}${section.suffix}`}
+            prefetch
+            aria-current={active === section.key ? 'page' : undefined}
+            className={cn(
+              'shrink-0 rounded-[0.5rem] px-[1.35rem] py-2.5 text-xs font-semibold text-muted-foreground transition-colors duration-200 hover:bg-card hover:text-foreground',
+              active === section.key && 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
+            )}
+          >{section.label}</Link>
+        ))}
+      </nav>
       {children}
     </PageFrame>
   )
@@ -93,7 +92,7 @@ export function Panel({ title, description, actions, children, className }: {
   className?: string
 }) {
   return (
-    <section className={cn('min-w-0 rounded-[var(--radius-control)] border border-border bg-card p-4 text-card-foreground', className)}>
+    <section className={cn('min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 text-card-foreground', className)}>
       {title ? <SectionHeading title={title} description={description} actions={actions} level={3} className="mb-4" /> : (
         (description || actions) ? <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><p className="text-sm text-muted-foreground">{description}</p>{actions}</div> : null
       )}

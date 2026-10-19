@@ -1,11 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo } from 'react'
-import { FilePlus2 } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { FilePlus2, Search } from 'lucide-react'
 import { TeamSubmissionRow } from '@/components/teams/workspace/team-submission-row'
 import { Button } from '@/components/ui/button'
 import { StatStrip } from '@/components/ui/stat-strip'
+import { Input } from '@/components/ui/input'
 import { ContentState } from '@/components/layout/content-state'
 import {
   ExportCsvButton,
@@ -18,6 +19,7 @@ import {
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
 
 export default function TeamSubmissionsPage() {
+  const [query, setQuery] = useState('')
   const {
     cohort,
     cohortLoading,
@@ -44,6 +46,14 @@ export default function TeamSubmissionsPage() {
     const failed = submissions.filter((submission) => submission.status === 'failed').length
     return { total: submissions.length, reportReady, inProgress, failed }
   }, [submissions])
+  const filteredSubmissions = useMemo(() => {
+    const normalized = query.trim().toLowerCase()
+    if (!normalized) return submissions
+    return submissions.filter(submission => (
+      [submission.team_name, submission.branch_name, submission.status, submission.requested_evaluation_mode]
+        .some(value => value?.toLowerCase().includes(normalized))
+    ))
+  }, [query, submissions])
 
   if (cohortLoading) return <TeamPageSkeleton label="Loading team submissions" />
   if (!cohort) return <TeamNotFound message={cohortError ?? undefined} onRetry={() => void loadCohort(true)} />
@@ -77,7 +87,12 @@ export default function TeamSubmissionsPage() {
         <TeamDataError message={submissions.length ? `${submissionsError}. Previously loaded submissions may be out of date.` : submissionsError} onRetry={() => void loadSubmissions(true)} />
       ) : null}
 
-      <Panel title="All submissions">
+      <Panel title="All submissions" actions={(
+        <div className="relative w-[17.5rem] max-w-full">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={query} onChange={event => setQuery(event.target.value)} aria-label="Search submissions" placeholder="Search submissions" className="h-10 pl-10" />
+        </div>
+      )}>
         {submissionsError && submissions.length === 0 ? null : !submissionsReady ? (
           <ContentState kind="loading" description="Loading submissions…" />
         ) : submissions.length === 0 ? (
@@ -94,9 +109,11 @@ export default function TeamSubmissionsPage() {
               </Button>
             }
           />
-        ) : (
+          ) : filteredSubmissions.length === 0 ? (
+            <ContentState kind="no-matches" description="No submissions match this search." />
+          ) : (
           <div className="grid gap-3">
-            {submissions.map(submission => <TeamSubmissionRow key={submission.deck_id} cohortId={cohort.cohort_id} submission={submission} />)}
+            {filteredSubmissions.map(submission => <TeamSubmissionRow key={submission.deck_id} cohortId={cohort.cohort_id} submission={submission} />)}
           </div>
         )}
       </Panel>

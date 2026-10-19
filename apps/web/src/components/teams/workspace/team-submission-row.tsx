@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { formatVersionName } from '@/lib/versions/version-format'
 import type { DeckRow } from '@/lib/workspace/team-workspace/contracts'
-import { deckMaterialLabel, deckTeamName, formatScore, reviewModeLabel, submissionStatusLabel, submissionStatusTone } from '@/lib/workspace/team-workspace/presentation'
+import { deckMaterialLabel, deckTeamName, formatDate, formatScore, reviewModeLabel, submissionStatusLabel, submissionStatusTone } from '@/lib/workspace/team-workspace/presentation'
 import { StatePill } from './team-workspace-ui'
 
 export function TeamSubmissionRow({ cohortId, submission, compact = false }: {
@@ -24,8 +24,8 @@ export function TeamSubmissionRow({ cohortId, submission, compact = false }: {
             <span className="text-xs font-medium">{formatVersionName(submission.branch_name, submission.branch_order)}</span>
             <span className="text-xs font-medium">{reviewModeLabel(submission.requested_evaluation_mode)}</span>
             <StatePill tone={submissionStatusTone(submission.status)}>{submissionStatusLabel(submission.status)}</StatePill>
-            <span className="text-sm font-black tabular-nums">{typeof submission.average_score === 'number' ? `${formatScore(submission.average_score)} / 5` : 'Not ready'}</span>
-            <dl className="text-xs font-semibold tabular-nums"><dt className="sr-only">Reviews</dt><dd>{typeof submission.evaluation_count === 'number' ? submission.evaluation_count : '—'}</dd></dl>
+            <span className="text-sm font-black tabular-nums">{typeof submission.average_score === 'number' ? formatScore(submission.average_score) : '—'}</span>
+            <time className="text-xs font-semibold text-muted-foreground" dateTime={submission.latest_report_at ?? submission.created_at}>{formatDate(submission.latest_report_at ?? submission.created_at)}</time>
             <ArrowUpRight className="size-5 shrink-0 rounded-full bg-primary p-1" aria-hidden="true" />
           </>}
         </div>

@@ -517,7 +517,7 @@ test('stylesheet compiles with the installed Tailwind/animation CSS and generate
 
 test('single CSS authority defines actual fonts, widths, semantic statuses, focus and reduced-motion rules', () => {
   assert.doesNotMatch(css, /font-geist|Wise Sans/)
-  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', '100rem'], ['navigation-rail-width', '16.25rem'], ['navigation-rail-collapsed-width', '4.8125rem']]) assert.ok(css.includes(`--${name}: ${value};`))
+  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', 'none'], ['navigation-rail-width', '16.25rem'], ['navigation-rail-collapsed-width', '4.8125rem']]) assert.ok(css.includes(`--${name}: ${value};`))
   assert.match(css, /prefers-reduced-motion: reduce/)
   assert.match(css, /:focus-visible/)
   assert.match(css, /\.trieval-dialog::backdrop/)

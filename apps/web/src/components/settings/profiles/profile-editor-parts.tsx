@@ -34,9 +34,9 @@ export function ProfileModal({
   children,
   footer,
   onClose,
-  maxWidthClassName = 'max-w-[780px]',
+  maxWidthClassName = 'max-w-[640px]',
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   description?: string
   children: ReactNode
@@ -49,7 +49,7 @@ export function ProfileModal({
   return (
     <Dialog label={title} labelledBy={titleId} describedBy={description ? descriptionId : undefined} onClose={onClose} closeOnBackdrop className={maxWidthClassName}>
       <div className={cn(
-        'relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-card shadow-sm sm:rounded-[var(--radius-control)]',
+        'relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-card shadow-sm sm:rounded-[var(--radius-panel)]',
         maxWidthClassName
       )}
       >
@@ -57,20 +57,20 @@ export function ProfileModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="inline-block h-auto min-w-0 whitespace-normal absolute right-4 top-4 grid min-w-0 size-11 place-items-center rounded-[var(--radius-control)] bg-muted/40 text-muted-foreground shadow-sm transition hover:bg-success-surface hover:text-foreground sm:right-5 sm:top-5"
+          className="absolute right-4 top-4 grid size-9 min-w-0 place-items-center rounded-[var(--radius-control)] text-muted-foreground transition hover:bg-muted hover:text-foreground sm:right-5 sm:top-5"
         >
           <X className="size-4" />
         </Button>
         <div className="p-4 pr-16 sm:p-6 sm:pr-16">
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{eyebrow}</p>
-          <h2 id={titleId} className="mt-2 text-2xl font-semibold leading-tight text-foreground">
+          {eyebrow ? <p className="sr-only">{eyebrow}</p> : null}
+          <h2 id={titleId} className="text-xl font-black leading-tight text-foreground">
             {title}
           </h2>
           {description ? <p id={descriptionId} className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-muted-foreground">{description}</p> : null}
         </div>
         <div className="px-4 pb-4 sm:px-6 sm:pb-6">{children}</div>
         {footer ? (
-          <div className="grid min-w-0 grid-cols-2 items-center gap-2 bg-muted px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:flex sm:flex-wrap sm:justify-end sm:px-6 sm:pb-4">
+          <div className="grid min-w-0 grid-cols-2 items-center gap-2 border-t border-border bg-card px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:flex sm:flex-wrap sm:justify-end sm:px-6 sm:pb-4">
             {footer}
           </div>
         ) : null}
