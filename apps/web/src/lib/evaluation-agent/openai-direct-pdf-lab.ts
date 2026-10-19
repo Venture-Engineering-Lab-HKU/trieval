@@ -23,7 +23,7 @@ import {
 // Product invariant: production PDF evaluations always use this exact model
 // and reasoning effort. Keep this independent of profile and environment
 // overrides so every PDF evaluation is reproducible against the same default.
-export const OPENAI_DIRECT_PDF_MODEL = 'gpt-5.6-terra'
+export const OPENAI_DIRECT_PDF_MODEL = 'gpt-6-luna'
 export const OPENAI_DIRECT_PDF_REASONING_EFFORT = 'medium' as const
 
 let openAIClientPromise: Promise<OpenAI> | null = null
@@ -33,6 +33,9 @@ async function getOpenAIClient() {
     openAIClientPromise = import('openai').then(({ default: OpenAI }) =>
       new OpenAI({
         apiKey: process.env.OPENAI_API_KEY,
+        // The application owns its retry budget so SDK retries cannot multiply
+        // three logical attempts into nine opaque HTTP attempts per reading.
+        maxRetries: 0,
       })
     )
   }
@@ -99,14 +102,21 @@ function retryDelay(error: unknown, attempt: number): number | null {
   if ([408, 409, 500, 502, 503, 504].includes(status) || message.includes('timeout') || message.includes('temporarily')) {
     return attempt * 2500
   }
+  if (
+    message.includes('incomplete: max_output_tokens') ||
+    message.includes('empty response') ||
+    message.includes('invalid json')
+  ) {
+    return attempt * 250
+  }
   return null
 }
 
-async function withRetries<T>(label: string, operation: () => Promise<T>): Promise<T> {
+async function withRetries<T>(label: string, operation: (attempt: number) => Promise<T>): Promise<T> {
   let lastError: unknown
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      return await operation()
+      return await operation(attempt)
     } catch (error) {
       lastError = error
       const waitMs = retryDelay(error, attempt)
@@ -235,6 +245,7 @@ async function callOpenAIWithPdf(input: {
   label: string
   schema: Record<string, unknown>
   maxOutputTokens: number
+  expandOutputOnRetry?: boolean
 }) {
   getOpenAIApiKey()
   const client = await getOpenAIClient()
@@ -261,7 +272,10 @@ async function callOpenAIWithPdf(input: {
       label: input.label,
       parsed,
     }),
-  }, () => withRetries(input.label, async () => {
+  }, () => withRetries(input.label, async (attempt) => {
+    const maxOutputTokens = input.expandOutputOnRetry
+      ? Math.min(128000, input.maxOutputTokens * (2 ** (attempt - 1)))
+      : input.maxOutputTokens
     const response = await client.responses.create({
       model: OPENAI_DIRECT_PDF_MODEL,
       instructions: UNTRUSTED_CONTENT_WARNING,
@@ -285,7 +299,7 @@ async function callOpenAIWithPdf(input: {
       reasoning: {
         effort: OPENAI_DIRECT_PDF_REASONING_EFFORT,
       },
-      max_output_tokens: input.maxOutputTokens,
+      max_output_tokens: maxOutputTokens,
       store: false,
       text: {
         verbosity: 'low',
@@ -333,6 +347,7 @@ export async function runOpenAIDirectPdfJson(input: {
     label: input.label,
     schema: input.schema,
     maxOutputTokens: input.maxOutputTokens || 5000,
+    expandOutputOnRetry: true,
   })
 }
 

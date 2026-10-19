@@ -10,7 +10,15 @@ import {
   isDefaultPitchDeckRubric,
   JUDGE_OWNED_REPORT_VERSION,
 } from '../src/lib/evaluation-agent/judge-owned-scoring.ts'
-import { canonicalizeEvidencePasses } from '../src/lib/evaluation-agent/shared-evidence-reader.ts'
+import {
+  buildSharedEvidenceRequests,
+  canonicalizeEvidencePasses,
+  canonicalizeSharedEvidenceReads,
+} from '../src/lib/evaluation-agent/shared-evidence-reader.ts'
+import {
+  OPENAI_DIRECT_PDF_MODEL,
+  OPENAI_DIRECT_PDF_REASONING_EFFORT,
+} from '../src/lib/evaluation-agent/openai-direct-pdf-lab.ts'
 import { getVenturePitchReviewMetrics, getVenturePitchReviewRubrics } from '../src/lib/profiles/default-venture-profile.ts'
 import {
   withoutAggregateReportFields,
@@ -18,6 +26,12 @@ import {
 } from '../src/lib/evaluation/reports/report-contract.ts'
 
 const rubrics = getVenturePitchReviewRubrics()
+
+test('direct PDF evaluation uses GPT-6 Luna with medium reasoning', () => {
+  assert.equal(OPENAI_DIRECT_PDF_MODEL, 'gpt-6-luna')
+  assert.equal(OPENAI_DIRECT_PDF_REASONING_EFFORT, 'medium')
+})
+
 const judge = (judge_id, name, strictness, risk_tolerance) => ({
   judge_id,
   name,
@@ -160,6 +174,71 @@ const evidencePass = (status, level, suffix) => ({
       reason: `reason-${suffix}`,
     }],
   },
+})
+
+test('shared evidence batches all rubric categories into exactly three complete reads', () => {
+  const requests = buildSharedEvidenceRequests({ rubrics })
+  assert.deepEqual(requests.map((request) => request.pass), [1, 2, 3])
+  assert.equal(new Set(requests.map((request) => request.prompt)).size, 3)
+
+  for (const request of requests) {
+    const criteriaSchema = request.schema.properties.criteria
+    const criterionCount = rubrics.reduce((sum, rubric) => sum + rubric.criteria.length, 0)
+    assert.equal(criterionCount, 26)
+    assert.equal(Object.keys(criteriaSchema.properties).length, criterionCount)
+    assert.equal(criteriaSchema.required.length, criterionCount)
+    assert.deepEqual(
+      new Set(criteriaSchema.required),
+      new Set(Object.keys(criteriaSchema.properties))
+    )
+    assert.ok(Object.values(criteriaSchema.properties).every((value) => value.$ref === '#/$defs/criterion_evidence'))
+    for (const rubric of rubrics) {
+      assert.match(request.prompt, new RegExp(`## ${rubric.id} —`))
+    }
+  }
+
+  const [flatRequest] = buildSharedEvidenceRequests({ rubrics, responseShape: 'flat_array' })
+  const flatCriteriaSchema = flatRequest.schema.properties.criteria
+  const criterionCount = rubrics.reduce((sum, rubric) => sum + rubric.criteria.length, 0)
+  assert.equal(flatCriteriaSchema.minItems, criterionCount)
+  assert.equal(flatCriteriaSchema.maxItems, criterionCount)
+  assert.deepEqual(flatCriteriaSchema.items.properties.category_id.enum, rubrics.map((rubric) => rubric.id))
+})
+
+test('complete shared-evidence reads preserve three-pass canonicalization', () => {
+  const combinedRead = (level, suffix) => ({
+    criteria: {
+      'proof::signal': {
+        status: 'assessable',
+        level,
+        evidence_ids: [`page-${suffix}`],
+        observation: `observation-${suffix}`,
+        reason: `reason-${suffix}`,
+      },
+    },
+  })
+  const result = canonicalizeSharedEvidenceReads(canonicalRubric, [
+    combinedRead(1, 1),
+    combinedRead(3, 2),
+    combinedRead(2, 3),
+  ])
+  assert.equal(result.categories[0].criteria[0].level, 2)
+  assert.throws(
+    () => canonicalizeSharedEvidenceReads(canonicalRubric, [combinedRead(1, 1), combinedRead(2, 2)]),
+    /Expected 3 complete shared-evidence reads/
+  )
+  assert.throws(
+    () => canonicalizeSharedEvidenceReads(canonicalRubric, [combinedRead(1, 1), combinedRead(2, 2), { criteria: {} }]),
+    /invalid criterion key set/
+  )
+  assert.throws(
+    () => canonicalizeSharedEvidenceReads(canonicalRubric, [
+      combinedRead(1, 1),
+      combinedRead(2, 2),
+      { criteria: { ...combinedRead(3, 3).criteria, unexpected: combinedRead(3, 3).criteria['proof::signal'] } },
+    ]),
+    /invalid criterion key set/
+  )
 })
 
 test('canonical evidence uses the median of three assessable readings', () => {

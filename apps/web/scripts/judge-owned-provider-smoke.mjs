@@ -78,7 +78,7 @@ const numeric = matrix.flatMap((row) => Object.values(row.scores)).filter((value
 console.log(JSON.stringify({
   contract: 'judge-owned-provider-smoke-v1',
   source: { file_name: basename(filePath), sha256 },
-  provider_calls: rubrics.length * 3,
+  provider_calls: 3,
   elapsed_seconds: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
   evidence: {
     categories: ledger.categories.length,
