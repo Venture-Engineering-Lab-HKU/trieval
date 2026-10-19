@@ -112,6 +112,10 @@ scientific reviewer-scope policy were not normalized or redefined.
 2. Apply [migration 51](../../../../infra/supabase/migrations/51_atomic_workspace_commands.sql)
    to the intended Supabase project before deploying these callers. Run the
    **entire file, from `BEGIN;` through `COMMIT;`, with no partial text selected**.
+   Reapplying the corrected file also repairs the legacy new-team settings
+   trigger so it resolves `public.user_settings` inside fixed-search-path
+   workspace transactions; without that repair, initial submission creation
+   fails with PostgreSQL `42P01` even though the table exists.
    The reported `42601`, `LINE 1: v_type text := ...` is reproduced by executing
    that declaration alone; it belongs inside `create_workspace_material`'s
    `CREATE FUNCTION … DECLARE … BEGIN … END` block. The full script executes and

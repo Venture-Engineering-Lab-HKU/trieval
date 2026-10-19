@@ -16,11 +16,20 @@ export async function workspaceCommand<T extends Record<string, unknown>>(
   db: SupabaseClient, name: string, args: Record<string, unknown>, requiredKey: keyof T,
 ): Promise<T> {
   let result
-  try { result = await db.rpc(name, args) } catch {
+  try { result = await db.rpc(name, args) } catch (error) {
+    console.error('[workspace-command] RPC transport failed', {
+      command: name,
+      error: error instanceof Error ? error.message : 'Unknown transport error',
+    })
     throw new WorkspaceWriteError('Save acknowledgement unavailable. Reload before retrying.')
   }
   if (result.error) {
     const code = result.error.code
+    console.error('[workspace-command] RPC rejected', {
+      command: name,
+      code: code || 'unknown',
+      message: result.error.message || 'Unknown database error',
+    })
     if (code === 'PGRST202' || code === '42883') throw new WorkspaceWriteError('Workspace saves are not configured. Apply migration 51.', 503, false)
     if (code === '42501') throw new WorkspaceWriteError('You do not have permission for this change.', 403, false)
     if (code === 'P0002') throw new WorkspaceWriteError('Requested workspace resource is unavailable.', 404, false)

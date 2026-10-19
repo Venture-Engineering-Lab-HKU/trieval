@@ -72,7 +72,8 @@ $$;
 CREATE OR REPLACE FUNCTION public.workspace_security_team(p_team uuid,p_write boolean)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
   SELECT public.workspace_account_is_active() AND (public.workspace_can_manage_cohort(NULL)
-    OR EXISTS(SELECT 1 FROM public.teams t WHERE t.team_id=p_team AND t.owner_user_id=auth.uid())
+    OR EXISTS(SELECT 1 FROM public.teams t WHERE t.team_id=p_team
+      AND public.workspace_team_access(t.team_id,t.owner_user_id,t.created_by_user_id,p_write))
     OR EXISTS(SELECT 1 FROM public.decks d WHERE d.team_id=p_team AND public.workspace_security_deck(d.deck_id,p_write)));
 $$;
 

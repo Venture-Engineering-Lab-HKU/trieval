@@ -25,6 +25,7 @@ BEGIN
   FOR v_required IN SELECT * FROM (VALUES
     ('profiles', 'roles'), ('profiles', 'role'), ('profiles', 'active_role'),
     ('profiles', 'is_active'), ('teams', 'owner_user_id'), ('teams', 'created_by_user_id'),
+    ('user_settings', 'id'), ('user_settings', 'team_id'),
     ('assignments', 'deck_id'), ('assignments', 'evaluator_user_id'),
     ('assignments', 'assignment_type'), ('assignments', 'assigned_by_user_id'),
     ('decks', 'submitted_by_user_id'), ('decks', 'requested_evaluation_mode'),
@@ -66,6 +67,27 @@ BEGIN
   END IF;
 END;
 $$;
+
+-- The legacy team trigger originally used an unqualified `user_settings`
+-- reference. Atomic workspace commands intentionally run with an empty
+-- search_path, so a new team could fail with 42P01 even though the table
+-- exists. Replace the function in place; the existing trigger keeps its OID.
+CREATE OR REPLACE FUNCTION public.create_default_user_settings()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = '' AS $$
+BEGIN
+  INSERT INTO public.user_settings(team_id)
+  VALUES (NEW.team_id)
+  ON CONFLICT (team_id) DO NOTHING;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS trigger_create_user_settings ON public.teams;
+CREATE TRIGGER trigger_create_user_settings
+AFTER INSERT ON public.teams
+FOR EACH ROW EXECUTE FUNCTION public.create_default_user_settings();
 
 -- Creating a policy does NOT enable RLS. These previously unprotected tables
 -- are explicitly secured by this migration, together with their policies below.

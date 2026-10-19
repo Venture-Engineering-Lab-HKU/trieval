@@ -26,8 +26,11 @@ before(async () => {
     CREATE FUNCTION public.is_team_admin() RETURNS boolean LANGUAGE sql STABLE AS 'SELECT false';
     CREATE FUNCTION public.is_admin() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER AS 'SELECT public.is_super_admin()';
     CREATE FUNCTION public.touch_updated_at() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN NEW.updated_at := now(); RETURN NEW; END';
-    CREATE TABLE public.user_settings(evaluation_metrics jsonb, evaluation_prompt_template text, visual_analysis_prompt_template text, created_at timestamptz, updated_at timestamptz);`)
+    CREATE TABLE public.user_settings(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), evaluation_metrics jsonb,
+      evaluation_prompt_template text, visual_analysis_prompt_template text, created_at timestamptz, updated_at timestamptz);`)
   for (const name of ['01_create_teams.sql', '02_create_decks.sql', '16_add_video_pitch_support.sql', '18_add_admin_evaluation_settings.sql', '19_add_rubric_groups.sql', '28_create_cohorts.sql', '29_create_cohort_members.sql', '31_create_cohort_evaluation_settings.sql', '32_add_cohort_to_rubric_groups.sql']) await db.exec(migration(name))
+  await db.exec(`ALTER TABLE public.user_settings ADD team_id uuid REFERENCES public.teams(team_id) ON DELETE CASCADE;
+    CREATE UNIQUE INDEX idx_user_settings_team ON public.user_settings(team_id)`)
   // Auth and manual-schema extensions are fixtures, not live JWT/RLS proof.
   await db.exec(`ALTER TABLE public.teams ADD owner_user_id uuid REFERENCES auth.users(id);
     CREATE TABLE public.comparison_groups(group_id uuid PRIMARY KEY, cohort_id uuid REFERENCES public.cohorts(cohort_id));
@@ -61,7 +64,8 @@ before(async () => {
     GRANT SELECT ON public.cohorts, public.cohort_admins, public.cohort_members TO authenticated;
     GRANT SELECT, INSERT, UPDATE, DELETE ON public.assignments TO authenticated;
     GRANT SELECT, INSERT, UPDATE, DELETE ON public.rubric_groups, public.cohort_evaluation_settings, public.admin_evaluation_settings,
-      public.judges, public.teams, public.decks, public.video_assets, public.video_analyses, public.evaluation_profiles, public.comparison_groups TO authenticated;
+      public.judges, public.teams, public.decks, public.video_assets, public.video_analyses, public.evaluation_profiles,
+      public.comparison_groups, public.user_settings TO authenticated;
     CREATE FUNCTION public.inject_workspace_failure() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
       IF current_setting('workspace_test.failure', true) = TG_TABLE_NAME THEN RAISE EXCEPTION 'Injected failure' USING ERRCODE = 'P0001'; END IF;
       RETURN NEW; END $$;
@@ -92,8 +96,7 @@ before(async () => {
   await db.exec(migration('51_atomic_workspace_commands.sql')) // rerunnable definition/policy/grant migration
   // Execute the new boundary migration alongside the real command baseline:
   // the existing 116 SQL cases must still work under migration 52's RLS.
-  await db.exec(`ALTER TABLE public.user_settings ADD id uuid DEFAULT gen_random_uuid(), ADD team_id uuid REFERENCES public.teams(team_id);
-    CREATE TABLE public.comparison_group_judges(comparison_group_judge_id uuid PRIMARY KEY,group_id uuid REFERENCES public.comparison_groups(group_id));
+  await db.exec(`CREATE TABLE public.comparison_group_judges(comparison_group_judge_id uuid PRIMARY KEY,group_id uuid REFERENCES public.comparison_groups(group_id));
     CREATE TABLE public.evaluation_jobs(job_id uuid PRIMARY KEY,deck_id uuid REFERENCES public.decks(deck_id) ON DELETE CASCADE,team_id uuid,cohort_id uuid,created_by_user_id uuid);
     CREATE TABLE public.evaluation_reports(report_id uuid PRIMARY KEY,job_id uuid REFERENCES public.evaluation_jobs(job_id) ON DELETE CASCADE,deck_id uuid,team_id uuid);
     CREATE TABLE public.reviewer_evaluations(reviewer_evaluation_id uuid PRIMARY KEY,report_id uuid REFERENCES public.evaluation_reports(report_id) ON DELETE CASCADE,job_id uuid);
@@ -102,7 +105,7 @@ before(async () => {
     CREATE TABLE public.evaluations(evaluation_id uuid PRIMARY KEY,assignment_id uuid REFERENCES public.assignments(assignment_id) ON DELETE CASCADE,evaluation_source text,evaluator_user_id uuid);
     GRANT SELECT,INSERT,UPDATE,DELETE ON public.comparison_group_judges,public.evaluation_jobs,public.evaluation_reports,public.reviewer_evaluations,public.evaluation_evidence,public.evaluation_job_events,public.evaluations TO authenticated;`)
   await db.exec(migration('52_workspace_security_boundaries.sql'))
-  await db.exec('GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.teams, public.decks, public.judges, public.assignments, public.video_assets, public.video_analyses, public.rubric_groups, public.cohort_evaluation_settings, public.admin_evaluation_settings TO service_role')
+  await db.exec('GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.teams, public.decks, public.judges, public.assignments, public.video_assets, public.video_analyses, public.rubric_groups, public.cohort_evaluation_settings, public.admin_evaluation_settings, public.user_settings TO service_role')
 })
 after(async () => { await db?.close() })
 beforeEach(async () => {
@@ -221,6 +224,9 @@ test('material creation owns team/deck, supports images, and serializes max-base
   const second=await material(A,{team_id:first.team_id,content_type:'image'})
   const deck=(await db.query('SELECT * FROM public.decks WHERE deck_id=$1',[second.deck_id])).rows[0]
   assert.equal(deck.branch_order,9); assert.equal(deck.submitted_by_user_id,A); assert.equal(deck.branch_created_from_deck_id,first.deck_id); assert.equal(deck.content_type,'image')
+  assert.equal((await db.query('SELECT count(*)::integer AS count FROM public.user_settings WHERE team_id=$1',[first.team_id])).rows[0].count,1)
+  const triggerDefinition=(await db.query("SELECT pg_get_functiondef('public.create_default_user_settings()'::regprocedure) AS definition")).rows[0].definition
+  assert.match(triggerDefinition,/INSERT INTO public\.user_settings/); assert.match(triggerDefinition,/SET search_path TO ''/)
 })
 for(const stage of ['decks','video_assets']) test('material failure rolls back a new team, deck and video asset: '+stage,async()=>{
   const before=await snapshot(); await fault(stage)

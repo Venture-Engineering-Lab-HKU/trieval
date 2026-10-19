@@ -51,17 +51,21 @@ SELECT team_id FROM teams
 ON CONFLICT (team_id) DO NOTHING;
 
 -- Add trigger to auto-create settings for new teams
-CREATE OR REPLACE FUNCTION create_default_user_settings()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION public.create_default_user_settings()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = ''
+AS $$
 BEGIN
-  INSERT INTO user_settings (team_id)
+  INSERT INTO public.user_settings (team_id)
   VALUES (NEW.team_id)
   ON CONFLICT (team_id) DO NOTHING;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$;
 
 CREATE TRIGGER trigger_create_user_settings
 AFTER INSERT ON teams
 FOR EACH ROW
-EXECUTE FUNCTION create_default_user_settings();
+EXECUTE FUNCTION public.create_default_user_settings();
