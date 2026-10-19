@@ -24,7 +24,7 @@ import { SubmissionsEmptyState } from '@/components/submissions/submissions-over
 import { filterProfileDirectory, summarizeProfileDirectory, type ProfileDirectoryFilter } from '@/lib/profiles/profile-directory-model'
 
 export function ProfileEditorScreen({ checking, authorized }: { checking: boolean; authorized: boolean }) {
-  const [workspaceOpen, setWorkspaceOpen] = useState(true)
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
   const [directoryFilter, setDirectoryFilter] = useState<ProfileDirectoryFilter>('all')
   const {
     loading,

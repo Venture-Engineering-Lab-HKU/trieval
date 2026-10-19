@@ -29,7 +29,7 @@ export function CreateComparisonGroupModal({
   return (
     <Dialog label="Create review group" labelledBy="create-review-group-title"
       describedBy="create-review-group-description" onClose={() => setShowCreateModal(false)}
-      className="flex w-[min(1180px,calc(100vw-1.5rem))] flex-col overflow-hidden">
+      size="large" className="flex flex-col overflow-hidden">
       <header className="flex min-w-0 flex-wrap items-start justify-between gap-3 border-b border-border p-5">
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">New admin batch</p>

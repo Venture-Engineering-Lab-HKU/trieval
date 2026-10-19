@@ -20,7 +20,7 @@ import { DataList, DataListButtonRow, DataListItem, DataListItems } from '@/comp
 import { SubmissionsEmptyState } from '@/components/submissions/submissions-overview'
 import { cn } from '@/lib/utils'
 
-type RequestFilter = 'all' | 'pending' | 'completed'
+type RequestFilter = 'all' | 'waiting' | 'assigned' | 'done'
 
 interface DeckRow {
   deck_id: string
@@ -127,16 +127,17 @@ export default function UserHumanReviewPage() {
   const filteredDecks = useMemo(() => {
     const q = searchTerm.trim().toLowerCase()
     return decks.filter((d) => {
-      const completed = d.status === 'completed'
-      const filterMatches = requestFilter === 'all' || (requestFilter === 'completed' ? completed : !completed)
+      const group = d.status === 'completed' ? 'done' : ['assigned', 'evaluating'].includes(d.status) ? 'assigned' : 'waiting'
+      const filterMatches = requestFilter === 'all' || requestFilter === group
       const queryMatches = !q || [teamName(d.teams), versionLabel(d), d.status, reviewModeLabel(d.requested_evaluation_mode), d.request_notes ?? '']
         .some((f) => f.toLowerCase().includes(q))
       return filterMatches && queryMatches
     })
   }, [decks, requestFilter, searchTerm])
   const requestTotals = useMemo(() => {
-    const completed = decks.filter(deck => deck.status === 'completed').length
-    return { all: decks.length, completed, pending: decks.length - completed }
+    const done = decks.filter(deck => deck.status === 'completed').length
+    const assigned = decks.filter(deck => ['assigned', 'evaluating'].includes(deck.status)).length
+    return { all: decks.length, waiting: decks.length - done - assigned, assigned, done }
   }, [decks])
 
   const load = async () => {
@@ -155,7 +156,6 @@ export default function UserHumanReviewPage() {
         const humanDecks = allDecks.filter(d => d.requested_evaluation_mode === 'human' || d.requested_evaluation_mode === 'hybrid')
         const visible = humanDecks.length > 0 ? humanDecks : allDecks
         setDecks(visible)
-        if (visible.length > 0) setSelectedDeckId(visible[0].deck_id)
       }
       setLoading(false)
     }
@@ -306,6 +306,7 @@ export default function UserHumanReviewPage() {
         evaluatorUnavailable={evaluatorError}
         assignmentState={assignmentLoading || assignmentReadDeckId !== selectedDeckId ? 'loading' : assignmentError ? 'unavailable' : 'ready'}
         decidingRequestId={decidingRequestId}
+        onBack={() => setSelectedDeckId('')}
         onPrevious={() => selectRelative(-1)}
         onNext={() => selectRelative(1)}
         onAssign={() => setPanelOpen(true)}
@@ -332,7 +333,7 @@ export default function UserHumanReviewPage() {
     <PageFrame width="wide">
       <div className="@container min-w-0 space-y-6">
         <PageHeader title="Review requests" variant="plain"
-          actions={<Button onClick={() => setPanelOpen(true)} disabled={!selectedDeck || evaluators.length === 0}><Plus className="size-4" />Assign evaluator</Button>} />
+          actions={<Button variant="outline" onClick={() => setPanelOpen(true)} disabled={evaluators.length === 0}><Plus className="size-4" />Assign evaluator</Button>} />
         <DirectoryToolbar
           query={searchTerm}
           onQueryChange={setSearchTerm}
@@ -341,8 +342,9 @@ export default function UserHumanReviewPage() {
           onFilterChange={(value) => setRequestFilter(value as RequestFilter)}
           filters={[
             { value: 'all', label: 'All', count: requestTotals.all },
-            { value: 'pending', label: 'Pending', count: requestTotals.pending },
-            { value: 'completed', label: 'Completed', count: requestTotals.completed },
+            { value: 'waiting', label: 'Waiting', count: requestTotals.waiting },
+            { value: 'assigned', label: 'Assigned', count: requestTotals.assigned },
+            { value: 'done', label: 'Done', count: requestTotals.done },
           ]}
         />
         {evaluatorError ? <ContentState kind="unavailable" title="Evaluator list unavailable" description="Assignments can still be inspected, but the evaluator list could not be loaded." action={<Button variant="outline" onClick={() => void load()}>Retry review data</Button>} /> : null}

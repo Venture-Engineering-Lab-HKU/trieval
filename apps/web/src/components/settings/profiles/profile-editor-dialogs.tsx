@@ -71,7 +71,7 @@ function AddJudgesDialog({ payload, draft, onClose, addBlankJudge, addTemplateJu
     payload.systemJudges.filter(judge => selectedIds.includes(judge.judge_id)).forEach(judge => addTemplateJudge(judge))
     onClose()
   }
-  return <ProfileModal eyebrow="Judge group" title="Add judges" description="Start from ready-made judges or write one yourself. You can edit everything after." onClose={onClose} maxWidthClassName="max-w-[640px]"
+  return <ProfileModal eyebrow="Judge group" title="Add judges" description="Start from ready-made judges or write one yourself. You can edit everything after." onClose={onClose} size="medium"
     footer={<><span className="mr-auto text-xs font-semibold text-muted-foreground">{selectedIds.length} selected</span><Button variant="outline" onClick={onClose}>Cancel</Button><Button onClick={addSelected} disabled={selectedIds.length === 0}>Add judges</Button></>}>
     <Button type="button" variant="ghost" onClick={() => { addBlankJudge(); onClose() }} className="block h-auto w-full whitespace-normal rounded-[var(--radius-control)] border border-border p-3 text-left hover:bg-muted">
       <strong className="block text-sm">Write a new judge</strong><span className="mt-1 block text-xs font-normal text-muted-foreground">Blank judge with your own lens and instructions.</span>
@@ -121,7 +121,7 @@ export function ProfileEditorDialogs({
           title={`Delete ${draft.name || 'this template'}?`}
           description="This removes the template and its own judges."
           onClose={() => setDeleteModalOpen(false)}
-          maxWidthClassName="max-w-[480px]"
+          size="small"
           footer={
             <>
               <Button variant="outline" onClick={() => setDeleteModalOpen(false)} disabled={saving} className="rounded-[var(--radius-control)]">

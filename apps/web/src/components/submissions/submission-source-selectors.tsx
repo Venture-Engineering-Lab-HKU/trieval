@@ -222,7 +222,7 @@ export function VideoSourceSelector({
   const providerBadge = provider === 'youtube'
     ? { label: 'YouTube', color: 'bg-danger-surface text-destructive' }
     : provider === 'loom'
-      ? { label: 'Loom', color: 'bg-violet-50 text-violet-700' }
+      ? { label: 'Loom', color: 'bg-neutral-surface text-subtle-foreground' }
       : urlInput.startsWith('http')
         ? { label: 'Direct URL', color: 'bg-success-surface text-success' }
         : null

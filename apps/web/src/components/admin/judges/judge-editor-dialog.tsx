@@ -29,7 +29,7 @@ export function JudgeEditorDialog({ editor, saveMode, selectedJudgeId, saving, r
   ] as const
   const traits = [['strictness', 'Strictness'], ['risk_tolerance', 'Risk tolerance'], ['experience_level', 'Experience']] as const
   const background = [['years_in_vc', 'Years in VC'], ['age', 'Age'], ['gender', 'Gender'], ['education', 'Education']] as const
-  return <Dialog label="Judge editor" onClose={onClose} className="max-w-[1100px]">
+  return <Dialog label="Judge editor" onClose={onClose} size="large">
     <div className="@container min-w-0 bg-card text-card-foreground" aria-busy={saving}>
       <div className="flex items-start justify-between gap-4 border-b border-border p-4 sm:p-6">
         <div className="min-w-0"><p className="text-xs font-semibold uppercase text-muted-foreground">{saveMode === 'create' ? 'Create persona' : 'Edit persona'}</p>

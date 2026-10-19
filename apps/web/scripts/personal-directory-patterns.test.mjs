@@ -88,7 +88,7 @@ test('per-deck card retains missing-team fallback and unique associations for re
 test('personal cards retain latest listed branch, score precision, team context, grouped identity and received order', () => {
   const rows = [submission('second', { latest_score: 0, branches: [branch('higher', { branch_order: 3 }), branch('last', { branch_order: 1 })], team_context: { name: 'Managed cohort' } }), submission('first')]
   const html = render(Own, ownProps({ rows }))
-  assert.match(html, /Latest version: Version last/); assert.match(html, />0\.00</); assert.match(html, /Team: Managed cohort/); assert.match(html, /Not scored/)
+  assert.match(html, /Latest version: Version last/); assert.match(html, />0\.0</); assert.match(html, /Team: Managed cohort/); assert.match(html, /Not scored/)
   assert.ok(html.indexOf('/user/submissions/second') < html.indexOf('/user/submissions/first'))
   assert.doesNotMatch(html, /Latest version: Version higher/)
 })

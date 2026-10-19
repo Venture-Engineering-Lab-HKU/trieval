@@ -211,7 +211,7 @@ export function comparisonGroupAnalytics(payload: GroupDetailsPayload | null) {
           : status === 'failed'
             ? '#f4c7c7'
             : status === 'evaluating' || status === 'assigned'
-              ? '#ffd11a'
+              ? '#e8ebe6'
               : '#e8ebe6',
     }))
     .filter((item) => item.value > 0)

@@ -183,7 +183,7 @@ function ScoreDonut({
       role="img"
       aria-label={`Score ${safeScore.toFixed(1)} out of 10`}
       className={`grid min-w-0 place-items-center rounded-full ${sizeClassName}`}
-      style={{ background: `conic-gradient(#9fe870 0deg ${degrees}deg, rgba(255,255,255,0.16) ${degrees}deg 360deg)` }}
+      style={{ background: `conic-gradient(var(--primary) 0deg ${degrees}deg, color-mix(in srgb, var(--card) 16%, transparent) ${degrees}deg 360deg)` }}
     >
       <div className="grid min-w-0 size-[72%] place-items-center rounded-full bg-primary text-primary-foreground">
         <div className={`font-semibold leading-none ${valueClassName}`}>{safeScore.toFixed(1)}</div>

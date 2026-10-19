@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { DeferredChart } from '@/components/ui/deferred-chart'
 import { ContentState } from '@/components/layout/content-state'
 import { StatStrip } from '@/components/ui/stat-strip'
@@ -72,7 +73,7 @@ export default function TeamAnalysisPage() {
           ]} /> : null}
 
           <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-            <Panel className="min-w-0">
+            <Panel className="flex min-h-[35rem] min-w-0 flex-col">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-bold">Score trend</h2>
                 <p className="text-xs font-semibold text-muted-foreground">Average of completed reports, by week</p>
@@ -80,9 +81,11 @@ export default function TeamAnalysisPage() {
               {!analytics?.scoreTrend?.length ? (
                 <EmptyState message="Score trends will appear after reports are completed." />
               ) : (
-                <div className="space-y-3">
-                  <DeferredChart load={loadScoreTrend} chartProps={{ data: analytics.scoreTrend, scoreScaleMax }} label="Score trend" className="h-[19rem] p-1 sm:p-3" />
-                  <details className="min-w-0 border-t border-border pt-3">
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <DeferredChart load={loadScoreTrend} chartProps={{ data: analytics.scoreTrend, scoreScaleMax }} label="Score trend" className="flex-1 p-0" />
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+                    <p className="text-xs font-semibold text-muted-foreground">Uses the latest {analytics.coverage?.reportLimit ?? 200} reports. Score scales are not normalised.</p>
+                  <details className="min-w-0">
                     <summary className="cursor-pointer rounded-sm text-right text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label="View score trend data">View data</summary>
                     <div className="mt-4 overflow-x-auto">
                       <table className="w-full text-left text-sm">
@@ -92,19 +95,19 @@ export default function TeamAnalysisPage() {
                       </table>
                     </div>
                   </details>
+                  </div>
                 </div>
               )}
-              <p className="mt-3 text-xs font-semibold text-muted-foreground">Uses the latest {analytics.coverage?.reportLimit ?? 200} reports, not lifetime totals. Score scales are not normalised.</p>
             </Panel>
 
-            <div className="grid min-w-0 content-start gap-4">
+            <div className="grid min-w-0 content-start gap-4 xl:grid-rows-[auto_1fr]">
               <Panel title="Evaluation health">
                 <StatStrip className="min-h-0 grid-cols-2 lg:grid-cols-2 [&>div]:p-3" items={[
                   { label: 'Score spread', value: formatScore(analytics?.scoreStdDev, 2), detail: 'standard deviation' },
                   { label: 'Pass rate', value: formatPercent(analytics?.passRate), detail: 'across reports' },
                 ]} />
               </Panel>
-              <Panel title="Recent reports">
+              <Panel title="Recent reports" className="h-full">
             {!analytics?.recentReports?.length ? (
               <EmptyState message="No completed reports yet." />
             ) : (
@@ -120,7 +123,7 @@ export default function TeamAnalysisPage() {
                       <div className="mt-1 text-xs font-semibold text-muted-foreground">Updated {formatDate(report.created_at)}</div>
                     </div>
                     <div className="text-right text-sm font-semibold sm:text-left">{formatScore(report.average_score)}</div>
-                    <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground" aria-label={decisionLabel(report.decision)}>↗</span>
+                    <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground" aria-label={decisionLabel(report.decision)}><ArrowUpRight className="size-4" /></span>
                   </Link>
                 ))}
               </div>

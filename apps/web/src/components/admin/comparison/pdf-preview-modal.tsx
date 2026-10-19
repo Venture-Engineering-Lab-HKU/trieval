@@ -9,7 +9,7 @@ export function PdfPreviewModal({ deck, onClose }: { deck: DeckRow; onClose: () 
   const fileName = `${deck.team_name || 'pitch-deck'}.pdf`
 
   return (
-    <Dialog label={`PDF preview: ${deck.team_name || 'Pitch'}`} onClose={onClose} className="max-w-[1180px]">
+    <Dialog label={`PDF preview: ${deck.team_name || 'Pitch'}`} onClose={onClose} size="large">
       <div className="flex min-w-0 flex-col bg-card text-card-foreground">
         <div className="flex flex-col gap-4 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
@@ -49,7 +49,7 @@ export function PdfPreviewModal({ deck, onClose }: { deck: DeckRow; onClose: () 
         </div>
 
         {previewUrl ? (
-          <div className="min-h-0 flex-1 bg-primary p-4">
+          <div className="min-h-0 flex-1 bg-muted p-4">
             <div className="h-[65dvh] min-h-48 overflow-hidden rounded-[var(--radius-panel)] border border-primary-foreground/10 bg-muted/40">
               <iframe
                 title={`${deck.team_name || 'Pitch'} PDF preview`}

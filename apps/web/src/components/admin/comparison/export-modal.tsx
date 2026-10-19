@@ -14,7 +14,7 @@ export function ExportModal({
     <ModalShell
       title="Export results"
       subtitle="Export is useful, but not part of the everyday comparison task, so it stays out of the main workspace."
-      maxWidth="max-w-[620px]"
+      size="medium"
       onClose={onClose}
     >
       <div className="grid min-w-0 gap-3">

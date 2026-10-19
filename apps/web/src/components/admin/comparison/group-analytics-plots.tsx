@@ -18,7 +18,7 @@ export function LeaderboardPlot({ data }: { data: Data['scoreBarData'] }) {
                       return row ? `${row.rank ? `#${row.rank} ` : ''}${row.fullName} / ${row.passRate}` : String(value)
                     }}
                   />
-                  <Bar dataKey="score" fill="#9fe870" radius={[0, 12, 12, 0]} />
+                  <Bar dataKey="score" fill="var(--primary)" radius={[0, 12, 12, 0]} />
                 </BarChart>
               </ResponsiveContainer>
 }
@@ -75,7 +75,7 @@ export function ReviewerCoveragePlot({ data }: { data: Data['coverageBarData'] }
                     contentStyle={{ borderRadius: 18, border: '1px solid rgba(14,15,12,0.12)' }}
                     labelFormatter={(value, points) => points?.[0]?.payload?.fullName || String(value)}
                   />
-                  <Bar dataKey="evaluations" fill="#0e0f0c" radius={[0, 12, 12, 0]} />
+                  <Bar dataKey="evaluations" fill="var(--foreground)" radius={[0, 12, 12, 0]} />
                 </BarChart>
               </ResponsiveContainer>
 }
@@ -87,7 +87,7 @@ export function ScoreDistributionPlot({ data }: { data: Data['scoreDistributionD
                 <XAxis dataKey="bucket" tick={{ fontSize: 11, fontWeight: 800 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12, fontWeight: 800 }} />
                 <Tooltip contentStyle={{ borderRadius: 18, border: '1px solid rgba(14,15,12,0.12)' }} />
-                <Bar dataKey="submissions" fill="#9fe870" radius={[12, 12, 0, 0]} />
+                <Bar dataKey="submissions" fill="var(--primary)" radius={[12, 12, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
 }

@@ -1,7 +1,8 @@
 'use client'
 
-// ffmpeg.wasm requires SharedArrayBuffer which needs COOP/COEP headers.
-// See next.config.ts for the required headers.
+// The single-threaded @ffmpeg/core build used here does not require
+// SharedArrayBuffer. Keeping creation routes out of cross-origin isolation also
+// lets the browser render same-origin PDF previews inside their dialogs.
 
 type ExtractionProgress = {
   phase: 'loading' | 'extracting' | 'done'
@@ -45,7 +46,7 @@ async function getFFmpeg(onProgress?: ExtractionOptions['onProgress']): Promise<
  *
  * A 3-minute pitch at 64 kbps ≈ 1.4 MB — well within Whisper's 25 MB limit.
  *
- * Must be called in a browser context with COOP/COEP headers active.
+ * Uses the single-threaded core so it can run without COOP/COEP headers.
  */
 export async function extractAudioFromVideo(videoFile: File, opts: ExtractionOptions = {}): Promise<Blob> {
   const bitrate = opts.audioBitrate ?? 64

@@ -8,6 +8,7 @@ import { DirectoryToolbar } from '@/components/layout/directory-toolbar'
 import { DataList, DataListItem, DataListItems } from '@/components/ui/data-list'
 import { SubmissionDirectoryRow } from '@/components/submissions/directory/submission-directory-row'
 import { formatBranchStatus } from '@/lib/workspace/branches'
+import { displayScore10 } from '@/lib/workspace/submissions/directory-model'
 import type { PersonalSubmissionRow } from '@/lib/workspace/submissions/personal-directory-contracts'
 import type { DirectoryReadState } from '@/lib/workspace/submissions/directory-contracts'
 import type { OwnSubmissionStatusFilter } from '@/lib/workspace/submissions/personal-directory-model'
@@ -84,7 +85,7 @@ export function PersonalSubmissionDirectoryScreen({
         <ContentState kind="no-matches" title="No matching submissions" description="Try another search or status filter." />
       ) : <DataListItems label="Your submissions">{rows.map(row => {
         const latestBranch = row.branches[row.branches.length - 1]
-        return <DataListItem key={row.submission_id}><SubmissionDirectoryRow href={`/user/submissions/${row.submission_id}`} title={row.title} track={row.track} versionCount={row.branches.length} latestVersionLabel={latestBranch?.branch_name} statusLabel={formatBranchStatus(row.latest_status)} scoreLabel={row.latest_score === null ? 'Not scored' : row.latest_score.toFixed(2)} updatedAt={new Date(row.updated_at).toLocaleDateString()} contextLabel={row.team_context?.name ? `Team: ${row.team_context.name}` : 'Independent'} /></DataListItem>
+        return <DataListItem key={row.submission_id}><SubmissionDirectoryRow href={`/user/submissions/${row.submission_id}`} title={row.title} track={row.track} versionCount={row.branches.length} latestVersionLabel={latestBranch?.branch_name} statusLabel={formatBranchStatus(row.latest_status)} scoreLabel={row.latest_score === null ? 'Not scored' : displayScore10(row.latest_score).toFixed(1)} updatedAt={new Date(row.updated_at).toLocaleDateString()} contextLabel={row.team_context?.name ? `Team: ${row.team_context.name}` : 'Independent'} /></DataListItem>
       })}</DataListItems>}
     </DataList>
   </SubmissionsPageShell>

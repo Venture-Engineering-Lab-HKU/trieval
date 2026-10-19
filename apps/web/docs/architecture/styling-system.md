@@ -36,10 +36,11 @@ Prefer semantic utility pairs: `bg-background text-foreground`,
 | `--card`, `--card-foreground` | `#ffffff`, `#0e0f0c` | Panels/surfaces |
 | `--primary`, `--primary-foreground` | `#9fe870`, `#163300` | Main action pair |
 | `--secondary`, `--secondary-foreground` | `#e2f6d5`, `#0e0f0c` | Secondary/selected surfaces |
-| `--muted-foreground`, `--ring` | `#454745`, `#163300` | Supporting text/focus |
-| `--radius-control`, `--radius-panel` | `0.75rem`, `1.5rem` | Controls versus larger panels |
+| `--muted-foreground`, `--ring` | `#6b6f68`, `#0e0f0c` | Supporting text/focus |
+| `--radius-control`, `--radius-navigation` | `0.75rem`, `0.875rem` | Controls versus navigation selections |
+| `--radius-panel`, `--radius-dialog` | `1.25rem`, `1.5rem` | Panels versus dialogs |
 | `--space-section` | `1.5rem` | Shared section spacing |
-| `--navigation-rail-width` | `15rem` | Desktop navigation geometry |
+| `--navigation-rail-width` | `16.25rem` | Desktop navigation geometry |
 | Header/popover/modal/toast layers | 40 / 45 / 50 / 70 | Central stacking conventions |
 
 `--font-app-sans` and `--font-app-mono` default to system font stacks. The public
@@ -153,6 +154,11 @@ label or labelled-by ID, the close callback and optional description/initial foc
 `dialog-lifecycle.ts` owns show/close, balanced body-scroll cleanup and focus
 restoration. `variant="drawer"` changes presentation within the same lifecycle.
 `ScoutDrawer` is the assistant-specific presentation owner, not a second runtime.
+
+Centered dialogs use the reference widths: 30rem for compact status/progress,
+40rem for forms/details, and 67.5rem for viewers and comparison tables. Their
+maximum height is the viewport minus 4rem, with a 1.5rem radius and internal
+scrolling. Mobile navigation and Scout are the only intentional drawers.
 
 Backdrop close is opt-in and Escape dismissal follows `dismissible`. Do not
 replace this with a generic `<div role="dialog">` or manual page-wide scroll

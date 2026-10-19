@@ -6,6 +6,7 @@ import { useAuth } from './auth-provider'
 import { navigationModel, isPlatformNavigationActor, isPublicShellRoute } from '@/lib/workspace/navigation/model'
 import { navigationClient } from '@/lib/workspace/navigation/browser-client'
 import type { NavigationClient } from '@/lib/workspace/navigation/client'
+import { toast } from 'sonner'
 
 export function useNavigation(client: NavigationClient = navigationClient) {
   const pathname = usePathname()
@@ -13,6 +14,7 @@ export function useNavigation(client: NavigationClient = navigationClient) {
   const { loading, user, profile, profileError, refreshProfile } = useAuth()
   const userId = user?.id || null
   const [menuOpen, setMenuOpen] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
   const [capability, setCapability] = useState<{ userId: string | null; visible: boolean; unavailable: boolean }>({ userId: null, visible: false, unavailable: false })
   const [capabilityRevision, setCapabilityRevision] = useState(0)
   const publicRoute = isPublicShellRoute(pathname)
@@ -46,14 +48,23 @@ export function useNavigation(client: NavigationClient = navigationClient) {
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const handleSignOut = async () => {
-    await client.signOut()
-    router.replace('/')
+    if (signingOut) return
+    setSigningOut(true)
+    try {
+      await client.signOut()
+      setMenuOpen(false)
+      router.replace('/')
+    } catch {
+      toast.error('Log out failed. Please try again.')
+      setSigningOut(false)
+    }
   }
 
   return {
     model: navigationModel(pathname, { userId, profile }, capability.userId === userId && capability.visible),
     loading,
     signedIn: Boolean(user),
+    signingOut,
     userLabel: user?.email || profile?.full_name || 'Account',
     profileError,
     refreshProfile,

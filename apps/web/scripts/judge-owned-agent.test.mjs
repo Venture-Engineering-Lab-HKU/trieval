@@ -24,12 +24,29 @@ import {
   withoutAggregateReportFields,
   withoutJudgeOwnedReviewerAggregates,
 } from '../src/lib/evaluation/reports/report-contract.ts'
+import {
+  DEFAULT_REPORT_OUTPUT_FIELDS,
+  normalizeReportOutputFields,
+  REPORT_OUTPUT_OPTIONS,
+} from '../src/lib/evaluation/reports/display-preferences.ts'
 
 const rubrics = getVenturePitchReviewRubrics()
 
 test('direct PDF evaluation uses GPT-6 Luna with medium reasoning', () => {
   assert.equal(OPENAI_DIRECT_PDF_MODEL, 'gpt-6-luna')
   assert.equal(OPENAI_DIRECT_PDF_REASONING_EFFORT, 'medium')
+})
+
+test('report display preferences hide only optional UI fields', () => {
+  assert.deepEqual(REPORT_OUTPUT_OPTIONS.map(({ value }) => value), [
+    'reasoning',
+    'evidence',
+    'recommendations',
+    'risks',
+  ])
+  assert.deepEqual(normalizeReportOutputFields(['evidence', 'unknown', 'risks', 'evidence']), ['evidence', 'risks'])
+  assert.deepEqual(normalizeReportOutputFields([]), [])
+  assert.deepEqual(normalizeReportOutputFields('evidence'), DEFAULT_REPORT_OUTPUT_FIELDS)
 })
 
 const judge = (judge_id, name, strictness, risk_tolerance) => ({

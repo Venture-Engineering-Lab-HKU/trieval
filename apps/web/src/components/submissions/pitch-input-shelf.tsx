@@ -114,6 +114,7 @@ const EXAMPLE_ITEMS = [
     name: 'Example pitch deck',
     description: 'A sample pitch deck to get started quickly',
     fileUrl: '/examples/example-pitch-1.pdf',
+    previewUrl: '/examples/previews/example-pitch-1.png',
     contentType: 'pdf' as const,
   },
   {
@@ -121,6 +122,7 @@ const EXAMPLE_ITEMS = [
     name: 'Abraham Grace Agency',
     description: 'Agency pitch deck example',
     fileUrl: '/examples/abraham-grace-agency.pdf',
+    previewUrl: '/examples/previews/abraham-grace-agency.png',
     contentType: 'pdf' as const,
   },
   {
@@ -128,6 +130,7 @@ const EXAMPLE_ITEMS = [
     name: 'BlossomTech',
     description: 'Tech startup pitch deck example',
     fileUrl: '/examples/blossomtech.pdf',
+    previewUrl: '/examples/previews/blossomtech.png',
     contentType: 'pdf' as const,
   },
 ]
@@ -138,10 +141,12 @@ function ShelfItemCard({
   item,
   extraction,
   onRemove,
+  onPreview,
 }: {
   item: ShelfItem
   extraction?: ExtractionState
   onRemove: () => void
+  onPreview: () => void
 }) {
   const isExtracting =
     extraction && (
@@ -204,7 +209,7 @@ function ShelfItemCard({
       badgeClass = 'bg-danger-surface text-destructive'
     } else if (item.provider === 'loom') {
       badgeLabel = 'Loom'
-      badgeClass = 'bg-violet-50 text-violet-700'
+      badgeClass = 'bg-neutral-surface text-subtle-foreground'
     } else {
       badgeLabel = 'Link'
       badgeClass = 'bg-success-surface text-success'
@@ -226,9 +231,9 @@ function ShelfItemCard({
 
   return (
     <div
-      className="flex min-w-0 flex-wrap items-start gap-3 rounded-[var(--radius-control)] border border-border bg-muted/40 p-3"
+      className="flex min-w-0 flex-wrap items-center gap-3 border-b border-border py-3 last:border-b-0"
     >
-      <div className="mt-0.5 grid min-w-0 size-8 shrink-0 place-items-center rounded-full bg-card shadow-sm">
+      <div className="grid size-[2.875rem] shrink-0 place-items-center rounded-[var(--radius-control)] bg-neutral-surface text-subtle-foreground">
         {icon}
       </div>
 
@@ -264,11 +269,20 @@ function ShelfItemCard({
         )}
       </div>
 
-      <span className={cn('mt-0.5 hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:inline-flex', badgeClass)}>
+      <span className={cn('hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:inline-flex', badgeClass)}>
         {badgeLabel}
       </span>
 
-      <Button variant="outline"
+      <Button variant="ghost"
+        type="button"
+        onClick={onPreview}
+        size="icon"
+        className="shrink-0 text-muted-foreground"
+        aria-label={`Preview ${label}`}
+      >
+        <Eye className="size-4" />
+      </Button>
+      <Button variant="ghost"
         type="button"
         onClick={onRemove}
         disabled={!!isExtracting}
@@ -293,10 +307,12 @@ export function PitchInputShelf({
   const [activeTab, setActiveTab] = useState<'upload' | 'links' | 'example'>('upload')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [previewName, setPreviewName] = useState<string>('')
+  const [previewExampleFileUrl, setPreviewExampleFileUrl] = useState<string | null>(null)
   const [urlInput, setUrlInput] = useState('')
   const [driveBrowserUrl, setDriveBrowserUrl] = useState<string | null>(null)
   const [extractionStates, setExtractionStates] = useState<Record<string, ExtractionState>>({})
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const previewObjectUrlRef = useRef<string | null>(null)
 
   // Stable refs for async extraction callbacks
   const itemsRef = useRef<ShelfItem[]>(items)
@@ -310,7 +326,7 @@ export function PitchInputShelf({
     if (!urlInput.trim()) return null
     const p = detectProvider(urlInput.trim())
     if (p === 'youtube') return { label: 'YouTube', className: 'bg-danger-surface text-destructive' }
-    if (p === 'loom') return { label: 'Loom', className: 'bg-violet-50 text-violet-700' }
+    if (p === 'loom') return { label: 'Loom', className: 'bg-neutral-surface text-subtle-foreground' }
     if (enableGoogleDrive && p === 'google-drive') {
       return { label: 'Google Drive', className: 'bg-secondary text-secondary-foreground' }
     }
@@ -528,6 +544,36 @@ export function PitchInputShelf({
     if (e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files)
   }
 
+  const closePreview = () => {
+    setPreviewUrl(null)
+    setPreviewExampleFileUrl(null)
+    if (previewObjectUrlRef.current) {
+      URL.revokeObjectURL(previewObjectUrlRef.current)
+      previewObjectUrlRef.current = null
+    }
+  }
+
+  const previewShelfItem = (item: ShelfItem) => {
+    if (previewObjectUrlRef.current) URL.revokeObjectURL(previewObjectUrlRef.current)
+    previewObjectUrlRef.current = null
+    setPreviewExampleFileUrl(null)
+    let url = ''
+    if (item.kind === 'pdf-file' || item.kind === 'image-file' || item.kind === 'video-file') {
+      url = URL.createObjectURL(item.file)
+      previewObjectUrlRef.current = url
+    } else if (item.kind === 'drive') {
+      url = item.fileUrl || item.url
+    } else if (item.kind === 'example') {
+      const example = EXAMPLE_ITEMS.find(candidate => candidate.fileUrl === item.fileUrl)
+      url = example?.previewUrl || item.fileUrl
+      setPreviewExampleFileUrl(item.fileUrl)
+    } else {
+      url = item.url
+    }
+    setPreviewName(getShelfItemName(item))
+    setPreviewUrl(url)
+  }
+
   return (
     <>
       {driveBrowserUrl ? (
@@ -540,11 +586,11 @@ export function PitchInputShelf({
 
       {/* Preview modality, Escape and focus restoration share the dialog owner. */}
       {previewUrl && (
-        <Dialog label={`Preview ${previewName}`} onClose={() => setPreviewUrl(null)} closeOnBackdrop
-          className="flex h-[min(46rem,calc(100dvh-2rem))] w-[min(68rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden">
+        <Dialog label={`Preview ${previewName}`} onClose={closePreview} closeOnBackdrop size="large"
+          className="flex h-[min(46rem,calc(100dvh-2rem))] flex-col overflow-hidden">
           <header className="flex min-w-0 items-center justify-between gap-3 border-b border-border p-4">
             <h2 className="min-w-0 break-words text-base font-semibold">{previewName}</h2>
-            <Button type="button" variant="ghost" size="icon" onClick={() => setPreviewUrl(null)} aria-label="Close preview">
+            <Button type="button" variant="ghost" size="icon" onClick={closePreview} aria-label="Close preview">
               <X className="size-4" aria-hidden="true" />
             </Button>
           </header>
@@ -554,52 +600,38 @@ export function PitchInputShelf({
               <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
             </div>
           ) : <iframe src={previewUrl} className="min-h-0 w-full flex-1 rounded-[var(--radius-control)] bg-card" title={previewName} />}</div>
-          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Preview this material before adding it.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setPreviewUrl(null)}>Cancel</Button><Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewUrl); if (example) handleAddExample(example); setPreviewUrl(null) }}>Use this example</Button></div></footer>
+          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Preview this material before continuing.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={closePreview}>Close</Button>{previewExampleFileUrl ? <Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewExampleFileUrl); if (example) handleAddExample(example); closePreview() }}>Use this example</Button> : null}</div></footer>
         </Dialog>
       )}
 
-      <div className="overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card">
-
-        {/* Stacked shelf items */}
-        {items.length > 0 && (
-          <div className="space-y-1.5 border-b border-border p-3">
-            {items.map((item) => (
-              <ShelfItemCard
-                key={item.id}
-                item={item}
-                extraction={extractionStates[item.id]}
-                onRemove={() => removeItem(item.id)}
-              />
-            ))}
-          </div>
-        )}
-
+      <div className="min-w-0">
         {/* Tab bar */}
-        <div role="group" aria-label="Material source" className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border p-3">
+        <div role="group" aria-label="Material source" className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-1 rounded-[var(--radius-navigation)] bg-muted p-1">
           {(['upload', 'links', 'example'] as const).map((tab) => (
-            <Button variant="outline"
+            <Button
               key={tab}
               type="button"
+              variant="ghost"
               onClick={() => setActiveTab(tab)}
               aria-pressed={activeTab === tab}
               className={cn(
-                'h-auto min-h-11 max-w-full whitespace-normal break-words px-3 py-2 text-sm',
+                'min-h-[2.375rem] min-w-[6.5rem] flex-none rounded-[0.6875rem] px-4 py-2 text-sm font-bold transition-[background-color,color,box-shadow] duration-150',
                 activeTab === tab
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                  ? 'bg-card text-foreground shadow-[inset_0_0_0_1.5px_var(--foreground)]'
+                  : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
               )}
             >
               {tab === 'upload'
                 ? 'Upload'
                 : tab === 'links'
-                  ? enableGoogleDrive ? 'Drive & links' : 'Links'
-                  : 'Example'}
+                  ? enableGoogleDrive ? 'Drive and links' : 'Links'
+                  : 'Examples'}
             </Button>
           ))}
         </div>
 
         {/* Tab content */}
-        <div className="p-2 sm:p-3">
+        <div className="pt-4">
 
           {/* ── Upload tab ── */}
           {activeTab === 'upload' && (
@@ -622,14 +654,14 @@ export function PitchInputShelf({
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className="h-auto min-h-24 w-full flex-wrap items-center justify-start gap-3 whitespace-normal rounded-[var(--radius-panel)] border-dashed bg-muted/40 p-4 text-left"
+                className="h-auto min-h-[9.375rem] w-full flex-col items-center justify-center gap-3 whitespace-normal rounded-[1.125rem] border-dashed border-foreground/25 bg-muted/40 p-5 text-center hover:scale-100"
               >
-                <div className="grid min-w-0 size-9 shrink-0 place-items-center rounded-full bg-success-surface sm:size-10">
-                  <UploadCloud className="size-4 text-success sm:size-5" />
+                <div className="grid size-12 shrink-0 place-items-center rounded-[var(--radius-navigation)] bg-neutral-surface">
+                  <UploadCloud className="size-5 text-subtle-foreground" />
                 </div>
                 <div className="min-w-0">
-                  <p className="break-words text-xs font-semibold text-foreground sm:text-sm">Choose files or drag them here</p>
-                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM</p>
+                  <p className="break-words text-sm font-extrabold text-foreground">Choose files or drag them here</p>
+                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM · add several at once</p>
                 </div>
               </Button>
             </>
@@ -637,7 +669,7 @@ export function PitchInputShelf({
 
           {/* ── Links tab ── */}
           {activeTab === 'links' && (
-            <div className="space-y-2">
+            <div className="grid gap-3 rounded-[1.125rem] border border-border bg-muted/30 p-4">
               <Field label={enableGoogleDrive ? 'Google Drive or video URL' : 'Video URL'}>
                 {(control) => <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <Input {...control} type="url" value={urlInput}
@@ -661,7 +693,7 @@ export function PitchInputShelf({
 
           {/* ── Example tab ── */}
           {activeTab === 'example' && (
-            <div className="space-y-2">
+            <div className="divide-y divide-border">
               {EXAMPLE_ITEMS.map((example) => {
                 const isAdded = items.some(
                   (i) => i.kind === 'example' && i.fileUrl === example.fileUrl
@@ -670,10 +702,10 @@ export function PitchInputShelf({
                   <div
                     key={example.key}
                     className={cn(
-                      'flex min-w-0 flex-wrap items-center gap-3 rounded-[var(--radius-panel)] border px-4 py-3',
+                      'flex min-w-0 flex-wrap items-center gap-3 px-1 py-3',
                       isAdded
-                        ? 'border-primary bg-success-surface'
-                        : 'border-border bg-muted/40'
+                        ? 'text-primary-foreground'
+                        : 'text-foreground'
                     )}
                   >
                     <div className="min-w-0 flex-1">
@@ -687,7 +719,7 @@ export function PitchInputShelf({
                     <div className="flex shrink-0 items-center gap-2">
                       <Button variant="outline"
                         type="button"
-                        onClick={() => { setPreviewName(example.name); setPreviewUrl(example.fileUrl) }}
+                        onClick={() => { setPreviewName(example.name); setPreviewExampleFileUrl(example.fileUrl); setPreviewUrl(example.previewUrl) }}
                         className={cn(
                           'size-11 shrink-0 rounded-[var(--radius-control)]',
                           isAdded
@@ -718,6 +750,19 @@ export function PitchInputShelf({
             </div>
           )}
         </div>
+        {items.length > 0 && (
+          <div className="mt-4 border-t border-border">
+            {items.map((item) => (
+              <ShelfItemCard
+                key={item.id}
+                item={item}
+                extraction={extractionStates[item.id]}
+                onRemove={() => removeItem(item.id)}
+                onPreview={() => previewShelfItem(item)}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </>
   )

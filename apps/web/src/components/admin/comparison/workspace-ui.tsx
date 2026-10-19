@@ -58,19 +58,19 @@ export function EmptyChart({ label }: { label: string }) {
 export function ModalShell({
   title,
   subtitle,
-  maxWidth = 'max-w-[760px]',
+  size = 'medium',
   children,
   onClose,
 }: {
   title: string
   subtitle?: string
-  maxWidth?: string
+  size?: 'small' | 'medium' | 'large'
   children: ReactNode
   onClose: () => void
 }) {
   return (
-    <Dialog label={title} onClose={onClose} className={maxWidth}>
-      <div className={`relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-card shadow-[rgba(14,15,12,0.28)_0_32px_80px] ${maxWidth}`}>
+    <Dialog label={title} onClose={onClose} size={size}>
+      <div className="relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-card shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
         <Button variant="outline" size="icon"
           type="button"
           onClick={onClose}

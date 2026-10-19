@@ -46,7 +46,7 @@ export function AddPdfModal({
     <ModalShell
       title="Add PDFs"
       subtitle="This is a PDF-only intake for the current batch. Confirm names before adding them to the group."
-      maxWidth="max-w-[980px]"
+      size="large"
       onClose={onClose}
     >
       <input

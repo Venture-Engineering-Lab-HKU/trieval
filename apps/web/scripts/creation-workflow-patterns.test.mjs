@@ -75,7 +75,8 @@ test('wizard has one page heading, section hierarchy, visible stepper and truthf
   assert.match(html, /Step 2 of 3/)
   assert.match(html, /<ol/)
   assert.equal((html.match(/<li\b/g) || []).length, 3)
-  assert.doesNotMatch(html, /aria-current|class="[^"]*\bhidden\b|<main|#163300/)
+  assert.match(html, /aria-current="step"/)
+  assert.doesNotMatch(html, /<main|#163300/)
 })
 test('wizard summary preserves values with native definition terms', () => {
   const html = render(wizard.SubmissionWizardStats, { items: [{ label: 'Queued', value: 0 }, { label: 'Ready', value: 4, tone: 'success' }, { label: 'Created', value: 2 }] })
@@ -130,15 +131,15 @@ for (const status of [null, 'queued', 'running', 'completed', 'partial', 'failed
   assert.match(html, /aria-busy="(?:true|false)"/)
   assert.equal(html.includes('aria-busy="false"'), ['completed', 'partial', 'failed'].includes(status))
   assert.match(html, /aria-label="Evaluation events"/)
-  assert.equal((html.match(/<li\b/g) || []).length, 3)
-  assert.match(html, /Done/)
-  assert.match(html, /Error/)
-  assert.match(html, /Working/)
+  assert.equal((html.match(/<li\b/g) || []).length, 4)
+  if (['completed', 'partial'].includes(status)) assert.equal((html.match(/>Done</g) || []).length, 4)
+  else if (status === 'failed') assert.match(html, />Error</)
+  else assert.match(html, />Running</)
   assert.match(html, status === 'failed' ? /role="alert"/ : /role="status"/)
-  assert.match(html, ['completed', 'partial'].includes(status) ? /Report ready/ : status === 'failed' ? /Evaluation stopped/ : status ? /read evidence/ : /Preparing/)
+  assert.match(html, ['completed', 'partial'].includes(status) ? /Report ready/ : status === 'failed' ? /Evaluation stopped/ : /Evaluating submission/)
 })
 test('admin in-progress event label is retained without inventing another state', () => {
-  assert.match(render(progress, { job: { status: 'running' }, events: [{ event_id: 'e1', status: 'pending', message: 'Queued' }], workingLabel: '...' }), />\.\.\.<\/span>/)
+  assert.match(render(progress, { job: { status: 'running' }, events: [{ event_id: 'e1', status: 'pending', message: 'Queued' }], workingLabel: '...' }), />\.\.\.<\/strong>/)
 })
 
 const originalWindow = global.window
@@ -291,7 +292,7 @@ for (const role of ['user', 'admin']) test(role + ' optional audio upload failur
   assert.equal(body.audio_storage_path, null)
   assert.equal(body.audio_storage_bucket, null)
 })
-for (const role of ['user', 'admin']) test(role + ' default evaluation uses three selected judges and full-quality output', async () => {
+for (const role of ['user', 'admin']) test(role + ' default evaluation uses the intended panel and full-quality output', async () => {
   const c = routeFixture(role)
   let tree = await addAndCreate(c, [example()])
   field(tree, 'Context notes (optional)').props.onChange({ target: { value: '  Evidence context  ' } })
@@ -299,13 +300,13 @@ for (const role of ['user', 'admin']) test(role + ' default evaluation uses thre
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
-  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
+  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: role === 'user' ? defaultJudges.map(item => item.reviewer_id) : ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
   assert.equal(find(tree, 'SubmissionCreationProgress').props.job.status, 'queued')
 })
-test('personal default pitch template presents a selectable ten-judge pool with three selected initially', async () => {
+test('personal default pitch template presents and selects the full ten-judge reference panel', async () => {
   const c = routeFixture('user')
   const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /3 selected · minimum 3/)
+  assert.match(text(tree), /10 of 10 selected/)
   assert.equal(nodes(tree).filter(node => node.type?.name === 'SubmissionJudgeCard').length, 10)
   assert.equal(nodes(tree).some(node => node.type?.name === 'OptionCards' && node.props.label === 'Judge selection'), false)
   assert.doesNotMatch(text(tree), /Evaluation depth|Fast review|Detailed review/)
@@ -775,7 +776,7 @@ test('material shelf accepts PDF/image/video, preserves supplied audio preparati
 })
 test('material examples keep duplicate suppression and original source URL', async () => {
   const c = shelfFixture()
-  action(await c.settle(), 'Example')
+  action(await c.settle(), 'Examples')
   let tree = await c.settle()
   const add = nodes(tree).find(node => node.props.onClick && text(node) === 'Add')
   add.props.onClick()
@@ -789,13 +790,13 @@ test('material examples keep duplicate suppression and original source URL', asy
 })
 test('material preview adopts shared dialog with preserved backdrop dismiss and original PDF URL', async () => {
   const c = shelfFixture()
-  action(await c.settle(), 'Example')
+  action(await c.settle(), 'Examples')
   let tree = await c.settle()
   nodes(tree).find(node => node.props['aria-label'] === 'Preview Example pitch deck').props.onClick()
   tree = await c.settle()
   const dialog = find(tree, 'Dialog')
   assert.equal(dialog.props.closeOnBackdrop, true)
-  assert.equal(nodes(dialog).find(node => node.type === 'iframe').props.src, '/examples/example-pitch-1.pdf')
+  assert.equal(nodes(dialog).find(node => node.type === 'img').props.src, '/examples/previews/example-pitch-1.png')
   dialog.props.onClose()
   assert.equal(find(await c.settle(), 'Dialog'), undefined)
 })
@@ -815,7 +816,7 @@ test('material link controls label/clear URL and keep direct-link provider and n
 })
 test('personal shelf Drive file import retains POST and required stored PDF/image envelope', async () => {
   const c = shelfFixture({ enableGoogleDrive: true, fetcher: async () => response({ name: 'Imported PDF', file_url: 'https://storage.invalid/import.pdf', content_type: 'pdf', size_bytes: 20 }) })
-  action(await c.settle(), 'Drive & links')
+  action(await c.settle(), 'Drive and links')
   let tree = await c.settle()
   nodes(field(tree, 'Google Drive or video URL')).find(node => node.props.type === 'url').props.onChange({ target: { value: 'https://drive.google.com/file/d/abc/view' } })
   action(field(await c.settle(), 'Google Drive or video URL'), 'Add link')

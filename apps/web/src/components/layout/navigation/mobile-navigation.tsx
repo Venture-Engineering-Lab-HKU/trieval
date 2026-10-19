@@ -10,7 +10,7 @@ import { NavigationList, NavigationNotice } from './navigation-list'
 import { cn } from '@/lib/utils'
 
 export function MobileNavigation({ controller }: { controller: NavigationController }) {
-  const { model, loading, signedIn, userLabel, menuOpen, setMenuOpen, closeMenu, handleSignOut, prefetchRoute } = controller
+  const { model, loading, signedIn, signingOut, userLabel, menuOpen, setMenuOpen, closeMenu, handleSignOut, prefetchRoute } = controller
   if (model.publicRoute) return null
 
   return (
@@ -28,9 +28,9 @@ export function MobileNavigation({ controller }: { controller: NavigationControl
         <div className="flex min-w-0 items-center gap-2">
           {loading ? <InlineLoader label="Loading account" /> : signedIn ? (
             <>
-              {model.creationHref ? <Button asChild className="hidden sm:inline-flex"><Link href={model.creationHref}><Plus className="size-4" />New submission</Link></Button> : null}
+              {model.creationHref ? <Button asChild className="hidden h-11 rounded-[var(--radius-control)] font-extrabold sm:inline-flex"><Link href={model.creationHref}><Plus className="size-4" />New submission</Link></Button> : null}
               <span className="hidden max-w-60 break-words text-sm text-muted-foreground lg:block" title={userLabel}>{userLabel}</span>
-              <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={handleSignOut} aria-label="Log out"><LogOut className="size-4" /><span className="hidden sm:inline">Log out</span></Button>
+              <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={handleSignOut} disabled={signingOut} aria-label="Log out"><LogOut className="size-4" /><span className="hidden sm:inline">{signingOut ? 'Logging out…' : 'Log out'}</span></Button>
             </>
           ) : (
             <><Button asChild variant="outline" size="sm"><Link href="/auth/login">Sign in</Link></Button><Button asChild size="sm" className="hidden sm:inline-flex"><Link href="/auth/signup">Create account</Link></Button></>
@@ -45,11 +45,11 @@ export function MobileNavigation({ controller }: { controller: NavigationControl
             <Button type="button" variant="ghost" size="icon" className="size-11" onClick={closeMenu} aria-label="Close navigation menu"><X className="size-5" /></Button>
           </div>
           <div className="mt-6"><NavigationList controller={controller} mobile /></div>
-          {model.creationHref ? <Button asChild className="mt-6 w-full"><Link href={model.creationHref} onClick={closeMenu}><Plus className="size-4" />New submission</Link></Button> : null}
+          {model.creationHref ? <Button asChild className="mt-6 h-11 w-full rounded-[var(--radius-control)] font-extrabold"><Link href={model.creationHref} onClick={closeMenu}><Plus className="size-4" />New submission</Link></Button> : null}
           <div className="mt-6"><NavigationNotice controller={controller} /></div>
           <div className="mt-6 border-t border-border pt-4">
             <p className="mb-3 break-words text-sm text-muted-foreground">Signed in as {userLabel}</p>
-            <Button type="button" variant="outline" className="w-full" onClick={handleSignOut}><LogOut className="size-4" />Log out</Button>
+            <Button type="button" variant="outline" className="w-full" onClick={handleSignOut} disabled={signingOut}><LogOut className="size-4" />{signingOut ? 'Logging out…' : 'Log out'}</Button>
           </div>
         </Dialog>
       ) : null}

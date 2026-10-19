@@ -300,7 +300,7 @@ export function GoogleDriveBrowser({
   }
 
   return (
-    <Dialog label="Choose Google Drive PDFs" onClose={onClose} className="max-w-3xl overflow-hidden p-0">
+    <Dialog label="Choose Google Drive PDFs" onClose={onClose} size="large" className="overflow-hidden p-0">
       <div className="flex h-[min(760px,88dvh)] w-full min-w-0 flex-col overflow-hidden bg-card">
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
           <div>

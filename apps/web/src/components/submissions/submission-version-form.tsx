@@ -39,7 +39,7 @@ export function SubmissionVersionForm({
 }) {
   return (
     <SubmissionActionDialog label="New version" eyebrow="New version" title={title}
-      description={description} onClose={onCancel} width="max-w-[640px]">
+      description={description} onClose={onCancel} size="medium">
       <form className="min-w-0 space-y-5" onSubmit={onSubmit} aria-busy={adding}>
         <Field label="Version label" hint={nameHint}>
           {(control) => <Input {...control} value={name} onChange={event => onNameChange(event.target.value)} placeholder={namePlaceholder} />}

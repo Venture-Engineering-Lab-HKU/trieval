@@ -233,7 +233,7 @@ test('manual read failure is unavailable, retry is read-only, and an older route
 const deck = (id = 'd1', mode = 'human') => ({ deck_id: id, version: 'before', branch_name: 'Initial', branch_order: 1, status: 'uploaded', requested_evaluation_mode: mode, created_at: '2026-01-01', teams: { team_name: id === 'd1' ? 'First team' : 'Second team' } })
 const evaluator = { user_id: 'evaluator-1', email: 'reviewer@fixture.invalid' }
 const pending = { request_id: 'request-1', deck_id: 'd1', evaluator_user_id: evaluator.user_id, requested_by_user_id: 'u1', status: 'pending', requested_at: '2026-01-01', decks: { teams: { team_name: 'Requested team' } } }
-function humanFixture(fetcher = () => undefined) {
+function humanFixture(fetcher = () => undefined, { openFirst = true } = {}) {
   const calls = [], events = []
   const fixture = hookCommandFixture('app/user/human-review/page.tsx', 'default', {}, {
     '@/lib/api-client': { authFetch: async (url, options) => {
@@ -247,6 +247,22 @@ function humanFixture(fetcher = () => undefined) {
     } },
     sonner: { toast: { error: message => events.push(['error', message]), success: message => events.push(['success', message]) } },
   })
+  if (openFirst) {
+    const settle = fixture.settle.bind(fixture)
+    let opened = false
+    fixture.settle = async (...args) => {
+      let tree = await settle(...args)
+      if (!opened) {
+        const row = nodes(tree).find(node => node.props.actionLabel === 'View review request' && node.props.onClick)
+        if (row) {
+          opened = true
+          row.props.onClick()
+          tree = await settle()
+        }
+      }
+      return tree
+    }
+  }
   return { fixture, calls, events }
 }
 function chooseSubmission(tree, title) {
@@ -254,6 +270,15 @@ function chooseSubmission(tree, title) {
   assert.ok(detail, 'Missing review request detail')
   if (!String(detail.props.title).includes(title)) detail.props.onNext()
 }
+test('human management opens as the searchable, filterable request directory', async () => {
+  const { fixture } = humanFixture(() => undefined, { openFirst: false })
+  const tree = await fixture.settle()
+  assert.equal(find(tree, 'ReviewRequestDetail'), undefined)
+  assert.equal(find(tree, 'DirectoryToolbar').props.searchLabel, 'Search review requests')
+  assert.deepEqual(find(tree, 'DirectoryToolbar').props.filters.map(item => item.label), ['All', 'Waiting', 'Assigned', 'Done'])
+  assert.equal(nodes(tree).filter(node => node.props.actionLabel === 'View review request').length, 1)
+  fixture.unmount()
+})
 test('human management filters human/hybrid when present but retains the all-deck fallback and search selection', async () => {
   for (const [rows, count] of [[[deck('d1', 'ai'), deck('d2', 'hybrid')], 1], [[deck('d1', 'ai'), deck('d2', 'ai')], 2]]) {
     const { fixture } = humanFixture(url => url === '/api/decks' ? response({ data: rows }) : undefined)

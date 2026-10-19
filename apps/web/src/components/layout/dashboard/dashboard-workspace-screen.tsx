@@ -7,7 +7,7 @@ import { PageFrame } from '@/components/layout/page-frame'
 import { PageHeader } from '@/components/layout/page-header'
 import { DataList, DataListItem, DataListItems } from '@/components/ui/data-list'
 import { dashboardSourceLabels, type DashboardData, type DashboardRead, type DashboardReads, type DashboardSource } from '@/lib/workspace/dashboard/dashboard-contracts'
-import { dashboardScoreSeries, dashboardStatusSeries, dashboardSubmissionDetail, formatDate, modeLabel, reviewActionLabel, teamNameFromReview, type summarizeDashboard } from '@/lib/workspace/dashboard/dashboard-model'
+import { dashboardScore, dashboardScoreSeries, dashboardStatusSeries, dashboardSubmissionDetail, formatDate, modeLabel, reviewActionLabel, teamNameFromReview, type summarizeDashboard } from '@/lib/workspace/dashboard/dashboard-model'
 import { DashboardChartPanel, DashboardHorizontalBars, DashboardStat, DashboardVerticalBars, DashboardWorkItem } from './dashboard-cards'
 
 type Props = {
@@ -74,7 +74,7 @@ export function DashboardWorkspaceScreen({ data, reads, stats, onRetrySource, on
 
         <DataList className="min-h-56 xl:min-h-0">
           <div className="flex min-h-12 items-center justify-between gap-4 px-[1.375rem] pt-1"><h2 className="text-base font-extrabold">Latest results</h2><Button asChild variant="link" size="sm" className="h-auto p-0 text-xs font-bold text-primary-foreground"><Link href="/user/submissions">All submissions</Link></Button></div>
-          {reads.submissions.state === 'ready' ? data.submissions.length ? <DataListItems label="Recent submissions">{data.submissions.slice(0, 3).map(submission => <DataListItem key={submission.submission_id}><DashboardWorkItem href={`/user/submissions/${submission.submission_id}`} title={submission.title} detail={dashboardSubmissionDetail(submission)} status={submission.latest_score === null ? 'Not scored' : submission.latest_score.toFixed(2)} tone={submission.latest_score === null ? 'default' : 'success'} /></DataListItem>)}</DataListItems>
+          {reads.submissions.state === 'ready' ? data.submissions.length ? <DataListItems label="Recent submissions">{data.submissions.slice(0, 3).map(submission => <DataListItem key={submission.submission_id}><DashboardWorkItem href={`/user/submissions/${submission.submission_id}`} title={submission.title} detail={dashboardSubmissionDetail(submission)} status={submission.latest_score === null ? 'Not scored' : dashboardScore(submission.latest_score).toFixed(1)} tone={submission.latest_score === null ? 'default' : 'success'} /></DataListItem>)}</DataListItems>
             : <ContentState kind="empty" title="No submissions yet" description="Add material to begin an evaluation." action={<Button asChild size="sm"><Link href="/user/new-submission">New submission</Link></Button>} /> : null}
           <ReadFeedback source="analytics" read={reads.analytics} onRetry={onRetrySource}>
             {recentTeamActivity.length ? <DataListItems label="Recent team activity">{recentTeamActivity.map(item => <DataListItem key={item.deck_id}><DashboardWorkItem href={`/user/team-submissions/${item.deck_id}`} title={item.team_name} detail={`${item.version || 'Version'} · ${formatDate(item.created_at)}`} status={item.status} /></DataListItem>)}</DataListItems> : null}

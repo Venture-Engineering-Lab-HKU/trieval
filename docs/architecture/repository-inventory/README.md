@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-10-19T17:11:17.049Z. Working-tree source fingerprint: `1c930c9f790450b9cf42b7442438bfcfabbe9a51b61ef1607504c2f9632a1f9a`.
+Generated: 2026-10-19T20:44:06.426Z. Working-tree source fingerprint: `19c93c3d8ce5e20470b094edd797e66bee89ce56763c4ba74564bd12647640f0`.
 
-4,274 files; 652 folders; 231,069,854 bytes; 885 measured source files; 230,189 code lines (cloc 2.06).
+4,278 files; 656 folders; 231,837,121 bytes; 886 measured source files; 230,834 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -41,23 +41,23 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | File | Code lines | Bytes |
 |---|---:|---:|
 | `apps/web/src/lib/evaluation-agent/gemini-direct-pdf-lab.ts` | 1459 | 56269 |
+| `apps/web/src/app/user/new-submission/page.tsx` | 1011 | 56067 |
 | `apps/web/src/lib/evaluation-agent/job-runner.ts` | 988 | 38447 |
-| `apps/web/src/app/user/new-submission/page.tsx` | 978 | 52181 |
-| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 902 | 43758 |
-| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 789 | 46889 |
-| `apps/web/src/app/admin/new-submission/page.tsx` | 741 | 35844 |
+| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 951 | 46866 |
+| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 883 | 51225 |
+| `apps/web/src/app/admin/new-submission/page.tsx` | 742 | 36924 |
 | `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 729 | 30343 |
-| `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 663 | 29021 |
+| `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 708 | 30860 |
 | `apps/web/src/lib/assistant/surfaces/profile-editor/agent.ts` | 659 | 29380 |
 | `apps/web/src/lib/evaluation/evaluation-generator.ts` | 615 | 28705 |
 | `apps/web/src/lib/evaluation/prompt-generator.ts` | 587 | 26636 |
 | `apps/web/src/lib/evaluation-agent/calibrated-reviewer.ts` | 576 | 23845 |
 | `apps/web/src/lib/profiles/user-evaluation-config.ts` | 538 | 19805 |
+| `apps/web/src/lib/evaluation-agent/openai-direct-pdf-lab.ts` | 528 | 19008 |
 | `apps/web/src/lib/evaluation-agent/manual-architecture-test.ts` | 527 | 21544 |
 | `apps/web/src/lib/profiles/settings-manager.ts` | 525 | 23599 |
 | `apps/web/src/app/user/submissions/[id]/page.tsx` | 519 | 20492 |
 | `apps/web/src/lib/media/gemini-video.ts` | 517 | 19465 |
-| `apps/web/src/lib/evaluation-agent/openai-direct-pdf-lab.ts` | 515 | 18411 |
 | `apps/web/src/components/admin/labs/gemini-lab-screen.tsx` | 486 | 25047 |
 | `apps/web/src/app/api/exports/evaluations/route.ts` | 471 | 16219 |
 

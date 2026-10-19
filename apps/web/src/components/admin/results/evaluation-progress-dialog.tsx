@@ -12,7 +12,7 @@ const STEPS = [
 ] as const
 
 export function EvaluationProgressDialog({ versionLabel, onClose }: { versionLabel: string; onClose: () => void }) {
-  return <SubmissionDetailModal title={`Evaluating ${versionLabel}`} onClose={onClose} maxWidthClassName="max-w-[480px]">
+  return <SubmissionDetailModal title={`Evaluating ${versionLabel}`} onClose={onClose} size="small">
     <div className="p-6">
       <h2 className="text-xl font-bold">Evaluating {versionLabel}</h2>
       <p className="mt-1 text-sm font-medium leading-5 text-muted-foreground">Keep this open or run it in the background. The report updates when it&apos;s ready.</p>

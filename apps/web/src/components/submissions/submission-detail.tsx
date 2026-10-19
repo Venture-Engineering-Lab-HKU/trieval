@@ -13,7 +13,7 @@ export function SubmissionDetailModal({
   title = 'Submission details',
   children,
   onClose,
-  maxWidthClassName = 'max-w-[640px]',
+  size = 'medium',
   alignClassName = 'items-end sm:items-center',
   showCloseButton = true,
   dismissible = true,
@@ -23,7 +23,7 @@ export function SubmissionDetailModal({
   title?: string
   children: ReactNode
   onClose: () => void
-  maxWidthClassName?: string
+  size?: 'small' | 'medium' | 'large'
   alignClassName?: string
   showCloseButton?: boolean
   dismissible?: boolean
@@ -31,9 +31,9 @@ export function SubmissionDetailModal({
   describedBy?: string
 }) {
   return (
-    <Dialog label={title} labelledBy={labelledBy} describedBy={describedBy} onClose={onClose} dismissible={dismissible} className={maxWidthClassName}>
+    <Dialog label={title} labelledBy={labelledBy} describedBy={describedBy} onClose={onClose} dismissible={dismissible} size={size}>
       <div className={cn('trieval-modal-content', alignClassName)}>
-        <div className={cn('relative max-h-[92dvh] w-full overflow-y-auto rounded-[var(--radius-panel)] bg-card text-card-foreground shadow-xl', maxWidthClassName)}>
+        <div className="relative max-h-[92dvh] w-full overflow-y-auto rounded-[var(--radius-panel)] bg-card text-card-foreground shadow-xl">
           {showCloseButton && dismissible ? (
             <Button
               type="button"
@@ -61,8 +61,8 @@ export function SubmissionDetailDrawer({
   onClose: () => void
 }) {
   return (
-    <Dialog label={title} onClose={onClose} variant="drawer" className="w-full max-w-[720px]">
-      <div className="ml-auto flex h-full w-full max-w-[720px] flex-col overflow-hidden bg-background text-foreground shadow-xl sm:rounded-[var(--radius-panel)]">
+    <Dialog label={title} onClose={onClose} size="large">
+      <div className="flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden bg-background text-foreground shadow-xl">
         <div className="flex items-center justify-between border-b border-border bg-card px-5 py-4">
           <h2 className="text-xl font-semibold">{title}</h2>
           <Button

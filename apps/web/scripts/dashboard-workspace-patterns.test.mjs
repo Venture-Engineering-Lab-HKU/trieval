@@ -106,10 +106,10 @@ test('membership-only navigation and modes keep original New submission target a
   const html = render(Screen, screenProps(reads)); assert.match(html, /Member team one/); assert.doesNotMatch(html, /Member team four/)
   assert.match(html, /Flexible evaluation/); assert.match(html, /<ul aria-label="Team memberships"/); assert.match(html, /href="\/user\/new-submission"/)
 })
-test('received order, latest listed branch, two-decimal zero score and original four-item previews remain', () => {
+test('received order, latest listed branch, one-decimal score and original four-item previews remain', () => {
   const reads = readyReads({ submissions: { state: 'ready', value: ['z', 'a', 'b', 'c', 'hidden'].map(id => submission(id, { latest_score: 0, branches: [branch('higher', { branch_order: 3 }), branch('last', { branch_order: 1 })] })), error: null }, reviews: { state: 'ready', value: ['z', 'a', 'b', 'c', 'hidden', 'sixth'].map(id => review(id)), error: null } })
   const html = render(Screen, screenProps(reads))
-  assert.match(html, /Latest version: Version last/); assert.doesNotMatch(html, /Latest version: Version higher|Pitch hidden|Review pitch hidden/); assert.match(html, />0\.00</)
+  assert.match(html, /Latest version: Version last/); assert.doesNotMatch(html, /Latest version: Version higher|Pitch hidden|Review pitch hidden/); assert.match(html, />0\.0</)
   assert.ok(html.indexOf('/user/submissions/z') < html.indexOf('/user/submissions/a')); assert.ok(html.indexOf('/user/reviews/z') < html.indexOf('/user/reviews/a'))
 })
 for (const status of ['completed', 'evaluating', 'pending', 'failed', 'legacy']) test('review action fallback preserves status semantics: ' + status, () => {

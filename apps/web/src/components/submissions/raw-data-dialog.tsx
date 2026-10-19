@@ -10,7 +10,7 @@ export function RawDataDialog({ description, json, metadata, onClose }: {
   metadata: Array<{ label: string; value: string | number }>
   onClose: () => void
 }) {
-  return <SubmissionDetailModal title="Raw data" onClose={onClose} maxWidthClassName="max-w-[1080px]" alignClassName="items-center p-4 sm:p-8">
+  return <SubmissionDetailModal title="Raw data" onClose={onClose} size="large" alignClassName="items-center p-4 sm:p-8">
     <div className="flex max-h-[min(42rem,calc(100dvh-2rem))] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-card">
       <header className="flex items-start justify-between gap-4 border-b border-border p-6 pr-16">
         <div><h2 className="text-xl font-bold">Raw data</h2><p className="mt-1 text-sm font-medium text-muted-foreground">{description}</p></div>

@@ -370,8 +370,8 @@ export async function GET(request: NextRequest) {
 
   const decisionColors: Record<string, string> = {
     recommended: '#9fe870',
-    partial: '#ffd11a',
-    not_recommended: '#ffc091',
+    partial: '#e8ebe6',
+    not_recommended: '#f4c7c7',
   }
   const decisionCounts: Record<string, number> = Object.create(null)
   safeReports.forEach((report) => {

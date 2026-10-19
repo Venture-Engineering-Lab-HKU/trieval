@@ -34,7 +34,7 @@ export function ProfileModal({
   children,
   footer,
   onClose,
-  maxWidthClassName = 'max-w-[640px]',
+  size = 'medium',
 }: {
   eyebrow?: string
   title: string
@@ -42,17 +42,13 @@ export function ProfileModal({
   children: ReactNode
   footer?: ReactNode
   onClose: () => void
-  maxWidthClassName?: string
+  size?: 'small' | 'medium' | 'large'
 }) {
   const titleId = useId()
   const descriptionId = useId()
   return (
-    <Dialog label={title} labelledBy={titleId} describedBy={description ? descriptionId : undefined} onClose={onClose} closeOnBackdrop className={maxWidthClassName}>
-      <div className={cn(
-        'relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-card shadow-sm sm:rounded-[var(--radius-panel)]',
-        maxWidthClassName
-      )}
-      >
+    <Dialog label={title} labelledBy={titleId} describedBy={description ? descriptionId : undefined} onClose={onClose} closeOnBackdrop size={size}>
+      <div className="relative max-h-[92dvh] w-full overflow-y-auto rounded-[var(--radius-panel)] bg-card shadow-sm">
         <Button variant="ghost" size="sm"
           type="button"
           onClick={onClose}

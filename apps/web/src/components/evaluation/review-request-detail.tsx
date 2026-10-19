@@ -1,7 +1,6 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import Link from 'next/link'
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ReviewStatusPill } from '@/components/evaluation/review-status-pill'
@@ -24,7 +23,7 @@ export type ReviewRequestApprovalItem = {
 }
 
 export function ReviewRequestDetail({ title, status, version, mode, requestedLabel, notes, fileUrl, position, total,
-  assignments, approvals, approvalUnavailable, evaluatorUnavailable, assignmentState, decidingRequestId, onPrevious, onNext, onAssign, onApprove, onReject,
+  assignments, approvals, approvalUnavailable, evaluatorUnavailable, assignmentState, decidingRequestId, onBack, onPrevious, onNext, onAssign, onApprove, onReject,
   onRetryAssignments, onRetryApprovals, assignmentForm,
 }: {
   title: string
@@ -42,6 +41,7 @@ export function ReviewRequestDetail({ title, status, version, mode, requestedLab
   evaluatorUnavailable?: boolean
   assignmentState: 'loading' | 'unavailable' | 'ready'
   decidingRequestId: string | null
+  onBack: () => void
   onPrevious: () => void
   onNext: () => void
   onAssign: () => void
@@ -55,7 +55,7 @@ export function ReviewRequestDetail({ title, status, version, mode, requestedLab
     <PageFrame width="wide" className="xl:h-[100dvh] xl:overflow-hidden" contentClassName="@container min-w-0 space-y-4 xl:grid xl:h-full xl:grid-rows-[auto_minmax(0,1fr)] xl:gap-4 xl:space-y-0">
       <header className="flex min-w-0 flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-2">
-          <Button asChild variant="ghost" size="icon" className="-ml-2 mt-0.5 shrink-0"><Link href="/user/human-review" aria-label="Back to review requests"><ArrowLeft className="size-4" /></Link></Button>
+          <Button type="button" variant="ghost" size="icon" className="-ml-2 mt-0.5 shrink-0" onClick={onBack} aria-label="Back to review requests"><ArrowLeft className="size-4" /></Button>
           <div className="min-w-0">
           <h1 className="text-[1.875rem] font-black leading-9 tracking-[-0.04em]">{title}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] font-medium text-muted-foreground">

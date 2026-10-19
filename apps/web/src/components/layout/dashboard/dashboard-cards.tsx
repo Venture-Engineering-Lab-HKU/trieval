@@ -26,7 +26,7 @@ export function DashboardChartPanel({ title, children }: { title: string; childr
   return (
     <section className="flex min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card px-[1.375rem] pb-5 pt-[1.125rem] xl:min-h-0">
       <h2 className="text-base font-extrabold leading-[1.375rem]">{title}</h2>
-      <div className="mt-[1.125rem] min-h-[17rem] flex-1">{children}</div>
+      <div className="mt-[1.125rem] min-h-[17rem] flex-1 xl:min-h-0">{children}</div>
     </section>
   )
 }
@@ -34,7 +34,7 @@ export function DashboardChartPanel({ title, children }: { title: string; childr
 export function DashboardVerticalBars({ rows }: { rows: Array<{ key: string; label: string; value: number }> }) {
   if (!rows.length) return <p className="text-xs text-muted-foreground">No scored submissions yet.</p>
   return (
-    <div className="grid h-full min-h-[17rem] grid-cols-[1.25rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_1.25rem] gap-x-2" role="img" aria-label="Average score by month">
+    <div className="grid h-full min-h-[17rem] grid-cols-[1.25rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_1.25rem] gap-x-2 xl:min-h-0" role="img" aria-label="Average score by month">
       <div aria-hidden="true" className="relative row-start-1 text-[0.6875rem] font-semibold text-muted-foreground">
         <span className="absolute -top-1 right-0">10</span>
         <span className="absolute right-0 top-1/2 -translate-y-1/2">5</span>

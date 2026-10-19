@@ -13,6 +13,7 @@ type Props = {
   dismissible?: boolean
   closeOnBackdrop?: boolean
   variant?: 'modal' | 'drawer'
+  size?: 'small' | 'medium' | 'large'
   className?: string
   initialFocus?: RefObject<HTMLElement | null>
 }
@@ -21,7 +22,7 @@ type Props = {
 // creates a non-modal dialog and prevents showModal from establishing modality.
 export function Dialog({
   children, label, labelledBy, describedBy, onClose, dismissible = true,
-  closeOnBackdrop = false, variant = 'modal', className, initialFocus,
+  closeOnBackdrop = false, variant = 'modal', size = 'medium', className, initialFocus,
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -37,6 +38,7 @@ export function Dialog({
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       data-variant={variant}
+      data-size={size}
       className={cn('trieval-dialog', className)}
       onCancel={event => {
         event.preventDefault()

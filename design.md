@@ -277,6 +277,6 @@ production contracts.
 Implementation must continue to use the Tailwind token system and reusable
 feature primitives. Shared components own repeated stat strips, team shells,
 template libraries, review details, auth framing, and evidence previews;
-route files continue to own data and commands. Browser-based visual acceptance
-remains unverified until browser execution is explicitly authorized under the
-repository policy.
+route files continue to own data and commands. Browser-based visual verification
+was performed for the implementation pass recorded in `apps/web/design-qa.md`;
+owner acceptance remains a separate decision.

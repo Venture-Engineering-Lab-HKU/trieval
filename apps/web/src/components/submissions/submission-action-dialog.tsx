@@ -5,7 +5,7 @@ import { SubmissionDetailModal } from './submission-detail'
 
 // Framing only. Cancellation, busy dismissal and mutation policy stay with owners.
 export function SubmissionActionDialog({
-  label, eyebrow, title, description, children, onClose, width = 'max-w-[680px]',
+  label, eyebrow, title, description, children, onClose, size = 'medium',
 }: {
   label: string
   eyebrow: string
@@ -13,13 +13,13 @@ export function SubmissionActionDialog({
   description?: string
   children: ReactNode
   onClose: () => void
-  width?: string
+  size?: 'small' | 'medium' | 'large'
 }) {
   const id = useId()
   return (
     <SubmissionDetailModal title={label} labelledBy={id + '-title'}
       describedBy={description ? id + '-description' : undefined}
-      onClose={onClose} maxWidthClassName={width}>
+      onClose={onClose} size={size}>
       <div className="@container min-w-0 space-y-6 p-4 sm:p-6">
         <header className="min-w-0 space-y-2 pr-14">
           <p className="break-words text-xs font-semibold uppercase tracking-wide text-muted-foreground">{eyebrow}</p>

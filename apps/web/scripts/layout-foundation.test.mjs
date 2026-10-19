@@ -440,11 +440,11 @@ test('dialog SSR retains naming/description without a misleading non-modal open 
   for (const id of ids) assert.ok(pair.includes(`aria-labelledby="${id}"`))
 })
 
-test('existing shared modal adapters adopt native modality and preserve explicit progress-dismissal guards', () => {
+test('existing shared modal adapters adopt centered native modality and preserve explicit progress-dismissal guards', () => {
   const { SubmissionDetailModal, SubmissionDetailDrawer } = loadWebSource('components/submissions/submission-detail.tsx')
   assert.match(render(SubmissionDetailModal, { title: 'Setup', onClose: noop, children: 'Form' }), /<dialog[^>]*aria-label="Setup"/)
   assert.doesNotMatch(render(SubmissionDetailModal, { title: 'Progress', dismissible: false, onClose: noop, children: 'Busy' }), /aria-label="Close"/)
-  assert.match(render(SubmissionDetailDrawer, { title: 'Versions', onClose: noop, children: 'History' }), /data-variant="drawer"/)
+  assert.match(render(SubmissionDetailDrawer, { title: 'Versions', onClose: noop, children: 'History' }), /data-variant="modal"[^>]*data-size="large"/)
   const { ModalShell } = loadWebSource('components/admin/comparison/workspace-ui.tsx')
   assert.match(render(ModalShell, { title: 'Group setup', onClose: noop, children: 'Form' }), /<dialog[^>]*aria-label="Group setup"/)
   assert.match(source('components/submissions/team-submission-panels.tsx'), /title="Evaluation progress" dismissible=\{canClose\}/)
@@ -462,7 +462,7 @@ test('editing heights and review footer use shell tokens; wizard pane minimums c
   assert.doesNotMatch(source('components/settings/profiles/profile-editor-screen.tsx'), /100dvh-9\.5rem|100dvh-72px/)
   assert.doesNotMatch(source('app/user/reviews/[id]/page.tsx'), /bottom-\[calc\(4\.75rem/)
   const wizard = source('components/submissions/submission-wizard.tsx')
-  assert.match(wizard, /sm:grid-cols-3/)
+  assert.match(wizard, /grid-cols-3/)
   assert.doesNotMatch(wizard, /minmax\(680px/)
 })
 
@@ -517,7 +517,7 @@ test('stylesheet compiles with the installed Tailwind/animation CSS and generate
 
 test('single CSS authority defines actual fonts, widths, semantic statuses, focus and reduced-motion rules', () => {
   assert.doesNotMatch(css, /font-geist|Wise Sans/)
-  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', 'none'], ['navigation-rail-width', '16.25rem'], ['navigation-rail-collapsed-width', '4.8125rem']]) assert.ok(css.includes(`--${name}: ${value};`))
+  for (const [name, value] of [['width-form', '30rem'], ['width-reading', '55rem'], ['width-standard', '80rem'], ['width-editor', '90rem'], ['width-wide', '100rem'], ['navigation-rail-width', '16.25rem'], ['navigation-rail-collapsed-width', '4.8125rem']]) assert.ok(css.includes(`--${name}: ${value};`))
   assert.match(css, /prefers-reduced-motion: reduce/)
   assert.match(css, /:focus-visible/)
   assert.match(css, /\.trieval-dialog::backdrop/)

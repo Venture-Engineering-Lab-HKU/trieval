@@ -1,9 +1,13 @@
 import { formatVersionName } from '@/lib/versions/version-format'
 import type { AdminSubmissionRow, DeckWithTeamAndScore } from './directory-contracts'
 
+export function displayScore10(value: number) {
+  return value > 10 ? value / 10 : value
+}
+
 export function scoreLabel(deck: DeckWithTeamAndScore) {
   if (typeof deck.average_score !== 'number') return '—'
-  return `${deck.average_score}/${deck.scale_max || 7}`
+  return displayScore10(deck.average_score).toFixed(1)
 }
 
 function branchSortValue(deck: Pick<DeckWithTeamAndScore, 'branch_order' | 'created_at'>) {

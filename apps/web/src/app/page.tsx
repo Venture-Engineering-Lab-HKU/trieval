@@ -35,7 +35,7 @@ export default function HomePage() {
             {!signedIn ? <Button asChild variant="outline" className="h-14 rounded-[0.875rem] px-6 text-[1.0625rem] font-bold"><Link href="/auth/login">Sign in</Link></Button> : null}
           </div>
           <ol aria-label="Evaluation workflow" className="mt-[2.875rem] flex max-w-[32.5rem] items-center gap-[1.375rem] border-t border-foreground/10 pt-6 text-base font-bold">
-            {['Upload', 'Review', 'Decide'].map((step, index) => <li key={step} className="flex items-center gap-[1.375rem]">{index > 0 ? <ArrowRight className="size-4 text-[#9da19a]" /> : null}{step}</li>)}
+            {['Upload', 'Review', 'Decide'].map((step, index) => <li key={step} className="flex items-center gap-[1.375rem]">{index > 0 ? <ArrowRight className="size-4 text-muted-foreground" /> : null}{step}</li>)}
           </ol>
         </div>
       </div>

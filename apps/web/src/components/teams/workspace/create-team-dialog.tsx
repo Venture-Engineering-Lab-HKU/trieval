@@ -23,7 +23,7 @@ export function CreateTeamDialog({ name, description, busy, error, onNameChange,
   const descriptionId = useId()
   const nameRef = useRef<HTMLInputElement>(null)
   return (
-    <Dialog label="New team" labelledBy={titleId} describedBy={descriptionId} onClose={onClose} dismissible={!busy} closeOnBackdrop initialFocus={nameRef} className="trieval-width-form">
+    <Dialog label="New team" labelledBy={titleId} describedBy={descriptionId} onClose={onClose} dismissible={!busy} closeOnBackdrop initialFocus={nameRef} size="small">
       <form onSubmit={onSubmit} aria-busy={busy} className="space-y-6 p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

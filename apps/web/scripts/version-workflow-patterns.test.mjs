@@ -174,13 +174,12 @@ test('manual card callback toggles IDs, allows deselection and can exceed three'
   nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === 'j2').props.onToggle()
   assert.deepEqual(events, [['j1', 'j2', 'j3', 'j4'], ['j1', 'j3'], ['j1', 'j2']])
 })
-for (const custom of [false, true]) test('version cards retain top-two expertise, omit investment copy and opt-in custom badge=' + custom, () => {
+for (const custom of [false, true]) test('compact version judge rows keep only name and role regardless of custom badge=' + custom, () => {
   const html = render(panels.EvaluationSetupPanel, setupProps({ judgeSelection: 'manual', showCustomBadge: custom,
     judges: [judge('j1', { source: 'custom', expertise: 'First, Second, Third', investment_strategy: 'Omitted strategy' })] }))
-  assert.match(html, /First/)
-  assert.match(html, /Second/)
-  assert.doesNotMatch(html, /Third|Omitted strategy/)
-  assert.equal(html.includes('>Custom</span>'), custom)
+  assert.match(html, /j1/)
+  assert.match(html, /Judge/)
+  assert.doesNotMatch(html, /First|Second|Third|Omitted strategy|>Custom<\/span>/)
 })
 for (const state of ['loading', 'ready', 'unavailable']) test('manual reviewer read state=' + state + ' differs from missing data', () => {
   const html = render(panels.EvaluationSetupPanel, setupProps({ judgeSelection: 'manual', reviewerState: state, judges: [], onRetryReviewers: noop }))

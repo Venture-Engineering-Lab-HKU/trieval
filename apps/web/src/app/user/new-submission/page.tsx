@@ -23,7 +23,9 @@ import {
   SubmissionFormSection,
   SubmissionOptionCards,
   SubmissionWizardPage,
+  SubmissionWizardPanel,
   SubmissionWizardSidebar,
+  SubmissionWizardFooter,
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
@@ -157,6 +159,7 @@ export default function UserNewSubmissionPage() {
   const [activeJob, setActiveJob] = useState<EvaluationJobPayload | null>(null)
   const [jobEvents, setJobEvents] = useState<EvaluationJobEvent[]>([])
   const [retryingJob, setRetryingJob] = useState(false)
+  const [resumedTitle, setResumedTitle] = useState('')
   const activeJobStatus = activeJob?.status
   const selectedTeam = teamContexts.find((team) => team.team_id === selectedTeamId) || null
   const lockedMode = selectedTeam?.evaluation_mode_policy === 'locked'
@@ -195,7 +198,7 @@ export default function UserNewSubmissionPage() {
         if (usesDefaultPitchTemplate) {
           const availableIds = new Set(nextJudges.map((judge) => judge.reviewer_id))
           setJudgeSelection('manual')
-          setSelectedJudgeIds(DEFAULT_PITCH_DECK_JUDGE_IDS.filter((id) => availableIds.has(id)).slice(0, 3))
+          setSelectedJudgeIds(DEFAULT_PITCH_DECK_JUDGE_IDS.filter((id) => availableIds.has(id)))
         } else if (selectedTeamId !== 'independent' && preferredIds.length > 0) {
           setJudgeSelection('manual')
           setSelectedJudgeIds(preferredIds)
@@ -267,6 +270,30 @@ export default function UserNewSubmissionPage() {
   }, [authLoading, router, userId])
 
   useEffect(() => {
+    if (!userId) return
+    const params = new URLSearchParams(window.location.search)
+    const jobId = params.get('job_id')
+    if (!jobId) return
+
+    const branchId = params.get('branch_id')
+    const restoredSubmissionId = params.get('submission_id')
+    const title = params.get('title')?.trim() || 'Submission'
+    setActiveJobId(jobId)
+    setActiveJob({ job_id: jobId, status: 'queued', current_step: 'preparing' })
+    setJobEvents([{
+      event_id: `resume-${jobId}`,
+      step: 'preparing',
+      status: 'running',
+      message: 'Restoring evaluation progress',
+      created_at: new Date().toISOString(),
+    }])
+    setBranchIds(branchId ? [branchId] : [])
+    setSubmissionId(restoredSubmissionId)
+    setResumedTitle(title)
+    setPhase('progress')
+  }, [userId])
+
+  useEffect(() => {
     if (authLoading || !userId) return
     authFetch('/api/user/evaluation-profiles')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
@@ -293,7 +320,7 @@ export default function UserNewSubmissionPage() {
 
     if (usesDefaultPitchTemplate) {
       setJudgeSelection('manual')
-      setSelectedJudgeIds(selectedProfileJudgeIds.slice(0, 3))
+      setSelectedJudgeIds(selectedProfileJudgeIds)
       return
     }
 
@@ -544,6 +571,7 @@ export default function UserNewSubmissionPage() {
       }
 
       const first = successes[0]
+      const progressTitle = getShelfItemName(shelfItems[0]) || 'Submission'
       setActiveJobId(first.job_id)
       setActiveJob({ job_id: first.job_id, status: first.status || 'queued', current_step: 'preparing' })
       setJobEvents([{
@@ -555,7 +583,12 @@ export default function UserNewSubmissionPage() {
           : 'Preparing your evaluation',
         created_at: new Date().toISOString(),
       }])
+      setResumedTitle(progressTitle)
       setPhase('progress')
+      const params = new URLSearchParams({ job_id: first.job_id, title: progressTitle })
+      if (submissionId) params.set('submission_id', submissionId)
+      if (branchIds[0]) params.set('branch_id', branchIds[0])
+      router.replace(`/user/new-submission?${params.toString()}`, { scroll: false })
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not start evaluation')
     } finally {
@@ -598,16 +631,14 @@ export default function UserNewSubmissionPage() {
   }
 
   const renderManualJudgePicker = (availableJudges: JudgeOption[], description: string, emptyMessage: string) => (
-    <SubmissionFormSection
-      title="Select judges"
-      description={description}
-    >
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-muted-foreground">
-          {selectedJudgeIds.length} selected · minimum 3
+    <section className="min-w-0">
+      <div className="flex min-w-0 flex-wrap items-end justify-between gap-2">
+        <div className="min-w-0"><h3 className="text-[1.0625rem] font-extrabold leading-[1.375rem]">Judges</h3><p className="mt-1 text-sm font-semibold text-muted-foreground">{description}</p></div>
+        <span className="shrink-0 text-sm font-extrabold text-muted-foreground">
+          {selectedJudgeIds.length} of {availableJudges.length} selected
         </span>
       </div>
-      <div className="grid gap-3 @sm:grid-cols-2">
+      <div className="mt-3 grid gap-2 @sm:grid-cols-2">
         {reviewerState === 'loading' ? (
           <p role="status" className="col-span-full text-sm text-muted-foreground">Loading reviewers…</p>
         ) : reviewerState === 'unavailable' ? (
@@ -623,12 +654,13 @@ export default function UserNewSubmissionPage() {
             judge={judge}
             selected={selectedJudgeIds.includes(judge.reviewer_id)}
             disabled={false}
+            compact
             onToggle={() => toggleJudge(judge.reviewer_id)}
             showCustomBadge
           />
         ))}
       </div>
-    </SubmissionFormSection>
+    </section>
   )
 
   if (authLoading) return <PageLoader label="Opening form" />
@@ -648,11 +680,12 @@ export default function UserNewSubmissionPage() {
         sidebar={
           <SubmissionWizardSidebar
             eyebrow="New submission"
-            title="Add material to evaluate."
+            title="Add the material you want judged"
             description="Upload documents, images, or videos; paste a supported link; or try an example. Each item becomes its own submission."
             currentStep={1}
             stepCount={3}
             compactOnMobile
+            backHref="/user/submissions"
             steps={[
               { label: 'Add material', detail: 'Upload files, import a shared Google Drive file, paste a link, or choose an example.' },
               { label: 'Set up evaluation', detail: 'Choose a template, evaluation type, and judge panel.' },
@@ -664,17 +697,17 @@ export default function UserNewSubmissionPage() {
         <SubmissionWizardSurface
           eyebrow="Submission material"
           title="Create the submission"
+          variant="plain"
         >
-          <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit} aria-busy={submitting}>
+          <form className="grid gap-4" onSubmit={handleSubmit} aria-busy={submitting}>
             {teamContextsError ? (
               <div className="flex items-start gap-3 rounded-[var(--radius-control)] border border-border bg-muted/40 p-4 text-sm text-muted-foreground" role="alert">
                 <AlertTriangle className="mt-0.5 size-5 shrink-0" />
                 <p>{teamContextsError}</p>
               </div>
             ) : null}
-            <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
-              <section className="min-w-0 space-y-4">
-                <div><h2 className="text-lg font-bold">Material</h2><p className="mt-1 text-sm font-medium text-muted-foreground">Add one or more pitch files, Drive items, video links, or examples.</p></div>
+            <div className="grid min-w-0 items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_25rem]">
+              <SubmissionWizardPanel title="Material" meta="Each item becomes its own submission" className="@4xl:min-h-[42.5rem]">
                 <PitchInputShelf
                   items={shelfItems}
                   onChange={setShelfItems}
@@ -682,10 +715,10 @@ export default function UserNewSubmissionPage() {
                   enableGoogleDrive
                 />
                 {shelfItems.length > 0 ? <p className="text-xs font-semibold text-muted-foreground">{shelfItems.length} material {shelfItems.length === 1 ? 'item' : 'items'} added</p> : null}
-              </section>
-              <aside className="min-w-0 space-y-6 rounded-[var(--radius-panel)] bg-muted/40 p-5">
-                <h2 className="text-lg font-bold">Settings</h2>
-                <SubmissionFormSection title="Team">
+              </SubmissionWizardPanel>
+              <SubmissionWizardPanel title="Settings" className="@4xl:sticky @4xl:top-6 @4xl:min-h-[42.5rem]">
+                <div className="space-y-6">
+                <div className="space-y-3">
                   <Field label="Team (optional)">
                     {(control) => <NativeSelect {...control} value={selectedTeamId} onChange={(event) => setSelectedTeamId(event.target.value)}>
                       <option value="independent">No team — submit independently</option>
@@ -693,24 +726,41 @@ export default function UserNewSubmissionPage() {
                     </NativeSelect>}
                   </Field>
                   {selectedTeam ? <p className="text-xs font-medium text-muted-foreground">{selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode ? `Locked to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)} evaluation.` : 'You can choose AI, human, or hybrid evaluation.'}</p> : null}
-                </SubmissionFormSection>
-                <SubmissionFormSection title="Evaluation type" description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by your team.` : undefined}>
+                  {!selectedTeam ? <p className="text-xs font-semibold text-muted-foreground">You can choose AI, human or hybrid review. A team can lock this.</p> : null}
+                </div>
+                <SubmissionFormSection title="Evaluation type" description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by your team.` : 'Who reviews the material.'}>
                   <SubmissionOptionCards
                     label="Evaluation type"
                     value={evaluationType}
                     onChange={(mode) => { if (!lockedMode) setEvaluationType(mode) }}
                     compactMobile
+                    columnsClassName="grid-cols-1"
                     options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
                       value: item,
-                      label: formatEvaluationMode(item),
-                      description: item === 'ai' ? 'Automated panel evaluation.' : item === 'human' ? 'Queue for human review.' : 'Blend automated and human review.',
+                      label: item === 'ai' ? 'AI judges' : item === 'human' ? 'Human review' : 'Hybrid',
+                      description: item === 'ai' ? 'A panel of AI judges scores in minutes.' : item === 'human' ? 'Queue it for human reviewers.' : 'AI scores first, then human reviewers.',
                     }))}
                   />
                 </SubmissionFormSection>
-              </aside>
+                <section className="border-t border-border pt-5">
+                  <h3 className="text-sm font-extrabold">What happens next</h3>
+                  <ol className="mt-3 grid gap-3 text-xs font-semibold text-muted-foreground">
+                    {[['Choose the profile and judges', 'Independent submissions pick a profile; team submissions use the team’s.'], ['Get your report', 'Each judge’s scores, concerns and actions, plus an action plan.']].map(([item, detail], index) => <li key={item} className="flex gap-2.5"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{index + 2}</span><span><strong className="block text-sm font-extrabold text-foreground">{item}</strong><span className="mt-0.5 block">{detail}</span></span></li>)}
+                  </ol>
+                </section>
+                </div>
+              </SubmissionWizardPanel>
             </div>
 
-            <div className="flex min-w-0 flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
+            <SubmissionWizardFooter status={`${shelfItems.length} ${shelfItems.length === 1 ? 'submission' : 'submissions'}${shelfPreparing ? ' · preparing material' : ''}`}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.push('/user/submissions')}
+                className="max-w-full whitespace-normal"
+              >
+                Cancel
+              </Button>
               <Button
                 type="submit"
                 disabled={submitting || shelfPreparing}
@@ -720,15 +770,7 @@ export default function UserNewSubmissionPage() {
                   'Continue to evaluation setup'
                 )}
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => router.push('/user/submissions')}
-                className="max-w-full whitespace-normal"
-              >
-                Cancel
-              </Button>
-            </div>
+            </SubmissionWizardFooter>
           </form>
         </SubmissionWizardSurface>
       </SubmissionWizardPage>
@@ -813,22 +855,15 @@ export default function UserNewSubmissionPage() {
           eyebrow="Judge panel"
           title="Set up evaluation"
           description={`Evaluating ${shelfItems.length} submission${shelfItems.length !== 1 ? 's' : ''}`}
+          variant="plain"
         >
           <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
-            <aside className="min-w-0 rounded-[var(--radius-panel)] bg-muted/40 p-5 @4xl:order-2">
-              <h3 className="text-lg font-bold">Material</h3>
-              <p className="mt-1 text-xs font-medium text-muted-foreground">Ready for evaluation</p>
-              <ul className="mt-4 divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="py-3 first:pt-0"><p className="break-words text-sm font-bold">{getShelfItemName(item)}</p><p className="mt-1 text-xs font-medium text-muted-foreground">{item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.file.type || 'Uploaded file'}</p></li>)}</ul>
-            </aside>
-            <div className="min-w-0 space-y-8 @4xl:order-1">
+            <SubmissionWizardPanel title="Judge panel" meta={usesDefaultPitchTemplate ? 'Pitch Deck template' : selectedProfile.name}>
+            <div className="min-w-0 space-y-6">
             {selectedTeamId === 'independent' ? (
               <>
                 {profileError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Evaluation profiles could not be loaded. Venture Pitch Review remains available.</p> : null}
-                <SubmissionFormSection
-                  title="Evaluation profile"
-                  description="Choose the reusable review setup for this submission."
-                >
-                  <div className="grid gap-3 rounded-[var(--radius-panel)] bg-muted/40 p-5">
+                <section className="min-w-0">
                     <Field label="Evaluation profile">
                       {(control) => <NativeSelect {...control}
                         value={selectedProfileId}
@@ -841,22 +876,22 @@ export default function UserNewSubmissionPage() {
                         ))}
                       </NativeSelect>}
                     </Field>
-                    <div className="rounded-[var(--radius-control)] bg-card p-4">
-                      <div className="text-xl font-semibold">{selectedProfile.name}</div>
-                      <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">
-                        {selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
-                      </p>
-                      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-3 text-sm font-semibold leading-5 text-muted-foreground">
+                      {usesDefaultPitchTemplate
+                        ? 'Five rubrics, scored separately by each judge. Every judge reads the same shared evidence through their own lens.'
+                        : selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
+                    </p>
+                    <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-3">
+                      <p className="text-xs font-semibold text-muted-foreground">
                         {selectedProfileJudgeIds.length > 0
                           ? `Profile pool: ${selectedProfileJudgeIds.length} judge${selectedProfileJudgeIds.length === 1 ? '' : 's'} available for this submission.`
                           : 'No fixed profile pool; use the available evaluator pool.'}
                       </p>
+                      <Button asChild variant="link" className="h-auto min-h-0 p-0 font-extrabold">
+                        <Link href="/user/evaluation-profiles">Manage profiles</Link>
+                      </Button>
                     </div>
-                    <Button asChild variant="outline" className="w-fit rounded-full font-semibold">
-                      <Link href="/user/evaluation-profiles">Manage profiles</Link>
-                    </Button>
-                  </div>
-                </SubmissionFormSection>
+                </section>
 
                 {usesDefaultPitchTemplate ? (
                   renderManualJudgePicker(
@@ -942,23 +977,28 @@ export default function UserNewSubmissionPage() {
               </>
             )}
 
-            {/* Context notes */}
-            <SubmissionFormSection
-              title="Context notes (optional)"
-              description="Add anything the judges should know about the submitted material."
-            >
-              <Field id="evaluationNotes" label="Context notes (optional)">
-                {(control) => <Textarea {...control}
-                  value={evaluationNotes}
-                  onChange={(e) => setEvaluationNotes(e.target.value)}
-                  placeholder="Add context, instructions, or areas the judges should focus on."
-                  rows={4}
-                />}
-              </Field>
-            </SubmissionFormSection>
+            </div>
+            </SubmissionWizardPanel>
 
-            {/* Actions */}
-            <div className="flex flex-wrap gap-4 border-t border-border pt-8">
+            <SubmissionWizardPanel title="Submitting" meta={`${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}`}>
+              <ul className="divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="flex min-w-0 items-center gap-3 py-3 first:pt-0"><span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0"><strong className="block break-words text-sm font-extrabold">{getShelfItemName(item)}</strong><span className="mt-0.5 block break-words text-xs font-semibold text-muted-foreground">{item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.file.type || 'Uploaded file'}</span></span></li>)}</ul>
+              <div className="mt-5 border-t border-border pt-5">
+                <Field id="evaluationNotes" label="Context notes (optional)">
+                  {(control) => <Textarea {...control}
+                    value={evaluationNotes}
+                    onChange={(e) => setEvaluationNotes(e.target.value)}
+                    placeholder="Anything the judges should know about this material"
+                    rows={5}
+                  />}
+                </Field>
+              </div>
+            </SubmissionWizardPanel>
+          </div>
+
+          <div className="mt-5">
+            <SubmissionWizardFooter status={`${selectedJudgeIds.length || independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${usesDefaultPitchTemplate ? ' in 5 rubrics' : ''}`}>
+              <Button type="button" variant="outline" onClick={() => setPhase('form')}>Back</Button>
+              <Button type="button" variant="outline" onClick={goToSubmission}>Skip for now</Button>
               <Button
                 type="button"
                 onClick={handleStartEvaluation}
@@ -966,15 +1006,7 @@ export default function UserNewSubmissionPage() {
               >
                 {starting ? 'Starting...' : 'Start evaluation'}
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={goToSubmission}
-              >
-                Skip for now
-              </Button>
-            </div>
-            </div>
+            </SubmissionWizardFooter>
           </div>
         </SubmissionWizardSurface>
       </SubmissionWizardPage>
@@ -984,6 +1016,9 @@ export default function UserNewSubmissionPage() {
   // ─── PHASE: PROGRESS ────────────────────────────────────────────────────────
   const done = activeJob?.status === 'completed' || activeJob?.status === 'partial'
   const failed = activeJob?.status === 'failed'
+  const progressItems = shelfItems.length > 0
+    ? shelfItems.map((item) => ({ id: item.id, name: getShelfItemName(item), label: item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.kind === 'video-file' ? item.file.type || 'Uploaded video' : item.kind === 'image-file' ? item.file.type || 'Uploaded image' : item.file.type || 'Uploaded file', kind: item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF' }))
+    : [{ id: 'resumed-submission', name: resumedTitle || 'Submission', label: 'Submitted material', kind: 'PDF' }]
 
   return (
     <SubmissionWizardPage
@@ -1021,12 +1056,17 @@ export default function UserNewSubmissionPage() {
         eyebrow={failed ? 'Failed' : done ? 'Complete' : 'Running'}
         title={done ? 'Report ready' : failed ? 'Evaluation stopped' : activeJob?.current_step?.replace(/_/g, ' ') || 'Preparing'}
         description={failed ? 'Retry the evaluation or return to the submission page.' : 'Track the live progress of the evaluation run.'}
+        variant="plain"
       >
-        <div className="grid min-h-[30rem] gap-5 @4xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
-          <SubmissionCreationProgress job={activeJob} events={jobEvents} />
-          <aside className="min-w-0 rounded-[var(--radius-panel)] border border-border p-5"><div className="flex items-center justify-between"><h3 className="text-lg font-bold">Submissions</h3><span className="text-xs font-semibold text-muted-foreground">{shelfItems.length} total</span></div><ul className="mt-4 divide-y divide-border">{shelfItems.map((item, index) => <li key={item.id} className="flex items-center gap-3 py-3"><span className="grid size-9 place-items-center rounded-[var(--radius-control)] bg-muted text-[0.65rem] font-bold">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0 flex-1"><strong className="block truncate text-xs">{getShelfItemName(item)}</strong><span className="mt-0.5 block text-xs font-medium text-muted-foreground">{index === 0 && !done && !failed ? 'Evaluating' : done ? 'Ready' : failed ? 'Needs attention' : 'Queued'}</span></span></li>)}</ul></aside>
+        <div className="grid min-w-0 items-stretch gap-5 @4xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
+          <SubmissionWizardPanel title="" className="min-h-[31.875rem] [&>header]:hidden [&>div]:pt-6">
+            <SubmissionCreationProgress job={activeJob} events={jobEvents} title={progressItems[0]?.name || 'Submission'} />
+          </SubmissionWizardPanel>
+          <SubmissionWizardPanel title="Submissions" meta={`${progressItems.length} submission${progressItems.length === 1 ? '' : 's'}`} className="min-h-[31.875rem]">
+            <ul className="divide-y divide-border">{progressItems.map((item, index) => <li key={item.id} className="flex min-w-0 items-center gap-3 py-3 first:pt-0"><span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{item.kind}</span><span className="min-w-0 flex-1"><strong className="block break-words text-sm font-extrabold">{item.name}</strong><span className="mt-0.5 block text-xs font-semibold text-muted-foreground">{item.label}</span></span><span className="shrink-0 text-xs font-extrabold text-muted-foreground">{index === 0 && !done && !failed ? 'Evaluating' : done ? 'Ready' : failed ? 'Needs attention' : 'Queued'}</span></li>)}</ul>
+          </SubmissionWizardPanel>
         </div>
-        <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><span className="text-xs font-semibold text-muted-foreground">{done ? 'Your report is ready' : failed ? 'Evaluation needs attention' : 'The first report usually takes a few minutes'}</span><div className="flex flex-wrap gap-3">
+        <div className="mt-5"><SubmissionWizardFooter status={done ? 'Your report is ready' : failed ? 'Evaluation needs attention' : 'About 4 minutes for the first report'}>
             {failed ? (
               <>
                 <Button type="button" onClick={handleRetry} disabled={retryingJob}>
@@ -1038,15 +1078,11 @@ export default function UserNewSubmissionPage() {
                 </Button>
               </>
             ) : done ? (
-              <Button type="button" onClick={goToSubmission}>
-                {branchIds.length > 1 ? 'View submissions' : 'View report'}
-              </Button>
+              <><Button type="button" variant="outline" onClick={() => router.push('/user/submissions')}>Back to submissions</Button><Button type="button" onClick={goToSubmission}>{branchIds.length > 1 ? 'View submissions' : 'View report'}</Button></>
             ) : (
-              <Button type="button" variant="outline" onClick={goToSubmission}>
-                View submission
-              </Button>
+              <><Button type="button" variant="outline" onClick={() => router.push('/user/submissions')}>Back to submissions</Button><Button type="button" onClick={goToSubmission}>Go to submission</Button></>
             )}
-          </div></footer>
+          </SubmissionWizardFooter></div>
       </SubmissionWizardSurface>
     </SubmissionWizardPage>
   )

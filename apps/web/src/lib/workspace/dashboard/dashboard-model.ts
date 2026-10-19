@@ -61,6 +61,10 @@ export function summarizeDashboard(data: DashboardData) {
   }
 }
 
+export function dashboardScore(value: number) {
+  return value > 10 ? value / 10 : value
+}
+
 export function dashboardScoreSeries(data: DashboardData) {
   const months = new Map<string, { label: string; total: number; count: number }>()
   for (const row of data.submissions) {
@@ -69,7 +73,7 @@ export function dashboardScoreSeries(data: DashboardData) {
     if (Number.isNaN(date.getTime())) continue
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
     const current = months.get(key) || { label: date.toLocaleDateString(undefined, { month: 'short' }), total: 0, count: 0 }
-    current.total += row.latest_score
+    current.total += dashboardScore(row.latest_score)
     current.count += 1
     months.set(key, current)
   }
@@ -105,7 +109,7 @@ export function dashboardAssistantVisibleState(data: DashboardData, stats: Retur
     recentSubmissions: data.submissions.slice(0, 4).map((submission) => ({
       title: submission.title,
       status: formatBranchStatus(submission.latest_status),
-      score: submission.latest_score,
+      score: submission.latest_score === null ? null : dashboardScore(submission.latest_score),
       href: `/user/submissions/${submission.submission_id}`,
     })),
     assignedReviews: data.reviews.slice(0, 4).map((review) => ({

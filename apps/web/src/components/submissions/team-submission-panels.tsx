@@ -82,12 +82,19 @@ export function EvaluationSetupPanel({
     onSelectedJudgeIdsChange([...selectedJudgeIds, id])
   }
 
+  const changeJudgeSelection = (selection: ReviewerSelection) => {
+    onJudgeSelectionChange(selection)
+    if (selection === 'manual' && selectedJudgeIds.length === 0 && judges.length > 0) {
+      onSelectedJudgeIdsChange(judges.slice(0, 3).map(judge => judge.reviewer_id))
+    }
+  }
+
   return (
     <SubmissionActionDialog label="Evaluation setup" eyebrow={`${isReEvaluation ? 'Re-evaluate' : 'Evaluation setup'} · ${version.branch_name}`}
       title={isReEvaluation ? 'Re-evaluate this version' : 'Start evaluation'} onClose={onCancel}>
       <div className="min-w-0 space-y-5" aria-busy={starting}>
         <SubmissionFormSection title="Judge selection" description="Choose whether the system should balance the panel automatically or let you pick the reviewers.">
-          <SubmissionOptionCards label="Judge selection" value={judgeSelection} onChange={onJudgeSelectionChange}
+          <SubmissionOptionCards label="Judge selection" value={judgeSelection} onChange={changeJudgeSelection}
             columnsClassName="@sm:grid-cols-2" options={[
               { value: 'random', label: 'Use configured judge panel', description: 'Apply the active evaluation profile and its judge configuration.' },
               { value: 'manual', label: 'Choose judges', description: 'Pick at least 3 judges from the panel.' },
@@ -108,11 +115,12 @@ export function EvaluationSetupPanel({
               ) : judges.length === 0 ? (
                 <p className="rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">Judges not available. Use the configured panel or try again.</p>
               ) : (
-                <div role="group" aria-label="Manual evaluation judges" className="grid min-w-0 gap-3 @sm:grid-cols-2">
+                <div role="group" aria-label="Manual evaluation judges" className="grid min-w-0 gap-2 @sm:grid-cols-2">
                   {judges.map(judge => (
                     <SubmissionJudgeCard key={judge.reviewer_id} judge={judge}
                       selected={selectedJudgeIds.includes(judge.reviewer_id)}
                       disabled={false}
+                      compact
                       showCustomBadge={showCustomBadge} expertiseLimit={2} showInvestmentStrategy={false}
                       onToggle={() => toggleJudge(judge.reviewer_id)} />
                   ))}
@@ -148,7 +156,7 @@ export function EvaluationProgressPanel({ job, events, retrying, onRetry, onClos
   const canClose = done || failed
   return (
     <SubmissionDetailModal title="Evaluation progress" dismissible={canClose} onClose={onClose}
-      maxWidthClassName="max-w-[480px]" showCloseButton={canClose}>
+      size="small" showCloseButton={canClose}>
       <div className="min-w-0 space-y-4 p-4 sm:p-6">
         <h2 className="pr-14 text-xl font-semibold">Evaluation progress</h2>
         <SubmissionCreationProgress job={job} events={events} workingLabel="..." completeLabel="Your report is ready" />

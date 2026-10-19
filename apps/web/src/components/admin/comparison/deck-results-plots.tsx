@@ -12,7 +12,7 @@ export function ReviewerScoresPlot({ data }: { data: Array<{ name: string; fullN
                         contentStyle={{ borderRadius: 18, border: '1px solid rgba(14,15,12,0.12)' }}
                         labelFormatter={(value, points) => points?.[0]?.payload?.fullName || String(value)}
                       />
-                      <Bar dataKey="score" fill="#9fe870" radius={[0, 12, 12, 0]} />
+                      <Bar dataKey="score" fill="var(--primary)" radius={[0, 12, 12, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
 }

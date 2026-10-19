@@ -34,7 +34,7 @@ export function JudgePanelModal({
     <ModalShell
       title="Manage judge panel"
       subtitle="Changing the panel is a secondary action because it normally happens less often than reviewing results."
-      maxWidth="max-w-[1040px]"
+      size="large"
       onClose={onClose}
     >
       <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">

@@ -20,7 +20,9 @@ import { resolveFileContentType } from '@/lib/workspace/materials'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
+  SubmissionWizardFooter,
   SubmissionWizardPage,
+  SubmissionWizardPanel,
   SubmissionWizardSidebar,
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
@@ -429,8 +431,11 @@ export default function AdminNewSubmissionPage() {
         sidebar={
           <SubmissionWizardSidebar
             eyebrow="New submission"
-            title="Add pitch materials."
+            title="Add the material you want judged"
             description="Upload a pitch deck, add a video link, or pick an example. Each item becomes a scored version."
+            currentStep={1}
+            stepCount={3}
+            backHref="/admin/submissions"
             steps={[
               { label: 'Add pitch materials', detail: 'Upload a PDF deck, video, or choose an example.' },
               { label: 'Select judges and settings', detail: 'Choose how the evaluation should run.' },
@@ -442,9 +447,21 @@ export default function AdminNewSubmissionPage() {
         <SubmissionWizardSurface
           eyebrow="Pitch material"
           title="Create the submission"
+          variant="plain"
         >
-          <form className="space-y-6" onSubmit={handleSubmit} aria-busy={submitting}>
+          <form className="grid gap-4" onSubmit={handleSubmit} aria-busy={submitting}>
             {cohortError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Teams could not be loaded. You can continue without assigning a team.</p> : null}
+            <div className="grid min-w-0 items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_25rem]">
+              <SubmissionWizardPanel title="Material" meta="Each item becomes its own submission" className="@4xl:min-h-[42.5rem]">
+                <PitchInputShelf
+                  items={shelfItems}
+                  onChange={setShelfItems}
+                  onExtractingChange={setShelfExtracting}
+                />
+                {shelfItems.length > 0 ? <p className="mt-3 text-xs font-semibold text-muted-foreground">{shelfItems.length} material {shelfItems.length === 1 ? 'item' : 'items'} added</p> : null}
+              </SubmissionWizardPanel>
+              <SubmissionWizardPanel title="Settings" className="@4xl:sticky @4xl:top-6 @4xl:min-h-[42.5rem]">
+                <div className="space-y-6">
             <SubmissionFormSection title="Assign to team (optional)">
               <Field label="Team (optional)">
                 {(control) => <NativeSelect {...control}
@@ -467,7 +484,6 @@ export default function AdminNewSubmissionPage() {
                 </p>
               ) : null}
             </SubmissionFormSection>
-
             <SubmissionFormSection
               title="Evaluation type"
               description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by the team.` : undefined}
@@ -478,50 +494,32 @@ export default function AdminNewSubmissionPage() {
                 onChange={(mode) => {
                   if (!lockedMode) setEvaluationType(mode)
                 }}
+                columnsClassName="grid-cols-1"
                 options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
                   value: item,
-                  label: formatEvaluationMode(item),
+                  label: item === 'ai' ? 'AI judges' : item === 'human' ? 'Human review' : 'Hybrid',
                   description:
                     item === 'ai'
-                      ? 'Automated panel evaluation.'
+                      ? 'A panel of AI judges scores in minutes.'
                       : item === 'human'
-                        ? 'Queue this submission for human review.'
-                        : 'Blend automated scoring with human review.',
+                        ? 'Queue it for human reviewers.'
+                        : 'AI scores first, then human reviewers.',
                 }))}
               />
             </SubmissionFormSection>
-
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="text-base font-semibold">Pitch input</div>
-                <span
-                  className={`rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-success transition-opacity ${shelfItems.length > 0 ? 'opacity-100' : 'opacity-0'}`}
-                >
-                  {shelfItems.length}
-                </span>
-              </div>
-              <PitchInputShelf
-                items={shelfItems}
-                onChange={setShelfItems}
-                onExtractingChange={setShelfExtracting}
-              />
+                <section className="border-t border-border pt-5"><h3 className="text-sm font-extrabold">What happens next</h3><ol className="mt-3 grid gap-3 text-xs font-semibold text-muted-foreground">{['Confirm the evaluation setup.', 'Choose the judge panel.', 'Follow progress and open the report.'].map((item, index) => <li key={item} className="flex gap-2.5"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{index + 1}</span><span className="pt-0.5">{item}</span></li>)}</ol></section>
+                </div>
+              </SubmissionWizardPanel>
             </div>
-
-            <div className="flex min-w-0 flex-wrap items-center gap-3 border-t border-border pt-4">
+            <SubmissionWizardFooter status={`${shelfItems.length} ${shelfItems.length === 1 ? 'submission' : 'submissions'}${shelfExtracting ? ' · preparing material' : ''}`}>
+              <Button type="button" variant="outline" onClick={goToSubmissions}>Cancel</Button>
               <Button
                 type="submit"
                 disabled={submitting || shelfExtracting}
               >
                 {submitting ? 'Uploading...' : shelfExtracting ? 'Extracting audio...' : 'Continue to evaluation setup'}
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={goToSubmissions}
-              >
-                Cancel
-              </Button>
-            </div>
+            </SubmissionWizardFooter>
           </form>
         </SubmissionWizardSurface>
       </SubmissionWizardPage>

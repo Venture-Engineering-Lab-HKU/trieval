@@ -119,7 +119,7 @@ test('directory grouping retains team-first/root fallback and branch-order-befor
 for (const [patch, title, track] of [[{ teams: null, cohorts: null, branch_name: null }, 'Untitled submission', 'Independent'], [{ teams: { team_name: '  Team  ' } }, 'Team', 'Competition'], [{ teams: null, branch_name: '  Named  ', cohorts: { name: '  Track  ' } }, 'Named', 'Track']]) test('directory model retains existing display fallbacks: ' + title, () => {
   const row = model.toSubmissionRows([deck('d1', patch)])[0]; assert.equal(row.title, title); assert.equal(row.track, track)
 })
-for (const [patch, label] of [[{}, '—'], [{ average_score: 0 }, '0/7'], [{ average_score: 6.2, scale_max: 10 }, '6.2/10'], [{ average_score: 5, scale_max: 0 }, '5/7']]) test('directory score text preserves raw precision and original scale fallback: ' + label, () => assert.equal(model.scoreLabel(deck('d1', patch)), label))
+for (const [patch, label] of [[{}, '—'], [{ average_score: 0 }, '0.0'], [{ average_score: 6.2, scale_max: 10 }, '6.2'], [{ average_score: 5, scale_max: 0 }, '5.0'], [{ average_score: 56.1, scale_max: 100 }, '5.6']]) test('directory score text uses the reference ten-point display: ' + label, () => assert.equal(model.scoreLabel(deck('d1', patch)), label))
 
 function readHarness(config = {}) {
   const queries = [], summaryCalls = []

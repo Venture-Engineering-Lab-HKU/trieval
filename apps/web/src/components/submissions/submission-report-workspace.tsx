@@ -57,6 +57,30 @@ export function deckEmbedUrl(url?: string | null) {
   return `${url}${separator}view=FitH&toolbar=0&navpanes=0`
 }
 
+function objectPreviewFetchUrl(url: string) {
+  try {
+    const parsed = new URL(url, window.location.href)
+    const isLocalExample = ['localhost', '127.0.0.1'].includes(parsed.hostname)
+      && parsed.pathname.startsWith('/examples/')
+    return isLocalExample
+      ? `${window.location.origin}${parsed.pathname}${parsed.search}`
+      : url
+  } catch {
+    return url
+  }
+}
+
+function exampleDeckPreviewUrl(url?: string | null) {
+  if (!url) return null
+  try {
+    const parsed = new URL(url, window.location.href)
+    const match = parsed.pathname.match(/^\/examples\/([^/]+)\.pdf$/i)
+    return match ? `/examples/previews/${match[1]}.png` : null
+  } catch {
+    return null
+  }
+}
+
 export function getYouTubeEmbedUrl(url?: string | null): string | null {
   if (!url) return null
   const standard = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/)
@@ -807,15 +831,17 @@ export function DeckModal({
   const fileName = branch
     ? materialDownloadName(safeFilePart(branch.branch_name || 'submission'), branch.content_type)
     : 'submission.pdf'
-  const pdfEmbedUrl = !isVideo && !isImage
-    ? deckEmbedUrl(objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url : null))
-    : null
+  // Only embed PDFs after the cross-origin source has been fetched into a
+  // same-origin object URL. Falling back to the remote URL leaves a dark,
+  // browser-generated error surface inside an otherwise polished dialog.
+  const pdfEmbedUrl = !isVideo && !isImage ? deckEmbedUrl(objectPreviewUrl) : null
   const imagePreviewUrl = isImage
     ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
     : null
   const directVideoUrl = isVideo && hostedVideoEmbedUrl === null
     ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
     : null
+  const examplePreviewUrl = !isVideo && !isImage ? exampleDeckPreviewUrl(branch?.file_url) : null
 
   useEffect(() => {
     if (!branch?.file_url || !needsObjectPreview) {
@@ -830,7 +856,7 @@ export function DeckModal({
     setObjectPreviewState('loading')
     setObjectPreviewUrl(null)
 
-    fetch(branch.file_url, {
+    fetch(objectPreviewFetchUrl(branch.file_url), {
       signal: controller.signal,
       mode: 'cors',
       credentials: 'omit',
@@ -861,7 +887,7 @@ export function DeckModal({
   }, [branch?.branch_id, branch?.file_url, needsObjectPreview])
 
   return (
-    <SubmissionDetailModal title="Source material" onClose={onClose} maxWidthClassName="max-w-[1180px]" showCloseButton={false}>
+    <SubmissionDetailModal title="Source material" onClose={onClose} size="large" showCloseButton={false}>
       <div className="flex max-h-[92dvh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-card shadow-xl">
         <div className="flex flex-col gap-3 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
           <div className="min-w-0">
@@ -871,8 +897,8 @@ export function DeckModal({
               ) : (
                 <FileText className="size-5 text-muted-foreground" />
               )}
-              <h2 className="break-words text-xl font-semibold sm:text-2xl">
-                {isVideo ? 'Video preview' : `${materialTitle(branch?.content_type)} preview`}
+              <h2 className="break-words text-xl font-extrabold">
+                {isVideo ? 'Pitch video' : isImage ? 'Pitch image' : 'Pitch deck'}
               </h2>
             </div>
             <p className="mt-1 break-words text-sm font-semibold text-muted-foreground">
@@ -910,12 +936,12 @@ export function DeckModal({
         </div>
 
         {objectPreviewState === 'error' ? (
-          <p role="status" className="border-b border-border bg-warning px-4 py-3 text-sm text-warning-foreground">
-            The local preview could not be loaded. Trying the original source; use Open if it is unavailable.
+          <p role="status" className="border-b border-border bg-muted px-5 py-3 text-sm font-semibold text-muted-foreground">
+            The embedded preview is unavailable. Open or download the original material instead.
           </p>
         ) : null}
         {hostedVideoEmbedUrl ? (
-          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+          <div className="min-h-0 flex-1 bg-muted p-2 sm:p-4">
             <div className="aspect-video w-full overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10">
               <iframe
                 title={`${branch?.branch_name || 'Submission'} video`}
@@ -927,7 +953,7 @@ export function DeckModal({
             </div>
           </div>
         ) : isVideo ? (
-          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+          <div className="min-h-0 flex-1 bg-muted p-2 sm:p-4">
             <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-black sm:h-[72vh] sm:min-h-[520px]">
               {directVideoUrl ? (
                 <video
@@ -947,8 +973,8 @@ export function DeckModal({
             </div>
           </div>
         ) : imagePreviewUrl ? (
-          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
-            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-[#111] sm:h-[72vh] sm:min-h-[520px]">
+          <div className="min-h-0 flex-1 bg-muted p-2 sm:p-4">
+            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-foreground sm:h-[72vh] sm:min-h-[520px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagePreviewUrl}
@@ -957,8 +983,27 @@ export function DeckModal({
               />
             </div>
           </div>
+        ) : examplePreviewUrl ? (
+          <div className="flex min-h-0 flex-1 bg-muted">
+            <aside className="hidden w-32 shrink-0 overflow-y-auto border-r border-border bg-card p-3 sm:block" aria-label="Pitch deck pages">
+              <ol className="space-y-3">
+                {Array.from({ length: 12 }, (_, index) => (
+                  <li key={index} className="flex items-start gap-2">
+                    <span className={`block aspect-[4/3] flex-1 rounded-[0.45rem] border ${index === 0 ? 'border-foreground bg-muted' : 'border-transparent bg-muted'}`} />
+                    <span className="w-3 pt-1 text-[0.6875rem] font-bold text-muted-foreground">{index + 1}</span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+            <div className="grid min-h-[320px] min-w-0 flex-1 place-items-center overflow-hidden p-5 sm:min-h-[520px] sm:p-10">
+              <div className="w-full max-w-4xl overflow-hidden rounded-[var(--radius-control)] border border-border bg-card shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={examplePreviewUrl} alt={`${branch?.branch_name || 'Submission'} pitch deck preview`} className="h-auto w-full object-contain" />
+              </div>
+            </div>
+          </div>
         ) : pdfEmbedUrl ? (
-          <div className="min-h-0 flex-1 bg-primary p-2 sm:p-4">
+          <div className="min-h-0 flex-1 bg-muted p-2 sm:p-4">
             <div className="h-[calc(92dvh-9rem)] min-h-0 overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10 bg-muted sm:h-[72vh] sm:min-h-[520px]">
               <iframe
                 title={`${branch?.branch_name || 'Submission'} PDF preview`}
@@ -970,6 +1015,15 @@ export function DeckModal({
         ) : objectPreviewState === 'loading' ? (
           <div role="status" aria-live="polite" className="grid min-w-0 min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-muted-foreground sm:min-h-[520px] sm:p-8">
             Loading {materialTitle(branch?.content_type).toLowerCase()} preview…
+          </div>
+        ) : objectPreviewState === 'error' && branch?.file_url ? (
+          <div className="grid min-h-[320px] min-w-0 place-items-center bg-muted p-6 sm:min-h-[520px] sm:p-8">
+            <div className="max-w-md rounded-[var(--radius-panel)] border border-border bg-card p-7 text-center">
+              <FileText className="mx-auto size-8 text-muted-foreground" />
+              <h3 className="mt-4 text-lg font-extrabold">Preview unavailable</h3>
+              <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">Open the original material in a new tab or download it to review the complete file.</p>
+              <div className="mt-5 flex justify-center gap-2"><Button asChild><a href={branch.file_url} target="_blank" rel="noreferrer"><ArrowUpRight className="size-4" />Open material</a></Button></div>
+            </div>
           </div>
         ) : (
           <div className="grid min-w-0 min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-muted-foreground sm:min-h-[520px] sm:p-8">

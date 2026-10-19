@@ -11,7 +11,7 @@ export function DesktopSidebar({ controller, collapsed = false, onCollapsedChang
   collapsed?: boolean
   onCollapsedChange?: (collapsed: boolean) => void
 }) {
-  const { model, userLabel, handleSignOut, prefetchRoute } = controller
+  const { model, userLabel, handleSignOut, signingOut, prefetchRoute } = controller
   if (!model.items.length) return null
 
   return (
@@ -42,7 +42,7 @@ export function DesktopSidebar({ controller, collapsed = false, onCollapsedChang
       </div>
 
       {model.creationHref ? (
-        <Button asChild size={collapsed ? 'icon' : 'default'} className={cn('mb-3.5 h-11 rounded-[0.875rem] text-[0.9375rem] font-extrabold transition-transform hover:scale-[1.03] active:scale-[0.97]', collapsed ? 'mx-auto size-11 p-0' : 'w-full')}>
+        <Button asChild size={collapsed ? 'icon' : 'default'} className={cn('mb-3.5 h-11 rounded-[var(--radius-control)] text-[0.9375rem] font-extrabold transition-transform hover:scale-[1.03] active:scale-[0.97]', collapsed ? 'mx-auto size-11 p-0' : 'w-full')}>
           <Link href={model.creationHref} aria-label={collapsed ? 'New submission' : undefined} data-tooltip={collapsed ? 'New submission' : undefined} className={collapsed ? 'trieval-navigation-tip' : undefined}>
             <Plus className="size-5" />
             {collapsed ? null : <span>New submission</span>}
@@ -55,19 +55,20 @@ export function DesktopSidebar({ controller, collapsed = false, onCollapsedChang
         {collapsed ? null : <div className="mt-3"><NavigationNotice controller={controller} /></div>}
       </div>
 
-      <div className="grid gap-3 pt-2">
+      <div className="grid gap-0.5 pt-2">
         <Button
           type="button"
           variant="ghost"
           onClick={() => { void handleSignOut() }}
+          disabled={signingOut}
           aria-label={collapsed ? 'Log out' : undefined}
           data-tooltip={collapsed ? 'Log out' : undefined}
           className={cn(navigationLinkVariants({ collapsed }), collapsed && 'trieval-navigation-tip')}
         >
           <LogOut aria-hidden="true" className="size-[1.125rem] shrink-0 stroke-[1.8]" />
-          {collapsed ? null : <span>Log out</span>}
+          {collapsed ? null : <span>{signingOut ? 'Logging out…' : 'Log out'}</span>}
         </Button>
-        <div className={cn('flex min-w-0 items-center gap-3 border-t border-foreground/10 pt-3.5', collapsed ? 'trieval-navigation-tip justify-center' : 'px-1.5')} data-tooltip={collapsed ? userLabel : undefined}>
+        <div className={cn('mt-2 flex min-h-13 min-w-0 items-center gap-3 border-t border-foreground/10 pt-2.5', collapsed ? 'trieval-navigation-tip justify-center' : 'px-1.5')} data-tooltip={collapsed ? userLabel : undefined}>
           <span className="inline-flex size-[2.125rem] shrink-0 items-center justify-center rounded-full bg-muted text-[0.6875rem] font-extrabold" aria-hidden="true">{accountInitials(userLabel)}</span>
           {collapsed ? null : (
             <span className="grid min-w-0 leading-tight">

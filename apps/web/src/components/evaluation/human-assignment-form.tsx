@@ -30,7 +30,7 @@ export function HumanAssignmentForm({ decks, evaluators, deckId, evaluatorId, pa
   submitLabel?: string
   busyLabel?: string
 }) {
-  return <Dialog label="Assign evaluator" onClose={onClose} className="max-w-[640px]">
+  return <Dialog label="Assign evaluator" onClose={onClose} size="medium">
     <section className="min-w-0 bg-card text-card-foreground" aria-busy={submitting}>
       <div className="flex items-start justify-between gap-4 border-b border-border p-4 sm:p-5">
         <div>

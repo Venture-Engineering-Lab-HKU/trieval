@@ -6,12 +6,12 @@ import { navigationIconFor, navigationItemLabel } from './navigation-icons'
 import { cn } from '@/lib/utils'
 
 const navigationLinkVariants = cva(
-  'flex h-11 w-full items-center gap-3.5 rounded-[var(--radius-control)] px-3 text-left text-[0.9375rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  'flex h-11 w-full items-center gap-3.5 rounded-[var(--radius-navigation)] px-3 text-left text-[0.9375rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
   {
     variants: {
       active: {
         true: 'bg-secondary font-extrabold text-primary-foreground hover:bg-secondary',
-        false: '',
+        false: 'justify-start',
       },
       collapsed: {
         true: 'justify-center gap-0 px-0',

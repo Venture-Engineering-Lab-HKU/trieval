@@ -9,7 +9,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { ContentState } from '@/components/layout/content-state'
 import { CohortSelector } from '@/components/teams/cohort-selector'
 import { formatVersionStatus } from '@/lib/versions/version-format'
-import { scoreLabel } from '@/lib/workspace/submissions/directory-model'
+import { displayScore10, scoreLabel } from '@/lib/workspace/submissions/directory-model'
 import type { AdminSubmissionRow, DeckWithTeamAndScore, DirectoryReadState, ModeFilter, StatusFilter } from '@/lib/workspace/submissions/directory-contracts'
 import { SubmissionCard, SubmissionsHero, SubmissionsPageShell, SubmissionsSection, SubmissionsStatsGrid } from './submissions-overview'
 
@@ -58,7 +58,7 @@ export function AdminSubmissionDirectoryScreen({ readState, rows, filteredDecks,
         ) : <ul className="space-y-3">{rows.map(row => {
           const latestBranch = row.branches[row.branches.length - 1]
           const latestDeck = filteredDecks.find(deck => deck.deck_id === row.latest_deck_id)
-          return <li key={row.submission_id}><SubmissionCard href={`/admin/decks/${row.latest_deck_id}/results`} title={row.title} track={row.track} versionCount={row.branches.length} latestVersionLabel={latestBranch?.branch_name} statusLabel={formatVersionStatus(row.latest_status)} scoreLabel={latestDeck ? scoreLabel(latestDeck) : row.latest_score === null ? 'Not scored' : row.latest_score.toFixed(2)} updatedAt={new Date(row.updated_at).toLocaleDateString()} /></li>
+          return <li key={row.submission_id}><SubmissionCard href={`/admin/decks/${row.latest_deck_id}/results`} title={row.title} track={row.track} versionCount={row.branches.length} latestVersionLabel={latestBranch?.branch_name} statusLabel={formatVersionStatus(row.latest_status)} scoreLabel={latestDeck ? scoreLabel(latestDeck) : row.latest_score === null ? 'Not scored' : displayScore10(row.latest_score).toFixed(1)} updatedAt={new Date(row.updated_at).toLocaleDateString()} /></li>
         })}</ul>}
         {readState === 'ready' && filteredCount > 0 ? <nav aria-label="Submission pagination" className="mt-5 flex min-w-0 flex-wrap items-end justify-between gap-4 border-t border-border pt-4">
           <div className="flex min-w-0 flex-wrap items-end gap-3">

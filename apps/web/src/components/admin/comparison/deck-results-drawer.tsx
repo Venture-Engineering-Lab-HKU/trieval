@@ -49,8 +49,8 @@ export function DeckResultsDrawer({
     score: Number(evaluation.overallScore.toFixed(1)),
   }))
   const decisionData = [
-    { name: 'Recommended', value: passCount, color: '#9fe870' },
-    { name: 'Review', value: failCount, color: '#0e0f0c' },
+    { name: 'Recommended', value: passCount, color: 'var(--primary)' },
+    { name: 'Review', value: failCount, color: 'var(--foreground)' },
   ].filter((item) => item.value > 0)
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export function DeckResultsDrawer({
   }, [evaluations, selectedEvaluationId])
 
   return (
-    <Dialog label={`Results: ${deck.team_name || 'Untitled submission'}`} onClose={onClose} className="max-w-[1240px]">
+    <Dialog label={`Results: ${deck.team_name || 'Untitled submission'}`} onClose={onClose} size="large">
       <section className="@container flex min-w-0 flex-col bg-card text-card-foreground">
         <div className="border-b border-border p-5">
           <div className="flex items-start justify-between gap-4">
