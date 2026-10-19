@@ -49,6 +49,7 @@ const defaultJudges = ['J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'J107', '
 const wizard = loadWebSource('components/submissions/submission-wizard.tsx')
 const card = loadWebSource('components/submissions/submission-judge-card.tsx').SubmissionJudgeCard
 const progress = loadWebSource('components/submissions/submission-creation-progress.tsx').SubmissionCreationProgress
+const pdfRedaction = loadWebSource('lib/media/pdf-redaction.ts')
 const evaluationProfiles = loadWebSource('lib/profiles/evaluation-profiles.ts', {
   '@/lib/profiles/settings-manager': {
     getDefaultSettings: () => ({}),
@@ -62,6 +63,13 @@ test('virtual system profile exposes the official ten-judge panel', () => {
   assert.deepEqual(evaluationProfiles.getVirtualSystemEvaluationProfile().default_system_judge_ids, [
     'J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'J107', 'J108', 'J109', 'J110',
   ])
+})
+
+test('automatic PDF redaction normalizes phrases, counts matches and preserves protected filenames', () => {
+  assert.deepEqual(pdfRedaction.parsePdfRedactionTerms(' Founder name \nCustomer A\nFounder name\n'), ['Founder name', 'Customer A'])
+  assert.equal(pdfRedaction.redactedPdfFileName('Private Pitch.pdf'), 'Private Pitch-redacted.pdf')
+  assert.equal(pdfRedaction.redactedPdfFileName('Private Pitch-redacted.pdf'), 'Private Pitch-redacted.pdf')
+  assert.equal(pdfRedaction.countPdfRedactions({ pages: [{ redactions: 1 }, { redactions: 2 }] }), 3)
 })
 
 test('wizard has one page heading, section hierarchy, visible stepper and truthful phase count', () => {
@@ -202,6 +210,13 @@ async function addAndCreate(context, items) {
   await submit(tree)
   return await context.fixture.settle()
 }
+function selectJudgeIds(context, tree, judgeIds) {
+  for (const judgeId of judgeIds) {
+    nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === judgeId).props.onToggle()
+    tree = context.fixture.render()
+  }
+  return tree
+}
 const example = (id = 'i1', contentType = 'pdf') => ({ id, kind: 'example', name: 'Example ' + id, fileUrl: '/examples/' + id + '.' + (contentType === 'image' ? 'png' : contentType === 'video' ? 'mp4' : 'pdf'), contentType })
 
 for (const role of ['user', 'admin']) test(role + ' creation ignores a duplicate submit before the busy state rerenders', async () => {
@@ -265,6 +280,22 @@ for (const role of ['user', 'admin']) for (const kind of ['pdf-file', 'image-fil
     else assert.match(c.uploads[0].storagePath, new RegExp('^' + (role === 'user' ? 'customer' : 'admin') + '-submissions/' + (kind === 'image-file' ? 'images' : 'pdfs') + '/'))
   }
 })
+test('personal PDF redaction uploads only the protected copy while retaining the original submission name', async () => {
+  const original = file('Private Pitch.pdf', 'application/pdf')
+  const protectedCopy = file('Private Pitch-redacted.pdf', 'application/pdf')
+  const c = routeFixture('user')
+  await addAndCreate(c, [{
+    kind: 'pdf-file',
+    id: 'protected-pdf',
+    file: protectedCopy,
+    sourceFile: original,
+    redaction: { terms: ['Founder name'], pageCount: 2, totalRedactions: 1, counts: { emails: 0, phones: 0, links: 0, terms: 1 }, sha256: 'protected-hash' },
+  }])
+  assert.equal(c.uploads.length, 1)
+  assert.equal(c.uploads[0].blob, protectedCopy)
+  assert.notEqual(c.uploads[0].blob, original)
+  assert.equal(c.calls.find(call => call.url === '/api/user/submissions').body.team_name, 'Private Pitch')
+})
 test('personal Drive source requires a ready PDF/image import and keeps its stored URL', async () => {
   const c = routeFixture('user')
   await addAndCreate(c, [{ kind: 'drive', id: 'drive1', url: 'https://drive.google.com/file/d/id', status: 'ready', name: 'Drive material', fileUrl: 'https://storage.invalid/drive.pdf', contentType: 'pdf' }])
@@ -292,22 +323,28 @@ for (const role of ['user', 'admin']) test(role + ' optional audio upload failur
   assert.equal(body.audio_storage_path, null)
   assert.equal(body.audio_storage_bucket, null)
 })
-for (const role of ['user', 'admin']) test(role + ' default evaluation uses the intended panel and full-quality output', async () => {
+for (const role of ['user', 'admin']) test(role + ' default evaluation uses the selected panel and full-quality output', async () => {
   const c = routeFixture(role)
   let tree = await addAndCreate(c, [example()])
+  if (role === 'user') {
+    tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
+  }
   field(tree, 'Context notes (optional)').props.onChange({ target: { value: '  Evidence context  ' } })
   tree = c.fixture.render()
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
-  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: role === 'user' ? defaultJudges.map(item => item.reviewer_id) : ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
+  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: role === 'user' ? defaultJudges.slice(0, 3).map(item => item.reviewer_id) : ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
   assert.equal(find(tree, 'SubmissionCreationProgress').props.job.status, 'queued')
 })
-test('personal default pitch template presents and selects the full ten-judge reference panel', async () => {
+test('personal default pitch template presents ten judges with none preselected and requires three', async () => {
   const c = routeFixture('user')
   const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /10 of 10 selected/)
+  assert.match(text(tree), /0 of 10 selected/)
+  assert.match(find(tree, 'SubmissionWizardFooter').props.status, /choose 3 more to continue/)
   assert.equal(nodes(tree).filter(node => node.type?.name === 'SubmissionJudgeCard').length, 10)
+  assert.equal(nodes(tree).find(node => text(node) === 'Start evaluation').props.disabled, true)
+  assert.ok(find(tree, 'ReportDisplayFieldPicker'))
   assert.equal(nodes(tree).some(node => node.type?.name === 'OptionCards' && node.props.label === 'Judge selection'), false)
   assert.doesNotMatch(text(tree), /Evaluation depth|Fast review|Detailed review/)
 })
@@ -369,6 +406,7 @@ for (const role of ['user', 'admin']) test(role + ' partial batch evaluation tra
     if (url === '/api/user/evaluation-jobs/job2' && !options) return response({ job: { job_id: 'job2', status: 'partial', current_step: 'complete' }, events: [] })
   } })
   let tree = await addAndCreate(c, [example('i1'), example('i2')])
+  if (role === 'user') tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   assert.equal(c.calls.filter(call => /\/evaluate$/.test(call.url)).length, 2)
@@ -379,6 +417,7 @@ for (const role of ['user', 'admin']) test(role + ' partial batch evaluation tra
 for (const role of ['user', 'admin']) test(role + ' all evaluations failed stays in setup and allows a deliberate retry', async () => {
   const c = routeFixture(role, { fetch: url => /\/evaluate$/.test(url) ? response({ error: 'Queue denied' }, false) : undefined })
   let tree = await addAndCreate(c, [example()])
+  if (role === 'user') tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   assert.equal(find(tree, 'SubmissionWizardSurface').props.title, 'Set up evaluation')
@@ -413,6 +452,7 @@ test('personal profile defaults retain custom ID prefix and reviewer URL scope',
   tree = await c.fixture.settle()
   assert.equal(options(tree, 'Judge selection').value, 'manual')
   assert.ok(c.calls.some(call => call.url === '/api/user/reviewers?profile_id=custom-profile'))
+  tree = selectJudgeIds(c, tree, ['j1', 'custom:j2', 'custom:j3'])
   await action(tree, 'Start evaluation')
   const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
   assert.deepEqual(body.judge_ids, ['j1', 'custom:j2', 'custom:j3'])
@@ -430,6 +470,7 @@ test('admin cohort failure announces optional unassigned fallback', async () => 
 for (const role of ['user', 'admin']) test(role + ' failed tracked job retry preserves POST endpoint and does not retry automatically', async () => {
   const c = routeFixture(role, { fetch: (url, options) => !options && url.startsWith('/api/user/evaluation-jobs/') ? response({ job: { job_id: 'job1', status: 'failed', error_message: 'Worker failed' }, events: [] }) : undefined })
   let tree = await addAndCreate(c, [example()])
+  if (role === 'user') tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   assert.equal(c.calls.filter(call => /\/retry$/.test(call.url)).length, 0)
@@ -745,14 +786,19 @@ test('video missing name/URL validation performs no writes and unlocks after HTT
 function shelfFixture({ initial = [], enableGoogleDrive = false, fetcher } = {}) {
   let items = initial
   const calls = []
+  const notifications = []
   const props = { items, enableGoogleDrive, onChange: next => { items = next }, onExtractingChange: noop }
   const fixture = hookCommandFixture('components/submissions/pitch-input-shelf.tsx', 'PitchInputShelf', props, {
     '@/components/submissions/google-drive-browser': { GoogleDriveBrowser: () => null },
+    '@/components/submissions/pdf-redaction-dialog': {
+      PdfRedactionDialog: function PdfRedactionDialog() { return null },
+    },
+    sonner: { toast: { error: message => notifications.push(message) } },
     '@/lib/api-client': { authFetch: async (...args) => { calls.push(args); assert.ok(fetcher, 'Unexpected Drive import'); return fetcher(...args) } },
     '@/lib/media/audio-extractor': { extractAudioFromVideo: async () => new Blob(['audio']) },
   })
   fixtures.push(fixture)
-  return { fixture, calls, items: () => items, settle: () => fixture.settle({ ...props, items }) }
+  return { fixture, calls, notifications, items: () => items, settle: () => fixture.settle({ ...props, items }) }
 }
 test('material shelf retains native multi-file input, named pressed source choices and actual drop callback', async () => {
   const c = shelfFixture()
@@ -773,6 +819,32 @@ test('material shelf accepts PDF/image/video, preserves supplied audio preparati
   await c.settle()
   assert.deepEqual(c.items().map(item => item.kind), ['pdf-file', 'image-file', 'video-file'])
   assert.ok(c.items()[2].audioBlob instanceof Blob)
+})
+test('material shelf rejects PDFs above the provider limit before upload', async () => {
+  const c = shelfFixture()
+  const oversizedPdf = { name: 'Huge.pdf', type: 'application/pdf', size: 50 * 1024 * 1024 + 1 }
+  chooseFiles(await c.settle(), [oversizedPdf])
+  await c.settle()
+  assert.equal(c.items().length, 0)
+  assert.match(c.notifications[0], /larger than the 50 MB PDF limit/)
+})
+test('material shelf exposes automatic information hiding before upload and replaces only the upload copy', async () => {
+  const c = shelfFixture()
+  const original = file('Private Pitch.pdf', 'application/pdf')
+  chooseFiles(await c.settle(), [original])
+  let tree = await c.settle()
+  const card = find(tree, 'ShelfItemCard')
+  assert.equal(typeof card.props.onRedact, 'function')
+  card.props.onRedact()
+  tree = await c.settle()
+  const dialog = find(tree, 'PdfRedactionDialog')
+  assert.equal(dialog.props.sourceFile, original)
+  const protectedCopy = file('Private Pitch-redacted.pdf', 'application/pdf')
+  dialog.props.onApply(protectedCopy, { terms: ['Founder name'], pageCount: 2, totalRedactions: 1, counts: { emails: 0, phones: 0, links: 0, terms: 1 }, sha256: 'protected-hash' })
+  tree = await c.settle()
+  assert.equal(c.items()[0].file, protectedCopy)
+  assert.equal(c.items()[0].sourceFile, original)
+  assert.deepEqual(find(tree, 'ShelfItemCard').props.item.redaction.terms, ['Founder name'])
 })
 test('material examples keep duplicate suppression and original source URL', async () => {
   const c = shelfFixture()
@@ -796,7 +868,8 @@ test('material preview adopts shared dialog with preserved backdrop dismiss and 
   tree = await c.settle()
   const dialog = find(tree, 'Dialog')
   assert.equal(dialog.props.closeOnBackdrop, true)
-  assert.equal(nodes(dialog).find(node => node.type === 'img').props.src, '/examples/previews/example-pitch-1.png')
+  assert.equal(nodes(dialog).find(node => node.type === 'iframe').props.src, '/examples/example-pitch-1.pdf')
+  assert.match(text(dialog), /Hide preview/)
   dialog.props.onClose()
   assert.equal(find(await c.settle(), 'Dialog'), undefined)
 })

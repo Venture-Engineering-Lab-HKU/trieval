@@ -86,6 +86,7 @@ route,type,path
 "/api/user/evaluation-profile-assistant/approval","API handler","apps/web/src/app/api/user/evaluation-profile-assistant/approval/route.ts"
 "/api/user/evaluation-profiles","API handler","apps/web/src/app/api/user/evaluation-profiles/route.ts"
 "/api/user/evaluation-settings","API handler","apps/web/src/app/api/user/evaluation-settings/route.ts"
+"/api/user/material-redaction","API handler","apps/web/src/app/api/user/material-redaction/route.ts"
 "/api/user/review-assignments","API handler","apps/web/src/app/api/user/review-assignments/route.ts"
 "/api/user/review-assignments/[id]","API handler","apps/web/src/app/api/user/review-assignments/[id]/route.ts"
 "/api/user/reviewers","API handler","apps/web/src/app/api/user/reviewers/route.ts"

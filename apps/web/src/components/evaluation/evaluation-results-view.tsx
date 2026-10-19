@@ -7,16 +7,12 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
+import { ReportDisplayFieldPicker } from './report-display-field-picker'
+import { useReportDisplayPreferences } from './use-report-display-preferences'
 import { Dialog } from '@/components/ui/dialog'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
-import {
-  DEFAULT_REPORT_OUTPUT_FIELDS,
-  normalizeReportOutputFields,
-  REPORT_DISPLAY_STORAGE_KEY,
-  REPORT_OUTPUT_OPTIONS,
-  type ReportOutputField,
-} from '@/lib/evaluation/reports/display-preferences'
+import type { ReportOutputField } from '@/lib/evaluation/reports/display-preferences'
 import {
   arrayText,
   firstText,
@@ -143,26 +139,7 @@ function ReportDisplayControls({
         Report display
       </summary>
       <div className="border-t border-border px-4 py-4">
-        <p className="max-w-3xl text-sm font-medium leading-5 text-muted-foreground">
-          Scores and all criteria always stay visible. These controls only change this browser&apos;s report layout; the complete evaluation remains stored.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Optional report sections">
-          {REPORT_OUTPUT_OPTIONS.map(({ value, label }) => {
-            const active = visibleFields.includes(value)
-            return (
-              <Button
-                key={value}
-                type="button"
-                size="sm"
-                variant={active ? 'default' : 'outline'}
-                aria-pressed={active}
-                onClick={() => onToggle(value)}
-              >
-                {label}
-              </Button>
-            )
-          })}
-        </div>
+        <ReportDisplayFieldPicker visibleFields={visibleFields} onToggle={onToggle} showHeading={false} />
       </div>
     </details>
   )
@@ -729,7 +706,7 @@ export function EvaluationResultsView({
   const selectedRubrics = useMemo(() => selectedReport ? reportRubrics(selectedReport) : [], [selectedReport])
   const [selectedRubricId, setSelectedRubricId] = useState<string | null>(selectedRubrics[0]?.id || null)
   const [profileOpen, setProfileOpen] = useState(false)
-  const [visibleOutputFields, setVisibleOutputFields] = useState<ReportOutputField[]>(() => [...DEFAULT_REPORT_OUTPUT_FIELDS])
+  const { visibleOutputFields, toggleOutputField } = useReportDisplayPreferences()
 
   useEffect(() => {
     if (!reports.some((report) => report.evaluation_id === internalReportId)) {
@@ -743,15 +720,6 @@ export function EvaluationResultsView({
     }
   }, [selectedRubricId, selectedRubrics])
 
-  useEffect(() => {
-    try {
-      const savedFields = window.localStorage.getItem(REPORT_DISPLAY_STORAGE_KEY)
-      if (savedFields !== null) setVisibleOutputFields(normalizeReportOutputFields(JSON.parse(savedFields)))
-    } catch {
-      // Keep the complete default layout when browser storage is unavailable or malformed.
-    }
-  }, [])
-
   const selectedRubric = selectedRubrics.find((rubric) => rubric.id === selectedRubricId) || selectedRubrics[0] || null
   const judgeOwned = reports.some(isJudgeOwnedReportPayload)
   const sharedRubrics = useMemo(() => reports[0] ? reportRubrics(reports[0]) : [], [reports])
@@ -762,22 +730,6 @@ export function EvaluationResultsView({
   const selectReport = (reportId: string) => {
     setInternalReportId(reportId)
     onReportSelect?.(reportId)
-  }
-
-  const toggleOutputField = (field: ReportOutputField) => {
-    setVisibleOutputFields((currentFields) => {
-      const nextFields = currentFields.includes(field)
-        ? currentFields.filter((currentField) => currentField !== field)
-        : REPORT_OUTPUT_OPTIONS.map(({ value }) => value).filter((value) => value === field || currentFields.includes(value))
-
-      try {
-        window.localStorage.setItem(REPORT_DISPLAY_STORAGE_KEY, JSON.stringify(nextFields))
-      } catch {
-        // The UI preference still applies for this session when storage is unavailable.
-      }
-
-      return nextFields
-    })
   }
 
   if (!reports.length) {

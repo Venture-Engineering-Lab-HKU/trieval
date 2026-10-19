@@ -11,6 +11,8 @@ import { Field } from '@/components/ui/field'
 import { NativeSelect } from '@/components/ui/native-select'
 import { SubmissionJudgeCard } from '@/components/submissions/submission-judge-card'
 import { SubmissionCreationProgress } from '@/components/submissions/submission-creation-progress'
+import { ReportDisplayFieldPicker } from '@/components/evaluation/report-display-field-picker'
+import { useReportDisplayPreferences } from '@/components/evaluation/use-report-display-preferences'
 import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
@@ -102,15 +104,6 @@ function safeFilePart(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, '_')
 }
 
-function preferredJudgeIds(judges: JudgeOption[]): string[] {
-  const custom = judges.filter((judge) => judge.source === 'custom')
-  if (custom.length === 0) return []
-  return [
-    ...custom,
-    ...judges.filter((judge) => judge.source !== 'custom'),
-  ].slice(0, 3).map((judge) => judge.reviewer_id)
-}
-
 function profileJudgeIds(profile?: EvaluationProfileOption | null) {
   if (!profile) return []
   return [
@@ -153,6 +146,7 @@ export default function UserNewSubmissionPage() {
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [starting, setStarting] = useState(false)
+  const { visibleOutputFields, toggleOutputField } = useReportDisplayPreferences()
 
   // Progress state
   const [activeJobId, setActiveJobId] = useState<string | null>(null)
@@ -193,15 +187,11 @@ export default function UserNewSubmissionPage() {
         if (cancelled) return
         setReviewerState('ready')
         const nextJudges = payload.data as JudgeOption[]
-        const preferredIds = preferredJudgeIds(nextJudges)
         setJudges(nextJudges)
+        const availableIds = new Set(nextJudges.map((judge) => judge.reviewer_id))
+        setSelectedJudgeIds((currentIds) => currentIds.filter((id) => availableIds.has(id)))
         if (usesDefaultPitchTemplate) {
-          const availableIds = new Set(nextJudges.map((judge) => judge.reviewer_id))
           setJudgeSelection('manual')
-          setSelectedJudgeIds(DEFAULT_PITCH_DECK_JUDGE_IDS.filter((id) => availableIds.has(id)))
-        } else if (selectedTeamId !== 'independent' && preferredIds.length > 0) {
-          setJudgeSelection('manual')
-          setSelectedJudgeIds(preferredIds)
         }
       })
       .catch(() => {
@@ -320,13 +310,13 @@ export default function UserNewSubmissionPage() {
 
     if (usesDefaultPitchTemplate) {
       setJudgeSelection('manual')
-      setSelectedJudgeIds(selectedProfileJudgeIds)
+      setSelectedJudgeIds([])
       return
     }
 
     if (selectedProfile.judge_selection === 'manual' && selectedProfileJudgeIds.length > 0) {
       setJudgeSelection('manual')
-      setSelectedJudgeIds(selectedProfileJudgeIds.slice(0, 3))
+      setSelectedJudgeIds([])
       return
     }
 
@@ -992,11 +982,18 @@ export default function UserNewSubmissionPage() {
                   />}
                 </Field>
               </div>
+              <ReportDisplayFieldPicker
+                visibleFields={visibleOutputFields}
+                onToggle={toggleOutputField}
+                className="mt-5 border-t border-border pt-5"
+              />
             </SubmissionWizardPanel>
           </div>
 
           <div className="mt-5">
-            <SubmissionWizardFooter status={`${selectedJudgeIds.length || independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${usesDefaultPitchTemplate ? ' in 5 rubrics' : ''}`}>
+            <SubmissionWizardFooter status={judgeSelection === 'manual' && selectedJudgeIds.length < 3
+              ? `${selectedJudgeIds.length} judges selected · choose ${3 - selectedJudgeIds.length} more to continue`
+              : `${judgeSelection === 'manual' ? selectedJudgeIds.length : independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${usesDefaultPitchTemplate ? ' in 5 rubrics' : ''}`}>
               <Button type="button" variant="outline" onClick={() => setPhase('form')}>Back</Button>
               <Button type="button" variant="outline" onClick={goToSubmission}>Skip for now</Button>
               <Button

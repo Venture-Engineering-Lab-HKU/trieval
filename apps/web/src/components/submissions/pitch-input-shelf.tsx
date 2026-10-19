@@ -2,21 +2,33 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/ui/field'
 import { Dialog } from '@/components/ui/dialog'
-import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
+import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, ShieldCheck, UploadCloud, X } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { isGoogleDriveLink, parseGoogleDriveFolderId } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
 import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspace/materials'
 import { GoogleDriveBrowser, type DriveBrowserFile } from '@/components/submissions/google-drive-browser'
+import { PdfRedactionDialog } from '@/components/submissions/pdf-redaction-dialog'
+import {
+  MAX_REDACTED_PDF_BYTES,
+  type PdfRedactionSummary,
+} from '@/lib/media/pdf-redaction'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ShelfItem =
-  | { kind: 'pdf-file'; id: string; file: File }
+  | {
+      kind: 'pdf-file'
+      id: string
+      file: File
+      sourceFile?: File
+      redaction?: PdfRedactionSummary
+    }
   | { kind: 'image-file'; id: string; file: File }
   | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
   | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
@@ -69,7 +81,10 @@ async function fetchOEmbedTitle(url: string, provider: 'youtube' | 'loom'): Prom
 }
 
 export function getShelfItemName(item: ShelfItem): string {
-  if (item.kind === 'pdf-file' || item.kind === 'image-file' || item.kind === 'video-file') {
+  if (item.kind === 'pdf-file') {
+    return sanitizeTeamName((item.sourceFile || item.file).name)
+  }
+  if (item.kind === 'image-file' || item.kind === 'video-file') {
     return sanitizeTeamName(item.file.name)
   }
   if (item.kind === 'drive') {
@@ -114,7 +129,6 @@ const EXAMPLE_ITEMS = [
     name: 'Example pitch deck',
     description: 'A sample pitch deck to get started quickly',
     fileUrl: '/examples/example-pitch-1.pdf',
-    previewUrl: '/examples/previews/example-pitch-1.png',
     contentType: 'pdf' as const,
   },
   {
@@ -122,7 +136,6 @@ const EXAMPLE_ITEMS = [
     name: 'Abraham Grace Agency',
     description: 'Agency pitch deck example',
     fileUrl: '/examples/abraham-grace-agency.pdf',
-    previewUrl: '/examples/previews/abraham-grace-agency.png',
     contentType: 'pdf' as const,
   },
   {
@@ -130,7 +143,6 @@ const EXAMPLE_ITEMS = [
     name: 'BlossomTech',
     description: 'Tech startup pitch deck example',
     fileUrl: '/examples/blossomtech.pdf',
-    previewUrl: '/examples/previews/blossomtech.png',
     contentType: 'pdf' as const,
   },
 ]
@@ -142,11 +154,13 @@ function ShelfItemCard({
   extraction,
   onRemove,
   onPreview,
+  onRedact,
 }: {
   item: ShelfItem
   extraction?: ExtractionState
   onRemove: () => void
   onPreview: () => void
+  onRedact?: () => void
 }) {
   const isExtracting =
     extraction && (
@@ -160,13 +174,19 @@ function ShelfItemCard({
   let sub: string
   let badgeLabel: string
   let badgeClass: string
+  const isProtectedPdf = item.kind === 'pdf-file' && Boolean(item.redaction)
+  const redactionCount = item.kind === 'pdf-file' ? item.redaction?.totalRedactions || 0 : 0
 
   if (item.kind === 'pdf-file') {
     icon = <FileText className="size-4 text-success" />
-    label = item.file.name
-    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
-    badgeLabel = 'PDF'
-    badgeClass = 'bg-success-surface text-success'
+    label = (item.sourceFile || item.file).name
+    sub = isProtectedPdf
+      ? `${(item.file.size / 1024 / 1024).toFixed(1)} MB protected upload copy`
+      : `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
+    badgeLabel = isProtectedPdf ? 'Protected PDF' : 'PDF'
+    badgeClass = isProtectedPdf
+      ? 'bg-success text-primary-foreground'
+      : 'bg-success-surface text-success'
   } else if (item.kind === 'image-file') {
     icon = <ImageIcon className="size-4 text-success" />
     label = item.file.name
@@ -267,7 +287,25 @@ function ShelfItemCard({
             Audio extraction failed — visual-only
           </p>
         )}
+        {isProtectedPdf ? (
+          <p className="mt-0.5 text-xs font-semibold text-success">
+            {redactionCount} {redactionCount === 1 ? 'item' : 'items'} hidden automatically before upload
+          </p>
+        ) : null}
       </div>
+
+      {item.kind === 'pdf-file' && onRedact ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onRedact}
+          className="max-w-full whitespace-normal"
+        >
+          <ShieldCheck className="size-3.5" aria-hidden="true" />
+          {item.kind === 'pdf-file' && item.redaction ? 'Edit hidden information' : 'Hide information'}
+        </Button>
+      ) : null}
 
       <span className={cn('hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:inline-flex', badgeClass)}>
         {badgeLabel}
@@ -310,6 +348,7 @@ export function PitchInputShelf({
   const [previewExampleFileUrl, setPreviewExampleFileUrl] = useState<string | null>(null)
   const [urlInput, setUrlInput] = useState('')
   const [driveBrowserUrl, setDriveBrowserUrl] = useState<string | null>(null)
+  const [redactionItemId, setRedactionItemId] = useState<string | null>(null)
   const [extractionStates, setExtractionStates] = useState<Record<string, ExtractionState>>({})
   const fileInputRef = useRef<HTMLInputElement>(null)
   const previewObjectUrlRef = useRef<string | null>(null)
@@ -390,7 +429,11 @@ export function PitchInputShelf({
       const id = uid()
       const contentType = resolveFileContentType(file)
       if (contentType === 'pdf') {
-        newItems.push({ kind: 'pdf-file', id, file })
+        if (file.size > MAX_REDACTED_PDF_BYTES) {
+          toast.error(`${file.name} is larger than the 50 MB PDF limit.`)
+          continue
+        }
+        newItems.push({ kind: 'pdf-file', id, file, sourceFile: file })
       } else if (contentType === 'image') {
         newItems.push({ kind: 'image-file', id, file })
       } else if (contentType === 'video') {
@@ -564,14 +607,32 @@ export function PitchInputShelf({
     } else if (item.kind === 'drive') {
       url = item.fileUrl || item.url
     } else if (item.kind === 'example') {
-      const example = EXAMPLE_ITEMS.find(candidate => candidate.fileUrl === item.fileUrl)
-      url = example?.previewUrl || item.fileUrl
+      url = item.fileUrl
       setPreviewExampleFileUrl(item.fileUrl)
     } else {
       url = item.url
     }
     setPreviewName(getShelfItemName(item))
     setPreviewUrl(url)
+  }
+
+  const redactionItem = redactionItemId
+    ? items.find((item): item is Extract<ShelfItem, { kind: 'pdf-file' }> => (
+        item.id === redactionItemId && item.kind === 'pdf-file'
+      )) || null
+    : null
+
+  const applyPdfRedactions = (file: File, redaction: PdfRedactionSummary) => {
+    if (!redactionItem) return
+    const sourceFile = redactionItem.sourceFile || redactionItem.file
+    const nextItems = itemsRef.current.map((item): ShelfItem => (
+      item.id === redactionItem.id && item.kind === 'pdf-file'
+        ? { ...item, file, sourceFile, redaction }
+        : item
+    ))
+    itemsRef.current = nextItems
+    onChangeRef.current(nextItems)
+    setRedactionItemId(null)
   }
 
   return (
@@ -581,6 +642,15 @@ export function PitchInputShelf({
           initialUrl={driveBrowserUrl}
           onClose={() => setDriveBrowserUrl(null)}
           onConfirm={handleDriveBrowserConfirm}
+        />
+      ) : null}
+
+      {redactionItem ? (
+        <PdfRedactionDialog
+          sourceFile={redactionItem.sourceFile || redactionItem.file}
+          initialTerms={redactionItem.redaction?.terms}
+          onApply={applyPdfRedactions}
+          onClose={() => setRedactionItemId(null)}
         />
       ) : null}
 
@@ -594,13 +664,13 @@ export function PitchInputShelf({
               <X className="size-4" aria-hidden="true" />
             </Button>
           </header>
-          <div className="min-h-0 flex flex-1 bg-muted/40 p-4">{previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
+          <div className="min-h-0 flex flex-1 overflow-hidden bg-muted/40 p-4">{previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
             <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
             </div>
-          ) : <iframe src={previewUrl} className="min-h-0 w-full flex-1 rounded-[var(--radius-control)] bg-card" title={previewName} />}</div>
-          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Preview this material before continuing.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={closePreview}>Close</Button>{previewExampleFileUrl ? <Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewExampleFileUrl); if (example) handleAddExample(example); closePreview() }}>Use this example</Button> : null}</div></footer>
+          ) : <iframe src={previewUrl} className="h-full min-h-0 w-full flex-1 rounded-[var(--radius-control)] bg-card" title={previewName} />}</div>
+          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Scroll the document here, or hide the preview to keep editing.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={closePreview}>Hide preview</Button>{previewExampleFileUrl ? <Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewExampleFileUrl); if (example) handleAddExample(example); closePreview() }}>Use this example</Button> : null}</div></footer>
         </Dialog>
       )}
 
@@ -719,7 +789,7 @@ export function PitchInputShelf({
                     <div className="flex shrink-0 items-center gap-2">
                       <Button variant="outline"
                         type="button"
-                        onClick={() => { setPreviewName(example.name); setPreviewExampleFileUrl(example.fileUrl); setPreviewUrl(example.previewUrl) }}
+                        onClick={() => { setPreviewName(example.name); setPreviewExampleFileUrl(example.fileUrl); setPreviewUrl(example.fileUrl) }}
                         className={cn(
                           'size-11 shrink-0 rounded-[var(--radius-control)]',
                           isAdded
@@ -759,6 +829,7 @@ export function PitchInputShelf({
                 extraction={extractionStates[item.id]}
                 onRemove={() => removeItem(item.id)}
                 onPreview={() => previewShelfItem(item)}
+                onRedact={item.kind === 'pdf-file' ? () => setRedactionItemId(item.id) : undefined}
               />
             ))}
           </div>
