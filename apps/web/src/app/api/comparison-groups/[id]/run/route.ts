@@ -16,6 +16,8 @@ import {
   type ComparisonTrack,
 } from '@/lib/workspace/comparison-track'
 
+export const maxDuration = 300
+
 type DeckRow = {
   deck_id: string
   team_id: string

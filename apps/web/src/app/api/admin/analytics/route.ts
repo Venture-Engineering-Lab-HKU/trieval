@@ -3,6 +3,7 @@ import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership, getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 import { readAnalyticsPages } from '@/lib/workspace/analytics/read-pages'
 import { commonScoreMax, storedScoreMax } from '@/lib/evaluation/reports/score-scale'
+import { isJudgeOwnedEvaluationJob } from '@/lib/evaluation/reports/report-contract'
 
 type ReportRow = {
   evaluation_jobs?: unknown
@@ -185,18 +186,21 @@ export async function GET(request: NextRequest) {
   const reportsResult = await reportsQuery.order('created_at', { ascending: false }).order('report_id', { ascending: false }).limit(200)
   const reportsAvailable = checkedCount(reportsResult)
   const reports = checkedRows(reportsResult)
-  const safeReports = (reports as ReportRow[]).map(report => ({ ...report, score_max: storedScoreMax(report.evaluation_jobs) }))
-  if (safeReports.length !== Math.min(200, reportsAvailable)) throw new Error('Analytics report coverage unavailable')
+  const allReports = (reports as ReportRow[]).map(report => ({ ...report, score_max: storedScoreMax(report.evaluation_jobs) }))
+  if (allReports.length !== Math.min(200, reportsAvailable)) throw new Error('Analytics report coverage unavailable')
+  const safeReports = allReports.filter((report) => !isJudgeOwnedEvaluationJob(report.evaluation_jobs))
   const scoreScaleMax = commonScoreMax(safeReports)
   const reportScores = (scoreScaleMax === null ? [] : safeReports)
     .map((report) => Number(report.average_score))
     .filter((score) => Number.isFinite(score))
   const reportIds = safeReports.map((report) => report.report_id)
-  const coverage = { reportLimit: 200, reportsReturned: safeReports.length, reportsAvailable,
-    reportsSampled: reportsAvailable > safeReports.length, legacyLimit: 1000,
+  const coverage = { reportLimit: 200, reportsReturned: allReports.length, reportsAvailable,
+    reportsSampled: reportsAvailable > allReports.length, legacyLimit: 1000,
     legacyReturned: 0, legacyAvailable: 0, legacySampled: false, reviewerRows: 0,
     reviewerDetailsIncluded: !compact, scoresNormalized: false, scoreScaleMax,
-    scoreAggregatesWithheld: safeReports.length > 0 && scoreScaleMax === null, snapshot: 'independent_reads' }
+    scoreAggregatesWithheld: allReports.length > safeReports.length || (safeReports.length > 0 && scoreScaleMax === null),
+    judgeOwnedReportsExcluded: allReports.length - safeReports.length,
+    snapshot: 'independent_reads' }
 
   async function loadRecentActivity() {
     let recentQuery = db
@@ -250,7 +254,7 @@ export async function GET(request: NextRequest) {
       totalAssignments: totalAssignments ?? 0,
       entrepreneurCount,
       evaluatorCount,
-      totalReports: safeReports.length,
+      totalReports: allReports.length,
       averageScore: round(avgScore),
       scoreStdDev: null,
       passRate: round(passRate, 1),
@@ -427,7 +431,7 @@ export async function GET(request: NextRequest) {
     totalAssignments: totalAssignments ?? 0,
     entrepreneurCount,
     evaluatorCount,
-    totalReports: safeReports.length,
+    totalReports: allReports.length,
     averageScore: round(avgScore),
     scoreStdDev: round(scoreDeviation),
     passRate: round(passRate, 1),

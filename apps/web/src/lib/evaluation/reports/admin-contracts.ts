@@ -22,6 +22,7 @@ export interface EvaluationWithJudge {
   pass_fail: boolean
   created_at?: string
   visual_evidence?: EvaluationResultsReport['visual_evidence']
+  raw_response?: unknown
   assignments: {
     judges: {
       name: string
@@ -109,9 +110,11 @@ export type AgentReport = {
   evaluation_jobs?: {
     evaluation_depth?: 'fast' | 'detailed' | null
     evaluation_profile_id?: string | null
+    model_snapshot?: Record<string, unknown> | null
   } | Array<{
     evaluation_depth?: 'fast' | 'detailed' | null
     evaluation_profile_id?: string | null
+    model_snapshot?: Record<string, unknown> | null
   }> | null
   reviewer_evaluations?: AgentReviewerEvaluation[] | null
 }

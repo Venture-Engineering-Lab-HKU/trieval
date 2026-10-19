@@ -1,6 +1,7 @@
 import type { EvaluationWithJudge } from '@/lib/evaluation/reports/admin-contracts'
 import type { DeckWithTeam } from './contracts'
 import { csvCell } from '@/lib/exports/csv'
+import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
 
 function legacyVoteLabel(value?: 'Y' | 'N' | null, passFail?: boolean) {
   if (value === 'Y') return 'Yes'
@@ -17,21 +18,24 @@ export function adminResultsCsv(evaluations: EvaluationWithJudge[]) {
     'Feedback Pros', 'Feedback Cons', 'Recommendations',
     'Rubric Scores', 'Rubric Rows',
   ]
-  const rows = evaluations.map((e) => [
-    e.assignments?.judges?.judge_id || '',
-    e.assignments?.judges?.name || '',
-    e.assignments?.judges?.title || '',
-    e.assignments?.judges?.firm || '',
-    e.assignments?.judges?.years_in_vc || '',
-    e.overall_score,
-    legacyVoteLabel(e.recommend_vote, e.pass_fail),
-    e.pass_fail ? 'Pass' : 'Fail',
-    e.feedback_pros,
-    e.feedback_cons,
-    e.feedback_recommendations,
-    JSON.stringify(Object.fromEntries((e.visual_evidence || []).map((row) => [row.rubric_id, row.score ?? null]))),
-    JSON.stringify(e.visual_evidence || []),
-  ])
+  const rows = evaluations.map((e) => {
+    const judgeOwned = isJudgeOwnedReportPayload(e)
+    return [
+      e.assignments?.judges?.judge_id || '',
+      e.assignments?.judges?.name || '',
+      e.assignments?.judges?.title || '',
+      e.assignments?.judges?.firm || '',
+      e.assignments?.judges?.years_in_vc || '',
+      judgeOwned ? '' : e.overall_score,
+      judgeOwned ? '' : legacyVoteLabel(e.recommend_vote, e.pass_fail),
+      judgeOwned ? '' : e.pass_fail ? 'Pass' : 'Fail',
+      e.feedback_pros,
+      e.feedback_cons,
+      e.feedback_recommendations,
+      JSON.stringify(Object.fromEntries((e.visual_evidence || []).map((row) => [row.rubric_id, row.score ?? null]))),
+      JSON.stringify(e.visual_evidence || []),
+    ]
+  })
   const csv = [headers, ...rows].map(r => r.map(c => csvCell(typeof c === 'number' ? c : String(c))).join(',')).join('\n')
   return csv
 }

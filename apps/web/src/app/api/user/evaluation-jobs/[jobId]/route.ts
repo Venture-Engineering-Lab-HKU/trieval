@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { requireAuth } from '@/lib/server-auth'
 import { formatVersionName } from '@/lib/versions/version-format'
+import { isJudgeOwnedModelSnapshot } from '@/lib/evaluation/reports/report-contract'
 
 export async function GET(
   request: NextRequest,
@@ -29,6 +30,7 @@ export async function GET(
         avoid_previous_judges,
         user_notes,
         error_message,
+        model_snapshot,
         created_at,
         started_at,
         completed_at
@@ -79,6 +81,16 @@ export async function GET(
       return NextResponse.json({ error: 'Evaluation result unavailable' }, { status: 503 })
     }
 
+    const judgeOwned = isJudgeOwnedModelSnapshot(job.model_snapshot)
+    const publicReport = report && judgeOwned
+      ? {
+          report_id: report.report_id,
+          reviewer_count: report.reviewer_count,
+          created_at: report.created_at,
+          aggregation: 'none' as const,
+        }
+      : report
+
     return NextResponse.json({
       job: {
         job_id: job.job_id,
@@ -97,7 +109,7 @@ export async function GET(
         } : null,
       },
       events: events || [],
-      report: job.status === 'completed' || job.status === 'partial' ? report : null,
+      report: job.status === 'completed' || job.status === 'partial' ? publicReport : null,
     })
   } catch {
     return NextResponse.json({ error: 'Failed to load evaluation job' }, { status: 500 })

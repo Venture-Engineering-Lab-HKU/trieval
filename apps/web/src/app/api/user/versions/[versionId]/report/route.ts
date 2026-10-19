@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { requireAuth } from '@/lib/server-auth'
+import {
+  isJudgeOwnedEvaluationJob,
+  withoutAggregateReportFields,
+  withoutJudgeOwnedReviewerAggregates,
+} from '@/lib/evaluation/reports/report-contract'
 
 export async function GET(
   request: NextRequest,
@@ -51,7 +56,7 @@ export async function GET(
         concerns,
         recommendations,
         created_at,
-        evaluation_jobs!inner(status)
+        evaluation_jobs!inner(status, model_snapshot)
       `)
       .eq('deck_id', versionId)
       .in('evaluation_jobs.status', ['completed', 'partial'])
@@ -138,10 +143,17 @@ export async function GET(
       return NextResponse.json({ error: 'Version report details unavailable' }, { status: 503 })
     }
 
+    const judgeOwned = isJudgeOwnedEvaluationJob(report.evaluation_jobs)
+    const publicReport = judgeOwned
+      ? { ...withoutAggregateReportFields(report), aggregation: 'none' as const }
+      : report
+
     return NextResponse.json({
       data: {
-        ...report,
-        reviewer_evaluations: reviewers || [],
+        ...publicReport,
+        reviewer_evaluations: judgeOwned
+          ? reviewers.map((reviewer) => withoutJudgeOwnedReviewerAggregates(reviewer))
+          : reviewers,
         evaluation_evidence: evidence || null,
       },
     })

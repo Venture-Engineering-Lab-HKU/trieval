@@ -302,6 +302,40 @@ async function callOpenAIWithPdf(input: {
   }))
 }
 
+/**
+ * Run a schema-constrained, score-free reading against the original PDF.
+ *
+ * The judge-owned production pipeline uses this entry point for its shared
+ * evidence passes. Keeping it beside the established direct-PDF client means
+ * model identity, retry behaviour, tracing, size limits, and credential
+ * handling stay identical to the existing production path.
+ */
+export async function runOpenAIDirectPdfJson(input: {
+  fileBytes: Uint8Array
+  fileName: string
+  prompt: string
+  label: string
+  schema: Record<string, unknown>
+  maxOutputTokens?: number
+}): Promise<unknown> {
+  if (input.fileBytes.byteLength === 0) {
+    throw new Error('OpenAI direct PDF reading received an empty file')
+  }
+  if (input.fileBytes.byteLength >= 50 * 1024 * 1024) {
+    throw new Error('OpenAI direct PDF reading requires PDFs smaller than 50 MB')
+  }
+
+  const fileDataUrl = `data:application/pdf;base64,${Buffer.from(input.fileBytes).toString('base64')}`
+  return callOpenAIWithPdf({
+    fileDataUrl,
+    fileName: input.fileName,
+    prompt: input.prompt,
+    label: input.label,
+    schema: input.schema,
+    maxOutputTokens: input.maxOutputTokens || 5000,
+  })
+}
+
 async function callFastJudgeBatch(input: {
   fileDataUrl: string
   fileName: string

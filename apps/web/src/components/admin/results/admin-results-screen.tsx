@@ -38,7 +38,6 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
     showReEvaluation,
     evaluationProfiles,
     selectedReEvaluationProfileId,
-    reEvaluationDepth,
     addingVersion,
     assignmentCount,
     pendingAiAssignmentCount,
@@ -73,7 +72,6 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
     setShowRawData,
     setShowReEvaluation,
     setSelectedReEvaluationProfileId,
-    setReEvaluationDepth,
   } = useAdminResults({ deckId, authorized, autoGenerateRequested, navigate: url => router.push(url) })
   if (checking) return <PageLoader label="Checking access" />
   if (!authorized) return null
@@ -306,10 +304,8 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
           profiles={evaluationProfiles}
           selectedProfileId={selectedReEvaluationProfileId}
           currentProfileId={currentReportProfileId}
-          evaluationDepth={reEvaluationDepth}
           starting={reEvaluating}
           onProfileChange={setSelectedReEvaluationProfileId}
-          onEvaluationDepthChange={setReEvaluationDepth}
           onCancel={() => setShowReEvaluation(false)}
           onStart={handleReEvaluate}
         />

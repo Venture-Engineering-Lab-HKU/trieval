@@ -374,6 +374,41 @@ async function callGeminiJson(input: {
   throw new Error(`${input.label}: failed to generate parseable JSON`)
 }
 
+/** Score-free JSON request used by the shared-evidence production pipeline. */
+export async function runGeminiMaterialJsonBatch(input: {
+  material: GeminiProductionReviewMaterial
+  requests: Array<{
+    prompt: string
+    label: string
+    responseSchema?: unknown
+    maxOutputTokens?: number
+  }>
+}): Promise<unknown[]> {
+  const model = resolveGeminiProductionReviewerModel()
+  const uploaded = await withRetries(
+    'upload shared-evidence material to Gemini',
+    () => uploadGeminiMaterial(input.material)
+  )
+
+  try {
+    if (uploaded.state !== 'ACTIVE') await waitForGeminiMaterial(uploaded.name)
+    return await mapWithConcurrency(
+      input.requests,
+      productionReviewerConcurrency(input.requests.length),
+      (request) => callGeminiJson({
+        model,
+        prompt: request.prompt,
+        label: request.label,
+        responseSchema: request.responseSchema,
+        maxOutputTokens: request.maxOutputTokens,
+        material: uploaded,
+      })
+    )
+  } finally {
+    void deleteGeminiMaterial(uploaded.name)
+  }
+}
+
 function metricRange(metric: EvaluationMetric): { min: number; max: number } {
   return {
     min: metric.min_score ?? 1,

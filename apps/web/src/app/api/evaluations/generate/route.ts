@@ -5,6 +5,8 @@ import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 
+export const maxDuration = 300
+
 export async function POST(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {

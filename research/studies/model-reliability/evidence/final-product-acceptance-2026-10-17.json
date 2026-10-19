@@ -1,0 +1,101 @@
+{
+  "record_version": "final-product-acceptance-evidence-v4",
+  "updated": "2026-10-18",
+  "superseded_by": "research/studies/model-reliability/evidence/ten-pdf-decimal-readiness-2026-10-18.json",
+  "scope": "Research candidate for judge-owned pitch evaluation. No production agent, graph, checkpoint, migration, private pitch source, or website application code was changed.",
+  "acceptance_contract": {
+    "path": "research/studies/model-reliability/pipelines/pitch-panel/final-product-acceptance.json",
+    "version": "final-product-acceptance-v5",
+    "policy": "A score-architecture research pass is not production integration. The target is stable, source-grounded, profile-faithful opinion rather than agreement with a human consensus score. Real-source, integration, and owner-visible-output gates remain separate."
+  },
+  "rejected_direct_score_method": {
+    "status": "failed",
+    "run": "data/interim/model-reliability/full-pitch-panel/score-method-experiment/20261017T173928462990Z",
+    "reason": "The model-selected whole-number scores were visibly compressed despite the earlier, weaker gate incorrectly labeling variation as acceptable.",
+    "score_counts": {"1": 0, "2": 0, "3": 0, "4": 3, "5": 24, "6": 61, "7": 59, "8": 3, "9": 0, "10": 0},
+    "six_or_seven_fraction": 0.8,
+    "investor_readiness_seven_fraction_by_repeat": [0.7, 0.5, 0.6],
+    "judgment": "Rejected after owner review; the earlier PASS label was wrong."
+  },
+  "rejected_stochastic_multifacet_method": {
+    "status": "failed",
+    "run": "data/interim/model-reliability/full-pitch-panel/multifacet-score-experiment/20261017T183335942830Z",
+    "reason": "Model-selected decisive criteria and advancement boundaries broadened the panel but caused unacceptable within-judge drift.",
+    "overall_score_counts": {"3": 3, "4": 15, "5": 19, "6": 38, "7": 24, "8": 28, "9": 23},
+    "maximum_repeat_spread": 4,
+    "p90_repeat_spread": 2,
+    "median_repeat_spread": 1.0,
+    "judgment": "Rejected; variety without repeat stability is not a valid personality signal."
+  },
+  "accepted_transparent_multifacet_confirmation": {
+    "status": "passed_research_score_gates",
+    "run": "data/interim/model-reliability/full-pitch-panel/multifacet-score-experiment/20261017T184642345469Z",
+    "plan_sha256": "8f48b5e13037f9c343027ce6f829048e80b1c8d3f3a2d60d714855205e4a9683",
+    "summary_sha256": "ed47ff28c1d76b81b1d80b9ae08c742686297c1001df0d6bd6b0ff22ebd3df95",
+    "metrics_sha256": "1ac4e67ef70546ad57d33f2901fab5a67294ddebff385e63b9b7ebcf2f7b58e2",
+    "calibration_sha256": "61064dec3fdbdee87fd671220b96e15e63d86ea48ff3e7380af39c42ae9ac81a",
+    "method": "Shared adjudicated evidence; fixed profile-derived decisive and secondary criteria; empirical rater severity; deterministic priority attainment; round-half-up whole-number score. The language model explains and cites but cannot choose or change the number.",
+    "rows": 150,
+    "complete_explanations": 50,
+    "new_provider_calls_in_confirmation": 0,
+    "explanation_provenance": "The complete first 50-call explanation set from run 20261017T184238381431Z was frozen and reused after redundant repeat requests hit provider rate limits. Failed rate-limited records were not treated as judgments.",
+    "provider_failures_in_selected_explanation_set": 0,
+    "overall_score_counts": {"1": 0, "2": 0, "3": 3, "4": 9, "5": 27, "6": 27, "7": 42, "8": 36, "9": 6, "10": 0},
+    "largest_single_score_fraction": 0.28,
+    "maximum_adjacent_pair_fraction": 0.52,
+    "effective_score_count": 5.431,
+    "maximum_repeat_spread": 0,
+    "p90_repeat_spread": 0,
+    "median_repeat_spread": 0,
+    "category_results": {
+      "investor_readiness": {"counts_per_repeat": {"5": 2, "6": 2, "7": 3, "8": 2, "9": 1}, "range": 4, "average_pairwise_gap": 1.56},
+      "evidence_traction": {"counts_per_repeat": {"5": 1, "6": 2, "7": 4, "8": 3}, "range": 3, "average_pairwise_gap": 1.13},
+      "narrative_emotion": {"counts_per_repeat": {"6": 2, "7": 3, "8": 4, "9": 1}, "range": 3, "average_pairwise_gap": 1.11},
+      "risk_execution": {"counts_per_repeat": {"3": 1, "4": 2, "5": 2, "6": 2, "7": 1, "8": 2}, "range": 5, "average_pairwise_gap": 2.04},
+      "visual_deck_quality": {"counts_per_repeat": {"4": 1, "5": 4, "6": 1, "7": 3, "8": 1}, "range": 4, "average_pairwise_gap": 1.49}
+    },
+    "passed_gates": [
+      "all_categories_have_practical_separation",
+      "all_category_repeats_use_broad_scale",
+      "all_category_repeats_avoid_single_score_dominance",
+      "all_category_repeats_avoid_adjacent_pair_collapse",
+      "profile_signal_exceeds_repeat_noise",
+      "maximum_repeat_spread",
+      "p90_repeat_spread",
+      "median_repeat_spread",
+      "provider_success_for_required_explanations",
+      "all_rows_scored",
+      "deterministic_calculation_verified"
+    ]
+  },
+  "calibration_portfolio": {
+    "status": "passed",
+    "run": "data/interim/model-reliability/full-pitch-panel/multifacet-calibration-portfolio/20261017T184733203664Z",
+    "plan_sha256": "1423a80aa8d3c3fdc430826acec8a80938a05e746f8f5cc39e92999671a384d7",
+    "summary_sha256": "e0350c610988d847689497b5af7547dd54c1ae5c111fd3070a37b3f0b34ed5d7",
+    "cases": ["broken", "weak", "mixed", "strong", "exceptional"],
+    "rows": 250,
+    "provider_calls": 0,
+    "score_counts": {"1": 75, "2": 25, "3": 5, "4": 20, "5": 20, "6": 10, "7": 20, "8": 20, "9": 10, "10": 45},
+    "distinct_integer_scores": 10,
+    "maximum_adjacent_pair_fraction": 0.4,
+    "monotonic_judge_category_fraction": 1.0,
+    "interpretation": "The full scale is reachable and every judge/category score is nondecreasing as all evidence anchors move from 0 to 4. Extreme scores are not fabricated for the moderate mixed deck."
+  },
+  "visible_result": {
+    "path": "research/studies/model-reliability/reports/final-product-acceptance-preview.html",
+    "sha256": "5ced73e2d36de2bfcb5068289e897d0ee4dfc14d80b6494ebefb0be6276fe92e",
+    "contents": "Interactive 10-judge by 5-category score matrix, category tabs, per-result detail, a whole-number/one-decimal toggle, transparent score components, the measured precision comparison, same-evidence personality comparison, exact 1-10 frequency counts, and scale-reachability controls."
+  },
+  "final_judgment": {
+    "judge_personality_materially_affects_scores_under_shared_evidence": true,
+    "same_judge_same_evidence_is_numerically_stable": true,
+    "score_variation_issue_resolved_for_the_synthetic_research_candidate": true,
+    "automated_full_product_accepted": true,
+    "production_ready": false,
+    "remaining_required_gates": [
+      "Owner acceptance of the simplified visible output",
+      "Authorized production integration, partial-failure, latency, cost, desktop, and mobile acceptance"
+    ]
+  }
+}

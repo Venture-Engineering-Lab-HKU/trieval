@@ -45,9 +45,24 @@ function options(tree, label) {
 const file = (name = 'Pitch.pdf', type = 'application/pdf') => new File(['material'], name, { type, lastModified: 42 })
 const judge = (id = 'j1', patch = {}) => ({ reviewer_id: id, name: id, expertise: 'First, Second, Third, Fourth', ...patch })
 const judges = ['j1', 'j2', 'j3', 'j4'].map(id => judge(id))
+const defaultJudges = ['J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'J107', 'J108', 'J109', 'J110'].map(id => judge(id))
 const wizard = loadWebSource('components/submissions/submission-wizard.tsx')
 const card = loadWebSource('components/submissions/submission-judge-card.tsx').SubmissionJudgeCard
 const progress = loadWebSource('components/submissions/submission-creation-progress.tsx').SubmissionCreationProgress
+const evaluationProfiles = loadWebSource('lib/profiles/evaluation-profiles.ts', {
+  '@/lib/profiles/settings-manager': {
+    getDefaultSettings: () => ({}),
+    getEffectiveCohortEvaluationSettings: async () => ({}),
+    getEffectiveEvaluationSettings: async () => ({}),
+  },
+  '@/lib/llm/llm-providers': { DEFAULT_LLM_PROVIDER: 'gemini' },
+})
+
+test('virtual system profile exposes the official ten-judge panel', () => {
+  assert.deepEqual(evaluationProfiles.getVirtualSystemEvaluationProfile().default_system_judge_ids, [
+    'J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'J107', 'J108', 'J109', 'J110',
+  ])
+})
 
 test('wizard has one page heading, section hierarchy, complete explanatory disclosure and truthful phase count', () => {
   const html = render(wizard.SubmissionWizardPage, {
@@ -153,7 +168,7 @@ function routeFixture(role, config = {}) {
       if (url === '/api/user/team-contexts') return response({ teams: config.teams || [] })
       if (url === '/api/user/evaluation-profiles') return response({ profiles: config.profiles || [] })
       if (url.startsWith('/api/cohorts')) return response({ cohorts: config.cohorts || [] })
-      if (url.startsWith('/api/user/reviewers')) return response({ data: judges })
+      if (url.startsWith('/api/user/reviewers')) return response({ data: [...defaultJudges, ...judges] })
       if (url.startsWith('/api/user/evaluation-jobs/')) return response({ job: { job_id: 'job1', status: 'queued', current_step: 'prepare' }, events: [] })
     } else {
       if (url === '/api/user/submissions' || url === '/api/user/submissions/video') { creates++; return response({ submission_id: 's' + creates, branch_id: 'b' + creates, deck_id: 'd' + creates }) }
@@ -276,42 +291,66 @@ for (const role of ['user', 'admin']) test(role + ' optional audio upload failur
   assert.equal(body.audio_storage_path, null)
   assert.equal(body.audio_storage_bucket, null)
 })
-for (const role of ['user', 'admin']) test(role + ' random evaluation preserves body and route-owned profile difference', async () => {
+for (const role of ['user', 'admin']) test(role + ' default evaluation uses three selected judges and full-quality output', async () => {
   const c = routeFixture(role)
   let tree = await addAndCreate(c, [example()])
-  options(tree, 'Evaluation depth').onChange('detailed')
   field(tree, 'Context notes (optional)').props.onChange({ target: { value: '  Evidence context  ' } })
   tree = c.fixture.render()
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
-  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'random', judge_ids: [], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
+  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
   assert.equal(find(tree, 'SubmissionCreationProgress').props.job.status, 'queued')
 })
-for (const role of ['user', 'admin']) test(role + ' manual evaluation requires three reviewers and delegates exact IDs', async () => {
-  const c = routeFixture(role)
+test('personal default pitch template presents a selectable ten-judge pool with three selected initially', async () => {
+  const c = routeFixture('user')
+  const tree = await addAndCreate(c, [example()])
+  assert.match(text(tree), /3 selected · minimum 3/)
+  assert.equal(nodes(tree).filter(node => node.type?.name === 'SubmissionJudgeCard').length, 10)
+  assert.equal(nodes(tree).some(node => node.type?.name === 'OptionCards' && node.props.label === 'Judge selection'), false)
+  assert.doesNotMatch(text(tree), /Evaluation depth|Fast review|Detailed review/)
+})
+for (const role of ['user', 'admin']) test(role + ' manual evaluation requires at least three reviewers and accepts more', async () => {
+  const c = routeFixture(role, role === 'user'
+    ? { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] }
+    : { cohorts: [{ cohort_id: 't1', name: 'Program', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }] })
+  if (role === 'admin') {
+    const form = await c.fixture.settle()
+    field(form, 'Team (optional)').props.onChange({ target: { value: 't1' } })
+    await c.fixture.settle()
+  }
   let tree = await addAndCreate(c, [example()])
   options(tree, 'Judge selection').onChange('manual')
   tree = await c.fixture.settle()
   await action(tree, 'Start evaluation')
   assert.equal(c.calls.filter(call => /\/evaluate$/.test(call.url)).length, 0)
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const cardNode = nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === judges[i].reviewer_id)
     cardNode.props.onToggle()
     tree = c.fixture.render()
   }
-  assert.equal(nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === 'j4').props.disabled, true)
+  assert.equal(nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === 'j4').props.disabled, false)
   await action(tree, 'Start evaluation')
-  assert.deepEqual(c.calls.find(call => /\/evaluate$/.test(call.url)).body.judge_ids, ['j1', 'j2', 'j3'])
+  assert.deepEqual(c.calls.find(call => /\/evaluate$/.test(call.url)).body.judge_ids, ['j1', 'j2', 'j3', 'j4'])
 })
 for (const role of ['user', 'admin']) for (const failure of ['HTTP', 'network', 'malformed']) test(role + ' reviewer ' + failure + ' read is distinct from empty and can retry', async () => {
   let reads = 0
-  const c = routeFixture(role, { fetch: url => {
-    if (!url.startsWith('/api/user/reviewers')) return
-    if (++reads > 1) return response({ data: [] })
-    if (failure === 'network') return Promise.reject(new Error('Offline'))
-    return response(failure === 'malformed' ? {} : { error: 'Denied' }, failure !== 'HTTP')
-  } })
+  const c = routeFixture(role, {
+    ...(role === 'user'
+      ? { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] }
+      : { cohorts: [{ cohort_id: 't1', name: 'Program', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }] }),
+    fetch: url => {
+      if (!url.startsWith('/api/user/reviewers')) return
+      if (++reads > 1) return response({ data: [] })
+      if (failure === 'network') return Promise.reject(new Error('Offline'))
+      return response(failure === 'malformed' ? {} : { error: 'Denied' }, failure !== 'HTTP')
+    },
+  })
+  if (role === 'admin') {
+    const form = await c.fixture.settle()
+    field(form, 'Team (optional)').props.onChange({ target: { value: 't1' } })
+    await c.fixture.settle()
+  }
   let tree = await addAndCreate(c, [example()])
   options(tree, 'Judge selection').onChange('manual')
   tree = await c.fixture.settle()
@@ -377,10 +416,10 @@ test('personal profile defaults retain custom ID prefix and reviewer URL scope',
   assert.deepEqual(body.judge_ids, ['j1', 'custom:j2', 'custom:j3'])
   assert.equal(body.evaluation_profile_id, 'custom-profile')
 })
-test('personal profile failure announces General Evaluation fallback', async () => {
+test('personal profile failure announces Venture Pitch Review fallback', async () => {
   const c = routeFixture('user', { fetch: url => url === '/api/user/evaluation-profiles' ? response({}, false) : undefined })
   const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /profiles could not be loaded.*General Evaluation remains available/)
+  assert.match(text(tree), /profiles could not be loaded.*Venture Pitch Review remains available/)
 })
 test('admin cohort failure announces optional unassigned fallback', async () => {
   const c = routeFixture('admin', { fetch: url => url === '/api/cohorts?status=active' ? response({}, false) : undefined })

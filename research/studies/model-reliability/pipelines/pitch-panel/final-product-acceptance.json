@@ -1,0 +1,82 @@
+{
+  "version": "final-product-acceptance-v5",
+  "status_policy": "Research opinion acceptance requires stable source evidence and measurable profile-owned disagreement on real sources. No human consensus score is required or treated as truth. Production integration and owner-visible acceptance remain separate.",
+  "automated_gates": {
+    "anonymous_profile_causality": {
+      "required": true,
+      "definition": "With one anonymous identity and identical evidence, the early-stage profile median must exceed the financial profile median by at least 1.0 point, exceed their repeat noise, and place the neutral profile between them on both ambiguous controls."
+    },
+    "all_judge_component_stability": {
+      "required": true,
+      "definition": "All ten profiles run three times on absent, intent-only, and achieved traction controls; all evidence anchors pass and every within-profile score spread is at most 1.5 points."
+    },
+    "full_agent_synthetic": {
+      "required": true,
+      "architecture": "One shared evidence-anchor draft per category is independently adjudicated before scoring. A candidate scoring method must make the same evidence produce stable but genuinely different judge-owned decisions; direct number selection is not accepted merely because three integers appear.",
+      "repeats": 3,
+      "judges": 10,
+      "categories": 5,
+      "required_category_rows": 150,
+      "required_provider_failures": 0,
+      "required_source_fact_failures": 0,
+      "required_audit_flags": 0,
+      "required_reports_valid": 3,
+      "maximum_within_profile_category_spread": 1.5,
+      "maximum_p90_within_profile_category_spread": 1.0,
+      "maximum_median_within_profile_category_spread": 0.5,
+      "minimum_exact_criterion_level_repeat_fraction": 0.9,
+      "minimum_category_judge_mean_range": 3.0,
+      "minimum_average_pairwise_judge_mean_gap": 1.1,
+      "minimum_distinct_integer_scores_per_repeat": 4,
+      "maximum_dominant_integer_fraction_per_repeat": 0.4,
+      "maximum_adjacent_integer_pair_fraction_per_repeat": 0.7,
+      "minimum_effective_integer_scores_per_repeat": 3.2,
+      "minimum_unequal_judge_pair_fraction_per_repeat": 0.65
+    },
+    "calibration_portfolio": {
+      "required": true,
+      "definition": "A deliberately weak, mixed, and exceptional synthetic portfolio tests scale reachability and monotonic response. Extreme scores are required across the portfolio, not fabricated for every individual deck.",
+      "minimum_cases": 5,
+      "minimum_distinct_integer_scores": 8,
+      "required_low_tail_maximum": 2,
+      "required_high_tail_minimum": 9,
+      "maximum_two_adjacent_score_fraction": 0.55,
+      "minimum_monotonic_judge_category_fraction": 0.95
+    }
+  },
+  "real_source_gates": {
+    "required": true,
+    "minimum_pitch_decks": 3,
+    "minimum_repeats": 2,
+    "privacy_requirement": "Each source must be public, synthetic, de-identified with authorization, or explicitly approved for provider transmission.",
+    "required_provider_failures": 0,
+    "required_grounding_and_profile_audit_rate": 1.0,
+    "maximum_p90_within_profile_category_spread": 1.0
+  },
+  "opinion_separation_gates": {
+    "required": true,
+    "minimum_unique_judge_fingerprints": 10,
+    "minimum_judge_pair_disagreement_fraction": 0.35,
+    "minimum_mean_judge_pair_disagreement_fraction": 0.6,
+    "minimum_fraction_of_company_panels_with_four_scores": 0.75,
+    "minimum_company_score_integers": 8,
+    "maximum_overall_single_score_fraction": 0.35,
+    "same_cached_source_maximum_repeat_spread": 0,
+    "policy": "Profiles may agree when evidence is decisive, but their score vectors must not collapse into interchangeable judges. Extremes are never injected to fill a histogram."
+  },
+  "review_policy": {
+    "human_consensus_target_required": false,
+    "manual_evidence_audit": "An unresolved or non-assessable factual anchor suppresses its score for source review; this does not create a target opinion score.",
+    "profile_review": "Judge priorities are checked against their written responsibilities and domain policies, not against one reviewer's preferred number."
+  },
+  "production_gates": {
+    "required": true,
+    "requirements": [
+      "Approved production integration plan without changing the no-aggregate judge-owned output contract",
+      "Authorization and source-isolation tests",
+      "Timeout and partial-failure behavior verified without converting missing scores to zero",
+      "Accepted latency and cost budget",
+      "Owner approval of the visible output in desktop and mobile layouts"
+    ]
+  }
+}

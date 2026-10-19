@@ -17,6 +17,9 @@ const metric = { id: 'proof', name: 'Proof', description: 'Traceable sources', w
 const reviewer = (patch = {}) => ({ reviewer_evaluation_id: 'review-1', overall_score: 8, pass_fail: true, created_at: stamp, ...patch })
 const agentReport = (patch = {}) => ({ report_id: 'panel-1', deck_id: 'deck-1', average_score: 8, decision: 'recommended', reviewer_count: 1, created_at: stamp,
   evaluation_jobs: { rubric_snapshot: { metrics: [metric] }, evaluation_depth: 'detailed', model_snapshot: { reviewer: 'fixture-model' } }, reviewer_evaluations: [reviewer()], ...patch })
+const judgeOwnedJob = { rubric_snapshot: { metrics: [metric] }, evaluation_depth: 'detailed', model_snapshot: {
+  reviewer: 'fixture-model', report_contract_version: 'judge-owned-pitch-report-v5', aggregation: 'none',
+} }
 const legacy = (patch = {}) => ({ evaluation_id: 'legacy-1', overall_score: 6, pass_fail: false, created_at: stamp, criterion_scores: { proof: 0 }, metrics_config: [metric],
   assignments: { assignment_id: 'assignment-1', deck_id: 'deck-1', status: 'completed', assignment_type: 'human', panel_name: 'Human panel' }, ...patch })
 const result = (patch = {}) => ({ evaluation_id: 'review-1', overall_score: 8, pass_fail: true, created_at: stamp, ...patch })
@@ -135,6 +138,22 @@ test('empty agent panel falls back to legacy/human reviewer list but retains its
   assert.equal(mapped.latest_report.panel_name, '0 reviewers')
 })
 
+test('judge-owned reports publish judge rows without synthesizing a panel-average result', () => {
+  const input = agentReport({
+    evaluation_jobs: judgeOwnedJob,
+    reviewer_evaluations: [reviewer({
+      raw_response: { report_contract_version: 'judge-owned-pitch-report-v5', aggregation: 'none' },
+      reviewer_rubric_evaluations: [rubricRow({ overall_score: 7.4 })],
+    })],
+  })
+  const mapped = submission.submissionReportSet(input, [legacy()])
+  assert.deepEqual(mapped.reports.map(row => row.evaluation_id), ['review-1'])
+  assert.equal(mapped.latest_report.evaluation_id, 'review-1')
+  assert.notEqual(mapped.latest_report.judge_name, 'Panel average')
+  assert.equal(mapped.reports[0].visual_evidence[0].score, 7.4)
+  assert.equal(admin.makeVersionReportFromAgent(input), null)
+})
+
 test('no agent report uses the first legacy record; no reports remains null, not a synthesized score', () => {
   const mapped = submission.submissionReportSet(null, [legacy(), legacy({ evaluation_id: 'older' })])
   assert.equal(mapped.latest_report, mapped.reports[0])
@@ -214,6 +233,15 @@ test('admin summary first agent row replaces all legacy totals regardless of rel
   assert.deepEqual(folded.get('deck-1'), { deck_id: 'deck-1', source: 'agent', latest_created_at: 'older', average_score: 7.13, pass_count: 2, evaluation_count: 3, pass_rate: '2/3', scale_max: 100 })
 })
 
+test('judge-owned reports suppress legacy and compatibility aggregates in deck summaries', () => {
+  const agents = [{
+    deck_id: 'deck-1', average_score: 7.1, pass_count: 8, reviewer_count: 10, created_at: stamp,
+    evaluation_jobs: judgeOwnedJob,
+  }]
+  const folded = summary.adminDeckEvaluationSummaries(agents, [legacy()])
+  assert.equal(folded.has('deck-1'), false)
+})
+
 test('legacy summary retains incremental rounding, first timestamp, last-row scale and boolean pass count', () => {
   const oldRows = deepFreeze([legacy({ overall_score: 1.004, pass_fail: true, created_at: 'first', metrics_config: [{ max_score: 100 }] }),
     legacy({ overall_score: 1.004, pass_fail: false, created_at: 'second' }), legacy({ overall_score: 1.01, pass_fail: false, assignments: [{ deck_id: 'deck-1' }] })])
@@ -279,6 +307,55 @@ test('report text precedence, deduplication and criterion-derived fallback notes
   assert.deepEqual(view.rubricActionItems(rubric), ['Improve weak: Missing source', 'Improve strong: Proven demand'])
   assert.deepEqual(view.reportConcernItems(result({ pass_fail: false, rejection_reasons: ['No proof'] })), ['No proof'])
   assert.deepEqual(view.reportActionItems(result({ pass_fail: false, rejection_reasons: ['No proof'] })), ['Address: No proof'])
+})
+
+test('pitch improvement plan deduplicates judges, prioritizes weak evidence and preserves grounded context', () => {
+  const visual_evidence = [
+    {
+      rubric_id: 'investor_readiness', rubric_name: 'Investor readiness', score: 6,
+      recommendations: ['Clarify the investment ask: State the amount, milestones, and use of funds'],
+      criterion_scores: { investment_ask: 5.5 }, criterion_reasoning: { investment_ask: 'The use of funds is not connected to milestones.' },
+      slide_references: [{ slide_number: 8 }, { slide_number: 8 }],
+    },
+    {
+      rubric_id: 'evidence_traction', rubric_name: 'Evidence and traction', score: 3,
+      recommendations: ['Provide stronger evidence for Customer traction: Add interviews, pilots, conversion data, or signed interest'],
+      criterion_scores: { customer_traction: 3.25 }, criterion_reasoning: { customer_traction: 'The deck claims demand without showing customer evidence.' },
+      slide_references: [{ slide_number: 'page-2' }],
+    },
+  ]
+  const plan = view.buildPitchImprovementPlan([
+    result({ visual_evidence }),
+    result({ evaluation_id: 'review-2', visual_evidence }),
+  ])
+
+  assert.equal(plan.length, 2)
+  assert.deepEqual(plan.map(item => [item.categoryId, item.priority]), [
+    ['evidence_traction', 'High'],
+    ['investor_readiness', 'Medium'],
+  ])
+  assert.equal(plan[0].action, 'Provide stronger evidence for Customer traction')
+  assert.equal(plan[0].reason, 'Add interviews, pilots, conversion data, or signed interest')
+  assert.deepEqual(plan[0].slideReferences, [{ slide_number: 'page-2' }])
+  assert.equal(view.evidenceReferenceLabel(plan[0].slideReferences[0]), 'Page 2')
+  assert.equal(view.evidenceReferenceLabel({ slide_number: 'slide-4' }), 'Slide 4')
+})
+
+test('pitch improvement plan handles unavailable evidence truthfully and respects its limit', () => {
+  const plan = view.buildPitchImprovementPlan([result({ visual_evidence: [
+    { rubric_id: 'risk_execution', rubric_name: 'Risk and execution', score: null, judge_specific_take: 'The category could not be assessed because the source was incomplete.' },
+    { rubric_id: 'visual_deck_quality', rubric_name: 'Visual deck quality', score: 8 },
+  ] })], 1)
+
+  assert.deepEqual(plan, [{
+    id: 'risk_execution',
+    categoryId: 'risk_execution',
+    categoryName: 'Risk and execution',
+    action: 'Add the source evidence needed to assess risk and execution',
+    reason: 'The category could not be assessed because the source was incomplete.',
+    priority: 'High',
+    slideReferences: [],
+  }])
 })
 
 test('text compaction policies stay separate and repeated rubric context is suppressed as before', () => {
@@ -428,6 +505,30 @@ test('actual React report presentation preserves empty/partial/zero-score and re
   assert.match(markup, /0\.0/)
   assert.match(markup, /No summary returned/)
   assert.match(markup, /Proof/)
+})
+
+test('judge-owned report presents one prioritized improvement summary without changing legacy reports', () => {
+  const { EvaluationResultsView } = loadWebSource('components/evaluation/evaluation-results-view.tsx')
+  const render = props => renderToStaticMarkup(React.createElement(EvaluationResultsView, props))
+  const visual_evidence = [{
+    rubric_id: 'evidence_traction', rubric_name: 'Evidence and traction', score: 3,
+    recommendations: ['Provide stronger evidence for Customer traction: Add interviews or pilot results'],
+    criterion_scores: { customer_traction: 3.25 }, criterion_reasoning: { customer_traction: 'Customer demand is asserted but not demonstrated.' },
+    slide_references: [{ slide_number: 'page-2' }],
+  }]
+  const raw_response = { pipeline: 'judge_owned_shared_evidence', report_contract_version: 'judge-owned-pitch-report-v5' }
+  const markup = render({ reports: [
+    result({ raw_response, visual_evidence }),
+    result({ evaluation_id: 'review-2', raw_response, visual_evidence }),
+  ] })
+
+  assert.match(markup, /How to improve this pitch/)
+  assert.match(markup, /Start with these evidence-grounded changes/)
+  assert.equal((markup.match(/Provide stronger evidence for Customer traction/g) || []).length >= 1, true)
+  assert.match(markup, /High priority/)
+  assert.match(markup, /Why:.*Add interviews or pilot results/)
+  assert.match(markup, /Page 2/)
+  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /How to improve this pitch/)
 })
 
 test('actual submission report, criteria and evidence views preserve retained historical presentation paths', () => {

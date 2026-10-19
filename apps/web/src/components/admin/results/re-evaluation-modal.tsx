@@ -3,28 +3,23 @@ import { Field } from '@/components/ui/field'
 import { NativeSelect } from '@/components/ui/native-select'
 import { SubmissionActionDialog } from '@/components/submissions/submission-action-dialog'
 import { SubmissionDetailFooter } from '@/components/submissions/submission-detail'
-import { SubmissionFormSection, SubmissionOptionCards } from '@/components/submissions/submission-wizard'
-import type { EvaluationProfileOption, EvaluationDepth } from '@/lib/evaluation/admin-results/contracts'
+import type { EvaluationProfileOption } from '@/lib/evaluation/admin-results/contracts'
 import { SYSTEM_PROFILE_OPTION } from '@/lib/evaluation/admin-results/config'
 
 export function ReEvaluationModal({
   profiles,
   selectedProfileId,
   currentProfileId,
-  evaluationDepth,
   starting,
   onProfileChange,
-  onEvaluationDepthChange,
   onCancel,
   onStart,
 }: {
   profiles: EvaluationProfileOption[]
   selectedProfileId: string
   currentProfileId: string
-  evaluationDepth: EvaluationDepth
   starting: boolean
   onProfileChange: (profileId: string) => void
-  onEvaluationDepthChange: (depth: EvaluationDepth) => void
   onCancel: () => void
   onStart: () => void
 }) {
@@ -71,30 +66,6 @@ export function ReEvaluationModal({
             </div>
           </div>
         </section>
-
-        <SubmissionFormSection
-          title="Evaluation depth"
-          description="Fast returns concise results. Detailed uses the same selected profile with fuller reasoning."
-        >
-          <SubmissionOptionCards
-            label="Evaluation depth"
-            value={evaluationDepth}
-            onChange={onEvaluationDepthChange}
-            columnsClassName="@sm:grid-cols-2"
-            options={[
-              {
-                value: 'fast',
-                label: 'Fast',
-                description: 'Required scores and concise judge feedback.',
-              },
-              {
-                value: 'detailed',
-                label: 'Detailed',
-                description: 'Fuller judge reasoning and recommendations.',
-              },
-            ]}
-          />
-        </SubmissionFormSection>
 
         <SubmissionDetailFooter
           primaryLabel={starting ? 'Starting...' : 'Start re-evaluation'}

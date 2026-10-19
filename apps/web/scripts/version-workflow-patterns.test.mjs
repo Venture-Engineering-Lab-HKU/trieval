@@ -44,8 +44,8 @@ const adminSetup = loadWebSource('components/admin/results/re-evaluation-modal.t
 const actionDialog = loadWebSource('components/submissions/submission-action-dialog.tsx').SubmissionActionDialog
 const versionProps = (patch = {}) => ({ name: '', notes: '', file: null, inputRef: { current: { click: noop } }, adding: false, onNameChange: noop, onNotesChange: noop, onFileChange: noop, onCancel: noop, onSubmit: noop, ...patch })
 const setupProps = (patch = {}) => ({
-  version: branch(), judges, evaluationDepth: 'fast', judgeSelection: 'random', selectedJudgeIds: [], useDifferentJudges: false,
-  hasPreviousVersionsEvaluated: false, notes: '', starting: false, onEvaluationDepthChange: noop, onJudgeSelectionChange: noop,
+  version: branch(), judges, judgeSelection: 'random', selectedJudgeIds: [], useDifferentJudges: false,
+  hasPreviousVersionsEvaluated: false, notes: '', starting: false, onJudgeSelectionChange: noop,
   onSelectedJudgeIdsChange: noop, onUseDifferentJudgesChange: noop, onNotesChange: noop, onCancel: noop, onStart: noop, ...patch,
 })
 const teamVersionProps = (patch = {}) => ({
@@ -55,8 +55,8 @@ const teamVersionProps = (patch = {}) => ({
 })
 const adminProps = (patch = {}) => ({
   profiles: [{ profile_id: 'p1', name: 'Original', description: 'Original guidance' }, { profile_id: 'p2', name: 'Alternative', purpose: 'Changed purpose' }],
-  selectedProfileId: 'p1', currentProfileId: 'p1', evaluationDepth: 'fast', starting: false,
-  onProfileChange: noop, onEvaluationDepthChange: noop, onCancel: noop, onStart: noop, ...patch,
+  selectedProfileId: 'p1', currentProfileId: 'p1', starting: false,
+  onProfileChange: noop, onCancel: noop, onStart: noop, ...patch,
 })
 test('action dialog has one associated h2/description, native modality and close-button clearance', () => {
   const html = render(actionDialog, { label: 'New version', eyebrow: 'Version', title: 'Add revised evidence', description: 'Separate history', onClose: noop, children: 'Form' })
@@ -151,19 +151,20 @@ for (const manual of [false, true]) for (const existing of [false, true]) for (c
 })
 test('setup notes are label-associated; choices are named pressed button groups and pane-width sized', () => {
   const html = render(panels.EvaluationSetupPanel, setupProps())
-  for (const label of ['Judge selection', 'Evaluation depth']) assert.ok(html.includes('aria-label="' + label + '"'))
+  assert.ok(html.includes('aria-label="Judge selection"'))
+  assert.doesNotMatch(html, /Evaluation depth|>Fast<|>Detailed</)
   const id = html.match(/<textarea[^>]*id="([^"]+)"/)[1]
   assert.ok(html.includes('for="' + id + '"'))
   assert.match(html, /@sm:grid-cols-2/)
   assert.doesNotMatch(html, /(?:class="| )sm:grid-cols-2(?: |")/) // Viewport-only legacy class.
 })
-for (const count of [0, 1, 2, 3]) test('manual setup retains exactly-three start guard and unselected-card limit at ' + count, () => {
+for (const count of [0, 1, 2, 3, 4]) test('manual setup retains minimum-three start guard without a maximum at ' + count, () => {
   const tree = panels.EvaluationSetupPanel(setupProps({ judgeSelection: 'manual', selectedJudgeIds: judges.slice(0, count).map(judge => judge.reviewer_id) }))
   const footer = find(tree, 'SubmissionDetailFooter')
-  assert.equal(footer.props.primaryDisabled, count !== 3)
-  assert.equal(nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === 'j4').props.disabled, count === 3)
+  assert.equal(footer.props.primaryDisabled, count < 3)
+  assert.equal(nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === 'j4').props.disabled, false)
 })
-test('manual card callback toggles IDs, allows deselection and cannot exceed three', () => {
+test('manual card callback toggles IDs, allows deselection and can exceed three', () => {
   const events = []
   let tree = panels.EvaluationSetupPanel(setupProps({ judgeSelection: 'manual', selectedJudgeIds: ['j1', 'j2', 'j3'], onSelectedJudgeIdsChange: value => events.push(value) }))
   const cards = nodes(tree).filter(node => node.type?.name === 'SubmissionJudgeCard')
@@ -171,7 +172,7 @@ test('manual card callback toggles IDs, allows deselection and cannot exceed thr
   cards[1].props.onToggle()
   tree = panels.EvaluationSetupPanel(setupProps({ judgeSelection: 'manual', selectedJudgeIds: ['j1'], onSelectedJudgeIdsChange: value => events.push(value) }))
   nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === 'j2').props.onToggle()
-  assert.deepEqual(events, [['j1', 'j3'], ['j1', 'j2']])
+  assert.deepEqual(events, [['j1', 'j2', 'j3', 'j4'], ['j1', 'j3'], ['j1', 'j2']])
 })
 for (const custom of [false, true]) test('version cards retain top-two expertise, omit investment copy and opt-in custom badge=' + custom, () => {
   const html = render(panels.EvaluationSetupPanel, setupProps({ judgeSelection: 'manual', showCustomBadge: custom,
@@ -219,15 +220,14 @@ for (const changed of [false, true]) test('admin setup keeps profile/current-rep
   assert.match(html, /Original · current report/)
   assert.doesNotMatch(html, /Manual evaluation judges|Choose judges|Use fresh judges/)
 })
-test('admin setup callbacks preserve exact profile/depth/start/cancel; busy does not disable cancellation', () => {
+test('admin setup callbacks preserve profile/start/cancel; busy does not disable cancellation', () => {
   const events = []
-  const tree = adminSetup(adminProps({ starting: true, onProfileChange: value => events.push(['profile', value]), onEvaluationDepthChange: value => events.push(['depth', value]), onStart: () => events.push(['start']), onCancel: () => events.push(['cancel']) }))
+  const tree = adminSetup(adminProps({ starting: true, onProfileChange: value => events.push(['profile', value]), onStart: () => events.push(['start']), onCancel: () => events.push(['cancel']) }))
   field(tree, 'Evaluation profile').props.onChange({ target: { value: 'p2' } })
-  find(tree, 'OptionCards').props.onChange('detailed')
   const footer = find(tree, 'SubmissionDetailFooter')
   assert.equal(footer.props.primaryDisabled, true)
   footer.props.primaryAction(); footer.props.secondaryAction(); tree.props.onClose()
-  assert.deepEqual(events, [['profile', 'p2'], ['depth', 'detailed'], ['start'], ['cancel'], ['cancel']])
+  assert.deepEqual(events, [['profile', 'p2'], ['start'], ['cancel'], ['cancel']])
 })
 
 const previousWindow = global.window
@@ -334,23 +334,22 @@ for (const kind of ['personal', 'team']) test(kind + ' new-version handoff retai
   const c = workflowFixture(kind)
   let state = await c.fixture.settle()
   const evaluation = setup(c, state)
-  if (kind === 'personal') { evaluation.onUseDifferentJudgesChange(true); evaluation.onEvaluationDepthChange('detailed'); evaluation.onNotesChange('Old notes') }
-  else { evaluation.setUseDifferentJudges(true); evaluation.setEvaluationDepth('detailed'); evaluation.setEvaluationNotes('Old notes') }
+  if (kind === 'personal') { evaluation.onUseDifferentJudgesChange(true); evaluation.onNotesChange('Old notes') }
+  else { evaluation.setUseDifferentJudges(true); evaluation.setEvaluationNotes('Old notes') }
   const form = draft(c, c.fixture.render())
   await create(c, form)
   state = await c.fixture.settle()
   const settings = kind === 'personal' ? find(state, 'EvaluationSetupPanel').props : state
   assert.equal(settings.useDifferentJudges, kind === 'team')
-  assert.equal(settings.evaluationDepth, 'fast')
   assert.equal(kind === 'personal' ? settings.notes : settings.evaluationNotes, '')
   assert.equal(kind === 'personal' ? settings.judgeSelection : settings.reviewerSelection, 'random')
 })
-for (const kind of ['personal', 'team']) test(kind + ' evaluation body keeps selected depth, fresh judges, notes and distinct endpoint', async () => {
+for (const kind of ['personal', 'team']) test(kind + ' evaluation body uses full-quality mode, fresh judges, notes and distinct endpoint', async () => {
   const c = workflowFixture(kind)
   const state = await c.fixture.settle()
   const panel = setup(c, state)
-  if (kind === 'personal') { panel.onUseDifferentJudgesChange(true); panel.onEvaluationDepthChange('detailed'); panel.onNotesChange('  Focus evidence  ') }
-  else { panel.setUseDifferentJudges(true); panel.setEvaluationDepth('detailed'); panel.setEvaluationNotes('  Focus evidence  ') }
+  if (kind === 'personal') { panel.onUseDifferentJudgesChange(true); panel.onNotesChange('  Focus evidence  ') }
+  else { panel.setUseDifferentJudges(true); panel.setEvaluationNotes('  Focus evidence  ') }
   const current = c.fixture.render()
   if (kind === 'personal') await find(current, 'EvaluationSetupPanel').props.onStart()
   else await current.handleRunEvaluation('v1')
@@ -358,7 +357,7 @@ for (const kind of ['personal', 'team']) test(kind + ' evaluation body keeps sel
   assert.equal(call.url, '/api/user/' + (kind === 'personal' ? 'versions' : 'team-versions') + '/v1/evaluate')
   assert.deepEqual(call.body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'random', judge_ids: [], avoid_previous_judges: true, user_notes: 'Focus evidence' })
 })
-for (const kind of ['personal', 'team']) for (const count of [2, 3, 4]) test(kind + ' manual evaluation retains command-level exactly-three guard at ' + count, async () => {
+for (const kind of ['personal', 'team']) for (const count of [2, 3, 4]) test(kind + ' manual evaluation retains command-level minimum-three guard at ' + count, async () => {
   const c = workflowFixture(kind)
   const panel = setup(c, await c.fixture.settle())
   const ids = judges.slice(0, count).map(judge => judge.reviewer_id)
@@ -368,12 +367,12 @@ for (const kind of ['personal', 'team']) for (const count of [2, 3, 4]) test(kin
   if (kind === 'personal') await find(state, 'EvaluationSetupPanel').props.onStart()
   else await state.handleRunEvaluation('v1')
   const mutations = c.calls.filter(call => call.options)
-  assert.equal(mutations.length, count === 3 ? 1 : 0)
-  if (count === 3) assert.deepEqual(mutations[0].body, {
-    mode: 'standard', evaluation_depth: 'fast', reviewer_selection: 'manual', judge_ids: ids,
+  assert.equal(mutations.length, count >= 3 ? 1 : 0)
+  if (count >= 3) assert.deepEqual(mutations[0].body, {
+    mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: ids,
     avoid_previous_judges: true, user_notes: null,
   })
-  else assert.ok(c.notices.some(([type, message]) => type === 'error' && message === 'Choose exactly 3 judges'))
+  else assert.ok(c.notices.some(([type, message]) => type === 'error' && message === 'Choose at least 3 judges'))
 })
 for (const kind of ['personal', 'team']) test(kind + ' version HTTP failure retains draft and does not hand off to evaluation', async () => {
   const c = workflowFixture(kind, { fetch: (url, options) => options && /\/versions$/.test(url) ? response({ error: 'Version denied' }, false) : undefined })

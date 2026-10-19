@@ -3,6 +3,8 @@ import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 
+export const maxDuration = 300
+
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }

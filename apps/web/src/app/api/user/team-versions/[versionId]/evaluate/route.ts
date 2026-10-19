@@ -5,6 +5,8 @@ import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job
 import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
 import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
 
+export const maxDuration = 300
+
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
 }

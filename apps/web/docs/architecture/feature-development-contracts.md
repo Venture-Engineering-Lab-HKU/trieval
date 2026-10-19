@@ -60,7 +60,7 @@ is already tiny. Do not move logic merely to satisfy a line-count threshold.
 | `src/lib/exports` | CSV cell/header safety and bounded export paging | Feature authorization or invented normalization |
 | `src/lib/research` | Catalog/detail contracts and authenticated published-artifact reads | Promotion of partial/caveated studies to validated production evidence |
 | `src/lib/assistant` | Existing runtime, surface agents, tools, approvals and observability | New agent work while the owner has paused it |
-| `src/lib/evaluation-agent` | Existing evaluation pipeline | A silent LangGraph/durability/scoring rewrite |
+| `src/lib/evaluation-agent` | Existing evaluation pipeline and the explicitly approved [judge-owned default Pitch Deck contract](judge-owned-pitch-agent.md) | A silent LangGraph/durability/scoring rewrite outside that approved contract |
 | `src/lib/llm`, `media`, `ocr`, `observability` | Existing provider/material/trace adapters | Newly activated paid services or leaked input/credential logging |
 
 `src/lib/evaluation-profile-assistant` no longer exists. The profile assistant API
@@ -201,10 +201,11 @@ These boundaries do not guarantee exactly-once commands or background cleanup.
 | CSV/pagination/provenance/RLS hardening | Implemented and offline-tested; migration 52 still awaits application |
 | Source test evidence | Latest full `test:phase5`: 2,431 passed, zero failed/skipped; 34 boundary SQL cases include managed-table ALTER rejection and rollback |
 | Hosted release | Full build, deployment and live JWT/RLS/Storage/workflow acceptance remain unverified; required public build inputs are absent from this cloud runtime |
-| AI changes | LangGraph rewrite, crash-durable checkpoints/workers, publication redesign and migration 49 approval-ledger rollout remain paused |
+| AI changes | The approved default Pitch Deck evaluator is implemented separately; LangGraph rewrite, crash-durable checkpoints/workers and migration 49 approval-ledger rollout remain paused |
 
 Earlier agent reliability/approval code exists in source; the current pause is
-not a claim it never existed. Do not modify it, apply migration 49 or call an
+not a claim it never existed. The default evaluator exception is limited to the
+documented judge-owned contract. Do not apply migration 49 or call an
 in-memory/`after`-based dispatcher durable without a separately approved phase.
 
 Vercel Hobby and Supabase Free are the approved hosting boundary. AI inference is

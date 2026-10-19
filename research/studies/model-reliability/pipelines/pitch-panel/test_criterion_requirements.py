@@ -72,7 +72,7 @@ def assess(harness,case,repeat,group,facts):
         lookup={i['requirement_id']:i['status'] for i in answer['checks']}
         levels={c['id']:level_from_checks({i:lookup[f'{c["id"]}/L{i}'] for i in range(1,5)}) for c in group['criteria']}
     return {'case':case,'repeat':repeat,'group':group['id'],'answer':answer,'valid':valid,'levels':levels,
-            'score':full.weighted_score(levels,group) if valid else None}
+            'score':full.diagnostic_weighted_anchor_score(levels,group) if valid else None}
 
 
 def main():

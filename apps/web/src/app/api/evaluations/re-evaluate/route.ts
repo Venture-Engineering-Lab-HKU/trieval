@@ -7,6 +7,8 @@ import { SYSTEM_EVALUATION_PROFILE_ID } from '@/lib/profiles/evaluation-profiles
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
 
+export const maxDuration = 300
+
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
 }

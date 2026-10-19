@@ -2,6 +2,8 @@ import type { EvaluationStep } from './types'
 
 export const INTERNAL_VISION_MODEL = process.env.EVALUATION_AGENT_VISION_MODEL || 'gemini-3.1-pro-preview'
 export const REVIEWER_MODEL = 'deepseek-chat'
+// The default Pitch Deck template uses the complete ten-judge panel. Explicit
+// manual selections and custom profile pools pass their own count.
 export const DEFAULT_REVIEWER_COUNT = 3
 export const EVALUATION_TEXT_LIMIT = 60000
 

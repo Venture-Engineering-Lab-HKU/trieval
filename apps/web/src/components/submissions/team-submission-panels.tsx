@@ -13,7 +13,7 @@ import { SubmissionJudgeCard } from './submission-judge-card'
 import { SubmissionCreationProgress } from './submission-creation-progress'
 import type { BranchPayload } from '@/lib/workspace/submissions/contracts'
 import type {
-  ReviewerOption, ReviewerSelection, ReviewerReadState, EvaluationDepth, EvaluationJobEvent, EvaluationJobPayload,
+  ReviewerOption, ReviewerSelection, ReviewerReadState, EvaluationJobEvent, EvaluationJobPayload,
 } from '@/lib/workspace/submissions/team-submission-detail'
 
 export function AddVersionPanel({
@@ -50,22 +50,20 @@ export function AddVersionPanel({
 }
 
 export function EvaluationSetupPanel({
-  version, judges, evaluationDepth, judgeSelection, selectedJudgeIds,
+  version, judges, judgeSelection, selectedJudgeIds,
   useDifferentJudges, hasPreviousVersionsEvaluated, notes, starting,
-  onEvaluationDepthChange, onJudgeSelectionChange, onSelectedJudgeIdsChange,
+  onJudgeSelectionChange, onSelectedJudgeIdsChange,
   onUseDifferentJudgesChange, onNotesChange, onCancel, onStart,
   showCustomBadge = false, reviewerState = 'ready', onRetryReviewers,
 }: {
   version: BranchPayload
   judges: ReviewerOption[]
-  evaluationDepth: EvaluationDepth
   judgeSelection: ReviewerSelection
   selectedJudgeIds: string[]
   useDifferentJudges: boolean
   hasPreviousVersionsEvaluated: boolean
   notes: string
   starting: boolean
-  onEvaluationDepthChange: (v: EvaluationDepth) => void
   onJudgeSelectionChange: (v: ReviewerSelection) => void
   onSelectedJudgeIdsChange: (ids: string[]) => void
   onUseDifferentJudgesChange: (v: boolean) => void
@@ -81,7 +79,6 @@ export function EvaluationSetupPanel({
 
   const toggleJudge = (id: string) => {
     if (selectedJudgeIds.includes(id)) { onSelectedJudgeIdsChange(selectedJudgeIds.filter((j) => j !== id)); return }
-    if (selectedJudgeIds.length >= 3) return
     onSelectedJudgeIdsChange([...selectedJudgeIds, id])
   }
 
@@ -92,15 +89,15 @@ export function EvaluationSetupPanel({
         <SubmissionFormSection title="Judge selection" description="Choose whether the system should balance the panel automatically or let you pick the reviewers.">
           <SubmissionOptionCards label="Judge selection" value={judgeSelection} onChange={onJudgeSelectionChange}
             columnsClassName="@sm:grid-cols-2" options={[
-              { value: 'random', label: 'Auto-select 3 judges', description: 'Balanced selection with workload awareness.' },
-              { value: 'manual', label: 'Choose judges', description: 'Pick exactly 3 judges from the panel.' },
+              { value: 'random', label: 'Use configured judge panel', description: 'Apply the active evaluation profile and its judge configuration.' },
+              { value: 'manual', label: 'Choose judges', description: 'Pick at least 3 judges from the panel.' },
             ]} />
         </SubmissionFormSection>
         {judgeSelection === 'manual' ? (
           <section className="min-w-0 space-y-3">
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-semibold">Select judges</h3>
-              <p role="status" className="text-sm text-muted-foreground">{selectedJudgeIds.length}/3 selected</p>
+              <p role="status" className="text-sm text-muted-foreground">{selectedJudgeIds.length} selected · minimum 3</p>
             </div>
             {reviewerState === 'loading' ? <p role="status" className="text-sm text-muted-foreground">Loading reviewers…</p>
               : reviewerState === 'unavailable' ? (
@@ -109,13 +106,13 @@ export function EvaluationSetupPanel({
                   {onRetryReviewers ? <Button type="button" variant="outline" onClick={onRetryReviewers}>Retry reviewers</Button> : null}
                 </div>
               ) : judges.length === 0 ? (
-                <p className="rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">Judges not available. Use auto-select or try again.</p>
+                <p className="rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">Judges not available. Use the configured panel or try again.</p>
               ) : (
                 <div role="group" aria-label="Manual evaluation judges" className="grid min-w-0 gap-3 @sm:grid-cols-2">
                   {judges.map(judge => (
                     <SubmissionJudgeCard key={judge.reviewer_id} judge={judge}
                       selected={selectedJudgeIds.includes(judge.reviewer_id)}
-                      disabled={!selectedJudgeIds.includes(judge.reviewer_id) && selectedJudgeIds.length >= 3}
+                      disabled={false}
                       showCustomBadge={showCustomBadge} expertiseLimit={2} showInvestmentStrategy={false}
                       onToggle={() => toggleJudge(judge.reviewer_id)} />
                   ))}
@@ -127,20 +124,12 @@ export function EvaluationSetupPanel({
           <SubmissionFreshJudgesField checked={useDifferentJudges} onChange={onUseDifferentJudgesChange}
             description="Avoids judges who already evaluated an earlier version of this submission." />
         ) : null}
-        <SubmissionFormSection title="Evaluation depth"
-          description="Choose this before running. Fast returns concise results; Detailed asks the same judges for fuller reasoning.">
-          <SubmissionOptionCards label="Evaluation depth" value={evaluationDepth} onChange={onEvaluationDepthChange}
-            columnsClassName="@sm:grid-cols-2" options={[
-              { value: 'fast', label: 'Fast', description: 'Required scores and concise judge feedback.' },
-              { value: 'detailed', label: 'Detailed', description: 'Fuller judge reasoning and recommendations.' },
-            ]} />
-        </SubmissionFormSection>
         <Field label="Notes for judges" hint="Add context, instructions, or areas you want judges to focus on.">
           {(control) => <Textarea {...control} value={notes} onChange={event => onNotesChange(event.target.value)}
             placeholder="Add context or focus areas for judges." rows={3} />}
         </Field>
         <SubmissionDetailFooter primaryLabel={starting ? 'Starting...' : 'Start evaluation'}
-          primaryDisabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
+          primaryDisabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length < 3)}
           primaryAction={onStart} secondaryLabel="Cancel" secondaryAction={onCancel} />
       </div>
     </SubmissionActionDialog>

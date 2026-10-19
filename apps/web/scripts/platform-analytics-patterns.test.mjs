@@ -126,6 +126,19 @@ for (const source of ['evaluation_reports', 'reviewer_evaluations', 'evaluation_
   const f = sdkFixture({ result: requested => requested === source ? { data: rows, error: null } : undefined }); const result = await f.readers.readPlatformAnalytics({ timeRange: 'all', cohortFilter: null })
   assert.equal(source === 'evaluation_reports' ? result.recentReports.length : source === 'reviewer_evaluations' ? result.judgeUtilization.length : result.jobModes.length, 0)
 })
+test('platform analytics counts judge-owned reports but excludes compatibility scores and reviewer totals', async () => {
+  const marker = { model_snapshot: { report_contract_version: 'judge-owned-pitch-report-v5', aggregation: 'none', score_max: 10 } }
+  const f = sdkFixture({ result: source => source === 'evaluation_reports'
+    ? { data: [report('judge-owned', { evaluation_jobs: marker })], error: null }
+    : source === 'reviewer_evaluations'
+      ? { data: [reviewer('judge-owned', { evaluation_jobs: marker })], error: null }
+      : undefined })
+  const result = await f.readers.readPlatformAnalytics({ timeRange: 'all', cohortFilter: null })
+  assert.equal(result.totalReports, 13)
+  assert.equal(result.averageScore, null)
+  assert.deepEqual(result.recentReports, [])
+  assert.deepEqual(result.judgeUtilization, [])
+})
 for (const [source, patch] of [['evaluation_reports', { report_id: null }], ['evaluation_reports', { created_at: {} }], ['evaluation_reports', { average_score: '7' }], ['evaluation_reports', { average_score: Infinity }], ['evaluation_reports', { pass_rate: null }], ['evaluation_reports', { decision: {} }], ['evaluation_reports', { teams: [{ team_name: {} }] }], ['reviewer_evaluations', { overall_score: '4' }], ['reviewer_evaluations', { judge_id: {} }], ['reviewer_evaluations', { custom_judge_id: {} }], ['reviewer_evaluations', { judge_snapshot: { name: [] } }], ['evaluation_jobs', { mode: null }], ['evaluation_jobs', { status: {} }]]) test('malformed consumed row fails whole source instead of silently dropping it: ' + source + '/' + Object.keys(patch), async () => {
   const sample = source === 'evaluation_reports' ? report() : source === 'reviewer_evaluations' ? reviewer() : job()
   const f = sdkFixture({ result: requested => requested === source ? { data: [sample, { ...sample, ...patch }], error: null } : undefined })

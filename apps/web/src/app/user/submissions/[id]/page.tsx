@@ -50,7 +50,6 @@ type ReviewerOption = {
 }
 
 type ReviewerSelection = 'random' | 'manual'
-type EvaluationDepth = 'fast' | 'detailed'
 
 type EvaluationJobEvent = {
   event_id: string
@@ -115,7 +114,6 @@ export default function UserSubmissionDetailsPage({
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
   const [reviewerState, setReviewerState] = useState<ReviewerReadState>('loading')
   const [reviewerReload, setReviewerReload] = useState(0)
-  const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [reviewerSelection, setReviewerSelection] = useState<ReviewerSelection>('random')
   const [selectedReviewerIds, setSelectedReviewerIds] = useState<string[]>([])
   const [useDifferentJudges, setUseDifferentJudges] = useState(false)
@@ -258,7 +256,6 @@ export default function UserSubmissionDetailsPage({
       resetBranchForm()
       setShowAddBranch(false)
       setSelectedBranchId(payload.version_id)
-      setEvaluationDepth('fast')
       setReviewerSelection('random')
       setSelectedReviewerIds([])
       setUseDifferentJudges(false)
@@ -318,8 +315,8 @@ export default function UserSubmissionDetailsPage({
   }, [activeJobId, activeJob?.status])
 
   const handleRunEvaluation = async (branchId: string) => {
-    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 3) {
-      toast.error('Choose exactly 3 judges')
+    if (reviewerSelection === 'manual' && selectedReviewerIds.length < 3) {
+      toast.error('Choose at least 3 judges')
       return
     }
 
@@ -330,7 +327,7 @@ export default function UserSubmissionDetailsPage({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'standard',
-          evaluation_depth: evaluationDepth,
+          evaluation_depth: 'detailed',
           reviewer_selection: reviewerSelection,
           judge_ids: reviewerSelection === 'manual' ? selectedReviewerIds : [],
           avoid_previous_judges: useDifferentJudges,
@@ -496,7 +493,6 @@ export default function UserSubmissionDetailsPage({
             showCustomBadge
             reviewerState={reviewerState}
             onRetryReviewers={() => setReviewerReload(value => value + 1)}
-            evaluationDepth={evaluationDepth}
             judgeSelection={reviewerSelection}
             selectedJudgeIds={selectedReviewerIds}
             useDifferentJudges={useDifferentJudges}
@@ -505,7 +501,6 @@ export default function UserSubmissionDetailsPage({
             )}
             notes={evaluationNotes}
             starting={runningBranchId === selectedBranch.branch_id}
-            onEvaluationDepthChange={setEvaluationDepth}
             onJudgeSelectionChange={setReviewerSelection}
             onSelectedJudgeIdsChange={setSelectedReviewerIds}
             onUseDifferentJudgesChange={setUseDifferentJudges}

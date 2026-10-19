@@ -82,6 +82,20 @@ test('summary arithmetic, ties, report counts and empty values match the scoped 
   assert.deepEqual(detail.teamVersionSummary(null), { reportCount: 0, averageScore: null, passPercent: '-' })
 })
 
+test('judge-owned category reports are counted but never averaged or ranked as versions', () => {
+  const judgeOwned = {
+    ...report,
+    raw_response: {
+      pipeline: 'judge_owned_shared_evidence',
+      report_contract_version: 'judge-owned-pitch-report-v5',
+      aggregation: 'none',
+    },
+  }
+  const item = branch({ latest_report: judgeOwned, reports: [judgeOwned, { ...judgeOwned, evaluation_id: 'report-2' }] })
+  assert.deepEqual(detail.teamSubmissionSummary([item]), { fileCount: 1, totalReportCount: 2, best: null })
+  assert.deepEqual(detail.teamVersionSummary(item), { reportCount: 2, averageScore: null, passPercent: '-' })
+})
+
 test('completed, partial and failed jobs are terminal; accepted/running are not', () => {
   for (const status of ['completed', 'partial', 'failed']) assert.equal(detail.isTerminalTeamEvaluation({ status }), true)
   for (const status of ['queued', 'running']) assert.equal(detail.isTerminalTeamEvaluation({ status }), false)
@@ -197,6 +211,19 @@ test('shared CSV preserves exact columns, quoting, zero score and historical mis
   assert.equal(submissionVersionCsvFileName('My / pitch', 'Revision "1"', new Date('2026-01-02T12:00:00Z')), 'results-My___pitch-Revision__1_-2026-01-02.csv')
 })
 
+test('judge-owned CSV keeps category rows but withholds compatibility overall scores and votes', () => {
+  const judgeOwned = {
+    ...report,
+    criterion_scores: { investor_readiness: 7.4 },
+    visual_evidence: [{ rubric_id: 'investor_readiness', rubric_name: 'Investor Readiness', score: 7.4 }],
+    raw_response: { pipeline: 'judge_owned_shared_evidence', report_contract_version: 'judge-owned-pitch-report-v5', aggregation: 'none' },
+  }
+  const row = submissionVersionCsv(branch({ reports: [judgeOwned] })).split('\n')[1]
+  assert.ok(row.includes('"","",""'))
+  assert.ok(row.includes('"{""investor_readiness"":7.4}"'))
+  assert.ok(row.includes('""score"":7.4'))
+})
+
 function controllerFixture(overrides = {}) {
   const controller = {
     submission: { submission_id: 'group-1', title: 'Fixture submission', track: 'Fixture track', team_context: { name: 'Fixture team' } },
@@ -204,11 +231,11 @@ function controllerFixture(overrides = {}) {
     summary: detail.teamSubmissionSummary([branch()]), versionSummary: detail.teamVersionSummary(branch()),
     inputRef: { current: null }, branchName: '', branchNotes: '', branchFile: null, addingBranch: false,
     showAddBranch: false, showDeckPanel: false, showBranchesPanel: false, showRawData: false, showEvaluationPanel: false,
-    reviewers: [], evaluationDepth: 'fast', reviewerSelection: 'random', selectedReviewerIds: [], useDifferentJudges: false,
+    reviewers: [], reviewerSelection: 'random', selectedReviewerIds: [], useDifferentJudges: false,
     evaluationNotes: '', runningBranchId: null, removingBranchId: null, activeJob: null, jobEvents: [], retryingJob: false,
   }
   for (const key of ['setBranchName', 'setBranchNotes', 'setBranchFile', 'setSelectedBranchId', 'setSelectedReportId',
-    'setShowAddBranch', 'setShowDeckPanel', 'setShowBranchesPanel', 'setShowRawData', 'setShowEvaluationPanel', 'setEvaluationDepth',
+    'setShowAddBranch', 'setShowDeckPanel', 'setShowBranchesPanel', 'setShowRawData', 'setShowEvaluationPanel',
     'setReviewerSelection', 'setSelectedReviewerIds', 'setUseDifferentJudges', 'setEvaluationNotes', 'handleAddBranch',
     'handleRunEvaluation', 'handleRetryEvaluation', 'handleRemoveVersion', 'exportToCSV', 'closeProgress']) controller[key] = () => {}
   return { ...controller, ...overrides }
@@ -263,14 +290,13 @@ test('shared workspace keeps raw data exclusive to standalone even when panel st
   assert.ok(!render(TeamSubmissionWorkspace, { controller, context: team }).includes('Raw data'))
 })
 
-test('evaluation setup disables incomplete manual panels and retains both depth choices', () => {
-  const html = render(panels.EvaluationSetupPanel, { version: branch(), judges: [], evaluationDepth: 'fast', judgeSelection: 'manual',
+test('evaluation setup disables incomplete manual panels without exposing depth choices', () => {
+  const html = render(panels.EvaluationSetupPanel, { version: branch(), judges: [], judgeSelection: 'manual',
     selectedJudgeIds: ['j1'], useDifferentJudges: false, hasPreviousVersionsEvaluated: false, notes: '', starting: false,
-    onEvaluationDepthChange() {}, onJudgeSelectionChange() {}, onSelectedJudgeIdsChange() {}, onUseDifferentJudgesChange() {},
+    onJudgeSelectionChange() {}, onSelectedJudgeIdsChange() {}, onUseDifferentJudgesChange() {},
     onNotesChange() {}, onCancel() {}, onStart() {} })
-  assert.ok(html.includes('1/3 selected'))
-  assert.ok(html.includes('Fast'))
-  assert.ok(html.includes('Detailed'))
+  assert.ok(html.includes('1 selected · minimum 3'))
+  assert.ok(!html.includes('Evaluation depth'))
   assert.match(html, /<button[^>]*disabled[^>]*>Start evaluation<\/button>/)
 })
 

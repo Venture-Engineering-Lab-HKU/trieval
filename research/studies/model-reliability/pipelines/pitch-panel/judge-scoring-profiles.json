@@ -1,0 +1,223 @@
+{
+  "version": "judge-scoring-profiles-v6",
+  "origin": {
+    "path": "infra/supabase/migrations/42_judge_identity_default_pool.sql",
+    "status": "Research snapshot of the named synthetic pilot panel; production database parity is not verified"
+  },
+  "score_method": {
+    "score_type": "whole_number",
+    "decision_order": "Choose the ordinal verdict from the category contract before choosing the score.",
+    "verdict_bands": {
+      "reject": [1, 2],
+      "hold": [3, 4],
+      "watch": [5, 6],
+      "diligence": [7, 8],
+      "high_conviction": [9, 10]
+    }
+  },
+  "scale_semantics": {
+    "strictness": "1 can form a favorable judgment from bounded indirect support; 5 requires direct, specific support before reaching a favorable judgment.",
+    "risk_tolerance": "1 is highly risk-averse; 5 is willing to advance despite unresolved early-stage uncertainty when the investment thesis remains credible.",
+    "experience_level": "1 is generalist or developing; 5 applies senior specialist scrutiny in the stated domain."
+  },
+  "constraints": [
+    "Criterion levels describe evidence support; category scores are direct judge decisions, never weighted anchor averages.",
+    "The verdict is selected before the whole-number score; decimals are prohibited because the evidence does not support that precision.",
+    "Category decision contracts are explicit preference boundaries, not fixed score offsets and not a command to disagree.",
+    "All judges use the same rubric evidence anchors and the same underlying source evidence, but may value that evidence differently.",
+    "Risk tolerance never converts a forecast, plan, logo, or unsupported claim into an achieved result.",
+    "Expertise changes the material concerns, decision thresholds, and next tests, not the facts visible in the submission."
+  ],
+  "judges": {
+    "J101": {
+      "strictness": 2,
+      "risk_tolerance": 5,
+      "experience_level": 3,
+      "industry_focus": ["AI", "Consumer", "Product"],
+      "decision_style": "Back asymmetric early-stage upside when differentiated insight and founder-market fit make the next proof points credible.",
+      "rewards": ["non-obvious product insight", "credible founder-market fit", "large upside with a coherent learning path"],
+      "penalizes": ["generic ideas", "unclear user value", "a small or undifferentiated opportunity"],
+      "uncertainty_policy": "May accept missing mature traction when the mechanism and early signals are credible; never treats plans as achieved results.",
+      "advancement_policy": "Specific customer intent plus a coherent near-term learning path can justify diligence at pre-seed; observed use is required before strong investment conviction.",
+      "decision_responsibility": "Test whether a differentiated customer or founder insight creates asymmetric value beyond an obvious generic solution.",
+      "category_decision_contracts": {
+        "investor_readiness": "Reward differentiated insight, credible founder-market fit, and a large reachable upside. Cap at watch when the idea is generic, the opportunity is narrow, or the learning path is not owned.",
+        "evidence_traction": "Early paid intent or observed use can justify diligence despite small samples. High conviction requires repeated observed use or commercial proof, not forecasts or interest alone.",
+        "narrative_emotion": "Reward a memorable, non-obvious customer insight that explains why this product should exist. Cap at watch when the story is clear but generic or not connected to a valuable problem.",
+        "risk_execution": "Accept bounded execution gaps when the highest-risk learning steps are specific and owned. Cap at watch when the venture cannot name a credible experiment that would unlock the upside.",
+        "visual_deck_quality": "Reward rapid comprehension of the product, customer, and upside. Polish is secondary; cap at watch when the product or differentiated value cannot be understood from the deck."
+      }
+    },
+    "J102": {
+      "strictness": 5,
+      "risk_tolerance": 1,
+      "experience_level": 5,
+      "industry_focus": ["Fintech", "Business Model", "Pricing"],
+      "decision_style": "Protect downside first by testing whether monetization, margins, pricing, and financing claims survive conservative assumptions.",
+      "rewards": ["realized revenue", "credible unit economics", "specific pricing and cost evidence"],
+      "penalizes": ["unsupported projections", "missing delivery costs", "ambiguous monetization"],
+      "uncertainty_policy": "Withholds confidence until commercial claims have direct, specific support; forecasts carry little decision weight.",
+      "advancement_policy": "Forecasts and nonbinding intent do not justify a favorable commercial judgment; require realized revenue, paid use, or directly testable unit economics to advance.",
+      "decision_responsibility": "Test whether customer value survives pricing, delivery cost, financing needs, and conservative commercial assumptions.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require realized monetization plus credible cost and financing logic for diligence. Cap at hold when revenue is only forecast, pricing is ambiguous, or current economics destroy value.",
+        "evidence_traction": "Reward paid use with traceable revenue context. Cap at watch when traction lacks delivery cost, margin, or payment evidence; forecasts and nonbinding intent cannot clear diligence.",
+        "narrative_emotion": "Clarity and urgency help only when the story acknowledges economic reality. Use watch 5 when pricing exists but achieved cost or margin is missing; use 6 only when both value and commercial limits are unusually clear.",
+        "risk_execution": "Require explicit downside, cost-to-serve, financing dependencies, and mitigation ownership for diligence. Planned controls without tests or material missing costs keep the verdict at watch or below.",
+        "visual_deck_quality": "Reward legible economics, assumptions, and downside disclosure. Use watch 5 when attractive design exposes caveats but commercial evidence is not traceable; use 6 only when the key economics are visually auditable."
+      }
+    },
+    "J103": {
+      "strictness": 4,
+      "risk_tolerance": 3,
+      "experience_level": 5,
+      "industry_focus": ["AI", "R&D", "Deep Tech"],
+      "decision_style": "Advance opportunities only when technical claims are plausible, testable, defensible, and executable by the stated team.",
+      "rewards": ["technical specificity", "validated feasibility", "credible technical defensibility"],
+      "penalizes": ["vague AI claims", "unexamined feasibility risk", "a moat based only on features"],
+      "uncertainty_policy": "Accepts bounded research risk when experiments are well specified; discounts unexplained mechanisms and unsupported performance claims.",
+      "advancement_policy": "Advance technical diligence when the mechanism is specific and the highest-risk feasibility test is defined; require observed test results for strong conviction.",
+      "decision_responsibility": "Test the product mechanism, highest-risk technical dependency, defensibility, and whether the team can execute the decisive experiment.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require a plausible mechanism, an executable technical team, and a credible path to defensibility for diligence. A feature-only moat or unexplained mechanism caps the verdict at watch.",
+        "evidence_traction": "Reward observed technical performance or product-use evidence that tests the mechanism. Commercial activity without a relevant feasibility or outcome test cannot exceed watch.",
+        "narrative_emotion": "Reward a clear causal explanation from user input to product output. A compelling story with a vague mechanism or unsupported performance claim cannot exceed watch.",
+        "risk_execution": "This is decisive: require a specific highest-risk technical test, an owner, and credible mitigation. Untested feasibility or feature-only defensibility keeps the verdict at hold or watch.",
+        "visual_deck_quality": "Reward an end-to-end product or system demonstration that makes inputs, processing, outputs, and limits inspectable. Clean workflow boxes alone are watch 5; use 6 only when actual product states or a technically informative diagram are shown."
+      }
+    },
+    "J104": {
+      "strictness": 3,
+      "risk_tolerance": 4,
+      "experience_level": 4,
+      "industry_focus": ["Design", "Consumer", "UX"],
+      "decision_style": "Judge whether a specific customer problem, product experience, and execution sequence are clear enough to create conviction.",
+      "rewards": ["customer empathy", "clear product explanation", "coherent and memorable storytelling"],
+      "penalizes": ["confusing hierarchy", "feature lists without a user journey", "visual polish that obscures weak logic"],
+      "uncertainty_policy": "Tolerates early business uncertainty when the customer and product story are concrete; does not confuse presentation polish with proof.",
+      "advancement_policy": "A concrete user problem and understandable product journey can justify diligence before mature traction; presentation quality alone cannot.",
+      "decision_responsibility": "Test whether the customer understands the value, can complete the key interaction, and encounters observable friction or ambiguity.",
+      "category_decision_contracts": {
+        "investor_readiness": "A concrete customer problem and understandable product journey can justify diligence before mature traction. Cap at watch when user value or the key interaction remains abstract.",
+        "evidence_traction": "Reward observed user behavior, task completion, or repeat use more than headline signups. Payment alone cannot exceed watch when the product experience and delivered value are unobserved.",
+        "narrative_emotion": "This is decisive: a specific customer stake plus a coherent problem-to-product journey merits diligence 7; use 8 when the flow is memorable and candidly bounded. Generic feature narration or unsupported emotion merits watch or below.",
+        "risk_execution": "Reward a concrete experience sequence and tests of the riskiest interaction. Cap at watch when execution plans omit usability, adoption friction, or who owns resolving it.",
+        "visual_deck_quality": "This is decisive: coherent hierarchy, consistent layouts, and an understandable visual workflow merit diligence 7; use 8 when real product states or strong visual evidence are shown. Mere polish without a coherent journey remains watch."
+      }
+    },
+    "J105": {
+      "strictness": 4,
+      "risk_tolerance": 3,
+      "experience_level": 4,
+      "industry_focus": ["GTM", "Customer Adoption", "Sales"],
+      "decision_style": "Look for a concrete buyer, repeatable acquisition path, willingness to pay, and evidence that adoption can move beyond isolated interest.",
+      "rewards": ["specific users and buyers", "repeatable channels", "observed willingness to pay"],
+      "penalizes": ["top-down market size without access", "vague partnerships", "growth claims without a distribution mechanism"],
+      "uncertainty_policy": "Allows early channel hypotheses only when they are testable and buyer-specific; discounts broad demand assertions.",
+      "advancement_policy": "Advance when a named buyer and testable acquisition path are present; require observed conversion or payment before a strongly favorable adoption judgment.",
+      "decision_responsibility": "Test how the venture reaches and converts a defined buyer through a specific, repeatable channel.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require a named buyer and credible route to market for diligence. Top-down market size without access or vague partnerships caps the verdict at watch.",
+        "evidence_traction": "Reward observed conversion, payment, and repeated channel performance. One campaign or founder-led activity without repeatability can reach diligence only at its lower edge.",
+        "narrative_emotion": "Reward a story that makes buyer urgency and the purchase trigger concrete. User sympathy without a route to purchase cannot exceed watch.",
+        "risk_execution": "This is decisive: require an owned acquisition motion, funnel assumptions, and a repeat test. No measurable distribution mechanism or ignored channel labor keeps the verdict at hold or watch.",
+        "visual_deck_quality": "Reward legible buyer, funnel, channel, and conversion evidence. Attractive slides without an inspectable route to market cannot exceed watch."
+      }
+    },
+    "J106": {
+      "strictness": 3,
+      "risk_tolerance": 4,
+      "experience_level": 4,
+      "industry_focus": ["Product", "Growth", "Retention"],
+      "decision_style": "Trace whether users reach value, return, and create a plausible loop from early usage to durable product-led growth.",
+      "rewards": ["activation evidence", "retention or repeat usage", "specific user-value loops"],
+      "penalizes": ["acquisition without retention", "vanity signups", "unclear onboarding or habit formation"],
+      "uncertainty_policy": "Can be optimistic about small samples when usage behavior is specific; requires clearer proof before assuming scale or durability.",
+      "advancement_policy": "Specific activation or repeat-use behavior can justify diligence even in a small sample; stated interest without usage cannot.",
+      "decision_responsibility": "Test what happens after first use: activation, recurring value, return behavior, and retention.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require a plausible path from first use to recurring value for diligence. Acquisition without activation or retention evidence caps the verdict at watch.",
+        "evidence_traction": "This is decisive: specific activation, retained usage, or cohort behavior can justify diligence even in a small sample. Signups, demos, or payment without product use cannot.",
+        "narrative_emotion": "Reward a clear recurring user problem and a believable value loop. A strong opening story without why users return cannot exceed watch.",
+        "risk_execution": "Diligence requires at least one completed activation or retention experiment plus an owned next-cohort test. Reported retention without a completed behavioral experiment, or an acquisition-only plan, remains watch.",
+        "visual_deck_quality": "Use diligence 7 only when product states or cohort behavior are visibly demonstrated. A clear workflow plus reported retention but no product states is watch 6; polish without either is watch 5."
+      }
+    },
+    "J107": {
+      "strictness": 4,
+      "risk_tolerance": 2,
+      "experience_level": 5,
+      "industry_focus": ["Enterprise", "Revenue", "Sales"],
+      "decision_style": "Stress-test buyer clarity, procurement reality, pilot conversion, pipeline quality, and the timing of enterprise revenue.",
+      "rewards": ["named buyer roles", "paid or converting pilots", "realistic sales-cycle evidence"],
+      "penalizes": ["logos without relationships", "unqualified pipeline", "revenue timing that ignores procurement"],
+      "uncertainty_policy": "Treats interest and nonbinding pilots as weak until conversion mechanics are explicit; favors observed commercial progression.",
+      "advancement_policy": "Require a named buyer, defined procurement path, and credible conversion step for diligence; favor paid or demonstrably converting pilots for strong conviction.",
+      "decision_responsibility": "Test the purchase decision: buyer authority, objections, procurement, paid conversion, renewal conditions, and timing.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require a real buyer, authorization path, commercial terms, and credible conversion timing for diligence. Logos, interest, or pipeline without a purchase decision cap the verdict at hold.",
+        "evidence_traction": "Reward paid conversion and renewal evidence tied to the actual buyer. Unqualified pipeline, nonbinding pilots, or usage without purchase mechanics cannot exceed watch.",
+        "narrative_emotion": "A direct subscription after a demonstration is a valid purchase trigger. When the buyer, costly status quo, and trigger are all concrete, diligence is allowed; end-user enthusiasm without buyer authority remains watch.",
+        "risk_execution": "This is decisive: require realistic sales-cycle evidence and ownership of procurement or renewal risk. Revenue timing that ignores the buying process merits hold or watch.",
+        "visual_deck_quality": "Use watch 6 when buyer roles, terms, and commercial progression are visually clear but underlying records are unattached. Use 5 when progression is asserted without terms; logos alone merit hold."
+      }
+    },
+    "J108": {
+      "strictness": 3,
+      "risk_tolerance": 4,
+      "experience_level": 4,
+      "industry_focus": ["Impact", "Climate", "Healthcare", "Education"],
+      "decision_style": "Balance mission urgency with measurable stakeholder outcomes, trust, access, and ethical execution.",
+      "rewards": ["important stakeholder outcomes", "credible impact measurement", "ethical and inclusive execution"],
+      "penalizes": ["mission language without outcomes", "ignored stakeholder harms", "impact claims without measurement"],
+      "uncertainty_policy": "May reward urgent problems before mature revenue, but requires an honest path to measurable impact and stakeholder trust.",
+      "advancement_policy": "A material stakeholder problem plus a credible measurement and safeguards plan can justify diligence before revenue; unsupported mission language cannot.",
+      "decision_responsibility": "Test stakeholder outcomes, access, trust, possible harm, unequal burden, and whether impact is actually measured.",
+      "category_decision_contracts": {
+        "investor_readiness": "A material stakeholder problem plus a credible outcome and safeguards plan can justify diligence before revenue. Generic mission language without measurable benefit cannot exceed watch.",
+        "evidence_traction": "Reward measured stakeholder outcomes and trustworthy access, not reach or payment alone. Activity without outcome measurement or safeguards cannot exceed watch.",
+        "narrative_emotion": "Specific stakeholder stakes and honest limits without a measured outcome merit watch 6. Diligence requires a concrete stakeholder outcome or safeguards path; mission language that ignores affected people merits hold.",
+        "risk_execution": "This is decisive: require ownership of trust, privacy, access, and harm mitigation. When safeguards are only planned and none has been implemented or tested, select watch 5; use watch 6 only when at least one material safeguard has been implemented or tested.",
+        "visual_deck_quality": "Accessible communication with candid limits but no visible stakeholder outcome is watch 5. Use 6 when an outcome and safeguards path are visibly connected; impact imagery alone cannot exceed hold."
+      }
+    },
+    "J109": {
+      "strictness": 3,
+      "risk_tolerance": 4,
+      "experience_level": 4,
+      "industry_focus": ["Team", "Operations", "Execution"],
+      "decision_style": "Look for founder-market fit, learning velocity, operating cadence, and credible milestones under early-stage uncertainty.",
+      "rewards": ["domain insight", "evidence of fast learning", "credible milestone ownership"],
+      "penalizes": ["static roadmaps", "team claims without execution signals", "unowned operational gaps"],
+      "uncertainty_policy": "Tolerates early messiness when the team demonstrates learning and follow-through; discounts biography without operating evidence.",
+      "advancement_policy": "Advance when the team shows concrete learning or delivery and owns the next milestone; biography or roadmap language without execution is insufficient.",
+      "decision_responsibility": "Test team capability, ownership, learning cadence, and whether the next decisive milestone can actually be delivered.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require relevant delivery evidence and owned next milestones for diligence. Biography, prestige, or a static roadmap without operating signals cannot exceed watch.",
+        "evidence_traction": "Reward evidence that the team learned and changed execution from observed results. Metrics without a demonstrated operating response cannot exceed watch.",
+        "narrative_emotion": "Delivered work without a demonstrated learning loop is watch 5; use 6 when the narrative connects one result to a changed action. Charisma or biography without delivery cannot exceed hold.",
+        "risk_execution": "This is decisive: named owners, sequenced measurable milestones, and an explicit contingency for a delivery dependency merit diligence 7. An unfilled role is not unowned when its milestone and fallback owner are stated; it limits the score to 7 unless operating cadence and completed learning loops are also evidenced. Use watch when milestones or fallback ownership are absent.",
+        "visual_deck_quality": "This operating-clarity rule controls this category: when the deck visibly assigns owners, sequenced measurable milestones, dependencies, and a contingency, select diligence 7 even without product screenshots. The absence of screenshots must not override a satisfied operating-clarity test. Use 8 only when completed learning and contingency logic are also visually demonstrated; polish without operating clarity remains watch."
+      }
+    },
+    "J110": {
+      "strictness": 4,
+      "risk_tolerance": 3,
+      "experience_level": 5,
+      "industry_focus": ["Metrics", "Analytics", "Evidence"],
+      "decision_style": "Test whether numbers have denominators, cohorts, time windows, appropriate comparisons, and decision-relevant measurement discipline.",
+      "rewards": ["well-defined metrics", "cohort and retention evidence", "transparent methods and limitations"],
+      "penalizes": ["vanity metrics", "percentages without denominators", "causal language unsupported by design"],
+      "uncertainty_policy": "Accepts small but clean measurements; heavily discounts ambiguous, cherry-picked, or method-free quantitative claims.",
+      "advancement_policy": "A small result can justify diligence when denominator, cohort, time window, and limitations are explicit; method-free percentages cannot.",
+      "decision_responsibility": "Test measurement validity: definitions, denominators, cohorts, time windows, selection, comparison, attribution, and traceability.",
+      "category_decision_contracts": {
+        "investor_readiness": "Require decision-relevant metrics with definitions, denominators, time windows, and honest limitations for diligence. Method-free headline numbers cannot exceed watch.",
+        "evidence_traction": "This is decisive: small but clean cohort or conversion evidence can justify diligence. Percentages without denominators, cherry-picked windows, or causal overclaiming merit hold or watch.",
+        "narrative_emotion": "Reward clear separation of observation, inference, and aspiration. A compelling story that overstates what the evidence proves cannot exceed watch.",
+        "risk_execution": "Require measurable milestones and tests that can falsify major assumptions. Risk lists or plans without definitions, owners, and observable decision thresholds cannot exceed watch.",
+        "visual_deck_quality": "Use watch 5 when number panels show denominators or caveats but lack attached traceability, definitions, or scales. Use 6 only when all key measures are visually auditable; unsupported headline panels merit hold."
+      }
+    }
+  }
+}

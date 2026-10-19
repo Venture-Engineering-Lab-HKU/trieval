@@ -1,6 +1,7 @@
 import type { EvaluationMetric } from '@/lib/types'
 import { asOne } from './relations'
 import { storedScoreMax } from './score-scale'
+import { isJudgeOwnedEvaluationJob } from './report-contract'
 
 export type AdminEvaluationSource = 'agent' | 'legacy'
 
@@ -63,6 +64,7 @@ export function adminDeckEvaluationSummaries(
   legacyEvaluations: LegacyEvaluationRow[] | null,
 ): Map<string, AdminDeckEvaluationSummary> {
   const summaries = new Map<string, AdminDeckEvaluationSummary>()
+  const judgeOwnedDeckIds = new Set<string>()
   for (const row of ((legacyEvaluations || []) as LegacyEvaluationRow[])) {
     const assignment = asOne(row.assignments)
     const deckId = assignment?.deck_id
@@ -88,9 +90,15 @@ export function adminDeckEvaluationSummaries(
   }
 
   for (const row of ((agentReports || []) as AgentReportRow[])) {
+    if (judgeOwnedDeckIds.has(row.deck_id)) continue
     if (summaries.get(row.deck_id)?.source === 'agent') continue
 
     const job = asOne(row.evaluation_jobs)
+    if (isJudgeOwnedEvaluationJob(row.evaluation_jobs)) {
+      judgeOwnedDeckIds.add(row.deck_id)
+      summaries.delete(row.deck_id)
+      continue
+    }
     const reviewerCount = safeNumber(row.reviewer_count)
     const passCount = safeNumber(row.pass_count)
 

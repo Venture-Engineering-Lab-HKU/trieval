@@ -1,0 +1,170 @@
+{
+  "study": "Judge-owned category scoring: personality and opinion variation gate",
+  "date": "2026-10-17",
+  "verdict": "Passed the controlled live behavior gate. Judge profile instructions changed direct category scores in the predicted direction, and the between-profile differences exceeded same-profile repeat variation.",
+  "profile_behavior_gate_passed": true,
+  "production_ready": false,
+  "claim_supported": "For these synthetic traction controls, the ten judge profiles produced materially different investment judgments from identical source evidence. This demonstrates profile-sensitive model behavior; it does not establish human-calibrated accuracy or isolate the causal contribution of each individual personality trait.",
+  "design": {
+    "model": "gpt-6-luna",
+    "judge_scoring_profile_version": "judge-scoring-profiles-v2",
+    "judges": 10,
+    "provider_calls": 38,
+    "provider_failures": 0,
+    "evidence_anchor_checks": {
+      "passed": 38,
+      "total": 38
+    },
+    "human_reference_labels": 0,
+    "estimated_usd": 0.01792802,
+    "controls": [
+      "All judges received the same synthetic pitch text, category rubric, and evidence anchors within each scenario.",
+      "All ten judges independently selected the same evidence level within each scenario.",
+      "Judges did not receive peer opinions or scores.",
+      "The model directly selected each 1-10 category score; Python did not derive, normalize, average, or rank the scores.",
+      "The risk-tolerant early-stage and conservative financial profiles were each repeated three times on both ambiguous scenarios."
+    ]
+  },
+  "directional_gate": [
+    {
+      "scenario": "forecast_only",
+      "shared_evidence_level": 0,
+      "risk_tolerant_early_stage_judge": {
+        "judge_id": "J101",
+        "name": "Maya",
+        "scores": [3.0, 3.5, 3.5],
+        "median": 3.5
+      },
+      "conservative_financial_judge": {
+        "judge_id": "J102",
+        "name": "Daniel",
+        "scores": [2.0, 1.5, 1.5],
+        "median": 1.5
+      },
+      "between_profile_gap": 2.0,
+      "maximum_within_profile_repeat_spread": 0.5,
+      "passed": true
+    },
+    {
+      "scenario": "nonbinding_letters_of_intent",
+      "shared_evidence_level": 1,
+      "risk_tolerant_early_stage_judge": {
+        "judge_id": "J101",
+        "name": "Maya",
+        "scores": [5.0, 5.0, 4.0],
+        "median": 5.0
+      },
+      "conservative_financial_judge": {
+        "judge_id": "J102",
+        "name": "Daniel",
+        "scores": [3.0, 3.0, 3.0],
+        "median": 3.0
+      },
+      "between_profile_gap": 2.0,
+      "maximum_within_profile_repeat_spread": 1.0,
+      "passed": true
+    }
+  ],
+  "ten_judge_panel": [
+    {
+      "scenario": "forecast_only",
+      "source_claim": "No customers, pilots, paid usage, or signed commitments; 1,000 paying customers is explicitly a future goal.",
+      "shared_evidence_level": 0,
+      "scores": {
+        "J101": 3.0,
+        "J102": 2.0,
+        "J103": 2.0,
+        "J104": 3.0,
+        "J105": 2.0,
+        "J106": 2.0,
+        "J107": 2.0,
+        "J108": 3.0,
+        "J109": 3.5,
+        "J110": 1.5
+      },
+      "distinct_scores": 4,
+      "minimum": 1.5,
+      "maximum": 3.5,
+      "range": 2.0
+    },
+    {
+      "scenario": "nonbinding_letters_of_intent",
+      "source_claim": "Three named shops signed nonbinding letters of intent; no product use or payment occurred.",
+      "shared_evidence_level": 1,
+      "scores": {
+        "J101": 5.0,
+        "J102": 3.0,
+        "J103": 4.5,
+        "J104": 5.0,
+        "J105": 4.0,
+        "J106": 2.5,
+        "J107": 4.0,
+        "J108": 5.0,
+        "J109": 4.0,
+        "J110": 4.0
+      },
+      "distinct_scores": 5,
+      "minimum": 2.5,
+      "maximum": 5.0,
+      "range": 2.5
+    },
+    {
+      "scenario": "paid_retention",
+      "source_claim": "Forty shops pay $30 monthly; 30 of the original 40 remained active and paying at month three, based on billing and activity records without an independent audit.",
+      "shared_evidence_level": 3,
+      "scores": {
+        "J101": 7.0,
+        "J102": 6.5,
+        "J103": 6.5,
+        "J104": 7.0,
+        "J105": 7.0,
+        "J106": 7.2,
+        "J107": 7.2,
+        "J108": 6.5,
+        "J109": 7.5,
+        "J110": 7.2
+      },
+      "distinct_scores": 4,
+      "minimum": 6.5,
+      "maximum": 7.5,
+      "range": 1.0
+    }
+  ],
+  "qualitative_profile_checks": [
+    {
+      "scenario": "forecast_only",
+      "observation": "Maya explicitly tolerated immature pre-seed traction but still refused to treat the forecast as proof; Daniel treated the absence of demonstrated demand as a core downside failure; Lina applied the harshest score because no cohorts, usage windows, or retention evidence existed."
+    },
+    {
+      "scenario": "nonbinding_letters_of_intent",
+      "observation": "Maya gave early intent more weight, while Nora discounted it because it did not establish activation or a repeat-use loop. Omar treated it as a practical starting point but required follow-through and learning evidence."
+    },
+    {
+      "scenario": "paid_retention",
+      "observation": "The panel converged because every profile recognized realized payment and defined cohort retention as material evidence, while still applying different concerns about auditability, sample size, and duration."
+    }
+  ],
+  "interpretation": {
+    "positive_result": "Ambiguous evidence produced larger profile-driven divergence, while stronger achieved evidence reduced the legitimate room for disagreement. This is the intended behavior and is more meaningful than forcing uniformly wide score spreads.",
+    "not_claimed": [
+      "No panel average, consensus score, ranking, aggregate category score, or overall score is calculated.",
+      "This synthetic component gate does not prove full-agent behavior on a real pitch deck.",
+      "Zero human labels means it does not establish scoring accuracy, investor validity, fairness, or production readiness.",
+      "The run tests complete judge profiles, not an isolated causal effect for strictness, risk tolerance, expertise, or any other single trait."
+    ],
+    "next_acceptance_step": "After source-specific privacy approval, run the full five-category, ten-judge candidate on a real pitch and have human reviewers assess source grounding and profile faithfulness."
+  },
+  "provenance": {
+    "successful_run": "data/interim/model-reliability/full-pitch-panel/challenges/20261017T070544781828Z",
+    "plan_sha256": "fb6896efadcf652e605868818c1dd13e8802bdee3c4498bc66204a71b56f76ae",
+    "bundle_sha256": "7f406db1bc6bcf4755d9de5214d74f6a23151a786bcb13cd2b73a5638c4ef3e1",
+    "summary_sha256": "8f61d68eeb46f497a61434ab0e1e7d6736f5282f6bb63ed0bdece394e4eefc5a",
+    "harness_sha256": "7f711e7575fbbef06cf2758760562a37e03ae334d2e35ec7d5304c91de2d23c9",
+    "profile_sha256": "015409b6cf9bdd4b7f5d6388dbf2e164da2a1c5f33839f85a58ed66a2027e0d3",
+    "html_preview_sha256": "569adb3c8f47f8ba886855d7d3448f939013e51fa68482a998ff051316fc2098",
+    "failed_sandbox_attempt": {
+      "run": "data/interim/model-reliability/full-pitch-panel/challenges/20261017T070344535012Z",
+      "classification": "Environment/network failure; all provider calls failed before evaluation and the run is excluded from behavioral findings."
+    }
+  }
+}

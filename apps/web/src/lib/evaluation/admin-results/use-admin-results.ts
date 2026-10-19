@@ -8,7 +8,7 @@ import { getNextVersionName } from '@/lib/versions/version-format'
 import type { BranchPayload } from '@/lib/workspace/submissions/contracts'
 import type { EvaluationWithJudge } from '@/lib/evaluation/reports/admin-contracts'
 import { toEvaluationResultsReport } from '@/lib/evaluation/reports/admin-read'
-import type { DeckWithTeam, EvaluationProfileOption, EvaluationDepth, AssignmentWithJudgeLite } from './contracts'
+import type { DeckWithTeam, EvaluationProfileOption, AssignmentWithJudgeLite } from './contracts'
 import { SYSTEM_PROFILE_ID, SYSTEM_PROFILE_OPTION } from './config'
 import type { AdminResultsClient } from './client'
 import { adminResultsClient } from './browser-client'
@@ -36,7 +36,6 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
   const [showReEvaluation, setShowReEvaluation] = useState(false)
   const [evaluationProfiles, setEvaluationProfiles] = useState<EvaluationProfileOption[]>([SYSTEM_PROFILE_OPTION])
   const [selectedReEvaluationProfileId, setSelectedReEvaluationProfileId] = useState(SYSTEM_PROFILE_ID)
-  const [reEvaluationDepth, setReEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [addingVersion, setAddingVersion] = useState(false)
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt-oss-120b')
   const [assignmentCount, setAssignmentCount] = useState(0)
@@ -140,7 +139,6 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
       ? currentReportProfileId
       : SYSTEM_PROFILE_ID
     setSelectedReEvaluationProfileId(availableProfileId)
-    setReEvaluationDepth(selectedEvaluation?.evaluation_depth === 'detailed' ? 'detailed' : 'fast')
     setShowReEvaluation(true)
   }
 
@@ -150,7 +148,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     try {
       const payload = await client.reEvaluate(deck.deck_id, selectedLLMProvider, {
         profileId: selectedReEvaluationProfileId,
-        depth: reEvaluationDepth,
+        depth: 'detailed',
         useSameJudges: selectedReEvaluationProfileId === currentReportProfileId,
       })
       setShowReEvaluation(false)
@@ -234,7 +232,6 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     showReEvaluation,
     evaluationProfiles,
     selectedReEvaluationProfileId,
-    reEvaluationDepth,
     addingVersion,
     selectedLLMProvider,
     assignmentCount,
@@ -271,7 +268,6 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     setShowRawData,
     setShowReEvaluation,
     setSelectedReEvaluationProfileId,
-    setReEvaluationDepth,
   }
 }
 

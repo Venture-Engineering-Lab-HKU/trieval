@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive prototype of TriEval's judge-owned pitch evaluation report.">
+  <title>TriEval — Judge-owned evaluation prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #fbfcf8;
+      --surface: #ffffff;
+      --surface-raised: #f2f6ed;
+      --ink: #0e0f0c;
+      --muted: #596057;
+      --line: rgba(14, 15, 12, 0.13);
+      --line-strong: rgba(14, 15, 12, 0.27);
+      --accent: #9fe870;
+      --accent-bright: #cdffad;
+      --accent-ink: #163300;
+      --soft: #e2f6d5;
+      --board: #10120e;
+      --board-2: #1a1d17;
+      --board-ink: #f6f8f1;
+      --board-muted: #a9b0a4;
+      --valid: #267a57;
+      --valid-bg: #e5f4eb;
+      --warn: #9b6810;
+      --warn-bg: #fff2cf;
+      --unavailable: #71766f;
+      --shadow: 0 18px 54px rgba(24, 33, 18, 0.09);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 13px;
+      --display: "Arial Black", "Avenir Next Condensed", "Helvetica Neue", sans-serif;
+      --body: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      --utility: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --canvas: #11140f;
+        --surface: #1a1e17;
+        --surface-raised: #20261d;
+        --ink: #f4f8ef;
+        --muted: #acb5a7;
+        --line: rgba(237, 245, 231, 0.14);
+        --line-strong: rgba(237, 245, 231, 0.29);
+        --soft: #22351e;
+        --board: #080a07;
+        --board-2: #151812;
+        --valid: #77cca0;
+        --valid-bg: #183528;
+        --warn: #f1c45d;
+        --warn-bg: #3c3116;
+        --unavailable: #939a90;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.26);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #11140f;
+      --surface: #1a1e17;
+      --surface-raised: #20261d;
+      --ink: #f4f8ef;
+      --muted: #acb5a7;
+      --line: rgba(237, 245, 231, 0.14);
+      --line-strong: rgba(237, 245, 231, 0.29);
+      --soft: #22351e;
+      --board: #080a07;
+      --board-2: #151812;
+      --valid: #77cca0;
+      --valid-bg: #183528;
+      --warn: #f1c45d;
+      --warn-bg: #3c3116;
+      --unavailable: #939a90;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.26);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --canvas: #fbfcf8;
+      --surface: #ffffff;
+      --surface-raised: #f2f6ed;
+      --ink: #0e0f0c;
+      --muted: #596057;
+      --line: rgba(14, 15, 12, 0.13);
+      --line-strong: rgba(14, 15, 12, 0.27);
+      --soft: #e2f6d5;
+      --board: #10120e;
+      --board-2: #1a1d17;
+      --valid: #267a57;
+      --valid-bg: #e5f4eb;
+      --warn: #9b6810;
+      --warn-bg: #fff2cf;
+      --unavailable: #71766f;
+      --shadow: 0 18px 54px rgba(24, 33, 18, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--soft) 54%, transparent) 0, transparent 28rem),
+        var(--canvas);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+
+    button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 72px;
+      padding: 12px clamp(18px, 4vw, 54px);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--canvas) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand, .top-actions, .crumbs, .legend, .notice, .detail-status,
+    .judge-identity, .score-line, .category-tabs, .judge-strip {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand { gap: 11px; font-family: var(--display); letter-spacing: -0.04em; }
+
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: inset 0 0 0 7px var(--accent);
+    }
+
+    .brand-mark::after {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      content: "";
+    }
+
+    .crumbs { gap: 9px; color: var(--muted); font-size: 0.84rem; }
+    .crumbs strong { color: var(--ink); }
+
+    .top-actions { gap: 8px; }
+
+    .tool-button {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .tool-button:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .tool-button:active { transform: scale(0.97); }
+
+    main {
+      width: min(1600px, calc(100% - clamp(28px, 7vw, 96px)));
+      margin: 0 auto;
+      padding: clamp(40px, 7vw, 88px) 0 80px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+      gap: clamp(28px, 6vw, 80px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent-ink);
+      font-family: var(--utility);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 850px;
+      margin-bottom: 20px;
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 6.5vw, 6.7rem);
+      line-height: 0.93;
+      letter-spacing: -0.072em;
+      text-wrap: balance;
+    }
+
+    .lede {
+      max-width: 68ch;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.4vw, 1.22rem);
+    }
+
+    .fact-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .fact {
+      min-height: 112px;
+      padding: 20px 16px;
+      background: var(--surface);
+    }
+
+    .fact strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .fact span { color: var(--muted); font-size: 0.77rem; }
+
+    .notice {
+      justify-content: space-between;
+      gap: 22px;
+      margin: 36px 0 22px;
+      padding: 16px 18px;
+      border: 1px solid color-mix(in srgb, var(--warn) 30%, var(--line));
+      border-radius: var(--radius-md);
+      background: var(--warn-bg);
+      color: var(--ink);
+      font-size: 0.87rem;
+    }
+
+    .notice strong { color: var(--warn); }
+    .notice code { font-family: var(--utility); font-size: 0.76rem; }
+
+    .matrix-shell {
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--board);
+      color: var(--board-ink);
+      box-shadow: 0 26px 70px rgba(14, 15, 12, 0.22);
+    }
+
+    .matrix-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 30px 32px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .matrix-head h2 {
+      margin-bottom: 7px;
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 3vw, 2.6rem);
+      letter-spacing: -0.045em;
+    }
+
+    .matrix-head p { max-width: 64ch; margin-bottom: 0; color: var(--board-muted); font-size: 0.89rem; }
+
+    .legend { flex-wrap: wrap; justify-content: flex-end; gap: 13px; color: var(--board-muted); font-size: 0.77rem; }
+
+    .legend-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--valid); }
+    .legend-dot.provisional { background: var(--warn); }
+    .legend-dot.none { background: var(--unavailable); }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch input {
+      width: 36px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .table-wrap { overflow-x: auto; overscroll-behavior-inline: contain; }
+
+    .score-table {
+      width: 100%;
+      min-width: 1160px;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-table th, .score-table td {
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .score-table th:first-child, .score-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      width: 190px;
+      min-width: 190px;
+      padding: 16px 20px;
+      background: var(--board);
+      text-align: left;
+    }
+
+    .score-table thead th {
+      min-width: 94px;
+      padding: 15px 8px 12px;
+      color: var(--board-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .score-table thead th:first-child { z-index: 4; font-family: var(--utility); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .judge-initial {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      margin: 0 auto 7px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      color: var(--board-ink);
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    .category-label { display: block; font-size: 0.82rem; font-weight: 800; line-height: 1.25; }
+    .category-kicker { display: block; margin-top: 4px; color: var(--board-muted); font-family: var(--utility); font-size: 0.64rem; }
+
+    .score-cell { padding: 0; }
+
+    .score-button {
+      width: 100%;
+      min-height: 70px;
+      border: 0;
+      background: transparent;
+      color: var(--board-ink);
+      cursor: pointer;
+      font-size: 1.02rem;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .score-button:hover { background: rgba(255, 255, 255, 0.08); }
+    .score-button[data-status="needs_review"] { color: #ffd77b; }
+    .score-button[data-status="unavailable"] { color: var(--board-muted); }
+    .score-button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: inset 0 0 0 3px var(--accent-bright);
+    }
+
+    .score-mark { font-size: 0.72em; vertical-align: super; }
+
+    .detail-section { padding-top: 46px; }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      margin-bottom: 4px;
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      letter-spacing: -0.055em;
+    }
+
+    .section-title p { margin-bottom: 0; color: var(--muted); }
+
+    .judge-strip {
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 3px 14px;
+      scrollbar-width: thin;
+    }
+
+    .judge-chip {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+
+    .judge-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+    .judge-chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
+
+    .inspector {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.32fr) minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .profile-panel {
+      padding: clamp(24px, 4vw, 38px);
+      border-right: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .judge-identity { gap: 13px; margin-bottom: 26px; }
+
+    .avatar {
+      display: grid;
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--accent);
+      font-family: var(--display);
+      font-size: 1rem;
+    }
+
+    .judge-identity h3 { margin-bottom: 1px; font-family: var(--display); font-size: 1.35rem; letter-spacing: -0.04em; }
+    .judge-identity p { margin-bottom: 0; color: var(--muted); font-size: 0.8rem; }
+
+    .trait-list { display: grid; gap: 18px; }
+
+    .trait-row { display: grid; gap: 7px; }
+    .trait-row header { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-family: var(--utility); font-size: 0.7rem; text-transform: uppercase; }
+    .meter { height: 7px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--ink) 13%, transparent); }
+    .meter > span { display: block; height: 100%; border-radius: inherit; background: var(--ink); }
+
+    .profile-copy {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .profile-copy dt { margin-top: 18px; color: var(--muted); font-family: var(--utility); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .profile-copy dd { margin: 5px 0 0; font-size: 0.84rem; }
+
+    .evaluation-panel { min-width: 0; padding: clamp(24px, 5vw, 46px); }
+
+    .category-tabs {
+      gap: 7px;
+      overflow-x: auto;
+      margin: -4px 0 30px;
+      padding: 4px 3px 8px;
+    }
+
+    .category-tab {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface-raised);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .category-tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+    .evaluation-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .evaluation-heading h3 {
+      margin-bottom: 8px;
+      font-family: var(--display);
+      font-size: clamp(1.65rem, 3vw, 3rem);
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+
+    .evaluation-heading p { max-width: 60ch; margin-bottom: 0; color: var(--muted); }
+
+    .score-block { min-width: 145px; text-align: right; }
+    .score-line { justify-content: flex-end; gap: 9px; }
+    .score-value { font-family: var(--display); font-size: clamp(2rem, 5vw, 4.4rem); line-height: 0.9; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; }
+    .score-denominator { color: var(--muted); font-family: var(--utility); font-size: 0.78rem; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-family: var(--utility);
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status-pill.validated { background: var(--valid-bg); color: var(--valid); }
+    .status-pill.needs_review { background: var(--warn-bg); color: var(--warn); }
+    .status-pill.unavailable { background: var(--surface-raised); color: var(--unavailable); }
+
+    .score-ruler { position: relative; height: 24px; margin: 28px 0 34px; }
+    .score-ruler::before {
+      position: absolute;
+      top: 9px;
+      right: 0;
+      left: 0;
+      height: 5px;
+      border-radius: 99px;
+      background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 11.111%), var(--surface-raised);
+      content: "";
+    }
+
+    .score-ruler::after {
+      position: absolute;
+      top: 3px;
+      left: var(--score-position, 0%);
+      width: 16px;
+      height: 16px;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent-ink);
+      box-shadow: 0 0 0 2px var(--accent);
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--line);
+    }
+
+    .field { min-height: 180px; padding: 23px; background: var(--surface); }
+    .field.accent { background: var(--accent); color: var(--accent-ink); }
+
+    .field-label {
+      display: block;
+      margin-bottom: 16px;
+      font-family: var(--utility);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .field p { max-width: 62ch; margin-bottom: 0; font-size: 0.94rem; }
+
+    .lens-note {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-raised);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .lens-note strong { color: var(--ink); }
+
+    .comparison {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .comparison-head { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
+    .comparison h3, .criteria h3 { margin-bottom: 5px; font-family: var(--display); font-size: 1.35rem; letter-spacing: -0.035em; }
+    .comparison p, .criteria p { margin-bottom: 0; color: var(--muted); font-size: 0.8rem; }
+
+    .dot-plot {
+      position: relative;
+      height: 92px;
+      margin-top: 18px;
+      padding: 0 10px;
+    }
+
+    .dot-axis {
+      position: absolute;
+      top: 38px;
+      right: 10px;
+      left: 10px;
+      height: 2px;
+      background: var(--line-strong);
+    }
+
+    .dot-axis::before, .dot-axis::after {
+      position: absolute;
+      top: 10px;
+      color: var(--muted);
+      font-family: var(--utility);
+      font-size: 0.64rem;
+    }
+
+    .dot-axis::before { left: 0; content: "1"; }
+    .dot-axis::after { right: 0; content: "10"; }
+
+    .plot-dot {
+      position: absolute;
+      top: 28px;
+      left: var(--dot-left);
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--surface);
+      border-radius: 50%;
+      background: var(--valid);
+      box-shadow: 0 0 0 1px var(--line-strong);
+      cursor: pointer;
+      transform: translateX(-50%);
+    }
+
+    .plot-dot[data-status="needs_review"] { background: var(--warn); }
+    .plot-dot[aria-current="true"] { width: 28px; height: 28px; top: 24px; background: var(--accent-ink); box-shadow: 0 0 0 4px var(--accent); z-index: 2; }
+    .plot-dot span { position: absolute; top: 25px; left: 50%; color: var(--muted); font-family: var(--utility); font-size: 0.6rem; transform: translateX(-50%); }
+
+    .criteria { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--line); }
+
+    .criteria-wrap { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
+
+    .criteria-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .criteria-table th, .criteria-table td { padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .criteria-table th { background: var(--surface-raised); color: var(--muted); font-family: var(--utility); font-size: 0.65rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .criteria-table tr:last-child td { border-bottom: 0; }
+    .criteria-table td:nth-child(2) { font-family: var(--utility); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .audit-text.supported { color: var(--valid); }
+    .audit-text:not(.supported) { color: var(--warn); }
+    .evidence-code { color: var(--muted); font-family: var(--utility); font-size: 0.7rem; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px clamp(18px, 4vw, 54px);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    footer strong { color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .crumbs { display: none; }
+      .intro { grid-template-columns: 1fr; }
+      .fact-stack { max-width: 560px; }
+      .matrix-head { align-items: flex-start; flex-direction: column; }
+      .legend { justify-content: flex-start; }
+      .inspector { grid-template-columns: 1fr; }
+      .profile-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+      .profile-panel { display: grid; grid-template-columns: minmax(220px, 0.7fr) minmax(260px, 1fr); gap: 24px; }
+      .profile-copy { margin-top: 0; padding-top: 0; border-top: 0; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { min-height: 64px; }
+      .top-actions .print-label, .brand-word { display: none; }
+      main { width: min(100% - 28px, 1600px); padding-top: 42px; }
+      h1 { font-size: clamp(2.65rem, 16vw, 4.8rem); }
+      .fact { min-height: 92px; padding: 16px 12px; }
+      .notice { align-items: flex-start; flex-direction: column; }
+      .matrix-head { padding: 25px 22px 18px; }
+      .section-title { align-items: flex-start; flex-direction: column; }
+      .profile-panel { display: block; }
+      .evaluation-heading { grid-template-columns: 1fr; }
+      .score-block { text-align: left; }
+      .score-line { justify-content: flex-start; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field { min-height: auto; }
+      footer { flex-direction: column; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; color: #111; }
+      .topbar, .judge-strip, .category-tabs, .tool-button, .switch { display: none !important; }
+      main { width: 100%; padding: 20px; }
+      .matrix-shell, .inspector { box-shadow: none; break-inside: avoid; }
+      .detail-section { padding-top: 24px; }
+      footer { padding: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="TriEval">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-word">TriEval</span>
+    </div>
+    <nav class="crumbs" aria-label="Report location">
+      <span>Submissions</span>
+      <span aria-hidden="true">/</span>
+      <span>CloudQuill</span>
+      <span aria-hidden="true">/</span>
+      <strong>Judge evaluation</strong>
+    </nav>
+    <div class="top-actions">
+      <button class="tool-button" id="themeButton" type="button" aria-label="Switch color theme">Dark mode</button>
+      <button class="tool-button" id="printButton" type="button"><span class="print-label">Print report</span><span aria-hidden="true"> ↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Historical baseline · before the personality-scoring fix</p>
+        <h1 id="page-title">One pitch. Ten judges—the score clustering problem.</h1>
+        <p class="lede">These frozen scores were derived from shared evidence anchors, so the judges clustered too closely. The v2 candidate keeps the evidence levels but makes each category score a direct, explained decision by the named judge.</p>
+      </div>
+      <div class="fact-stack" aria-label="Report facts">
+        <div class="fact"><strong>10</strong><span>independent judges</span></div>
+        <div class="fact"><strong>5</strong><span>rubric categories</span></div>
+        <div class="fact"><strong>0</strong><span>aggregate scores</span></div>
+      </div>
+    </section>
+
+    <aside class="notice" aria-label="Prototype provenance">
+      <div><strong>Pre-fix historical baseline.</strong> This page intentionally preserves the clustered CloudQuill scores that revealed the defect. It is not a post-fix result; only an approved fresh provider run can validate v2 behavior.</div>
+      <code>v1 legacy scores · v2 contract pending live validation</code>
+    </aside>
+
+    <section class="matrix-shell" aria-labelledby="matrix-title">
+      <header class="matrix-head">
+        <div>
+          <h2 id="matrix-title">Judge × category matrix</h2>
+          <p>Select any score to inspect the old result. The narrow range is the failure being fixed: v1 converted shared evidence anchors into category scores instead of letting each judge score directly.</p>
+        </div>
+        <div class="legend" aria-label="Score status legend">
+          <span class="legend-key"><span class="legend-dot"></span> Validated</span>
+          <span class="legend-key"><span class="legend-dot provisional"></span> Provisional †</span>
+          <span class="legend-key"><span class="legend-dot none"></span> Unavailable</span>
+          <label class="switch"><input id="provisionalToggle" type="checkbox" checked> Show provisional</label>
+        </div>
+      </header>
+      <div class="table-wrap" tabindex="0" aria-label="Scrollable judge score matrix">
+        <table class="score-table" id="scoreMatrix"></table>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="detail-title">
+      <header class="section-title">
+        <div>
+          <h2 id="detail-title">Read one judge’s evaluation</h2>
+          <p>Choose a judge, then move between categories without losing their lens.</p>
+        </div>
+        <span class="eyebrow" id="selectionLabel">J101 · Investor Readiness</span>
+      </header>
+
+      <div class="judge-strip" id="judgeStrip" aria-label="Select a judge"></div>
+
+      <div class="inspector" aria-live="polite">
+        <aside class="profile-panel">
+          <div>
+            <div class="judge-identity">
+              <span class="avatar" id="avatar">MY</span>
+              <div>
+                <h3 id="judgeName">Maya</h3>
+                <p id="judgeRole">Early-Stage Vision Investor</p>
+              </div>
+            </div>
+            <div class="trait-list">
+              <div class="trait-row"><header><span>Strictness</span><strong id="strictnessValue">2 / 5</strong></header><div class="meter"><span id="strictnessMeter"></span></div></div>
+              <div class="trait-row"><header><span>Risk tolerance</span><strong id="riskValue">5 / 5</strong></header><div class="meter"><span id="riskMeter"></span></div></div>
+              <div class="trait-row"><header><span>Experience</span><strong id="experienceValue">3 / 5</strong></header><div class="meter"><span id="experienceMeter"></span></div></div>
+            </div>
+          </div>
+          <dl class="profile-copy">
+            <dt>Expertise</dt>
+            <dd id="expertise"></dd>
+            <dt>Personality</dt>
+            <dd id="personality"></dd>
+          </dl>
+        </aside>
+
+        <article class="evaluation-panel">
+          <nav class="category-tabs" id="categoryTabs" aria-label="Select a rubric category"></nav>
+          <div class="evaluation-heading">
+            <div>
+              <p class="eyebrow">Independent category evaluation</p>
+              <h3 id="categoryName">Investor Readiness</h3>
+              <p id="categoryDescription">Would this judge understand the opportunity, proof, business model, team and ask?</p>
+            </div>
+            <div class="score-block">
+              <div class="score-line"><span class="score-value" id="scoreValue">3.0</span><span class="score-denominator">/ 10</span></div>
+              <span class="status-pill validated" id="statusPill">Validated</span>
+            </div>
+          </div>
+          <div class="score-ruler" id="scoreRuler" aria-hidden="true"></div>
+
+          <div class="field-grid">
+            <section class="field">
+              <span class="field-label">Main concern</span>
+              <p id="mainConcern"></p>
+            </section>
+            <section class="field accent">
+              <span class="field-label">Decision-changing next test</span>
+              <p id="nextTest"></p>
+            </section>
+          </div>
+
+          <div class="lens-note" id="lensNote"></div>
+
+          <section class="comparison" aria-labelledby="comparison-title">
+            <div class="comparison-head">
+              <div>
+                <h3 id="comparison-title">How the panel differs here</h3>
+                <p>Every dot remains a judge-owned score. This strip does not calculate a mean.</p>
+              </div>
+            </div>
+            <div class="dot-plot" id="dotPlot"><div class="dot-axis"></div></div>
+          </section>
+
+          <section class="criteria" aria-labelledby="criteria-title">
+            <h3 id="criteria-title">Criterion evidence</h3>
+            <p>Shared 0–4 evidence levels, audit status and source IDs. In v2 these remain auditable evidence inputs, but they no longer calculate the judge’s category score.</p>
+            <div class="criteria-wrap">
+              <table class="criteria-table">
+                <thead><tr><th>Criterion</th><th>Evidence level</th><th>Audit</th><th>Evidence</th></tr></thead>
+                <tbody id="criteriaBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>TriEval score-clustering baseline</strong> · frozen public-source research run, before the v2 scoring fix</span>
+    <span>No production integration · no panel aggregate · provisional values remain labelled</span>
+  </footer>
+
+  <script>
+    const SUMMARY = {"judges":[{"id":"J101","name":"Maya","role":"Early-Stage Vision Investor","strictness":2,"risk":5,"experience":3,"expertise":"AI, consumer, early-stage products, founder insight","personality":"Visionary, creative, aggressive, willing to accept early incompleteness when upside is credible","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":3.0,"provisional_score":null,"score_status":"validated","main_concern":"The clearest early promise is localized, teacher-guided writing feedback, but the deck does not establish an addressed market’s scale or achieved demand.","next_test":"Run documented pilots with named schools; measure teacher time saved, student revision outcomes, and paid conversion, then test willingness to pay against school budgets."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.9,"score_status":"needs_review","main_concern":"Does school workflow adoption create measurable teacher time savings and willingness to pay? Claimed savings and student action points lack reported pilot methods or outcomes.","next_test":"Run a scoped school pilot; report participating schools, teachers and essays, baseline and post-use grading time, feedback quality, continued use, and any paid conversion."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"Specific time-saving and action-point claims read like outcomes, but the roadmap labels pilots and validation as future work; the demo frame shows only login.","next_test":"Run a small pilot with baseline grading-time measures, teacher and student feedback, and independently reviewed essay-quality outcomes; report sample size, methods and results."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"The deck details planned pilots and paid conversion but reports no achieved school adoption, operational results, or risk controls.","next_test":"Run a school pilot that measures teacher time saved, feedback quality, repeat usage, and willingness to pay; document privacy and data-handling controls."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.0,"score_status":"needs_review","main_concern":"The deck visually explains the intended workflow better than it demonstrates product performance; headline time-saving and feedback figures are not shown as measured outcomes.","next_test":"Show a readable, recorded essay-submission-to-feedback workflow, then pair it with clearly labeled pilot measurements, sample size, and comparison method."}]},{"id":"J102","name":"Daniel","role":"Financial Risk Reviewer","strictness":5,"risk":1,"experience":5,"expertise":"Financial model quality, business model, pricing, unit economics","personality":"Risk-averse, methodical, conservative, skeptical of unsupported market and monetization claims","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.0,"score_status":"needs_review","main_concern":"The deck proposes prices and future school targets, but provides no achieved customer use, paid revenue, delivery costs, or fundraising ask to assess commercial viability.","next_test":"Run a documented school pilot and report participating schools, paid conversion, measured teacher-time savings, renewal intent, and per-student delivery costs."},{"id":"evidence_traction","name":"Evidence & Traction","score":4.4,"provisional_score":null,"score_status":"validated","main_concern":"The deck presents proposed pricing and ambitious traction goals, but reports no completed customer validation, paid sales, revenue, or costs; commercial viability therefore remains unproven.","next_test":"Run a time-bounded school pilot and report participating schools, essays processed, baseline-versus-product grading time, teacher acceptance, conversion to paid contracts, realized price, and delivery costs."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"Claims of time saved and personalized feedback may be persuasive, but the deck does not show completed grading outcomes or customer validation.","next_test":"Run a documented pilot measuring baseline and post-use grading time, feedback quality, student revision outcomes, and willingness to pay; report sample size and results."},{"id":"risk_execution","name":"Risk & Execution","score":null,"provisional_score":4.9,"score_status":"needs_review","main_concern":"The deck proposes school pricing and a path from pilots to paid contracts, but reports no completed pilots, paid customers, revenue, or achieved savings; material operating risks also lack named controls.","next_test":"Run instrumented pilots with named schools; measure OCR and feedback quality, teacher time saved, usage and conversion to paid contracts, and test pricing and delivery costs. Document privacy, security, and AI-review controls with owners."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":5.5,"score_status":"needs_review","main_concern":"The deck communicates a proposed product and pricing, but its prominent quantified benefits and roadmap targets could be mistaken for measured performance or traction.","next_test":"Replace or supplement the login frame with a clearly labeled end-to-end product capture, and show sourced pilot results separately from targets, including sample, measurement period and paid-contract status."}]},{"id":"J103","name":"Priya","role":"Technical Diligence Partner","strictness":4,"risk":3,"experience":5,"expertise":"AI, infrastructure, R&D, technical defensibility, product feasibility","personality":"Technical, scientific, precise, methodical","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.0,"score_status":"needs_review","main_concern":"The deck presents a technical product concept and commercial plan, but does not report completed pilots, validated outcomes, or revenue; technical claims remain largely descriptive.","next_test":"Review a completed pilot dataset and product records: assess handwriting OCR and feedback quality, teacher time saved, student actionability, sample size, measurement method, and repeatability."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.6,"score_status":"needs_review","main_concern":"The deck reports no completed pilot outcomes, customer decisions, or measured product performance; claimed time savings and student action points lack reported methods and observed data.","next_test":"Run a defined school pilot: report schools, teachers, essays, duration, baseline grading time, measured time saved, feedback quality criteria, and teacher/student adoption."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":6.0,"provisional_score":null,"score_status":"validated","main_concern":"The deck’s specific workflow is clearer than its evidence: claimed time savings, feedback coverage, and technical performance lack reported validation, while the demo shows only login.","next_test":"Run a documented pilot with baseline and post-use grading times, OCR error rates on representative handwritten essays, and blinded teacher ratings of feedback quality; report sample size and failures."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"OCR and feedback performance on real student handwriting, alongside privacy and security obligations for student work in a multi-tenant service, are not demonstrated or addressed with controls.","next_test":"Run a school-representative pilot on consented handwritten essays; measure OCR error and feedback quality by grade and writing style, document teacher-review failure cases, and inspect data isolation, retention, access, and deletion controls."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.4,"score_status":"needs_review","main_concern":"The workflow is described clearly, but technical performance claims and future targets are not backed by traceable, legible evidence of system behavior or outcomes.","next_test":"Show a recorded, realistic end-to-end essay submission and feedback workflow, labeling OCR and AI outputs, teacher edits, failure cases, and which capabilities remain planned."}]},{"id":"J104","name":"Elena","role":"Design Story Operator","strictness":3,"risk":4,"experience":4,"expertise":"Pitch clarity, customer storytelling, design quality, user experience","personality":"Creative, operator-minded, direct, customer-empathetic","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.4,"score_status":"needs_review","main_concern":"The teacher-to-student workflow is understandable, but the deck’s quantified benefit claims and forward roadmap can read like validation without showing achieved pilot results or customer use.","next_test":"Show a completed grading-to-revision workflow and report pilot sample, period, baseline, measured time saved, feedback usefulness, and school follow-on intent."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.6,"score_status":"needs_review","main_concern":"The deck explains the workflow and proposed value, but does not connect it to identifiable customer use or substantiated outcomes. Savings and reach figures could be mistaken for validated traction.","next_test":"Run a documented pilot with named schools: report participant counts, baseline and post-use grading time, student feedback quality, teacher adoption, and any paid conversion, with dates and measurement definitions."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"The deck makes the workflow legible, but customer pain and product benefits rely mainly on assertions rather than customer observations or demonstrated outcomes.","next_test":"Show a complete teacher-to-student workflow using a real anonymized essay, then validate time saved and feedback usefulness with teachers and students."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"The deck explains a plausible teacher-to-student workflow, but its pilot-to-sales path lacks acquisition details, and it names no operational risks or controls.","next_test":"Run a school pilot with named owners and a documented recruitment funnel; measure OCR failures, teacher time saved, feedback usefulness, privacy controls, and pilot-to-paid conversion."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.0,"score_status":"needs_review","main_concern":"The workflow is explained more clearly than it is demonstrated: a viewer cannot see the complete essay-to-feedback interaction or judge the resulting student experience.","next_test":"Show a short, readable end-to-end capture using a realistic essay: upload, teacher input, generated feedback, teacher review, and student revision, with any unverified time-saving claims clearly labeled."}]},{"id":"J105","name":"Marcus","role":"Market Adoption Reviewer","strictness":4,"risk":3,"experience":4,"expertise":"Customer adoption, distribution, sales motion, partnerships, market entry","personality":"Practical, adoption-focused, skeptical of hand-wavy growth claims","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":2.6,"score_status":"needs_review","main_concern":"The buyer and proposed school pricing are clear, but no completed pilots, paid contracts, customer evidence, or validated sales channel are reported. The adoption plan remains prospective.","next_test":"Run a documented school pilot: report participating schools, active teachers and students, usage over time, measured time saved, buyer feedback, and conversion to paid contracts at the proposed pricing."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.6,"score_status":"needs_review","main_concern":"The deck has not shown that schools adopt, pay for, or repeatedly use CloudQuill; pilots and conversion targets remain future plans.","next_test":"Run documented pilots with identified schools; report usage, teacher time saved, renewal or paid-conversion decisions, and acquisition effort by school."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":6.0,"provisional_score":null,"score_status":"validated","main_concern":"The user problem and workflow are understandable, but claimed benefits and future adoption targets are not yet supported by reported customer outcomes.","next_test":"Run a defined school pilot; report participating users, baseline and post-use grading time, feedback usage, repeat use, and any conversion to paid contracts."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"The deck proposes school pilots, paid conversions and expansion but reports no completed pilots, customer commitments, paid contracts or proven acquisition channel.","next_test":"Run a defined school pilot cohort; report school-level conversion, sales cycle, decision-maker, acquisition source, willingness to pay and renewal intent."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.0,"score_status":"needs_review","main_concern":"The deck illustrates a plausible product workflow, but its visuals do not establish completed customer adoption or verified outcomes; roadmap targets remain future plans.","next_test":"Show a readable end-to-end demo with a real essay, teacher review, and student output, alongside sourced pilot results and clearly labeled achieved versus planned metrics."}]},{"id":"J106","name":"Nora","role":"Product-Led Growth Reviewer","strictness":3,"risk":4,"experience":4,"expertise":"Product adoption loops, activation, retention, onboarding, PLG metrics","personality":"Experiment-driven, user-focused, optimistic when product usage signals are specific","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.4,"score_status":"needs_review","main_concern":"The product journey and interface are described, but no observed usage outcomes establish that users reach value, return, or sustain adoption.","next_test":"Run a defined school pilot and report sample, activation funnel, repeat submission and revision rates, retention period, and measured teacher time saved against baseline."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.6,"score_status":"needs_review","main_concern":"Product screens and benefit claims suggest a workflow, but the deck does not show real users activating, returning, or receiving measured value; planned pilots are not achieved traction.","next_test":"Run a time-bounded pilot with named school contexts; report eligible and activated teachers/students, completed submissions, repeat usage, retention, and measured grading time saved against a documented baseline."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"The story explains a plausible teacher-to-student workflow, but reports no completed pilot, usage, retention or outcome evidence; promised benefits should not read as validated adoption.","next_test":"Run a defined school pilot and report teacher and student activation, repeat submissions and revisions, retention across assignments, and measured grading time against a baseline."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"The deck describes a coherent teacher-to-student workflow, but supplies no completed pilot, activation, repeat-use, retention, or measured outcome evidence; proposed school acquisition remains unvalidated.","next_test":"Run a measured pilot with schools: track teacher onboarding-to-first-feedback activation, student submissions and revisions, weekly repeat use, cohort retention, time saved, and pilot-to-paid conversion."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":5.0,"score_status":"needs_review","main_concern":"The workflow is described, but the demo does not visibly connect a real student submission to feedback and revision.","next_test":"Show a realistic essay upload, teacher input, generated feedback, and student revision in one readable, labeled sequence, distinguishing observed outputs from claimed benefits."}]},{"id":"J107","name":"Isaac","role":"Enterprise Sales Operator","strictness":4,"risk":2,"experience":5,"expertise":"Enterprise sales, procurement, pilots, pipeline quality, sales cycle risk","personality":"Commercial, pragmatic, detail-oriented, skeptical of vague pipeline claims","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.0,"score_status":"needs_review","main_concern":"The commercial path is described but not evidenced: planned pilot counts and paid conversions lack reported buyer commitments, procurement status, or completed outcomes.","next_test":"Request dated pilot agreements or school records, buyer and budget-owner identities, procurement steps and cycle times, plus pilot-to-paid conversion and revenue evidence."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":4.1,"score_status":"needs_review","main_concern":"The deck specifies buyers and proposed pricing, but reports no completed pilots, customer decisions, paid contracts, or revenue; planned milestones do not establish pipeline quality.","next_test":"Run a time-bounded pilot with named schools; record buyer and procurement roles, baseline and measured teacher time, usage, and written conversion decisions, then report paid conversion and timing."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"Benefit claims and the planned pilot-to-paid-contract path are not supported by reported customer outcomes, limiting confidence in the commercial narrative.","next_test":"Run a school pilot with baseline and post-use grading-time measures, record teacher and student feedback, and report conversion from pilot to paid contract."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"The roadmap assumes pilots convert to multiple paid school contracts within a year, but provides no reported school commitments, procurement pathway, or conversion evidence.","next_test":"Secure and document pilot agreements with named buyer and budget authority; track procurement steps, cycle length, usage, measured time savings, and conversion to paid contracts."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.4,"score_status":"needs_review","main_concern":"The deck explains the proposed workflow better than it demonstrates product performance; the video frame is a login screen, and claimed savings are not visually substantiated.","next_test":"Show a recorded, readable essay-submission-to-feedback workflow with a clearly labeled pilot example, and distinguish measured results from targets and claims."}]},{"id":"J108","name":"Sofia","role":"Impact & Mission Reviewer","strictness":3,"risk":4,"experience":4,"expertise":"Climate, education, healthcare access, social impact, stakeholder value","personality":"Mission-driven, patient, evidence-aware, willing to reward strong problem urgency","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.8,"score_status":"needs_review","main_concern":"The central investor-readiness gap is outcome proof: claimed time savings and student action points lack a reported pilot sample, measurement context, or achieved results.","next_test":"Run a defined school pilot; report participating classes, baseline and post-use grading time, student revision or writing outcomes, teacher feedback, and continued use."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.6,"score_status":"needs_review","main_concern":"The deck asserts potential teacher-time savings and student action points without reporting how these outcomes were measured, for whom, or whether they occurred in practice.","next_test":"Run a documented pilot across varied Hong Kong school settings; report baseline and post-use grading time, student feedback quality, participation, and teacher/student responses, with sample sizes and limitations."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"Whether personalized feedback improves student writing and frees teacher time in real classrooms, including for different learners, remains unshown; roadmap targets and benefit claims are not outcome evidence.","next_test":"Run a transparent school pilot measuring baseline and post-use grading time, feedback quality, and student writing progress across learner groups; report sample, methods, teacher and student experience, and limitations."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"Student writing is sensitive educational data, but the deck provides no described privacy or security controls, oversight safeguards, or monitoring plan for AI feedback.","next_test":"Run a school pilot with consent and data-handling safeguards; measure teacher time, feedback usefulness, student revision outcomes, and error or harm reports, documenting controls and residual risks."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.4,"score_status":"needs_review","main_concern":"The deck communicates an urgent teacher-workload and student-feedback need, but its impact metrics are claims or targets rather than clearly evidenced outcomes.","next_test":"Inspect a recorded, realistic essay-submission-to-revision demo and a sourced pilot-results visual that defines the time-saving and student-feedback measures."}]},{"id":"J109","name":"Omar","role":"Founder Resilience Reviewer","strictness":3,"risk":4,"experience":4,"expertise":"Founder-market fit, team grit, operating cadence, hiring, execution under uncertainty","personality":"Operator-minded, empathetic but direct, tolerant of early messiness when execution signals are real","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.4,"score_status":"needs_review","main_concern":"Execution remains largely prospective: the slides show roles, product positioning, and targets, but no completed pilot outcomes, paid deployments, or measured learning cycle.","next_test":"Run the planned school pilots and report dated school participation, completed essay volume, teacher time saved against a baseline, feedback quality, and conversion or repeat-use evidence."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":3.9,"score_status":"needs_review","main_concern":"Whether planned school pilots produce credible teacher time-savings evidence and paid conversions, rather than remaining roadmap milestones.","next_test":"Run a defined pilot across named schools; record baseline and post-use grading time, usage and feedback, then report paid-conversion decisions and limitations."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"Execution readiness is hard to judge because the demo shows login rather than a completed workflow, while claimed savings and student outcomes lack reported pilot evidence.","next_test":"Run the planned three-school pilot; report baseline and post-use grading time, feedback quality, student revision behavior, and school conversion decisions against the stated milestones."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"The roadmap proposes pilots and measurable validation, but the deck does not show completed customer tests, named risk controls, owners, or feedback from operating in schools.","next_test":"Run the planned school pilots; report completed onboarding, teacher time saved, feedback quality, failures, and conversion by school, alongside named owners and privacy controls."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":6.0,"score_status":"needs_review","main_concern":"The product story is legible, but headline performance claims and competitive assertions lack traceable visual substantiation, while the demo stops at login.","next_test":"Show a recorded, realistic essay submission-to-feedback workflow, then pair it with clearly sourced pilot measures and explicit sample size, baseline, and limitations."}]},{"id":"J110","name":"Lina","role":"Data & Metrics Reviewer","strictness":4,"risk":3,"experience":5,"expertise":"Metrics quality, experiment design, dashboards, cohort data, evidence integrity","personality":"Quantitative, precise, skeptical of vanity metrics, generous toward clean measurable proof","categories":[{"id":"investor_readiness","name":"Investor Readiness","score":null,"provisional_score":3.4,"score_status":"needs_review","main_concern":"The deck presents quantified benefits and school-count goals without cohort, measurement method, or achieved results, so investors cannot assess actual adoption or impact.","next_test":"Run a documented school pilot and report schools/classes, essays, dates, baseline and post-use grading time, active use, revision behavior, and follow-up retention, with auditable records."},{"id":"evidence_traction","name":"Evidence & Traction","score":null,"provisional_score":4.1,"score_status":"needs_review","main_concern":"The deck states quantified benefits but supplies no measurement design or completed pilot results, so the figures cannot establish realized impact or demand.","next_test":"Run a defined pilot with baseline and post-use grading-time measures, essay and teacher denominators, a stated period, action-point delivery rates, and documented teacher/customer decisions."},{"id":"narrative_emotion","name":"Narrative & Emotion","score":5.5,"provisional_score":null,"score_status":"validated","main_concern":"The deck gives measurable-sounding benefits but no visible pilot results, measurement methods, or outcome data; future school and revenue targets are not achieved traction.","next_test":"Run a defined pilot and report essay counts, grading time before and after, rubric-scored feedback quality, student revision outcomes, and results by school and cohort."},{"id":"risk_execution","name":"Risk & Execution","score":4.5,"provisional_score":null,"score_status":"validated","main_concern":"Targets such as 50%+ time saved and 90% receiving action points lack reported cohort sizes, baselines, measurement windows, or completed results.","next_test":"Run a defined pilot with named school cohorts; record baseline and post-use grading time, submission and completion denominators, feedback quality, and teacher/student repeat usage."},{"id":"visual_deck_quality","name":"Visual Deck Quality","score":null,"provisional_score":5.5,"score_status":"needs_review","main_concern":"The deck visually mixes benefit claims and future milestones with product proof, without showing sources, denominators, or measurement context for claimed savings or student action points.","next_test":"Show a readable, end-to-end pilot dashboard with cohort size, baseline and comparison method, time window, outcome definitions, and clearly labeled achieved results versus targets."}]}]};
+    const CRITERIA = {"judges":[{"id":"J101","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-4","page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-6"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-8","page-9","page-10","page-18"]},{"name":"Repeatability","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-14","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-5","page-11","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-20"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-4","page-13","page-15","page-19","page-20"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-15","page-18"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-18","page-19","page-20"]}]}]},{"id":"J102","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":3.25,"audit_status":"overstated","evidence_ids":["page-1","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6","page-15"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-9","page-10","page-18"]},{"name":"Repeatability","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18","page-20"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-5","page-11","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":7.75,"audit_status":"overstated","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-4","page-6","page-13","page-15","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-2","page-4","page-13","page-15","page-19","page-20"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-18"]},{"name":"Visual evidence","anchor_score":3.25,"audit_status":"overstated","evidence_ids":["page-4","page-13","page-15","page-16","page-17","page-18"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-18","page-19","page-20"]}]}]},{"id":"J103","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-4","page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-6"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-10","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-14","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-3","page-4","page-8","page-10"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18","page-20"]},{"name":"Investor confidence","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-5","page-11","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-5","page-8","page-13","page-15","page-17"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-9","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-8","page-13","page-15","page-16","page-17"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-15","page-18"]}]}]},{"id":"J104","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-1","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6","page-15"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-9","page-10","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18","page-20"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-5","page-12","page-15","page-17","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-2","page-4","page-13","page-15"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-9","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-15","page-16","page-17"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-12","page-18"]}]}]},{"id":"J105","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-2","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-4","page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-9","page-10","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-14","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18"]},{"name":"Investor confidence","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-4","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-4","page-13","page-15","page-19","page-20"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-13","page-15","page-16","page-17"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-13","page-15","page-18"]}]}]},{"id":"J106","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-1","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-4","page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-8","page-9","page-10","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-14","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4","page-5","page-13","page-15","page-18"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-5","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-20"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-4","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-4","page-13","page-15","page-17"]},{"name":"Demo / product proof","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-4","page-8","page-9","page-10","page-18"]},{"name":"Visual evidence","anchor_score":3.25,"audit_status":"overstated","evidence_ids":["page-4","page-15","page-16","page-17"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-17","page-18"]}]}]},{"id":"J107","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":3.25,"audit_status":"overstated","evidence_ids":["page-1","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":3.25,"audit_status":"wrong_evidence","evidence_ids":["page-13","page-15"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-5","page-11","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-8","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-13","page-15","page-17"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-8","page-15","page-17"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-12","page-19"]}]}]},{"id":"J108","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-1","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-6"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-20"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-5","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-4","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-2","page-5","page-13","page-15"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-15","page-16","page-17","page-18"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-19","page-20"]}]}]},{"id":"J109","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6","page-15"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-9","page-18"]},{"name":"Repeatability","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18","page-20"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-11","page-12","page-15","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-13"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-6","page-13","page-15","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-4","page-13","page-15","page-17"]},{"name":"Demo / product proof","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-4","page-8","page-9","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-15","page-16","page-17","page-18"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-6","page-12","page-17","page-18"]}]}]},{"id":"J110","categories":[{"id":"investor_readiness","criteria":[{"name":"Market scale","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-1","page-13","page-14"]},{"name":"Traction / validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-18"]},{"name":"Business model","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13"]},{"name":"Team execution","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-6","page-15","page-18"]},{"name":"Fundraising ask","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-15","page-20"]},{"name":"Moat / competition","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"evidence_traction","criteria":[{"name":"Quantified metrics","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-15"]},{"name":"Customer validation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-13","page-15","page-18"]},{"name":"Commercial proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Experiment proof","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-8","page-10","page-18"]},{"name":"Repeatability","anchor_score":3.25,"audit_status":"understated","evidence_ids":["page-13","page-15"]}]},{"id":"narrative_emotion","criteria":[{"name":"Pain and urgency","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3"]},{"name":"Customer empathy","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-3","page-4"]},{"name":"Story flow","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-2","page-4","page-5","page-13","page-15","page-18","page-20"]},{"name":"Investor confidence","anchor_score":3.25,"audit_status":"supported","evidence_ids":["page-4","page-11","page-12","page-15","page-17","page-18"]},{"name":"Clarity","anchor_score":7.75,"audit_status":"supported","evidence_ids":["page-1","page-4","page-5","page-8","page-10"]}]},{"id":"risk_execution","criteria":[{"name":"Go-to-market","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-13","page-15"]},{"name":"Milestones","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-14","page-15"]},{"name":"Operational feasibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-4","page-8","page-11","page-18"]},{"name":"Risk mitigation","anchor_score":1.0,"audit_status":"supported","evidence_ids":["page-1","page-4","page-11","page-15"]},{"name":"Defensibility","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-11","page-12","page-16","page-17"]}]},{"id":"visual_deck_quality","criteria":[{"name":"Slide design","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-2","page-4","page-6","page-13","page-19","page-20"]},{"name":"Information hierarchy","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-4","page-5","page-13","page-15","page-17"]},{"name":"Demo / product proof","anchor_score":5.5,"audit_status":"understated","evidence_ids":["page-1","page-4","page-8","page-9","page-10","page-18"]},{"name":"Visual evidence","anchor_score":5.5,"audit_status":"overstated","evidence_ids":["page-4","page-9","page-13","page-15","page-17"]},{"name":"Brand trust","anchor_score":5.5,"audit_status":"supported","evidence_ids":["page-1","page-4","page-6","page-12","page-15","page-18"]}]}]}]};
+
+    const categoryCopy = {
+      investor_readiness: "Would this judge understand the opportunity, proof, business model, team and ask?",
+      evidence_traction: "Does the pitch demonstrate demand through metrics, customer use, pilots or commercial proof?",
+      narrative_emotion: "Does the story make the problem legible while keeping its confidence proportional to evidence?",
+      risk_execution: "Does the team show how it will execute, reduce material risk and defend the business?",
+      visual_deck_quality: "Does the deck communicate clearly and use visuals as evidence rather than decoration?"
+    };
+
+    const state = {
+      judgeId: "J101",
+      categoryId: "investor_readiness",
+      showProvisional: true
+    };
+
+    const judges = SUMMARY.judges;
+    const criteriaByJudge = Object.fromEntries(CRITERIA.judges.map(function (item) {
+      return [item.id, Object.fromEntries(item.categories.map(function (category) {
+        return [category.id, category.criteria];
+      }))];
+    }));
+
+    function getJudge(id) {
+      return judges.find(function (judge) { return judge.id === id; });
+    }
+
+    function getCategory(judge, id) {
+      return judge.categories.find(function (category) { return category.id === id; });
+    }
+
+    function visibleScore(category) {
+      if (category.score !== null) return category.score;
+      if (state.showProvisional && category.provisional_score !== null) return category.provisional_score;
+      return null;
+    }
+
+    function statusText(status) {
+      if (status === "needs_review") return "Provisional · needs review";
+      if (status === "validated") return "Validated";
+      return "Unavailable";
+    }
+
+    function initials(name) {
+      return name.split(" ").map(function (part) { return part[0]; }).join("").slice(0, 2).toUpperCase();
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderMatrix() {
+      const first = judges[0];
+      let html = "<thead><tr><th scope=\"col\">Category</th>";
+      judges.forEach(function (judge) {
+        html += "<th scope=\"col\"><span class=\"judge-initial\">" + escapeHtml(initials(judge.name)) + "</span>" + escapeHtml(judge.name) + "</th>";
+      });
+      html += "</tr></thead><tbody>";
+      first.categories.forEach(function (category, rowIndex) {
+        html += "<tr><th scope=\"row\"><span class=\"category-label\">" + escapeHtml(category.name) + "</span><span class=\"category-kicker\">0" + (rowIndex + 1) + " · /10</span></th>";
+        judges.forEach(function (judge) {
+          const result = getCategory(judge, category.id);
+          const score = visibleScore(result);
+          const selected = judge.id === state.judgeId && category.id === state.categoryId;
+          const mark = result.score_status === "needs_review" && score !== null ? "<span class=\"score-mark\">†</span>" : "";
+          const label = score === null ? "Unavailable" : score.toFixed(1) + (result.score_status === "needs_review" ? " provisional" : " validated");
+          html += "<td class=\"score-cell\"><button type=\"button\" class=\"score-button\" data-judge=\"" + judge.id + "\" data-category=\"" + category.id + "\" data-status=\"" + (score === null ? "unavailable" : result.score_status) + "\" aria-pressed=\"" + selected + "\" aria-label=\"" + escapeHtml(judge.name + ", " + category.name + ": " + label) + "\">" + (score === null ? "—" : score.toFixed(1) + mark) + "</button></td>";
+        });
+        html += "</tr>";
+      });
+      html += "</tbody>";
+      document.getElementById("scoreMatrix").innerHTML = html;
+    }
+
+    function renderJudgeStrip() {
+      document.getElementById("judgeStrip").innerHTML = judges.map(function (judge) {
+        return "<button type=\"button\" class=\"judge-chip\" data-judge=\"" + judge.id + "\" aria-pressed=\"" + (judge.id === state.judgeId) + "\">" + escapeHtml(judge.name) + " · " + escapeHtml(judge.role) + "</button>";
+      }).join("");
+    }
+
+    function renderCategoryTabs(judge) {
+      document.getElementById("categoryTabs").innerHTML = judge.categories.map(function (category) {
+        return "<button type=\"button\" class=\"category-tab\" data-category=\"" + category.id + "\" aria-pressed=\"" + (category.id === state.categoryId) + "\">" + escapeHtml(category.name) + "</button>";
+      }).join("");
+    }
+
+    function renderProfile(judge) {
+      document.getElementById("avatar").textContent = initials(judge.name);
+      document.getElementById("judgeName").textContent = judge.name;
+      document.getElementById("judgeRole").textContent = judge.role;
+      document.getElementById("strictnessValue").textContent = judge.strictness + " / 5";
+      document.getElementById("riskValue").textContent = judge.risk + " / 5";
+      document.getElementById("experienceValue").textContent = judge.experience + " / 5";
+      document.getElementById("strictnessMeter").style.width = (judge.strictness * 20) + "%";
+      document.getElementById("riskMeter").style.width = (judge.risk * 20) + "%";
+      document.getElementById("experienceMeter").style.width = (judge.experience * 20) + "%";
+      document.getElementById("expertise").textContent = judge.expertise;
+      document.getElementById("personality").textContent = judge.personality;
+    }
+
+    function renderComparison(categoryId) {
+      const plot = document.getElementById("dotPlot");
+      plot.innerHTML = "<div class=\"dot-axis\"></div>";
+      judges.forEach(function (judge) {
+        const category = getCategory(judge, categoryId);
+        const score = visibleScore(category);
+        if (score === null) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "plot-dot";
+        button.dataset.judge = judge.id;
+        button.dataset.status = category.score_status;
+        button.style.setProperty("--dot-left", (((score - 1) / 9) * 100) + "%");
+        button.setAttribute("aria-current", String(judge.id === state.judgeId));
+        button.setAttribute("aria-label", judge.name + ": " + score.toFixed(1) + " in " + category.name);
+        const label = document.createElement("span");
+        label.textContent = judge.name.slice(0, 3);
+        button.appendChild(label);
+        plot.appendChild(button);
+      });
+    }
+
+    function renderCriteria(judgeId, categoryId) {
+      const rows = (criteriaByJudge[judgeId] && criteriaByJudge[judgeId][categoryId]) || [];
+      document.getElementById("criteriaBody").innerHTML = rows.map(function (criterion) {
+        const auditClass = criterion.audit_status === "supported" ? "supported" : "";
+        const anchor = criterion.anchor_score === null ? "—" : "L" + Math.round((criterion.anchor_score - 1) / 2.25) + " / 4";
+        const evidence = criterion.evidence_ids.length ? criterion.evidence_ids.join(", ") : "—";
+        return "<tr><td><strong>" + escapeHtml(criterion.name) + "</strong></td><td>" + anchor + "</td><td><span class=\"audit-text " + auditClass + "\">" + escapeHtml(criterion.audit_status.replaceAll("_", " ")) + "</span></td><td><span class=\"evidence-code\">" + escapeHtml(evidence) + "</span></td></tr>";
+      }).join("");
+    }
+
+    function renderDetail() {
+      const judge = getJudge(state.judgeId);
+      const category = getCategory(judge, state.categoryId);
+      const score = visibleScore(category);
+      renderProfile(judge);
+      renderCategoryTabs(judge);
+
+      document.getElementById("selectionLabel").textContent = judge.id + " · " + category.name;
+      document.getElementById("categoryName").textContent = category.name;
+      document.getElementById("categoryDescription").textContent = categoryCopy[category.id];
+      document.getElementById("scoreValue").textContent = score === null ? "—" : score.toFixed(1) + (category.score_status === "needs_review" ? "†" : "");
+
+      const pill = document.getElementById("statusPill");
+      pill.textContent = score === null ? "Unavailable" : statusText(category.score_status);
+      pill.className = "status-pill " + (score === null ? "unavailable" : category.score_status);
+
+      const position = score === null ? 0 : ((score - 1) / 9) * 100;
+      document.getElementById("scoreRuler").style.setProperty("--score-position", position + "%");
+      document.getElementById("mainConcern").textContent = category.main_concern;
+      document.getElementById("nextTest").textContent = category.next_test;
+
+      const stance = judge.strictness >= 4
+        ? "high evidentiary strictness"
+        : "greater tolerance for early-stage ambiguity";
+      document.getElementById("lensNote").innerHTML = "<strong>Why this historical score is not proof of personality behavior.</strong> " + escapeHtml(judge.name) + " has " + stance + " and a " + escapeHtml(judge.expertise.toLowerCase()) + " lens, but v1 still derived the number from shared anchors. V2 requires a direct score rationale and citations; a fresh run must validate the effect without fixed offsets.";
+
+      renderComparison(category.id);
+      renderCriteria(judge.id, category.id);
+    }
+
+    function renderAll() {
+      renderMatrix();
+      renderJudgeStrip();
+      renderDetail();
+    }
+
+    document.getElementById("scoreMatrix").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-judge][data-category]");
+      if (!button) return;
+      state.judgeId = button.dataset.judge;
+      state.categoryId = button.dataset.category;
+      renderAll();
+      document.getElementById("detail-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("judgeStrip").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-judge]");
+      if (!button) return;
+      state.judgeId = button.dataset.judge;
+      renderAll();
+    });
+
+    document.getElementById("categoryTabs").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      state.categoryId = button.dataset.category;
+      renderAll();
+    });
+
+    document.getElementById("dotPlot").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-judge]");
+      if (!button) return;
+      state.judgeId = button.dataset.judge;
+      renderAll();
+    });
+
+    document.getElementById("provisionalToggle").addEventListener("change", function (event) {
+      state.showProvisional = event.target.checked;
+      renderAll();
+    });
+
+    document.getElementById("themeButton").addEventListener("click", function () {
+      const root = document.documentElement;
+      const dark = root.dataset.theme === "dark" || (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.dataset.theme = dark ? "light" : "dark";
+      this.textContent = dark ? "Dark mode" : "Light mode";
+    });
+
+    document.getElementById("printButton").addEventListener("click", function () {
+      window.print();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
+

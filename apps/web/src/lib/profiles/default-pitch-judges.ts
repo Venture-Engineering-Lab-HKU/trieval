@@ -1,0 +1,6 @@
+export const DEFAULT_PITCH_DECK_JUDGE_IDS = [
+  'J101', 'J102', 'J103', 'J104', 'J105',
+  'J106', 'J107', 'J108', 'J109', 'J110',
+] as const
+
+export const DEFAULT_PITCH_DECK_JUDGE_COUNT = DEFAULT_PITCH_DECK_JUDGE_IDS.length

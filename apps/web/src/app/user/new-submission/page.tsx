@@ -27,6 +27,7 @@ import {
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
+import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
 
 type JudgeOption = {
   reviewer_id: string
@@ -60,7 +61,6 @@ type EvaluationJobPayload = {
 }
 
 type Phase = 'form' | 'setup' | 'progress'
-type EvaluationDepth = 'fast' | 'detailed'
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 
 type TeamContext = {
@@ -87,11 +87,11 @@ type EvaluationProfileOption = {
 
 const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
   profile_id: SYSTEM_PROFILE_ID,
-  name: 'General Evaluation',
-  description: 'A flexible review setup for documents, images, videos, and other submitted material.',
-  purpose: 'Evaluate evidence quality, clarity, reasoning, completeness, and execution risk.',
+  name: 'Venture Pitch Review',
+  description: 'Default review setup for startup pitch decks.',
+  purpose: 'Evaluate investor readiness, evidence, narrative, execution risk, and deck quality.',
   judge_selection: 'random',
-  default_system_judge_ids: [],
+  default_system_judge_ids: [...DEFAULT_PITCH_DECK_JUDGE_IDS],
   default_custom_judge_ids: [],
   source_type: 'system',
 }
@@ -149,7 +149,6 @@ export default function UserNewSubmissionPage() {
   const [reviewerReload, setReviewerReload] = useState(0)
   const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
-  const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [starting, setStarting] = useState(false)
 
@@ -168,6 +167,7 @@ export default function UserNewSubmissionPage() {
     [profiles, selectedProfileId]
   )
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
+  const usesDefaultPitchTemplate = selectedTeamId === 'independent' && selectedProfile.profile_id === SYSTEM_PROFILE_ID
   const independentJudgePool = useMemo(() => {
     if (selectedTeamId !== 'independent' || selectedProfileJudgeIds.length === 0) return judges
     const candidateIds = new Set(selectedProfileJudgeIds)
@@ -192,7 +192,11 @@ export default function UserNewSubmissionPage() {
         const nextJudges = payload.data as JudgeOption[]
         const preferredIds = preferredJudgeIds(nextJudges)
         setJudges(nextJudges)
-        if (selectedTeamId !== 'independent' && preferredIds.length > 0) {
+        if (usesDefaultPitchTemplate) {
+          const availableIds = new Set(nextJudges.map((judge) => judge.reviewer_id))
+          setJudgeSelection('manual')
+          setSelectedJudgeIds(DEFAULT_PITCH_DECK_JUDGE_IDS.filter((id) => availableIds.has(id)).slice(0, 3))
+        } else if (selectedTeamId !== 'independent' && preferredIds.length > 0) {
           setJudgeSelection('manual')
           setSelectedJudgeIds(preferredIds)
         }
@@ -203,7 +207,7 @@ export default function UserNewSubmissionPage() {
         setReviewerState('unavailable')
       })
     return () => { cancelled = true }
-  }, [phase, selectedProfileId, selectedTeamId, userId, reviewerReload])
+  }, [phase, selectedProfileId, selectedTeamId, userId, reviewerReload, usesDefaultPitchTemplate])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -287,7 +291,13 @@ export default function UserNewSubmissionPage() {
   useEffect(() => {
     if (selectedTeamId !== 'independent') return
 
-    if (selectedProfileJudgeIds.length > 0) {
+    if (usesDefaultPitchTemplate) {
+      setJudgeSelection('manual')
+      setSelectedJudgeIds(selectedProfileJudgeIds.slice(0, 3))
+      return
+    }
+
+    if (selectedProfile.judge_selection === 'manual' && selectedProfileJudgeIds.length > 0) {
       setJudgeSelection('manual')
       setSelectedJudgeIds(selectedProfileJudgeIds.slice(0, 3))
       return
@@ -295,7 +305,7 @@ export default function UserNewSubmissionPage() {
 
     setJudgeSelection('random')
     setSelectedJudgeIds([])
-  }, [selectedProfileJudgeIds, selectedTeamId])
+  }, [selectedProfile.judge_selection, selectedProfileJudgeIds, selectedTeamId, usesDefaultPitchTemplate])
 
   const completedShelfItems = useRef(new Map<string, { submissionId: string; deckId: string }>())
   const submissionInFlight = useRef(false)
@@ -480,15 +490,16 @@ export default function UserNewSubmissionPage() {
   const toggleJudge = (id: string) => {
     if (selectedJudgeIds.includes(id)) {
       setSelectedJudgeIds(selectedJudgeIds.filter((j) => j !== id))
-    } else if (selectedJudgeIds.length < 3) {
+    } else {
       setSelectedJudgeIds([...selectedJudgeIds, id])
     }
   }
 
   const handleStartEvaluation = async () => {
     if (branchIds.length === 0) { toast.error('No version found'); return }
-    if (judgeSelection === 'manual' && selectedJudgeIds.length !== 3) {
-      toast.error('Choose exactly 3 judges')
+    const effectiveJudgeSelection = judgeSelection
+    if (effectiveJudgeSelection === 'manual' && selectedJudgeIds.length < 3) {
+      toast.error('Choose at least 3 judges')
       return
     }
 
@@ -496,9 +507,9 @@ export default function UserNewSubmissionPage() {
     try {
       const body = {
         mode: 'standard',
-        evaluation_depth: evaluationDepth,
-        reviewer_selection: judgeSelection,
-        judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+        evaluation_depth: 'detailed',
+        reviewer_selection: effectiveJudgeSelection,
+        judge_ids: effectiveJudgeSelection === 'manual' ? selectedJudgeIds : [],
         avoid_previous_judges: false,
         user_notes: evaluationNotes.trim() || null,
         evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
@@ -593,7 +604,7 @@ export default function UserNewSubmissionPage() {
     >
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold text-muted-foreground">
-          {selectedJudgeIds.length}/3 selected
+          {selectedJudgeIds.length} selected · minimum 3
         </span>
       </div>
       <div className="grid gap-3 @sm:grid-cols-2">
@@ -611,7 +622,7 @@ export default function UserNewSubmissionPage() {
             key={judge.reviewer_id}
             judge={judge}
             selected={selectedJudgeIds.includes(judge.reviewer_id)}
-            disabled={!selectedJudgeIds.includes(judge.reviewer_id) && selectedJudgeIds.length >= 3}
+            disabled={false}
             onToggle={() => toggleJudge(judge.reviewer_id)}
             showCustomBadge
           />
@@ -803,13 +814,17 @@ export default function UserNewSubmissionPage() {
             steps={[
               { label: 'Read material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
               {
-                label: evaluationDepth === 'detailed' ? 'Detailed review' : 'Fast review',
-                detail: evaluationDepth === 'detailed'
-                  ? 'Judges return fuller reasoning and more specific recommendations.'
-                  : 'Judges return the required scores and concise report text quickly.',
+                label: 'Judge panel',
+                detail: usesDefaultPitchTemplate
+                  ? 'Your selected judges score the same shared evidence through their own review profiles.'
+                  : 'The configured judges score the same evidence using your active rubric.',
               },
-              { label: 'Judge panel', detail: 'Three judges score the same evidence using your active rubric.' },
-              { label: 'Report ready', detail: 'You get panel average, pass rate, criteria scores, and judge notes.' },
+              {
+                label: 'Report ready',
+                detail: usesDefaultPitchTemplate
+                  ? 'You get judge-owned category scores, evidence, reasoning, concerns, and actions without a panel aggregate.'
+                  : 'You get the report defined by the active evaluation profile.',
+              },
             ]}
           />
         }
@@ -822,7 +837,7 @@ export default function UserNewSubmissionPage() {
           <div className="space-y-8">
             {selectedTeamId === 'independent' ? (
               <>
-                {profileError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Evaluation profiles could not be loaded. General Evaluation remains available.</p> : null}
+                {profileError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Evaluation profiles could not be loaded. Venture Pitch Review remains available.</p> : null}
                 <SubmissionFormSection
                   title="Evaluation profile"
                   description="Choose the reusable review setup for this submission."
@@ -857,45 +872,55 @@ export default function UserNewSubmissionPage() {
                   </div>
                 </SubmissionFormSection>
 
-                <SubmissionFormSection
-                  title="Judge selection"
-                  description={selectedProfileJudgeIds.length > 0
-                    ? 'Choose whether to auto-select from the profile pool or pick the exact three judges yourself.'
-                    : 'Choose whether the system should balance the panel automatically or let you pick the reviewers.'}
-                >
-                  <SubmissionOptionCards
-                    label="Judge selection"
-                    value={judgeSelection}
-                    onChange={setJudgeSelection}
-                    columnsClassName="md:grid-cols-2"
-                    options={[
-                      {
-                        value: 'random',
-                        label: selectedProfileJudgeIds.length > 0 ? 'Auto-select 3 from profile' : 'Auto-select 3 judges',
-                        description: selectedProfileJudgeIds.length > 0
-                          ? 'Balanced selection from the judges saved in this profile.'
-                          : 'Balanced selection with workload awareness.',
-                      },
-                      {
-                        value: 'manual',
-                        label: 'Choose judges',
-                        description: selectedProfileJudgeIds.length > 0
-                          ? 'Pick exactly 3 judges from the profile pool.'
-                          : 'Pick exactly 3 judges from the available panel.',
-                      },
-                    ]}
-                  />
-                </SubmissionFormSection>
+                {usesDefaultPitchTemplate ? (
+                  renderManualJudgePicker(
+                    independentJudgePool,
+                    'Select at least 3 judges. Add more when you want a broader range of opinions.',
+                    'The default judges are not available right now. Try loading them again.'
+                  )
+                ) : (
+                  <>
+                    <SubmissionFormSection
+                      title="Judge selection"
+                      description={selectedProfileJudgeIds.length > 0
+                        ? 'Use the judge panel saved in this profile or choose at least three judges yourself.'
+                        : 'Use the available evaluator pool or choose at least three reviewers.'}
+                    >
+                      <SubmissionOptionCards
+                        label="Judge selection"
+                        value={judgeSelection}
+                        onChange={setJudgeSelection}
+                        columnsClassName="md:grid-cols-2"
+                        options={[
+                          {
+                            value: 'random',
+                            label: selectedProfileJudgeIds.length > 0 ? 'Use profile judge panel' : 'Use available judge panel',
+                            description: selectedProfileJudgeIds.length > 0
+                              ? 'Apply the judge configuration saved in this profile.'
+                              : 'Let the active evaluation setup choose the panel.',
+                          },
+                          {
+                            value: 'manual',
+                            label: 'Choose judges',
+                            description: selectedProfileJudgeIds.length > 0
+                              ? 'Pick at least 3 judges from the profile pool.'
+                              : 'Pick at least 3 judges from the available panel.',
+                          },
+                        ]}
+                      />
+                    </SubmissionFormSection>
 
-                {judgeSelection === 'manual' ? renderManualJudgePicker(
-                  independentJudgePool,
-                  selectedProfileJudgeIds.length > 0
-                    ? 'Pick exactly three judges from the selected profile.'
-                    : 'Pick exactly three judges from the available panel.',
-                  selectedProfileJudgeIds.length > 0
-                    ? 'This profile does not have any available judges right now. Update the profile or choose another profile.'
-                    : 'Judges are not available right now. Use auto-select or try again.'
-                ) : null}
+                    {judgeSelection === 'manual' ? renderManualJudgePicker(
+                      independentJudgePool,
+                      selectedProfileJudgeIds.length > 0
+                        ? 'Pick at least three judges from the selected profile.'
+                        : 'Pick at least three judges from the available panel.',
+                      selectedProfileJudgeIds.length > 0
+                        ? 'This profile does not have any available judges right now. Update the profile or choose another profile.'
+                        : 'Judges are not available right now. Use the configured panel or try again.'
+                    ) : null}
+                  </>
+                )}
               </>
             ) : (
               <>
@@ -911,13 +936,13 @@ export default function UserNewSubmissionPage() {
                     options={[
                       {
                         value: 'random',
-                        label: 'Auto-select 3 judges',
-                        description: 'Balanced selection with workload awareness.',
+                        label: 'Use configured judge panel',
+                        description: 'Apply the judge configuration saved for this team.',
                       },
                       {
                         value: 'manual',
                         label: 'Choose judges',
-                        description: 'Pick exactly 3 judges from the panel.',
+                        description: 'Pick at least 3 judges from the panel.',
                       },
                     ]}
                   />
@@ -925,36 +950,11 @@ export default function UserNewSubmissionPage() {
 
                 {judgeSelection === 'manual' ? renderManualJudgePicker(
                   judges,
-                  'Pick exactly three judges from the available panel.',
+                  'Pick at least three judges from the available panel.',
                   'Judges are not available right now. Use auto-select or try again.'
                 ) : null}
               </>
             )}
-
-            {/* Evaluation depth */}
-            <SubmissionFormSection
-              title="Evaluation depth"
-              description="Choose this before running. Fast returns the required scores and concise feedback. Detailed asks the same judges for deeper reasoning."
-            >
-              <SubmissionOptionCards
-                label="Evaluation depth"
-                value={evaluationDepth}
-                onChange={setEvaluationDepth}
-                columnsClassName="md:grid-cols-2"
-                options={[
-                  {
-                    value: 'fast',
-                    label: 'Fast',
-                    description: 'Required scores, short judge reasoning, faster completion.',
-                  },
-                  {
-                    value: 'detailed',
-                    label: 'Detailed',
-                    description: 'Same scores with fuller judge reasoning and recommendations.',
-                  },
-                ]}
-              />
-            </SubmissionFormSection>
 
             {/* Context notes */}
             <SubmissionFormSection
@@ -976,7 +976,7 @@ export default function UserNewSubmissionPage() {
               <Button
                 type="button"
                 onClick={handleStartEvaluation}
-                disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
+                disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length < 3)}
               >
                 {starting ? 'Starting...' : 'Start evaluation'}
               </Button>

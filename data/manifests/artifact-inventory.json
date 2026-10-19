@@ -10,8 +10,8 @@
   ],
   "totals": {
     "collections": 15,
-    "files": 3320,
-    "bytes": 199406536
+    "files": 3389,
+    "bytes": 213308801
   },
   "collections": [
     {
@@ -46,22 +46,22 @@
       "id": "model-reliability-pipelines",
       "directory": "research/studies/model-reliability/pipelines",
       "classification": "research-code",
-      "files": 45,
-      "bytes": 696102
+      "files": 98,
+      "bytes": 1935018
     },
     {
       "id": "model-reliability-evidence",
       "directory": "research/studies/model-reliability/evidence",
       "classification": "curated-evidence",
-      "files": 137,
-      "bytes": 2232437
+      "files": 142,
+      "bytes": 2266481
     },
     {
       "id": "model-reliability-reports",
       "directory": "research/studies/model-reliability/reports",
       "classification": "research-report",
-      "files": 205,
-      "bytes": 39538429
+      "files": 211,
+      "bytes": 42024547
     },
     {
       "id": "blind-review-pipelines",
@@ -95,8 +95,8 @@
       "id": "raw-structured-data",
       "directory": "data/raw",
       "classification": "raw-data",
-      "files": 137,
-      "bytes": 22355535
+      "files": 142,
+      "bytes": 32498722
     },
     {
       "id": "processed-data",
@@ -18254,6 +18254,13 @@
     {
       "collection": "raw-structured-data",
       "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/abstartups-template-control.pdf",
+      "bytes": 963688,
+      "sha256": "b8646d70dcb3fa610f3f08e870d85a4754ed5f6114624258b34c3bc1596e021a"
+    },
+    {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
       "path": "data/raw/model-reliability/public-pitches/bestiebite.pdf",
       "bytes": 2552063,
       "sha256": "038f2788cb91f6205919778f58893f79fb39e80ae746e41a8561ff383a47b9a3"
@@ -18261,9 +18268,37 @@
     {
       "collection": "raw-structured-data",
       "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/coal.pdf",
+      "bytes": 1843913,
+      "sha256": "95045c2cf0915c9688adf8b300a10864d6c0e57744eb6eb28aaf4ddca5122a18"
+    },
+    {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/consilium.pdf",
+      "bytes": 6674052,
+      "sha256": "19aa28de88dcca2c105325484e640992ec4531d3fe381b11b2db318b780a93ef"
+    },
+    {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
       "path": "data/raw/model-reliability/public-pitches/frontfundr.pdf",
       "bytes": 12865849,
       "sha256": "5a08901270a4b08ecc79ac3cce6ae3b6d5566d733dbcefb67bd24474da3ea529"
+    },
+    {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/nightpass.pdf",
+      "bytes": 654370,
+      "sha256": "467e011c85527ad4db4674a18d9b2aa8c71d1930cc3ece73275daca46ae7ddfb"
+    },
+    {
+      "collection": "raw-structured-data",
+      "classification": "raw-data",
+      "path": "data/raw/model-reliability/public-pitches/paygate.pdf",
+      "bytes": 7164,
+      "sha256": "a70c9fde24ef1d1417f30b25e78e5e286b34549fece75e9cec392f4b3dbf0daa"
     },
     {
       "collection": "legacy-documentation",
@@ -20858,6 +20893,13 @@
     {
       "collection": "model-reliability-evidence",
       "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/decimal-precision-decision-2026-10-18.json",
+      "bytes": 3387,
+      "sha256": "06a09f1d6d25af7100a98af5d1efdd299c180d5b923132eeb22beb9287f72fc0"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
       "path": "research/studies/model-reliability/evidence/deck-manifest.json",
       "bytes": 5542,
       "sha256": "1833f377cb2eb06180dd9e40e661ff4f1bd11a1b000979fc71f10ac7d83ce21d"
@@ -20910,6 +20952,13 @@
       "path": "research/studies/model-reliability/evidence/final-analysis/representation-summary.csv",
       "bytes": 1930,
       "sha256": "99a1bcb26e03e7d386d0082695ad2e789cc856411fdd1fec7ac5b8e704ed0be9"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/final-product-acceptance-2026-10-17.json",
+      "bytes": 6765,
+      "sha256": "d69d5fdb3d6cee40c9f0bd543b9e3d726e007a07445ce749b3b783085280d18c"
     },
     {
       "collection": "model-reliability-evidence",
@@ -21211,6 +21260,13 @@
       "path": "research/studies/model-reliability/evidence/gpt-gemini-score-mixing/rubric-gap-summary.csv",
       "bytes": 388,
       "sha256": "9e9b71d8b290ae2e2e6e93e62826f5cb27854431e361e52ab1e9c5fb8a6bab81"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/judge-personality-variation-2026-10-17.json",
+      "bytes": 7328,
+      "sha256": "957fd1ee192b4e348bb32f3f1978d9cd1e2078a884089dadf2f985e38fea798c"
     },
     {
       "collection": "model-reliability-evidence",
@@ -21524,8 +21580,15 @@
       "collection": "model-reliability-evidence",
       "classification": "curated-evidence",
       "path": "research/studies/model-reliability/evidence/README.md",
-      "bytes": 549,
-      "sha256": "76f03b8ba8e9ecd5975b0f71846fef932143278e86e3c9e8a53ebd1ad23b05ac"
+      "bytes": 4125,
+      "sha256": "499681d4233e56f7cc3e8ad61e47815ece4cbbded916a37067263bab35e8648e"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/real-pdf-validation-status-2026-10-18.json",
+      "bytes": 6036,
+      "sha256": "484efe630e87df58f292a89ac07de4c998c40198bf8e1a6f75a77e98c87dd14e"
     },
     {
       "collection": "model-reliability-evidence",
@@ -21610,6 +21673,13 @@
       "path": "research/studies/model-reliability/evidence/smoke-approved/experiment-plan.json",
       "bytes": 2536,
       "sha256": "d0205a625a9ef332fa6b4a27455d198a81979672165809ac1cbd27bf1dac2345"
+    },
+    {
+      "collection": "model-reliability-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/model-reliability/evidence/ten-pdf-decimal-readiness-2026-10-18.json",
+      "bytes": 6952,
+      "sha256": "1d507cecbaceeb8962766b84656797e9a8e20375f9bd1379c072b93715703d9e"
     },
     {
       "collection": "model-reliability-pipelines",
@@ -21810,9 +21880,254 @@
     {
       "collection": "model-reliability-pipelines",
       "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/build_final_product_acceptance_preview.cpython-314.pyc",
+      "bytes": 33082,
+      "sha256": "73bd489e0282b991fb0a9d039fc756d7ab4fb3f15edb832cfece155f0f984a3f"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/build_multifacet_score_preview.cpython-312.pyc",
+      "bytes": 21199,
+      "sha256": "74ed9f64188e110238b6ea53eee81adf8ac2919a1944974b2993a46ee7a461eb"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/build_real_pdf_validation_preview.cpython-312.pyc",
+      "bytes": 14405,
+      "sha256": "4fa04c21c53af7aa5ec2d4cfd8c4ee9b2c03e70186b3e286a303a1b784fa85c1"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/build_ten_pdf_readiness_preview.cpython-312.pyc",
+      "bytes": 20207,
+      "sha256": "5b22a978c34176eef2c3dba4f5d5f6dd23f674b4d555df358f71e9e9aa7fee1f"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/canonical_evidence.cpython-312.pyc",
+      "bytes": 9128,
+      "sha256": "4c2ed536599713bc4e01fce4f1aff6511123d68a986a187c3612a1b9f9e5664b"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/compare_algorithms.cpython-312.pyc",
+      "bytes": 61652,
+      "sha256": "8500b768e080cf249087c802c60df6ab204a67ed7f0f617d78c70ec8897e0e52"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/compare_algorithms.cpython-314.pyc",
+      "bytes": 67058,
+      "sha256": "6dff040369f5a8a6eb1a19a3142c98c851ea7a8fe930af91145b80da16559dc6"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/finalize_ten_pdf_opinion_gate.cpython-312.pyc",
+      "bytes": 20048,
+      "sha256": "5fa23775424bf98226264d7e59765b109b35912a634951ff1f58a8fdae5d156d"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/full_rubric_benchmark.cpython-312.pyc",
+      "bytes": 61731,
+      "sha256": "76ed3c109667b50621cff2dd34e8d942fe198216c0d756157ffe884a8ea73e3a"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/judge_owned_report.cpython-312.pyc",
+      "bytes": 20477,
+      "sha256": "16fcdecc40fcc213a49e2054a7a870f12ee8d8200aea5b390949539b9adc2070"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/refine_opinion_responsibilities.cpython-312.pyc",
+      "bytes": 13450,
+      "sha256": "2c6bbc3c3cada85fa40cd96d9d93001e2d9e95d91dd2b3565decc2d7e65617dd"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/rescore_saved_real_evidence.cpython-312.pyc",
+      "bytes": 9742,
+      "sha256": "9df45fe7dc27fbabebcf6aadb4c615a6959095d430d33eda14751b677914335e"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/rescore_ten_pdf_semantic_gate.cpython-312.pyc",
+      "bytes": 14236,
+      "sha256": "dd3afa606cc37f96930ca20f0b53c779beab9c50a3792386581bad4b16fb2909"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_decimal_precision_experiment.cpython-312.pyc",
+      "bytes": 16756,
+      "sha256": "4f7c8e7c19568fc9e7496ce3c97b92ffba3599a85be4103950cf718f2b8cfa45"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_full_product_acceptance.cpython-312.pyc",
+      "bytes": 35687,
+      "sha256": "6b52e4d456495613fc92d3224b93b74cc414114e149516d89ded5c650d9a4b27"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_full_product_acceptance.cpython-314.pyc",
+      "bytes": 38388,
+      "sha256": "00b40fd2d4ed31c3acd2bd2160c51030fbda7eb86e052dfef0f8fed7026a0490"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_multifacet_calibration_portfolio.cpython-312.pyc",
+      "bytes": 9398,
+      "sha256": "a374c9dd724fa50c552cba83a981b566b86baffac0da8cc7d01a3e0419994ad2"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_multifacet_score_experiment.cpython-312.pyc",
+      "bytes": 26999,
+      "sha256": "aae796d06543e0cfb0cb1fe8d365064d987f3025105a13d56ad79a73de7287d5"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_pitch_challenges.cpython-312.pyc",
+      "bytes": 24947,
+      "sha256": "946349e47f42969289aac2039609b4b03d2cb45f1488630f717868f48c443ae2"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_profile_causality.cpython-312.pyc",
+      "bytes": 16102,
+      "sha256": "dcad36bca7c7cb3e58f1da86b72de27acb3162c5deddc88f1be2aa805dfadc61"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_public_pdf_ingestion_checks.cpython-312.pyc",
+      "bytes": 9468,
+      "sha256": "900f15f77d2930b16a3619ad496552bd3eef5ca43c2eb0e426e7c6618ad6b9fd"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_real_pdf_multifacet_validation.cpython-312.pyc",
+      "bytes": 29984,
+      "sha256": "1cf303203fa87567ef15865568d97c87909bb83d25e202eea566ebebd08cbb4c"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_saved_real_decimal_experiment.cpython-312.pyc",
+      "bytes": 11169,
+      "sha256": "3c53634db0b425dd87fc91edb233f2721dc292f7eafa965687eb0e07f3abe152"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_score_method_experiment.cpython-312.pyc",
+      "bytes": 18730,
+      "sha256": "7b0a537b14a40a4a94314455fa48d10e507f7c301876b64f347cf231ca28a886"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_score_method_experiment.cpython-314.pyc",
+      "bytes": 20634,
+      "sha256": "3f3cf9749c0a72f789da64146a71aacfa055d9dbd85c308cd6e48c1ccd307258"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/run_ten_pdf_semantic_gate.cpython-312.pyc",
+      "bytes": 27851,
+      "sha256": "13fd2846506c2eb8a4bea63295a0933fe9c5f2c490e40ee8ccc179601688a3f5"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/test_opinion_diversity.cpython-312.pyc",
+      "bytes": 31626,
+      "sha256": "73cf549b91e31c8941a98e3556a7da5e927cd409263f3cb748329272904d87ec"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/test_pitch_harness.cpython-312.pyc",
+      "bytes": 73454,
+      "sha256": "8bd9bc62c354f91baa01c8c17c3c4cf67e60ee5b73bbf36f178dc26365dd124c"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/__pycache__/test_pitch_harness.cpython-314.pyc",
+      "bytes": 60476,
+      "sha256": "7e7fa5df99dca3a631d3c3e5b7db89c04198a95c647872e8bddccdae4bd9fb5b"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
       "path": "research/studies/model-reliability/pipelines/pitch-panel/assess_opinion_results.py",
       "bytes": 5339,
       "sha256": "020a5449d150cac126b397336deb30934b566938b09159bcda8816e8337cde75"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/build_final_product_acceptance_preview.py",
+      "bytes": 25652,
+      "sha256": "94a6e87d4d438871d9dd6de2a68aef7129036455833444580e746715ff60789c"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/build_judge_variation_preview.py",
+      "bytes": 41041,
+      "sha256": "4e61d8be695fdaac49544ab3fcbb741a4385b4b1249fd90a6f7a1694e8cd54d3"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/build_multifacet_score_preview.py",
+      "bytes": 24383,
+      "sha256": "1fa1ec0f61cd2420b81c6042b0803bb3455e53379e32990304e291a410a40819"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/build_real_pdf_validation_preview.py",
+      "bytes": 13401,
+      "sha256": "fbb37b8c2b0852491e90abdb146283cdb1d3bd37d599fca35fa8aee003aa5fbb"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/build_ten_pdf_readiness_preview.py",
+      "bytes": 19367,
+      "sha256": "433a8c84f052e03ccbbd1f0ebb917442da773d1f1a3a45eb233a2df802d7546d"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/canonical_evidence.py",
+      "bytes": 7093,
+      "sha256": "0964e0901121847bae7f0dfcba1cc39e9b3902d339da26926f4d2e3a7a6c0040"
     },
     {
       "collection": "model-reliability-pipelines",
@@ -21845,9 +22160,23 @@
     {
       "collection": "model-reliability-pipelines",
       "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/final-product-acceptance.json",
+      "bytes": 4596,
+      "sha256": "b0fde38a6724b267bed8441a620d6246fbb89cd7f0455347e91ca288c9519c10"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/finalize_ten_pdf_opinion_gate.py",
+      "bytes": 14476,
+      "sha256": "ff3ee3ba70f86ac5a78610ea56291d2e22e9ec9537d30f9d147d8b88289444b6"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
       "path": "research/studies/model-reliability/pipelines/pitch-panel/full_rubric_benchmark.py",
-      "bytes": 21694,
-      "sha256": "f569eddde3c2e44e3f288d9fa24e77930b71b874121317b503b71fdba6b01117"
+      "bytes": 39548,
+      "sha256": "9f0298c691fbc9c6c6a8e0a75da85954bd453abccd9f645a5efaab0eb8c43799"
     },
     {
       "collection": "model-reliability-pipelines",
@@ -21855,6 +22184,34 @@
       "path": "research/studies/model-reliability/pipelines/pitch-panel/full-rubric.json",
       "bytes": 19845,
       "sha256": "bf2b411e813ab52ca4055fec388ecad8e376fc8398a5b331921ff58f248b22dc"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/judge_owned_report.py",
+      "bytes": 16915,
+      "sha256": "1ce00f79149e8f68a4165eec51bb93f84ce9155310d07dc990a2ae8139cb372f"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/judge-scoring-profiles.json",
+      "bytes": 23900,
+      "sha256": "030b808f22509acb503840a998f53d788791d74dfb888f558fbca85a46c81af0"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/multifacet-score-calibration.json",
+      "bytes": 7838,
+      "sha256": "35bf53de8bd1ef418d7c95367903af841143bd09864090ee227dbe36cde9c76a"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/public-pdf-ten-case-manifest.json",
+      "bytes": 2765,
+      "sha256": "71c715f89af6ced03a57640e2fe4e48837cd2a60e864f53c5914d89b3ec3cfad"
     },
     {
       "collection": "model-reliability-pipelines",
@@ -21880,6 +22237,48 @@
     {
       "collection": "model-reliability-pipelines",
       "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/rescore_saved_real_evidence.py",
+      "bytes": 8250,
+      "sha256": "337742ce0d49c72eaf1760d472ea4968d7585067f2cfce52cb43c49d21175ce7"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/rescore_ten_pdf_semantic_gate.py",
+      "bytes": 9071,
+      "sha256": "98cdb2e4baf19acbc73411d84fb03774affd620039cd43d1cdb8f8e9171652f5"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_decimal_precision_experiment.py",
+      "bytes": 11182,
+      "sha256": "a96416e6db50da37389f9d533bc84f9ee0e414ea8361dcff972bd68f75c5ab23"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_full_product_acceptance.py",
+      "bytes": 27533,
+      "sha256": "79ec095fe6852d4b5ddcb6d23e77d2588790fa8d5a2d5002945792580b55d8bb"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_multifacet_calibration_portfolio.py",
+      "bytes": 7082,
+      "sha256": "3f44bd51caffc25ce23388503021dea1ecc47f55f704ee5c3242b909f952c032"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_multifacet_score_experiment.py",
+      "bytes": 21565,
+      "sha256": "1dd17fa163020aa55cab287d737764f986991fda97f827100cdc8f8e8a96ca07"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
       "path": "research/studies/model-reliability/pipelines/pitch-panel/run_phase1_construction.py",
       "bytes": 2506,
       "sha256": "8f2ccb9bcddfb54d47e6e9e94f218322d769bab16ffd49363ca110ceae7b000e"
@@ -21888,15 +22287,57 @@
       "collection": "model-reliability-pipelines",
       "classification": "research-code",
       "path": "research/studies/model-reliability/pipelines/pitch-panel/run_pitch_challenges.py",
-      "bytes": 9760,
-      "sha256": "4c9b8d0e07ba97c5d8286f02cf863ae8de270cb95e907e42f7355321f5000219"
+      "bytes": 15772,
+      "sha256": "15646d4475071fbfa0411a4176c26c3e1f45ad5595a0edfee2beae04debbc693"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_profile_causality.py",
+      "bytes": 10166,
+      "sha256": "753225ee8486b3219cb734cdfd746a651c0ed290e2c575e335367bde050b723c"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_public_pdf_ingestion_checks.py",
+      "bytes": 7200,
+      "sha256": "6b507ceccac75d49472d114d31dab1f62d957da190af824127a53c191f1c3be2"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_real_pdf_multifacet_validation.py",
+      "bytes": 21836,
+      "sha256": "09b58bf3e67517972ae0bd12a618d43c1c48e9f4d98c0d0401783826e6de1db4"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_saved_real_decimal_experiment.py",
+      "bytes": 7439,
+      "sha256": "3b823327b01eadc1cd26ab7284e2c48159447d4c0104fe2850ffec0e165a950d"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_score_method_experiment.py",
+      "bytes": 13108,
+      "sha256": "7fc15e7b01ed8dafaf7e9f946f2250e0fd5a47300a2dc01606f7587cb73c9d45"
+    },
+    {
+      "collection": "model-reliability-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_ten_pdf_semantic_gate.py",
+      "bytes": 19610,
+      "sha256": "13d4cbee3f6ee5ea7a9658865898b0a8941970446ded89f2909d39d588bc75d2"
     },
     {
       "collection": "model-reliability-pipelines",
       "classification": "research-code",
       "path": "research/studies/model-reliability/pipelines/pitch-panel/test_criterion_requirements.py",
-      "bytes": 8196,
-      "sha256": "449e745f46685e8c26d4028f1e395e3aea56aa4b6e4302d5db24dbcdf203d68a"
+      "bytes": 8214,
+      "sha256": "1d652876a339ff8df14a487650b0eac1067250171cb840945307f01e85f03a43"
     },
     {
       "collection": "model-reliability-pipelines",
@@ -21916,8 +22357,8 @@
       "collection": "model-reliability-pipelines",
       "classification": "research-code",
       "path": "research/studies/model-reliability/pipelines/pitch-panel/test_pitch_harness.py",
-      "bytes": 9308,
-      "sha256": "d9fa655bd5d6de2cf462ff893a64ecd860dc3d5f08e6f30bd5adef3f1dfdf242"
+      "bytes": 40787,
+      "sha256": "4f8f9bc9b461ba17f48512afcfae4f8db4aa645d315bfb7dd7b7e2739da10083"
     },
     {
       "collection": "model-reliability-pipelines",
@@ -21964,6 +22405,34 @@
     {
       "collection": "model-reliability-reports",
       "classification": "research-report",
+      "path": "research/studies/model-reliability/reports/final-product-acceptance-preview.html",
+      "bytes": 108220,
+      "sha256": "5ced73e2d36de2bfcb5068289e897d0ee4dfc14d80b6494ebefb0be6276fe92e"
+    },
+    {
+      "collection": "model-reliability-reports",
+      "classification": "research-report",
+      "path": "research/studies/model-reliability/reports/judge-owned-output-preview.html",
+      "bytes": 103847,
+      "sha256": "cdbcafb0949a4007df516a191e12748914766c43578221dd786e991c7411e283"
+    },
+    {
+      "collection": "model-reliability-reports",
+      "classification": "research-report",
+      "path": "research/studies/model-reliability/reports/judge-personality-variation-preview.html",
+      "bytes": 34712,
+      "sha256": "569adb3c8f47f8ba886855d7d3448f939013e51fa68482a998ff051316fc2098"
+    },
+    {
+      "collection": "model-reliability-reports",
+      "classification": "research-report",
+      "path": "research/studies/model-reliability/reports/production-agent-final-ui-preview.html",
+      "bytes": 48362,
+      "sha256": "74b69862f53131a7cc76d52debc8a1710878e3bda97ba1da95d437c94edb77f4"
+    },
+    {
+      "collection": "model-reliability-reports",
+      "classification": "research-report",
       "path": "research/studies/model-reliability/reports/published-pdfs/trieval-findings.pdf",
       "bytes": 871972,
       "sha256": "2d80048c49a2b4aa6fd9fc6be7d23303ee63a70990e54fa35f6d8c47814a923c"
@@ -21981,6 +22450,20 @@
       "path": "research/studies/model-reliability/reports/published-pdfs/trieval-sensitivity-report.pdf",
       "bytes": 271122,
       "sha256": "a7a9790b57b760884f9f6f74efcc443f6cea620386c504eabd9463822f8f2317"
+    },
+    {
+      "collection": "model-reliability-reports",
+      "classification": "research-report",
+      "path": "research/studies/model-reliability/reports/real-pdf-validation-preview.html",
+      "bytes": 280428,
+      "sha256": "d38c6afe6483e656813f2d64dab966a37658ed5095c6d0ff541163d92ebbf66a"
+    },
+    {
+      "collection": "model-reliability-reports",
+      "classification": "research-report",
+      "path": "research/studies/model-reliability/reports/ten-pdf-decimal-readiness-preview.html",
+      "bytes": 1910549,
+      "sha256": "060274c6d189461d64b59427e0fdb847e7596a0ac674ab0dd851ac09f329af6f"
     },
     {
       "collection": "model-reliability-reports",

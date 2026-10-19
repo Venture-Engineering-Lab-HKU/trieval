@@ -1,0 +1,108 @@
+{
+  "version": "multifacet-score-calibration-v2",
+  "purpose": "Research-only transparent calibration for stable judge-owned category scores. The language model explains evidence but never chooses a criterion, boundary, adjustment, or number.",
+  "score_scale": {
+    "minimum": 1,
+    "maximum": 10,
+    "rounding": "round half up after all facets; then clamp to 1-10",
+    "aggregation": "none across judges or categories",
+    "score_10_ceiling": "10 is available only when both fixed profile-priority criteria have the highest shared evidence anchor and the deterministic priority state is exceeded."
+  },
+  "evidence_position": {
+    "method": "Map independently adjudicated 0-4 criterion anchors to 1-10. Each judge has one decisive and one secondary criterion fixed from the written profile before source evidence is seen. The position is 50% decisive, 25% secondary, and 25% the category's original weighted evidence position.",
+    "decisive_criterion_weight": 0.5,
+    "secondary_criterion_weight": 0.25,
+    "shared_category_weight": 0.25,
+    "role": "An evidence-grounded, judge-specific starting position. Criterion levels remain shared; the fixed profile changes their importance, never their factual value."
+  },
+  "rater_severity": {
+    "center": 3,
+    "strictness_coefficient_per_level": 0.4075,
+    "risk_tolerance_coefficient_per_level": 0.37775,
+    "formula": "(3 - strictness) * 0.4075 + (risk_tolerance - 3) * 0.37775",
+    "provenance": [
+      "The repository's matched seven-deck persona screen measured a 16.3/100 high-versus-low strictness shift, equivalent to 1.63/10 across four profile levels.",
+      "The repository's matched seven-deck confirmation measured a 15.11/100 risk-tolerant-versus-risk-averse shift, equivalent to 1.511/10 across four profile levels."
+    ],
+    "limitation": "These coefficients are empirical priors from the repository study, not qualified-investor calibration for the new panel."
+  },
+  "priority_attainment": {
+    "method": "Apply a deterministic, centered boundary to the two fixed priorities. Failed means decisive level 0 or both priorities at most 1; partial means decisive at most 2 or secondary at most 1; exceeded requires both at level 4; all other complete configurations are satisfied.",
+    "adjustments": {"failed": -2, "partial": -1, "satisfied": 0, "exceeded": 1},
+    "reason": "This replaces the unstable model-selected advancement boundary. The same judge, profile, and evidence now always produce the same numerical result."
+  },
+  "fixed_profile_priorities_origin": "Research mapping derived from judge-scoring-profiles-v6 decision responsibility, rewards, penalties, advancement policy, and category contracts without consulting the test deck's criterion levels. The target is profile-faithful opinion separation, not agreement with a human consensus score.",
+  "fixed_profile_priorities": {
+    "J101": {
+      "investor_readiness": {"decisive": "market_scale", "secondary": "moat_competition"},
+      "evidence_traction": {"decisive": "customer_validation", "secondary": "experiment_proof"},
+      "narrative_emotion": {"decisive": "pain_urgency", "secondary": "clarity"},
+      "risk_execution": {"decisive": "defensibility", "secondary": "milestones"},
+      "visual_deck_quality": {"decisive": "demo_quality", "secondary": "visual_evidence"}
+    },
+    "J102": {
+      "investor_readiness": {"decisive": "business_model", "secondary": "fundraising_ask"},
+      "evidence_traction": {"decisive": "commercial_proof", "secondary": "quant_metrics"},
+      "narrative_emotion": {"decisive": "confidence", "secondary": "clarity"},
+      "risk_execution": {"decisive": "risk_mitigation", "secondary": "feasibility"},
+      "visual_deck_quality": {"decisive": "visual_evidence", "secondary": "information_hierarchy"}
+    },
+    "J103": {
+      "investor_readiness": {"decisive": "moat_competition", "secondary": "team_execution"},
+      "evidence_traction": {"decisive": "experiment_proof", "secondary": "customer_validation"},
+      "narrative_emotion": {"decisive": "clarity", "secondary": "confidence"},
+      "risk_execution": {"decisive": "feasibility", "secondary": "defensibility"},
+      "visual_deck_quality": {"decisive": "demo_quality", "secondary": "visual_evidence"}
+    },
+    "J104": {
+      "investor_readiness": {"decisive": "traction_validation", "secondary": "team_execution"},
+      "evidence_traction": {"decisive": "customer_validation", "secondary": "experiment_proof"},
+      "narrative_emotion": {"decisive": "story_flow", "secondary": "customer_empathy"},
+      "risk_execution": {"decisive": "feasibility", "secondary": "milestones"},
+      "visual_deck_quality": {"decisive": "information_hierarchy", "secondary": "demo_quality"}
+    },
+    "J105": {
+      "investor_readiness": {"decisive": "market_scale", "secondary": "traction_validation"},
+      "evidence_traction": {"decisive": "commercial_proof", "secondary": "repeatability"},
+      "narrative_emotion": {"decisive": "pain_urgency", "secondary": "confidence"},
+      "risk_execution": {"decisive": "gtm", "secondary": "milestones"},
+      "visual_deck_quality": {"decisive": "information_hierarchy", "secondary": "visual_evidence"}
+    },
+    "J106": {
+      "investor_readiness": {"decisive": "traction_validation", "secondary": "business_model"},
+      "evidence_traction": {"decisive": "repeatability", "secondary": "customer_validation"},
+      "narrative_emotion": {"decisive": "customer_empathy", "secondary": "pain_urgency"},
+      "risk_execution": {"decisive": "gtm", "secondary": "milestones"},
+      "visual_deck_quality": {"decisive": "demo_quality", "secondary": "visual_evidence"}
+    },
+    "J107": {
+      "investor_readiness": {"decisive": "business_model", "secondary": "traction_validation"},
+      "evidence_traction": {"decisive": "commercial_proof", "secondary": "customer_validation"},
+      "narrative_emotion": {"decisive": "pain_urgency", "secondary": "confidence"},
+      "risk_execution": {"decisive": "gtm", "secondary": "risk_mitigation"},
+      "visual_deck_quality": {"decisive": "visual_evidence", "secondary": "information_hierarchy"}
+    },
+    "J108": {
+      "investor_readiness": {"decisive": "market_scale", "secondary": "team_execution"},
+      "evidence_traction": {"decisive": "customer_validation", "secondary": "quant_metrics"},
+      "narrative_emotion": {"decisive": "customer_empathy", "secondary": "pain_urgency"},
+      "risk_execution": {"decisive": "risk_mitigation", "secondary": "feasibility"},
+      "visual_deck_quality": {"decisive": "brand_trust", "secondary": "visual_evidence"}
+    },
+    "J109": {
+      "investor_readiness": {"decisive": "team_execution", "secondary": "fundraising_ask"},
+      "evidence_traction": {"decisive": "experiment_proof", "secondary": "repeatability"},
+      "narrative_emotion": {"decisive": "confidence", "secondary": "story_flow"},
+      "risk_execution": {"decisive": "milestones", "secondary": "risk_mitigation"},
+      "visual_deck_quality": {"decisive": "information_hierarchy", "secondary": "brand_trust"}
+    },
+    "J110": {
+      "investor_readiness": {"decisive": "traction_validation", "secondary": "business_model"},
+      "evidence_traction": {"decisive": "quant_metrics", "secondary": "experiment_proof"},
+      "narrative_emotion": {"decisive": "clarity", "secondary": "confidence"},
+      "risk_execution": {"decisive": "milestones", "secondary": "risk_mitigation"},
+      "visual_deck_quality": {"decisive": "visual_evidence", "secondary": "information_hierarchy"}
+    }
+  },
+  "acceptance_note": "A varied and stable synthetic result is necessary but not sufficient. The method must also pass controlled profile swaps, multi-case tail reachability, monotonic evidence controls, and real-source tests. No consensus score is treated as the correct target."
+}

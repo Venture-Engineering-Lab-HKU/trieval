@@ -8,6 +8,7 @@ import {
 import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
 import type { EvaluationMetric, EvaluationProfile } from '@/lib/types'
 import type { ReviewerSelectionMode } from '@/lib/evaluation-agent/types'
+import { DEFAULT_PITCH_DECK_JUDGE_IDS } from './default-pitch-judges'
 
 export const SYSTEM_EVALUATION_PROFILE_ID = 'venture-pitch-review'
 
@@ -60,7 +61,7 @@ export function getVirtualSystemEvaluationProfile(): EvaluationProfileSummary {
     rubric_version_id: null,
     prompt_version_id: null,
     judge_selection: 'random',
-    default_system_judge_ids: [],
+    default_system_judge_ids: [...DEFAULT_PITCH_DECK_JUDGE_IDS],
     default_custom_judge_ids: [],
     status: 'active',
     is_default: true,

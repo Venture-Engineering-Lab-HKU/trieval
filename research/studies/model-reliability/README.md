@@ -84,9 +84,10 @@ duplicates remain excluded.
 ## Interpretation boundary
 
 The suite demonstrates material sensitivity and repeatability behavior; it does
-not establish score accuracy. The primary sample has seven decks and no human
-truth set. Production use needs human-anchored calibration, a larger deck sample,
-and a declared decision outcome.
+not establish one universally correct score. That is intentional: the target is
+source-grounded, profile-faithful opinion rather than agreement with a human
+consensus. Production use still needs factual-grounding audits, broader source
+coverage, a declared decision outcome, and integration testing.
 
 ## October pitch-panel algorithm tests
 
@@ -121,7 +122,7 @@ provider usage, cost estimates and Opik readback verification.
 
 The current decision and test limitations are recorded in
 [`evidence/pitch-panel-readiness-2026-10-13.json`](evidence/pitch-panel-readiness-2026-10-13.json).
-Research anchor descriptions are not human-calibrated production rubric changes.
+Research anchor descriptions are operational evidence definitions, not consensus-score targets or deployed rubric changes.
 Model-auditor disagreements are not automatically human-confirmed scoring errors.
 The repeated score range is an observed range, not a statistical confidence interval.
 No production agent, database setting, migration, frontend or deployment is changed.
@@ -144,10 +145,280 @@ The frozen replay entry point restores workspace paths after loading archived
 research modules; it checks original request signatures and never makes provider
 calls. Use it when the current script has changed since a saved run.
 
+## Judge-owned output redesign (2026-10-16)
+
+The current research candidate now returns one category evaluation per judge. It
+does not calculate or display a panel average, consensus score, ranking, aggregate
+category score, or overall score. A compact judge-by-category matrix is only an
+index into the independent evaluations; every matrix cell still belongs to one
+named judge.
+
+The first output prototype exposed a blocking scoring flaw: every judge selected
+the same 0–4 criterion anchors and Python converted those anchors into the final
+1–10 category score. The shared formula made judge profiles mostly cosmetic and
+compressed the panel into near-identical numbers. The frozen CloudQuill HTML is
+therefore a historical baseline that demonstrates the problem, not evidence that
+personality scoring works.
+
+The first v2 candidate kept the narrower submission/rubric/judge inputs and existing
+source reading, evidence verification, citations, rubric anchors, and failure
+handling, but asked each model persona to choose its own 1–10 category score. That
+direct-number method is now a retained failed predecessor: personality text changed,
+but the numbers remained compressed. The accepted research candidate described in
+the final-product section below replaces direct number selection with an inspectable
+multi-facet calculation.
+
+Each judge/category output contains its direct score, score rationale and source
+citations, validation status, confidence, perspective, an explicit explanation of
+how the lens affected the judgment, the main concern, the next decision-changing
+test, criterion evidence levels, and evidence IDs. The auditor checks grounding and
+profile consistency but is forbidden to rescore, enforce panel agreement, or infer
+a category score from the evidence levels. An audit failure preserves a clearly
+labelled provisional score for diagnosis but does not publish it as validated. A
+missing result stays unavailable and never becomes zero.
+
+The self-contained [interactive HTML output prototype](reports/judge-owned-output-preview.html)
+uses the frozen, pre-v2 CloudQuill run to demonstrate the intended matrix, judge
+profile, category drill-down, comparison and criterion-evidence views—and to make
+the old score clustering visible. It makes no provider requests and is not a
+production UI or a post-fix evaluation result.
+
+Offline tests proved that identical criterion evidence levels could pass through the
+direct-score pipeline with different judge-owned scores, but they did not prove that
+the model would enact personalities reliably. The later live runs showed the missing
+numerical separation and motivated the deterministic multi-facet replacement:
+
+- On ambiguous early-stage controls, strict/risk-averse and risk-tolerant judges
+  must separate in the profile-predicted direction without fixed offsets.
+- Between-profile separation must exceed the same-profile repeat noise; record the
+  panel range for every category and flag ranges below one point for investigation.
+- Evidence-rich or clearly deficient cases may legitimately converge. Variety is
+  not manufactured when profiles have no material reason to disagree.
+- Every score rationale must remain source-grounded and faithful to its written
+  profile; no reviewer supplies a target number for the judges to copy.
+
+The smallest provider-backed check is a 12-call repeated comparison between the
+risk-tolerant early-stage judge and conservative financial judge on forecast-only
+and nonbinding-LOI controls. It runs only with explicit provider approval:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/run_pitch_challenges.py \
+  --live --profile-gate-only
+```
+
+The live acceptance gate ran on 17 October 2026. Its expanded 38-call form tested
+all ten judges on forecast-only, nonbinding-LOI, and paid-retention controls, plus
+three repeated decisions from Maya and Daniel on each ambiguous control. All 38
+evidence checks passed with zero provider failures. Judges unanimously selected
+evidence levels 0, 1, and 3 respectively, while direct scores spanned 2.0, 2.5,
+and 1.0 points. Maya's medians exceeded Daniel's by 2.0 points in both ambiguous
+cases; their maximum same-profile repeat spreads were 0.5 and 1.0 points. The
+profile-direction gate therefore passed: between-profile separation exceeded
+repeat noise, while strong achieved evidence appropriately narrowed disagreement.
+
+Exact scores, provenance, and limitations are recorded in
+[`evidence/judge-personality-variation-2026-10-17.json`](evidence/judge-personality-variation-2026-10-17.json).
+The self-contained
+[`live variation report`](reports/judge-personality-variation-preview.html) leads
+with the two repeated-profile comparisons, shows all ten judges in one compact
+three-scenario table, and keeps the complete written opinions in optional
+disclosures. This is a synthetic behavior gate with no human labels, not a
+real-pitch accuracy result.
+
+The expanded ten-judge gate is available only for an explicitly approved live run:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/run_pitch_challenges.py \
+  --live --panel-gate-only
+```
+
+The implementation is in `judge_owned_report.py`, with profile traits in
+`judge-scoring-profiles.json` and orchestration in `full_rubric_benchmark.py`.
+Local contract and isolation checks make no provider calls:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/full_rubric_benchmark.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s research/studies/model-reliability/pipelines/pitch-panel -p 'test_pitch_harness.py'
+```
+
+A prior saved run can be rendered into the new report shape without changing the
+historical run or calling a provider:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/full_rubric_benchmark.py \
+  --render-existing data/interim/model-reliability/full-pitch-panel/RUN_DIRECTORY
+```
+
+That direct-score redesign remains historical evidence. The current multi-facet
+candidate is implemented and has now passed the live ten-PDF opinion-separation
+gate described below. It does not use a human consensus target. Production
+integration remains separate.
+The frozen Phase 1 construction record below describes the earlier aggregate-output
+candidate and is retained as history; it is not the acceptance record for the
+current scoring contract.
+
+### Final-product score status (updated 2026-10-18)
+
+Owner review correctly rejected two apparent fixes. The direct whole-number method
+put 120 of 150 scores at 6 or 7 and never used 1, 2, 3, 9, or 10. A first
+multi-facet experiment broadened the overall histogram but let the model reselect a
+judge's decisive criterion and advancement boundary on every repeat; the same judge
+then moved by as much as four points. Both runs remain preserved as failures.
+
+The accepted research scoring candidate separates four responsibilities:
+
+1. one shared, adjudicated evidence level per rubric criterion;
+2. one decisive and one secondary criterion fixed from each written judge profile
+   before the submission's levels are scored;
+3. an explicit rater-severity facet using the repository's matched strictness and
+   risk-tolerance effects; and
+4. a deterministic, centered priority-attainment rule.
+
+The language model now writes a cited explanation, concern, and next test, but it
+cannot choose a criterion, boundary, adjustment, or number. Identical evidence and
+profile inputs reuse the same explanation and independently recalculate the score.
+This removes stochastic score drift without removing judge-to-judge disagreement.
+
+On the mixed Stockwise synthetic deck, all strengthened variation and stability
+gates passed. Every category used at least four whole numbers. Per-repeat counts were:
+
+- Investor Readiness: 5×2, 6×2, 7×3, 8×2, 9×1.
+- Evidence & Traction: 5×1, 6×2, 7×4, 8×3.
+- Narrative & Emotion: 6×2, 7×3, 8×4, 9×1.
+- Risk & Execution: 3×1, 4×2, 5×2, 6×2, 7×1, 8×2.
+- Visual Deck Quality: 4×1, 5×4, 6×1, 7×3, 8×1.
+
+Across the 150 recalculated rows, the largest single score share was 28%, the
+largest adjacent-pair share was 52%, and maximum, p90, and median repeat drift were
+all zero. The required 50 source-cited explanations were the complete successful
+first repeat from the live run; later redundant rephrasing requests hit provider
+rate limits and are retained as infrastructure failures, not judgments.
+
+A separate provider-free portfolio set every criterion to ordered levels 0, 1, 2,
+3, and 4. Across 250 judge/category controls it used every integer from 1 through
+10, kept the largest adjacent-pair share at 40%, and produced a nondecreasing score
+for 50/50 judge/category sequences. This establishes scale reachability; it does not
+manufacture extreme values for the moderate deck.
+
+The score-variation defect was resolved for the synthetic research candidate and
+then confirmed on nine public company PDFs. Fixed priority mappings and severity
+coefficients are judged by profile faithfulness and source grounding, not by forcing
+agreement with one person's score. Production failure/latency checks, integration,
+and owner acceptance remain separate.
+
+The exact runs, checksums, rejected predecessors, and remaining gates are in
+[`evidence/final-product-acceptance-2026-10-17.json`](evidence/final-product-acceptance-2026-10-17.json).
+The [simple owner acceptance view](reports/final-product-acceptance-preview.html)
+now includes a 10-judge by 5-category matrix and a whole-number/one-decimal
+toggle on the same frozen 50 decisions. Selecting a matrix cell opens the
+corresponding calculation and explanation.
+One decimal increased distinct displayed values from 7 to 28 and reduced exact
+same-category judge-pair ties from 39 to 7, with zero rank reversals and zero repeat
+drift. It did not add evidence or personality signal, and five displayed `.5` values
+create a double-rounding ambiguity. Whole numbers are therefore the recommended
+primary product view; one decimal is retained as an optional audit view. The exact
+comparison and checksums are in
+[`evidence/decimal-precision-decision-2026-10-18.json`](evidence/decimal-precision-decision-2026-10-18.json).
+The page contains no panel average, overall score, ranking, or consensus score.
+
+### First real-source validation status (2026-10-18)
+
+The first follow-up used three public PDFs already present in the repository:
+BestieBite (19 pages), FrontFundr (17), and CloudQuill (20). All 56 pages passed
+provider-free file-integrity and rendering checks; 55 pages exposed extractable text
+and the remaining image-only page still rendered successfully. The basic scan found
+no obvious evaluator-instruction phrase. These checks establish input readiness, not
+semantic scoring accuracy.
+
+While fresh model calls were unavailable, scoring v2 was also applied offline to
+three repeats of compatible saved real-source evidence for CloudQuill and Goodybag.
+CloudQuill used nine distinct integers (1–9), with a 22% largest-score share;
+Goodybag used eight (1–8), with a 26.7% largest-score share. In every category for
+both sources, between-judge score variation exceeded within-judge repeat noise. The
+median repeat spread was zero, p90 was one point, and the maximum was two points.
+This supports the judge-variation mechanism, but it is not a fresh PDF benchmark:
+Goodybag is video and no explanations or audits were regenerated. It is retained as
+historical evidence; the live ten-PDF result below supersedes it for score behavior.
+
+The key warning is upstream evidence stability. Only 78.85% of criterion levels
+repeated exactly across the saved runs, below the existing 90% synthetic target.
+Rounding or decimal removal cannot fix this; the next algorithmic work should make
+evidence extraction/adjudication more repeatable and route unresolved anchors to a
+manual evidence audit without creating a consensus score.
+
+A fresh two-repeat run was prepared for all three PDFs and attempted. All 12 initial
+reader calls failed before returning semantic output. The recorded call files report
+`OpenAIRateLimitError`; a credential-safe diagnostic returned HTTP 429
+`insufficient_quota`. The failed attempt cost $0 and is retained as an infrastructure
+failure, not converted into an evaluation result. Therefore the real-PDF automated
+gate remains **blocked and incomplete**, and the candidate is not production-ready.
+The run can be resumed after provider credits are restored.
+
+The [real-source validation report](reports/real-pdf-validation-preview.html) presents
+the ingestion pass, saved-evidence matrices, repeatability warning, and blocked fresh
+run separately. Exact run paths and checksums are preserved in
+[`evidence/real-pdf-validation-status-2026-10-18.json`](evidence/real-pdf-validation-status-2026-10-18.json).
+
+Provider-free reproduction commands:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/run_public_pdf_ingestion_checks.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/rescore_saved_real_evidence.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/build_real_pdf_validation_preview.py
+```
+
+After credits are restored, resume the retained fresh run rather than presenting the
+offline fallback as a substitute:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/run_real_pdf_multifacet_validation.py \
+  --resume data/interim/model-reliability/full-pitch-panel/real-pdf-multifacet-validation/20261018T065519144078Z
+```
+
+### Ten-PDF and decimal follow-up (2026-10-18)
+
+The input gate was expanded to ten public files: nine company or competition pitch
+decks plus one intentionally incomplete pitch-template control. The set contains 179
+pages. All hashes matched, no file was locked, all 179 pages rendered, and 174 pages
+exposed extractable text. One initially selected public deck crashed MuPDF because of
+an unsupported CID font and was removed from the benchmark; Consilium replaced it.
+This replacement is recorded rather than silently counted as a pass.
+
+After provider credits were restored, the frozen live run completed all 360 calls
+with no provider failure and produced 1,000 deterministic judge/category rows. A
+second provider-free pass applied canonical-evidence-v2 to the saved calls: all 100
+source/category records became publishable. Across 260 criterion comparisons, 85%
+matched exactly and 99.23% were within one ordinal anchor.
+
+The production-candidate rule now caches canonical evidence by source SHA-256, rubric
+SHA-256, and evidence-policy version. An identical PDF therefore reuses the same
+facts; personalities vary only above that stable factual layer. In the final cached
+result all 500 same-judge/category repeat series matched exactly with zero maximum
+drift.
+
+On the nine company PDFs, the authoritative whole-number view used nine integers
+(1–9); no integer exceeded 27.1% of the 450 results. Thirty-six of 45
+company/category panels used at least four distinct scores. All ten judges had unique
+45-panel fingerprints. The average judge pair disagreed on 75.31% of identical
+panels; even the most similar pair disagreed on 44.44%. Profile inputs moved 357 of
+450 whole scores away from the shared-evidence-only baseline.
+
+The one-decimal audit view contains 67 values from 1.0 to 8.7 and reduces visible
+ties, but it adds no evidence. The whole score remains authoritative; the decimal is
+an optional audit value calculated independently from the bounded pre-round total.
+
+The final research conclusion is **pass for opinion separation and same-source
+stability**. This is not a claim that production integration is complete. The
+[ten-PDF result view](reports/ten-pdf-decimal-readiness-preview.html) lets the owner
+select all ten PDFs and switch every 10×5 matrix between whole and decimal values.
+Exact provenance and checksums are in
+[`evidence/ten-pdf-decimal-readiness-2026-10-18.json`](evidence/ten-pdf-decimal-readiness-2026-10-18.json).
+
 ## Handoff checklist: complete the agent, evaluate it, then use web preview
 
-This is the current task order from the user. **Phase 1 is implemented; the next
-chat starts with Phase 2.** The two construction runs are not the formal benchmark.
+This was the task order for the earlier frozen candidate. **Its Phase 1 was
+implemented, but its output contract has now been superseded by the judge-owned
+research redesign above.** The two construction runs are not the formal benchmark.
 Do not describe component results as completion of the whole agent or all phases.
 
 ### What has actually been done
@@ -212,11 +483,12 @@ The [frozen construction artifact](evidence/phase1-agent-construction-2026-10-13
 records code/configuration hashes, input/output schemas, provenance, exact run
 locations, usage, trace verification and limitations. Each ignored run directory
 retains its code, configuration, calls, checked evidence and full report.
-The graph has two isolated readers, an original-source evidence checker, five
-isolated category workers, ten independent judges, and a maximum of one structural
-repair round. Python computes the weighted scores; it does not fabricate judge
-differences. Category scores remain model-dependent evidence judgments. The
-0.5-point close-ranking display rule and score anchors are provisional Phase 2
+The historical construction graph has two isolated readers, an original-source
+evidence checker, five isolated category workers, ten independent judges, and a
+maximum of one structural repair round. In that frozen version Python computes the
+weighted scores. The score-clustering review rejected that architecture for the v2
+candidate above; it remains documented here only as construction provenance. The
+0.5-point close-ranking display rule and evidence anchors are provisional Phase 2
 validation targets. Scout templates remain drafts until validated and evaluated;
 structural validation alone does not establish rubric quality.
 
@@ -250,6 +522,19 @@ Do not interpret that command as the Phase 2 benchmark.
 Phase 2 is done only when the complete candidate passes its declared evaluation
 criteria. Earlier component passes do not substitute for this gate.
 
+**Current remediation candidate, 2026-10-18:** the research-only score path now
+stabilizes shared factual anchors with three independent evidence passes and a
+deterministic majority or complete ordinal-median resolution before applying any
+judge profile. Unresolved or non-assessable evidence produces an unavailable score
+for manual evidence review;
+disjoint valid citations remain visible as an audit flag. The whole-number
+`category_score` is authoritative; the optional one-decimal
+`audit_pre_round_score` must never be rounded to reconstruct it. The live ten-PDF run
+completed 360/360 calls and the cached-evidence finalizer passed every declared
+opinion gate across 1,000 score rows. No human consensus target is required or used.
+Production graph integration, failure/latency testing, and web acceptance remain
+separate, so this is not a production-deployment claim.
+
 ### Phase 3 — Integrate and verify the web preview
 
 - [ ] Read the web architecture contracts and integrate the evaluated candidate
@@ -277,3 +562,24 @@ criteria. Earlier component passes do not substitute for this gate.
   [the existing notebook](../../notebooks/3_multi_judge_test.ipynb).
   The evidence file identifies exact frozen runs and separates fresh from reused
   opinions. Raw inputs and generated runs remain in ignored `data/` paths.
+
+## Production adoption update — 2026-10-18
+
+The owner approved the default Pitch Deck integration after the handoff checklist
+above was written. The web agent now uses the accepted three-pass shared-evidence
+reader and fixed ten-profile deterministic category scoring for the exact default
+rubric/panel. Its product contract publishes judge × category opinions with one
+decimal and no judge overall, panel average, consensus, ranking or aggregate
+decision. Custom rubrics and non-default panels retain the legacy path.
+
+The integrated TypeScript path completed a provider-backed smoke on the public
+BlossomTech PDF: 15/15 evidence calls returned all 26 criterion anchors, followed
+by 50 judge-category opinions with 33 distinct values spanning 1.0–8.5 and an
+exact deterministic scoring repeat. See
+[`evidence/production-agent-provider-smoke-2026-10-18.json`](evidence/production-agent-provider-smoke-2026-10-18.json)
+and the web [agent architecture contract](../../../apps/web/docs/architecture/judge-owned-pitch-agent.md).
+
+This update supersedes the older statements above that production integration was
+unchanged or not started. It does not supersede the remaining limitations:
+deployment/live acceptance, migration 52, crash-durable execution, concurrent-user
+load acceptance and private-media cutover are still separate gates.

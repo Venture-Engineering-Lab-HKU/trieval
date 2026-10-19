@@ -3,6 +3,7 @@ import type { EvaluationReport } from './contracts'
 import type { AgentReportRow, EvaluationRow } from './submission-contracts'
 import { asOne } from './relations'
 import { reportVisualEvidence } from './evidence'
+import { isJudgeOwnedEvaluationJob } from './report-contract'
 
 function joinList(value?: string[] | null): string | null {
   if (!Array.isArray(value) || value.length === 0) return null
@@ -16,6 +17,7 @@ export function submissionReportSet(
   legacyRows: EvaluationRow[],
 ): { reports: EvaluationReport[]; latest_report: EvaluationReport | null } {
   const agentJob = asOne(latestAgentReport?.evaluation_jobs)
+  const judgeOwned = isJudgeOwnedEvaluationJob(latestAgentReport?.evaluation_jobs)
   const agentMetrics = agentJob?.rubric_snapshot?.metrics ?? null
   const agentDepth = agentJob?.evaluation_depth ?? null
   const agentModel = typeof agentJob?.model_snapshot?.reviewer === 'string' ? agentJob.model_snapshot.reviewer : null
@@ -88,7 +90,7 @@ export function submissionReportSet(
     }
   })
   const evaluations = agentReviewerReports.length > 0 ? agentReviewerReports : legacyEvaluations
-  const latestReport = latestAgentReport
+  const latestReport = latestAgentReport && !judgeOwned
     ? {
         evaluation_id: latestAgentReport.report_id,
         overall_score: latestAgentReport.average_score,

@@ -35,6 +35,16 @@ import {
 } from './gemini-direct-pdf-lab'
 import { runOpenAIDirectPdfLab } from './openai-direct-pdf-lab'
 import type { DeckEvidence, EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, SanitizedEvidencePackage, StartEvaluationInput } from './types'
+import {
+  buildJudgeOwnedCompatibilitySummary,
+  buildJudgeOwnedReviewerEvaluations,
+  DEFAULT_PITCH_DECK_JUDGE_IDS,
+  DEFAULT_PITCH_DECK_TEMPLATE,
+  isDefaultPitchDeckJudgeSelection,
+  isDefaultPitchDeckRubric,
+} from './judge-owned-scoring'
+import { readSharedEvidence } from './shared-evidence-reader'
+import { isJudgeOwnedModelSnapshot } from '@/lib/evaluation/reports/report-contract'
 
 type DeckRow = {
   deck_id: string
@@ -554,7 +564,23 @@ export async function startEvaluationJob(input: {
     const requestedJudgeIds = hasManualPayloadSelection
       ? input.payload.requestedJudgeIds
       : profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
-    const judges = await withOpikSpan({
+    const manualUsesDefaultPanel = hasManualPayloadSelection &&
+      isDefaultPitchDeckJudgeSelection(requestedJudgeIds)
+    const usesJudgeOwnedTemplate = isDefaultPitchDeckRubric(settings.evaluation_metrics) &&
+      (!hasManualPayloadSelection || manualUsesDefaultPanel) &&
+      profileRuntime?.profile.source_type !== 'custom'
+    const defaultTemplateJudgeIds = !hasManualPayloadSelection &&
+      (profileRuntime?.candidateJudgeIds.length || 0) === 0 &&
+      usesJudgeOwnedTemplate
+      ? [...DEFAULT_PITCH_DECK_JUDGE_IDS]
+      : []
+    const candidateJudgeIds = profileRuntime?.candidateJudgeIds.length
+      ? profileRuntime.candidateJudgeIds
+      : defaultTemplateJudgeIds
+    const reviewerCount = hasManualPayloadSelection
+      ? requestedJudgeIds.length
+      : candidateJudgeIds.length || undefined
+    const selectedJudges = await withOpikSpan({
       name: 'evaluation.start.select_reviewers',
       type: 'tool',
       input: {
@@ -562,8 +588,8 @@ export async function startEvaluationJob(input: {
         cohort_id: deck.cohort_id || null,
         reviewer_selection: reviewerSelection,
         requested_judge_ids: requestedJudgeIds,
-        candidate_judge_ids: profileRuntime?.candidateJudgeIds,
-        avoid_previous_judges: input.payload.avoidPreviousJudges,
+        candidate_judge_ids: candidateJudgeIds,
+        avoid_previous_judges: usesJudgeOwnedTemplate ? false : input.payload.avoidPreviousJudges,
       },
       output: (selected) => ({
         judge_count: selected.length,
@@ -576,9 +602,17 @@ export async function startEvaluationJob(input: {
       cohortId: deck.cohort_id ?? null,
       mode: reviewerSelection,
       requestedJudgeIds,
-      candidateJudgeIds: profileRuntime?.candidateJudgeIds,
-      avoidPreviousJudges: input.payload.avoidPreviousJudges,
+      candidateJudgeIds,
+      avoidPreviousJudges: usesJudgeOwnedTemplate ? false : input.payload.avoidPreviousJudges,
+      count: reviewerCount,
     }))
+    const defaultJudgeOrder = new Map<string, number>(
+      DEFAULT_PITCH_DECK_JUDGE_IDS.map((judgeId, index) => [judgeId, index])
+    )
+    const judges = usesJudgeOwnedTemplate
+      ? [...selectedJudges].sort((left, right) =>
+          (defaultJudgeOrder.get(left.judge_id) ?? 999) - (defaultJudgeOrder.get(right.judge_id) ?? 999))
+      : selectedJudges
     const jobId = await createEvaluationJob({
       db: input.db,
       payload: {
@@ -588,10 +622,15 @@ export async function startEvaluationJob(input: {
         evaluationProfileId: profileRuntime?.profile.source_type === 'custom' ? profileRuntime.profile.profile_id : null,
         reviewerSelection,
         requestedJudgeIds,
+        avoidPreviousJudges: usesJudgeOwnedTemplate ? false : input.payload.avoidPreviousJudges,
       },
       settings,
       selectedJudgeIds: judges.map((judge) => judge.judge_id),
-      profileSnapshot: profileRuntime?.snapshot,
+      usesJudgeOwnedTemplate,
+      profileSnapshot: {
+        ...(profileRuntime?.snapshot || {}),
+        ...(usesJudgeOwnedTemplate ? { evaluation_template: DEFAULT_PITCH_DECK_TEMPLATE } : {}),
+      },
       materialContentType: deck.content_type ?? 'pdf',
     })
 
@@ -824,10 +863,43 @@ async function runEvaluationJobInner(input: {
     })
 
     let directLabResult: GeminiDirectLabResult | null = null
+    let sharedEvidenceLedger: Awaited<ReturnType<typeof readSharedEvidence>> | null = null
     let reviewerEvaluations: ReviewerEvaluationResult[]
     let summary: EvaluationReportSummary
 
-    if (directReviewMaterial) {
+    if (isJudgeOwnedModelSnapshot(job.model_snapshot)) {
+      const rubrics = directRubricsFromEvaluationMetrics(settings.evaluation_metrics)
+      const pdfBytes = directReviewMaterial?.mimeType === 'application/pdf'
+        ? await fetchOriginalMaterialBytes(directReviewMaterial.fileUrl)
+        : undefined
+      sharedEvidenceLedger = await withOpikSpan({
+        name: 'evaluation.shared_canonical_evidence',
+        type: 'tool',
+        input: {
+          content_type: deck.content_type || 'pdf',
+          category_count: rubrics.length,
+          evidence_passes_per_category: 3,
+        },
+        output: (ledger) => ({
+          category_count: ledger.categories.length,
+          criterion_count: ledger.categories.reduce((sum, category) => sum + category.criteria.length, 0),
+          unavailable_count: ledger.categories.flatMap((category) => category.criteria).filter((criterion) => criterion.level === null).length,
+        }),
+      }, () => readSharedEvidence({
+        rubrics,
+        settings,
+        material: directReviewMaterial,
+        pdfBytes,
+        textEvidence: directReviewMaterial ? undefined : sanitizedEvidence.text,
+      }))
+      reviewerEvaluations = buildJudgeOwnedReviewerEvaluations({
+        judges,
+        rubrics,
+        ledger: sharedEvidenceLedger,
+        evaluationDepth: job.evaluation_depth,
+      })
+      summary = buildJudgeOwnedCompatibilitySummary(reviewerEvaluations)
+    } else if (directReviewMaterial) {
       const directProvider = directReviewMaterial.mimeType === 'application/pdf' ? 'openai' : 'gemini'
       const directRun = await withOpikSpan({
         name: `evaluation.${directProvider}_direct_original_material`,
@@ -904,6 +976,7 @@ async function runEvaluationJobInner(input: {
         deck_reader_duration_ms: deckRead.durationMs,
         deck_reader_raw: deckRead.rawOutput,
         direct_pdf_lab_result: directLabResult,
+        shared_evidence_ledger: sharedEvidenceLedger,
       },
     }))
 

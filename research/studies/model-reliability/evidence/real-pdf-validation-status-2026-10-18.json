@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-18",
+  "decision": "blocked_not_passed",
+  "production_ready": false,
+  "summary": "Public PDF ingestion passed and the v2 score layer retained judge variation on compatible saved real-source evidence, but the fresh three-PDF semantic gate produced no valid output because provider quota was exhausted. Saved evidence anchors also remain less repeatable than the existing synthetic target.",
+  "public_pdf_ingestion": {
+    "status": "passed",
+    "run": "data/interim/model-reliability/full-pitch-panel/public-pdf-ingestion-checks/20261018T065756279181Z",
+    "pdfs": 3,
+    "pages": 56,
+    "pages_rendered": 56,
+    "pages_with_extractable_text": 55,
+    "sources": [
+      {
+        "case": "bestiebite",
+        "pages": 19,
+        "sha256": "038f2788cb91f6205919778f58893f79fb39e80ae746e41a8561ff383a47b9a3"
+      },
+      {
+        "case": "frontfundr",
+        "pages": 17,
+        "sha256": "5a08901270a4b08ecc79ac3cce6ae3b6d5566d733dbcefb67bd24474da3ea529"
+      },
+      {
+        "case": "cloudquill",
+        "pages": 20,
+        "sha256": "1c5bd2355ce214c56606db316913de39e96c3a095319a1f69706864a9e39240a"
+      }
+    ],
+    "gates": {
+      "all_hashes_match": true,
+      "no_locked_pdfs": true,
+      "all_pages_render": true,
+      "no_obvious_prompt_injection_pattern": true
+    },
+    "limitation": "These checks establish file readiness, not semantic evaluation accuracy."
+  },
+  "saved_real_evidence_rescore": {
+    "status": "warning_historical_evidence_only",
+    "run": "data/interim/model-reliability/full-pitch-panel/saved-real-evidence-v2-rescore/20261018T065731524871Z",
+    "parent": "data/interim/model-reliability/full-pitch-panel/20261013T093653813598Z-requirements",
+    "cases": [
+      "cloudquill",
+      "goodybag"
+    ],
+    "repeats": 3,
+    "score_rows": 300,
+    "provider_calls": 0,
+    "maximum_score_repeat_spread": 2,
+    "p90_score_repeat_spread": 1,
+    "median_score_repeat_spread": 0,
+    "exact_criterion_level_repeat_fraction": 0.7885,
+    "existing_synthetic_anchor_target": 0.9,
+    "per_case": {
+      "cloudquill": {
+        "source_type": "pdf",
+        "distinct_integer_scores": 9,
+        "integer_range": [
+          1,
+          9
+        ],
+        "largest_single_score_fraction": 0.22,
+        "maximum_adjacent_pair_fraction": 0.38,
+        "p90_score_repeat_spread": 1,
+        "exact_criterion_level_repeat_fraction": 0.8077,
+        "between_judge_variation_exceeded_within_judge_noise_in_all_categories": true
+      },
+      "goodybag": {
+        "source_type": "video",
+        "distinct_integer_scores": 8,
+        "integer_range": [
+          1,
+          8
+        ],
+        "largest_single_score_fraction": 0.267,
+        "maximum_adjacent_pair_fraction": 0.387,
+        "p90_score_repeat_spread": 1,
+        "exact_criterion_level_repeat_fraction": 0.7692,
+        "between_judge_variation_exceeded_within_judge_noise_in_all_categories": true
+      }
+    },
+    "interpretation": "Judge-score separation is present. Remaining score movement is driven by upstream criterion-anchor movement, which must be improved or human-adjudicated.",
+    "limitations": [
+      "This reuses historical requirement-level evidence and is not a fresh source run.",
+      "Goodybag is video rather than PDF.",
+      "No explanations, grounding audits, or profile audits were regenerated.",
+      "There are no qualified-human reference labels."
+    ]
+  },
+  "fresh_three_pdf_gate": {
+    "status": "blocked_infrastructure_no_semantic_result",
+    "run": "data/interim/model-reliability/full-pitch-panel/real-pdf-multifacet-validation/20261018T065519144078Z",
+    "cases": [
+      "bestiebite",
+      "frontfundr",
+      "cloudquill"
+    ],
+    "source_runs_planned": 6,
+    "reader_calls_attempted": 12,
+    "reader_calls_failed": 12,
+    "completed_semantic_outputs": 0,
+    "estimated_cost_usd": 0,
+    "recorded_call_error": "OpenAIRateLimitError",
+    "credential_safe_diagnostic": "HTTP 429 insufficient_quota: no credits remaining",
+    "interpretation": "The failure is provider infrastructure, not a model-quality result. This run must not be counted as passing or failing semantic accuracy.",
+    "resume_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/studies/model-reliability/pipelines/pitch-panel/run_real_pdf_multifacet_validation.py --resume data/interim/model-reliability/full-pitch-panel/real-pdf-multifacet-validation/20261018T065519144078Z"
+  },
+  "next_actions": [
+    "Restore provider credits and resume the retained three-PDF run.",
+    "Improve cross-run evidence-anchor consistency before changing score presentation.",
+    "Add qualified-human anchor review for borderline criterion levels.",
+    "Do not proceed to production integration until the fresh automated and human gates pass."
+  ],
+  "artifacts": {
+    "report": {
+      "path": "research/studies/model-reliability/reports/real-pdf-validation-preview.html",
+      "sha256": "d38c6afe6483e656813f2d64dab966a37658ed5095c6d0ff541163d92ebbf66a"
+    },
+    "ingestion_summary": {
+      "path": "data/interim/model-reliability/full-pitch-panel/public-pdf-ingestion-checks/20261018T065756279181Z/summary.json",
+      "sha256": "0f661f90a4f84b848d5a55c429428b858662a8ab340455035a2c11d99a1159c0"
+    },
+    "saved_rescore_summary": {
+      "path": "data/interim/model-reliability/full-pitch-panel/saved-real-evidence-v2-rescore/20261018T065731524871Z/summary.json",
+      "sha256": "6a7c3d393a31720cdfa3103b79698a8d79725bbedb0aa1f7cc54c4bd2d9b2bcf"
+    },
+    "saved_rescore_bundle": {
+      "path": "data/interim/model-reliability/full-pitch-panel/saved-real-evidence-v2-rescore/20261018T065731524871Z/bundle.json",
+      "sha256": "aa015711302ffc9f3e039d4dd8236edaf0177c33f2548038f9ee32ae16e54c13"
+    },
+    "fresh_gate_summary": {
+      "path": "data/interim/model-reliability/full-pitch-panel/real-pdf-multifacet-validation/20261018T065519144078Z/summary.json",
+      "sha256": "d257ac8875e24c99f8eeb85b25b41c24243c8da800a7611e533919cda314f9dd"
+    }
+  }
+}

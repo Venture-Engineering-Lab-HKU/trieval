@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-18",
+  "decision": "passed_research_opinion_gate",
+  "production_integration_complete": false,
+  "human_consensus_target_required": false,
+  "headline": "The live ten-PDF run confirms stable same-source evidence and material profile-owned score variation.",
+  "acceptance_target": "The same source evidence must remain stable while each documented judge profile can produce an independent, source-grounded opinion. Agreement is permitted but is not the target.",
+  "source_set": {
+    "pdfs": 10,
+    "company_pdfs": 9,
+    "negative_control_templates": 1,
+    "pages": 179,
+    "pages_rendered": 179,
+    "pages_with_extractable_text": 174,
+    "hashes_matching": 10
+  },
+  "live_run": {
+    "run": "data/interim/model-reliability/full-pitch-panel/ten-pdf-semantic-gate/20261018T104018213856Z",
+    "provider_calls": 360,
+    "provider_failures": 0,
+    "repeats": 2,
+    "evidence_passes_per_category": 3,
+    "score_rows_attempted": 1000,
+    "bundle_sha256": "eeaaa2ae8ee6e81a19ee36fe73221fb360dc174bcc9aa29b611f3c63f936ce62"
+  },
+  "canonical_evidence_v2": {
+    "run": "data/interim/model-reliability/full-pitch-panel/ten-pdf-semantic-rescore/20261018T112420896866Z",
+    "provider_calls_reused": 360,
+    "new_provider_calls": 0,
+    "source_category_records": 100,
+    "publishable_source_category_records": 100,
+    "criterion_repeat_pairs": 260,
+    "exact_anchor_fraction": 0.85,
+    "within_one_anchor_fraction": 0.9923,
+    "maximum_anchor_delta": 2,
+    "ordinal_median_resolutions": 4,
+    "evidence_kind_audit_flags": 30,
+    "citation_audit_flags": 4,
+    "bundle_sha256": "9b8874c51b1eeb7a108dda4d773607d6679c0679bb2fc06290221881ef9ebfdb"
+  },
+  "cached_opinion_gate": {
+    "run": "data/interim/model-reliability/full-pitch-panel/ten-pdf-opinion-gate/20261018T112725854761Z",
+    "status": "passed_ten_pdf_opinion_gate",
+    "passed": true,
+    "cache_identity": [
+      "source_sha256",
+      "template_sha256",
+      "evidence_policy_version"
+    ],
+    "score_rows": 1000,
+    "same_source_repeatability": {
+      "series": 500,
+      "exact_fraction": 1.0,
+      "median_spread": 0,
+      "p90_spread": 0,
+      "maximum_spread": 0
+    },
+    "judge_opinion_separation": {
+      "judges": 10,
+      "unique_judge_fingerprints": 10,
+      "judge_pairs": 45,
+      "minimum_pair_disagreement_fraction": 0.4444,
+      "mean_pair_disagreement_fraction": 0.7531,
+      "maximum_pair_disagreement_fraction": 0.9778,
+      "judge_mean_range": 2.534
+    },
+    "company_panel_separation": {
+      "panels": 45,
+      "panels_with_at_least_four_distinct_scores": 36,
+      "fraction_with_at_least_four_distinct_scores": 0.8,
+      "minimum_distinct_scores": 3,
+      "median_distinct_scores": 4,
+      "maximum_distinct_scores": 7,
+      "mean_unequal_pair_fraction": 0.753
+    },
+    "profile_effect": {
+      "company_score_rows": 450,
+      "whole_score_differs_from_shared_evidence_baseline": 357,
+      "whole_score_differs_from_shared_evidence_baseline_fraction": 0.7933,
+      "profile_priority_position_changed": 416,
+      "priority_attainment_adjusted": 379,
+      "nonzero_rater_severity": 450
+    },
+    "summary_sha256": "933e6bdf7e4ddee4f6f8a00b3d579937c4221b7d952084e142b4db54db6caaac"
+  },
+  "score_display": {
+    "authoritative": "category_score whole number",
+    "optional_audit": "audit_pre_round_score with one decimal",
+    "company_whole_scores": {
+      "rows": 450,
+      "counts": {
+        "1": 56,
+        "2": 24,
+        "3": 51,
+        "4": 122,
+        "5": 98,
+        "6": 61,
+        "7": 25,
+        "8": 9,
+        "9": 4
+      },
+      "distinct_values": 9,
+      "range": [1, 9],
+      "dominant_fraction": 0.271
+    },
+    "company_decimal_audit": {
+      "rows": 450,
+      "distinct_values": 67,
+      "range": [1.0, 8.7],
+      "dominant_fraction": 0.0778
+    },
+    "decision": "Keep the whole number as the primary judgment. The decimal may be shown as audit detail but must never be rounded again to reconstruct the authoritative whole score."
+  },
+  "negative_control": {
+    "nonvisual_score_range": [1, 5],
+    "diligence_or_high_conviction_count": 0,
+    "passed": true
+  },
+  "declared_gates": {
+    "live_provider_run_complete": true,
+    "all_independent_canonical_records_publishable": true,
+    "cold_start_anchor_within_one_at_least_99_percent": true,
+    "all_cache_keys_match_source_template_and_policy": true,
+    "cached_same_source_scores_are_exactly_repeatable": true,
+    "all_ten_judges_have_unique_score_fingerprints": true,
+    "every_judge_pair_disagrees_on_at_least_35_percent_of_panels": true,
+    "mean_judge_pair_disagreement_at_least_60_percent": true,
+    "at_least_75_percent_of_company_panels_use_four_or_more_scores": true,
+    "company_scores_cover_at_least_eight_integers": true,
+    "no_company_score_owns_more_than_35_percent_overall": true,
+    "negative_control_nonvisual_has_no_diligence_or_high_conviction": true
+  },
+  "interpretation": {
+    "supported": "Judge personality and domain priorities materially affect the scores on identical evidence, while caching prevents factual re-extraction noise from changing repeat results.",
+    "not_claimed": "No single score is treated as the correct consensus score, and the result does not claim that production integration is complete.",
+    "scale_note": "The defined scale is 1-10, so zero is not valid. Ten is available only when both profile-selected priorities contain exceptional evidence; this source set reached 9 and no extreme value was injected for cosmetic variety."
+  },
+  "remaining_scope": [
+    "Respect the repository pause on production graph, checkpointer, and migration changes.",
+    "Integrate only after explicit owner approval for that separate phase.",
+    "Validate production failure behavior, latency, cost, concurrency, and device presentation after integration."
+  ],
+  "artifacts": {
+    "report": {
+      "path": "research/studies/model-reliability/reports/ten-pdf-decimal-readiness-preview.html",
+      "sha256": "060274c6d189461d64b59427e0fdb847e7596a0ac674ab0dd851ac09f329af6f"
+    },
+    "canonical_evidence": {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/canonical_evidence.py",
+      "sha256": "0964e0901121847bae7f0dfcba1cc39e9b3902d339da26926f4d2e3a7a6c0040"
+    },
+    "live_runner": {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/run_ten_pdf_semantic_gate.py",
+      "sha256": "13d4cbee3f6ee5ea7a9658865898b0a8941970446ded89f2909d39d588bc75d2"
+    },
+    "rescorer": {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/rescore_ten_pdf_semantic_gate.py",
+      "sha256": "98cdb2e4baf19acbc73411d84fb03774affd620039cd43d1cdb8f8e9171652f5"
+    },
+    "finalizer": {
+      "path": "research/studies/model-reliability/pipelines/pitch-panel/finalize_ten_pdf_opinion_gate.py",
+      "sha256": "ff3ee3ba70f86ac5a78610ea56291d2e22e9ec9537d30f9d147d8b88289444b6"
+    }
+  }
+}

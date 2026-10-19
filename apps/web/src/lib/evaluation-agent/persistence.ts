@@ -21,6 +21,7 @@ import type {
   ReviewerSelectionMode,
   StartEvaluationInput,
 } from './types'
+import { DEFAULT_PITCH_DECK_TEMPLATE, JUDGE_OWNED_REPORT_VERSION } from './judge-owned-scoring'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
@@ -41,6 +42,7 @@ export async function createEvaluationJob(input: {
   payload: StartEvaluationInput
   settings: EffectiveEvaluationSettings
   selectedJudgeIds: string[]
+  usesJudgeOwnedTemplate: boolean
   profileSnapshot?: Record<string, unknown>
   materialContentType?: string | null
 }): Promise<string> {
@@ -50,7 +52,6 @@ export async function createEvaluationJob(input: {
   const useOpenAIPdfReviewer = (input.materialContentType ?? 'pdf') === 'pdf'
   const useGeminiImageReviewer = input.materialContentType === 'image'
   const evaluationDepth = input.payload.evaluationDepth || 'fast'
-
   const { data, error } = await input.db
     .from('evaluation_jobs')
     .insert({
@@ -71,6 +72,9 @@ export async function createEvaluationJob(input: {
       },
       prompt_snapshot: input.settings.evaluation_prompt_template,
       model_snapshot: {
+        report_contract_version: input.usesJudgeOwnedTemplate ? JUDGE_OWNED_REPORT_VERSION : 'legacy-panel-report',
+        aggregation: input.usesJudgeOwnedTemplate ? 'none' : 'panel-summary',
+        evaluation_template: input.usesJudgeOwnedTemplate ? DEFAULT_PITCH_DECK_TEMPLATE : null,
         deck_reader: useOpenAIPdfReviewer
           ? 'bypassed_for_direct_openai_pdf_review'
           : useGeminiImageReviewer
@@ -136,6 +140,7 @@ export async function getEvaluationJob(db: SupabaseClient, jobId: string): Promi
     prompt_snapshot: data.prompt_snapshot,
     evaluation_profile_id: data.evaluation_profile_id,
     evaluation_profile_snapshot: jsonObject(data.evaluation_profile_snapshot),
+    model_snapshot: jsonObject(data.model_snapshot),
     rubric_snapshot: data.rubric_snapshot,
   }
 }

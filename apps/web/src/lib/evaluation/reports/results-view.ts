@@ -9,6 +9,18 @@ export const RUBRIC_ORDER = [
   'visual_deck_quality',
 ]
 
+export type PitchImprovementPriority = 'High' | 'Medium' | 'Low'
+
+export type PitchImprovement = {
+  id: string
+  categoryId: string
+  categoryName: string
+  action: string
+  reason: string | null
+  priority: PitchImprovementPriority
+  slideReferences: Array<{ slide_number?: number | string; reason?: string }>
+}
+
 export function arrayText(value?: string[] | null) {
   return Array.isArray(value) ? value.filter(Boolean) : []
 }
@@ -101,6 +113,115 @@ export function humanizeKey(value: string) {
 export function sentenceCase(value: string) {
   const text = humanizeKey(value).trim()
   return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : text
+}
+
+function recommendationParts(action: string, fallbackReason?: string | null) {
+  const text = action.replace(/\s+/g, ' ').trim()
+  const separator = text.indexOf(': ')
+  if (separator > 0 && separator < text.length - 2) {
+    return {
+      action: text.slice(0, separator).trim(),
+      reason: text.slice(separator + 2).trim(),
+    }
+  }
+
+  const reason = fallbackReason?.replace(/\s+/g, ' ').trim() || null
+  return {
+    action: text,
+    reason: reason && !normalizedText(text).includes(normalizedText(reason)) ? reason : null,
+  }
+}
+
+function improvementPriority(score: number | null): PitchImprovementPriority {
+  if (score === null || score <= 3.25) return 'High'
+  if (score <= 5.5) return 'Medium'
+  return 'Low'
+}
+
+function uniqueSlideReferences(references: RubricView['slideReferences']) {
+  const seen = new Set<string>()
+  return references.filter((reference) => {
+    if (reference.slide_number === null || reference.slide_number === undefined || reference.slide_number === '') return false
+    const key = String(reference.slide_number).trim().toLowerCase()
+    if (!key || seen.has(key)) return false
+    seen.add(key)
+    return true
+  }).slice(0, 3)
+}
+
+function improvementCandidate(rubric: RubricView) {
+  const criterionEntries = Object.entries(rubric.criterionScores)
+    .filter((entry): entry is [string, number] => typeof entry[1] === 'number' && Number.isFinite(entry[1]))
+    .sort((left, right) => left[1] - right[1])
+  const weakestCriterion = criterionEntries[0] || null
+  const weakestName = weakestCriterion?.[0] || null
+  const weakestScore = weakestCriterion?.[1] ?? (typeof rubric.score === 'number' && Number.isFinite(rubric.score) ? rubric.score : null)
+  const fallbackReason = weakestName ? rubric.criterionReasoning[weakestName] : null
+  const actions = rubric.actions.length ? rubric.actions : rubricActionItems(rubric)
+  const normalizedCriterion = normalizedText(weakestName ? humanizeKey(weakestName) : '')
+  const matchedAction = normalizedCriterion
+    ? actions.find((action) => normalizedText(action).includes(normalizedCriterion))
+    : null
+  const sourceAction = matchedAction || (rubric.score === null && !rubric.actions.length
+    ? `Add the source evidence needed to assess ${rubric.name.toLowerCase()}`
+    : actions[0] || null)
+
+  if (!sourceAction) return null
+  const parts = recommendationParts(
+    sourceAction,
+    fallbackReason || (rubric.score === null && rubric.takeaway !== 'No summary returned.' ? rubric.takeaway : null)
+  )
+
+  return {
+    improvement: {
+      id: rubric.id,
+      categoryId: rubric.id,
+      categoryName: rubric.name,
+      action: parts.action,
+      reason: parts.reason,
+      priority: improvementPriority(weakestScore),
+      slideReferences: uniqueSlideReferences(rubric.slideReferences),
+    } satisfies PitchImprovement,
+    sortScore: weakestScore ?? -1,
+    categoryOrder: RUBRIC_ORDER.indexOf(rubric.id) >= 0 ? RUBRIC_ORDER.indexOf(rubric.id) : 999,
+  }
+}
+
+export function buildPitchImprovementPlan(reports: EvaluationResultsReport[], limit = 5): PitchImprovement[] {
+  const byCategory = new Map<string, NonNullable<ReturnType<typeof improvementCandidate>>>()
+
+  for (const report of reports) {
+    for (const rubric of reportRubrics(report)) {
+      const candidate = improvementCandidate(rubric)
+      if (!candidate) continue
+      const current = byCategory.get(rubric.id)
+      if (!current || candidate.sortScore < current.sortScore) byCategory.set(rubric.id, candidate)
+    }
+  }
+
+  const seenActions = new Set<string>()
+  return [...byCategory.values()]
+    .sort((left, right) => left.sortScore - right.sortScore || left.categoryOrder - right.categoryOrder)
+    .filter(({ improvement }) => {
+      const key = normalizedText(improvement.action)
+      if (!key || seenActions.has(key)) return false
+      seenActions.add(key)
+      return true
+    })
+    .slice(0, Math.max(0, Math.floor(limit)))
+    .map(({ improvement }) => improvement)
+}
+
+export function evidenceReferenceLabel(reference: { slide_number?: number | string }) {
+  const raw = reference.slide_number
+  if (raw === null || raw === undefined || raw === '') return null
+  if (typeof raw === 'number') return `Slide ${raw}`
+  const value = String(raw).trim()
+  const page = value.match(/^page[-_\s]*(\d+)$/i)
+  if (page) return `Page ${page[1]}`
+  const slide = value.match(/^slide[-_\s]*(\d+)$/i)
+  if (slide) return `Slide ${slide[1]}`
+  return value
 }
 
 export function reviewerName(report: EvaluationResultsReport, index?: number) {

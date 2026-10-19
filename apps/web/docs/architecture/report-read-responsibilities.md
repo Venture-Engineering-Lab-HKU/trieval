@@ -93,7 +93,10 @@ the existing behavior when a deck has no cohort.
 Personal detail retains concurrent agent/legacy reads; team detail retains
 sequential reads and its early stop on legacy-query failure. Query failures
 remain HTTP errors in those handlers, not successful legacy-only fallback data.
-The raw `/api/user/versions/[versionId]/report` endpoint is unchanged.
+The raw `/api/user/versions/[versionId]/report` endpoint retains its authorization
+and evidence detail, but now removes schema-only aggregate fields from the
+owner-approved judge-owned Pitch Deck contract. Legacy report payloads are
+unchanged. See [Judge-owned Pitch Deck agent](judge-owned-pitch-agent.md).
 
 The report domain imports no UI, request adapter, SDK, database client or provider.
 Authentication/database access remains with the current consumers. This is not a

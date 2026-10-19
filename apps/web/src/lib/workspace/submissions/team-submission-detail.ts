@@ -1,4 +1,5 @@
 import type { EvaluationDepth, ReviewerSelectionMode } from '../../evaluation-agent/types'
+import { isJudgeOwnedReportPayload } from '../../evaluation/reports/report-contract'
 import type { BranchPayload, EvaluationReport } from './contracts'
 
 export type { EvaluationDepth }
@@ -86,7 +87,8 @@ export function selectedTeamReport(branch: BranchPayload | null, id: string | nu
 }
 
 export function teamSubmissionSummary(branches: BranchPayload[]) {
-  const scored = branches.filter((branch) => branch.latest_report)
+  const scored = branches.filter((branch) =>
+    branch.latest_report && !isJudgeOwnedReportPayload(branch.latest_report))
   const best = scored.reduce<BranchPayload | null>((current, branch) => {
     if (!current) return branch
     return (branch.latest_report?.overall_score || 0) > (current.latest_report?.overall_score || 0)
@@ -98,12 +100,13 @@ export function teamSubmissionSummary(branches: BranchPayload[]) {
 
 export function teamVersionSummary(branch: BranchPayload | null) {
   const reports = branch?.reports || []
-  const scoreTotal = reports.reduce((sum, report) => sum + report.overall_score, 0)
-  const passCount = reports.filter((report) => report.pass_fail).length
+  const scoredReports = reports.filter((report) => !isJudgeOwnedReportPayload(report))
+  const scoreTotal = scoredReports.reduce((sum, report) => sum + report.overall_score, 0)
+  const passCount = scoredReports.filter((report) => report.pass_fail).length
   return {
     reportCount: reports.length,
-    averageScore: reports.length ? scoreTotal / reports.length : null,
-    passPercent: reports.length ? `${Math.round((passCount / reports.length) * 100)}%` : '-',
+    averageScore: scoredReports.length ? scoreTotal / scoredReports.length : null,
+    passPercent: scoredReports.length ? `${Math.round((passCount / scoredReports.length) * 100)}%` : '-',
   }
 }
 

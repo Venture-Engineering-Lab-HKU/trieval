@@ -236,10 +236,18 @@ export async function selectReviewers(input: {
   const candidateJudgeIds = Array.from(new Set(input.candidateJudgeIds || [])).filter(Boolean)
 
   if (input.mode === 'manual') {
+    if (requestedJudgeIds.length < DEFAULT_REVIEWER_COUNT) {
+      throw new EvaluationAgentError(
+        `Manual reviewer selection requires at least ${DEFAULT_REVIEWER_COUNT} judges`,
+        `Choose at least ${DEFAULT_REVIEWER_COUNT} reviewers`,
+        400
+      )
+    }
+
     if (requestedJudgeIds.length !== count) {
       throw new EvaluationAgentError(
-        `Manual reviewer selection requires exactly ${count} judges`,
-        `Choose exactly ${count} reviewers`,
+        `Manual reviewer selection expected ${count} judges but received ${requestedJudgeIds.length}`,
+        'The selected reviewer panel could not be validated',
         400
       )
     }
@@ -301,7 +309,8 @@ export async function selectReviewers(input: {
       throw new EvaluationAgentError('One or more selected judges were not found', 'One or more reviewers are unavailable', 400)
     }
 
-    return normalized
+    const byId = new Map(normalized.map((judge) => [judge.judge_id, judge]))
+    return requestedJudgeIds.map((judgeId) => byId.get(judgeId)).filter((judge): judge is Judge => Boolean(judge))
   }
 
   const previousJudgeIds = input.avoidPreviousJudges

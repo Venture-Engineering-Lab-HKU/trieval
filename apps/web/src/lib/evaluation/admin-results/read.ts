@@ -4,6 +4,11 @@ import type { EvaluationReport, EvaluationResultsReport } from '@/lib/evaluation
 import type { BranchPayload } from '@/lib/workspace/submissions/contracts'
 import { asOne } from '@/lib/evaluation/reports/relations'
 import { mapAgentReviewerToEvaluation, makeVersionReportFromAgent, makeVersionReportFromLegacy } from '@/lib/evaluation/reports/admin-read'
+import {
+  isJudgeOwnedEvaluationJob,
+  isJudgeOwnedReportPayload,
+  withoutJudgeOwnedReviewerAggregates,
+} from '@/lib/evaluation/reports/report-contract'
 import { getEvaluationReportModeLabel, getReportModeFromEvidence, normalizeEvaluationReportMode } from '@/lib/evaluation/evaluation-report-mode'
 import { formatVersionName } from '@/lib/versions/version-format'
 
@@ -55,15 +60,19 @@ export function adminVersionRows(normalizedDeck: DeckWithTeam, rawRows: DeckVers
 }
 
 // Called at their original hydration stages, before the next SDK read.
-export function addAdminAgentVersionReports(latestReportByDeckId: Map<string, EvaluationReport>, versionAgentReports: AgentReport[] | null) {
+export function addAdminAgentVersionReports(latestReportByDeckId: Map<string, EvaluationReport | null>, versionAgentReports: AgentReport[] | null) {
   for (const report of ((versionAgentReports || []) as AgentReport[])) {
     if (!report.deck_id || latestReportByDeckId.has(report.deck_id)) continue
+    if (isJudgeOwnedEvaluationJob(report.evaluation_jobs)) {
+      latestReportByDeckId.set(report.deck_id, null)
+      continue
+    }
     const latest = makeVersionReportFromAgent(report)
     if (latest) latestReportByDeckId.set(report.deck_id, latest)
   }
 }
 
-export function addAdminLegacyVersionReports(latestReportByDeckId: Map<string, EvaluationReport>, versionLegacyEvaluations: VersionLegacyEvaluationRow[] | null) {
+export function addAdminLegacyVersionReports(latestReportByDeckId: Map<string, EvaluationReport | null>, versionLegacyEvaluations: VersionLegacyEvaluationRow[] | null) {
   for (const evaluation of ((versionLegacyEvaluations || []) as VersionLegacyEvaluationRow[])) {
     const assignment = asOne(evaluation.assignments)
     const deckId = assignment?.deck_id
@@ -138,12 +147,14 @@ export function adminResultsRawData(deck: DeckWithTeam, versions: BranchPayload[
       version_name: version.branch_name,
       order: version.branch_order,
       status: version.status,
-      score: version.latest_report?.overall_score ?? null,
+      score: version.latest_report && !isJudgeOwnedReportPayload(version.latest_report)
+        ? version.latest_report.overall_score
+        : null,
       file_url: version.file_url,
       content_type: version.content_type,
     })),
-    selected_version_reports: reports,
-    selected_version_source_rows: evaluations,
+    selected_version_reports: reports.map((report) => withoutJudgeOwnedReviewerAggregates(report)),
+    selected_version_source_rows: evaluations.map((evaluation) => withoutJudgeOwnedReviewerAggregates(evaluation)),
   }
   return payload
 }

@@ -1,6 +1,7 @@
 import { safeFilePart } from '../materials'
 import type { BranchPayload } from './contracts'
 import { csvCell } from '@/lib/exports/csv'
+import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
 
 // Preserve the personal/standalone-team routes' existing CSV schema and fallback values.
 export function submissionVersionCsv(branch: BranchPayload): string {
@@ -20,22 +21,25 @@ export function submissionVersionCsv(branch: BranchPayload): string {
     'Rubric Scores',
     'Rubric Rows',
   ]
-  const rows = branch.reports.map((report) => [
-    report.judge_id || '',
-    report.judge_name || '',
-    report.judge_title || '',
-    report.judge_firm || '',
-    report.judge_years_in_vc || '',
-    report.overall_score,
-    report.recommend_vote === 'Y' ? 'Yes' : report.recommend_vote === 'N' ? 'No' : '',
-    report.pass_fail ? 'Recommended' : 'Not recommended',
-    report.feedback_pros || '',
-    report.feedback_cons || '',
-    report.feedback_recommendations || '',
-    report.comments || '',
-    JSON.stringify(report.criterion_scores || {}),
-    JSON.stringify(report.visual_evidence || []),
-  ])
+  const rows = branch.reports.map((report) => {
+    const judgeOwned = isJudgeOwnedReportPayload(report)
+    return [
+      report.judge_id || '',
+      report.judge_name || '',
+      report.judge_title || '',
+      report.judge_firm || '',
+      report.judge_years_in_vc || '',
+      judgeOwned ? '' : report.overall_score,
+      judgeOwned ? '' : report.recommend_vote === 'Y' ? 'Yes' : report.recommend_vote === 'N' ? 'No' : '',
+      judgeOwned ? '' : report.pass_fail ? 'Recommended' : 'Not recommended',
+      report.feedback_pros || '',
+      report.feedback_cons || '',
+      report.feedback_recommendations || '',
+      report.comments || '',
+      JSON.stringify(report.criterion_scores || {}),
+      JSON.stringify(report.visual_evidence || []),
+    ]
+  })
   const csv = [headers, ...rows]
     .map(row => row.map(cell => csvCell(typeof cell === 'number' ? cell : String(cell))).join(','))
     .join('\n')

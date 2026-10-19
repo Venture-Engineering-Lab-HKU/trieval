@@ -3,6 +3,7 @@ import { authFetch } from '@/lib/api-client'
 import { projectPlatformAnalytics } from './platform-analytics-model'
 import { readAnalyticsPages } from './read-pages'
 import { storedScoreMax } from '@/lib/evaluation/reports/score-scale'
+import { isJudgeOwnedEvaluationJob } from '@/lib/evaluation/reports/report-contract'
 import { TIME_RANGE_DAYS, type PlatformAnalyticsScope, type PlatformJobRow, type PlatformReportRow, type PlatformReviewerRow, type PlatformTeamOption } from './platform-analytics-contracts'
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
@@ -51,7 +52,9 @@ export async function readPlatformAnalytics({ timeRange, cohortFilter }: Platfor
     .order('report_id', { ascending: false })
   if (cutoff) reportsQuery = reportsQuery.gte('created_at', cutoff)
   if (cohortFilter) reportsQuery = reportsQuery.eq('decks.cohort_id', cohortFilter)
-  const reports = (await readAnalyticsPages<PlatformReportRow>((from, to) => reportsQuery.range(from, to), validReport, 'report_id'))
+  const allReports = await readAnalyticsPages<PlatformReportRow>((from, to) => reportsQuery.range(from, to), validReport, 'report_id')
+  const reports = allReports
+    .filter(row => !isJudgeOwnedEvaluationJob(row.evaluation_jobs))
     .map(row => ({ ...row, score_max: storedScoreMax(row.evaluation_jobs) }))
 
   let reviewerQuery = supabase.from('reviewer_evaluations')
@@ -61,6 +64,7 @@ export async function readPlatformAnalytics({ timeRange, cohortFilter }: Platfor
   if (cutoff) reviewerQuery = reviewerQuery.gte('created_at', cutoff)
   if (cohortFilter) reviewerQuery = reviewerQuery.eq('evaluation_jobs.decks.cohort_id', cohortFilter)
   const reviewerEvals = (await readAnalyticsPages<PlatformReviewerRow>((from, to) => reviewerQuery.range(from, to), validReviewer, 'reviewer_evaluation_id'))
+    .filter(row => !isJudgeOwnedEvaluationJob(row.evaluation_jobs))
     .map(row => ({ ...row, score_max: storedScoreMax(row.evaluation_jobs) }))
 
   let jobsQuery = supabase.from('evaluation_jobs').select('job_id, mode, status, created_at', { count: 'exact' })

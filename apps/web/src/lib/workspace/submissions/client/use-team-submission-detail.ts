@@ -11,7 +11,7 @@ import {
   teamSubmissionReviewerUrl, teamSubmissionSummary, teamVersionSummary,
 } from '../team-submission-detail'
 import type {
-  EvaluationDepth, EvaluationJobEvent, EvaluationJobPayload, ReviewerOption,
+  EvaluationJobEvent, EvaluationJobPayload, ReviewerOption,
   ReviewerSelection, ReviewerReadState, SubmissionPayload, TeamSubmissionContext,
 } from '../team-submission-detail'
 import type { BranchPayload } from '../contracts'
@@ -42,7 +42,6 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
   const [reviewerState, setReviewerState] = useState<ReviewerReadState>('loading')
   const [reviewerReload, setReviewerReload] = useState(0)
-  const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [reviewerSelection, setReviewerSelection] = useState<ReviewerSelection>('random')
   const [selectedReviewerIds, setSelectedReviewerIds] = useState<string[]>([])
   const [useDifferentJudges, setUseDifferentJudges] = useState(false)
@@ -118,7 +117,6 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
       const payload = await client.createVersion(deckId, { name: branchName, notes: branchNotes, file: branchFile })
       resetBranchForm()
       setShowAddBranch(false)
-      setEvaluationDepth('fast')
       setReviewerSelection('random')
       setSelectedReviewerIds([])
       setEvaluationNotes('')
@@ -162,14 +160,14 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
   }, [activeJobId, activeJob?.status, jobIsTerminal, loadEvaluationJob, loadSubmission])
 
   const handleRunEvaluation = async (branchId: string) => {
-    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 3) {
-      toast.error('Choose exactly 3 judges')
+    if (reviewerSelection === 'manual' && selectedReviewerIds.length < 3) {
+      toast.error('Choose at least 3 judges')
       return
     }
     setRunningBranchId(branchId)
     try {
       const payload = await client.runEvaluation(branchId, {
-        depth: evaluationDepth, selection: reviewerSelection, judgeIds: selectedReviewerIds,
+        depth: 'detailed', selection: reviewerSelection, judgeIds: selectedReviewerIds,
         differentJudges: useDifferentJudges, notes: evaluationNotes,
       })
       setActiveJobId(payload.job_id)
@@ -247,11 +245,11 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
     inputRef, branchName, branchNotes, branchFile, addingBranch,
     showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showEvaluationPanel,
     reviewers, reviewerState, retryReviewers: () => setReviewerReload(value => value + 1),
-    evaluationDepth, reviewerSelection, selectedReviewerIds, useDifferentJudges, evaluationNotes,
+    reviewerSelection, selectedReviewerIds, useDifferentJudges, evaluationNotes,
     runningBranchId, removingBranchId, activeJob, jobEvents, retryingJob,
     setBranchName, setBranchNotes, setBranchFile, setSelectedBranchId, setSelectedReportId,
     setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowEvaluationPanel,
-    setEvaluationDepth, setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
+    setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
     handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, exportToCSV,
     closeProgress: () => { setActiveJob(null); setActiveJobId(null); setJobEvents([]) },
   }

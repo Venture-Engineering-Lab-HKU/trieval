@@ -65,6 +65,15 @@ test('version rail selects first valid agent summary, suppresses newer legacy an
   assert.equal(map.get('deck-2').evaluation_id, 'other')
 })
 
+test('latest judge-owned version blocks older aggregate summaries and legacy fallback', () => {
+  const map = new Map()
+  const judgeOwned = report({ evaluation_jobs: { model_snapshot: { report_contract_version: 'judge-owned-pitch-report-v5', aggregation: 'none' } } })
+  read.addAdminAgentVersionReports(map, [judgeOwned, report({ report_id: 'older' })])
+  read.addAdminLegacyVersionReports(map, [legacy()])
+  assert.equal(map.has('deck-1'), true)
+  assert.equal(map.get('deck-1'), null)
+})
+
 test('admin detail keeps all historical reviewers before all legacy records and forces only legacy depth to fast', () => {
   const rows = read.adminDetailEvaluations([report({ evaluation_jobs: [{ evaluation_depth: 'detailed', evaluation_profile_id: 'profile-1' }] }), report({ reviewer_evaluations: [reviewer({ reviewer_evaluation_id: 'older' })] })], [legacy({ evaluation_depth: 'detailed' })], null)
   assert.deepEqual(rows.map(row => row.evaluation_id), ['review-1', 'older', 'legacy-1'])
@@ -109,6 +118,16 @@ test('CSV keeps exact headers, quote escaping, zero-year omission, undefined fee
   assert.equal(body.split('\n')[0], '"Judge ID","Judge Name","Title","Firm","Years in VC","Overall Score","Recommend Vote","Decision","Feedback Pros","Feedback Cons","Recommendations","Rubric Scores","Rubric Rows"')
   assert.ok(body.includes('"","\'=Formula","","","","6","No","Fail","A ""quote""\nline","undefined","undefined","{""r"":null}"'))
   assert.ok(!body.includes('notExported'))
+})
+
+test('admin CSV withholds judge-owned compatibility totals while retaining rubric scores', () => {
+  const body = csv.adminResultsCsv([legacy({
+    raw_response: { pipeline: 'judge_owned_shared_evidence', report_contract_version: 'judge-owned-pitch-report-v5' },
+    visual_evidence: [{ rubric_id: 'risk_execution', score: 3.6 }],
+  })])
+  const row = body.split('\n')[1]
+  assert.ok(row.includes('"","",""'))
+  assert.ok(row.includes('"{""risk_execution"":3.6}"'))
 })
 
 for (const [vote, pass, expected] of [['Y', false, 'Yes'], ['N', true, 'No'], [null, true, 'Yes'], [undefined, false, 'No']]) {
@@ -314,14 +333,13 @@ test('auto generation is once per mounted controller, including route change, an
   fixture.unmount()
 })
 
-test('modal opening uses available selected report profile/depth and falls back only when unavailable', async () => {
+test('modal opening uses the available selected report profile and falls back only when unavailable', async () => {
   let profileId = 'profile'
   const fixture = controllerFixture({ async loadResults(id, receive) { receive.deck(deck()); receive.evaluations([legacy({ evaluation_profile_id: profileId, evaluation_depth: 'detailed' })]); receive.profiles([SYSTEM_PROFILE_OPTION, { profile_id: 'profile', name: 'Custom' }]) } })
   let state = await fixture.settle()
   state.openReEvaluationModal()
   state = fixture.render()
   assert.equal(state.selectedReEvaluationProfileId, 'profile')
-  assert.equal(state.reEvaluationDepth, 'detailed')
   assert.equal(state.showReEvaluation, true)
   profileId = 'archived'
   await state.fetchResults()
@@ -337,7 +355,6 @@ test('re-evaluation and resume schedule a delayed reload, and profile change sen
   const fixture = controllerFixture({ async loadResults(id, receive) { loads++; receive.deck(deck()); receive.evaluations([legacy({ evaluation_profile_id: 'current' })]); receive.assignments({ assignmentCount: 1, pendingAiAssignmentCount: 0, failedAssignments: [{ assignment_id: 'failed', status: 'failed' }] }) } })
   let state = await fixture.settle()
   state.setSelectedReEvaluationProfileId('changed')
-  state.setReEvaluationDepth('detailed')
   state = fixture.render()
   await state.handleReEvaluate()
   assert.deepEqual(fixture.calls.find(row => row[0] === 'reEvaluate'), ['reEvaluate', 'deck-1', 'openai-gpt-oss-120b', { profileId: 'changed', depth: 'detailed', useSameJudges: false }])
@@ -491,8 +508,8 @@ test('summary reads exact scoped sources once and retains latest agent precedenc
 
 function screenVm(patch = {}) {
   const noop = () => {}
-  const names = ['handleGenerateEvaluations', 'openReEvaluationModal', 'handleReEvaluate', 'handleResumeFailedEvaluations', 'exportToCSV', 'openAddVersionModal', 'handleAddVersion', 'setBranchName', 'setBranchNotes', 'setBranchFile', 'setShowAddVersion', 'setSelectedEvaluationId', 'setShowDeckPanel', 'setShowVersionsPanel', 'setShowRawData', 'setShowReEvaluation', 'setSelectedReEvaluationProfileId', 'setReEvaluationDepth']
-  return { ...Object.fromEntries(names.map(name => [name, noop])), deck: deck(), versions: [], evaluations: [], resultReports: [], failedAssignments: [], loading: false, generating: false, reEvaluating: false, addingVersion: false, assignmentCount: 0, pendingAiAssignmentCount: 0, evaluationProfiles: [SYSTEM_PROFILE_OPTION], selectedReEvaluationProfileId: SYSTEM_PROFILE_ID, currentReportProfileId: SYSTEM_PROFILE_ID, reEvaluationDepth: 'fast', versionInputRef: { current: null }, branchName: '', branchNotes: '', branchFile: null, ...patch }
+  const names = ['handleGenerateEvaluations', 'openReEvaluationModal', 'handleReEvaluate', 'handleResumeFailedEvaluations', 'exportToCSV', 'openAddVersionModal', 'handleAddVersion', 'setBranchName', 'setBranchNotes', 'setBranchFile', 'setShowAddVersion', 'setSelectedEvaluationId', 'setShowDeckPanel', 'setShowVersionsPanel', 'setShowRawData', 'setShowReEvaluation', 'setSelectedReEvaluationProfileId']
+  return { ...Object.fromEntries(names.map(name => [name, noop])), deck: deck(), versions: [], evaluations: [], resultReports: [], failedAssignments: [], loading: false, generating: false, reEvaluating: false, addingVersion: false, assignmentCount: 0, pendingAiAssignmentCount: 0, evaluationProfiles: [SYSTEM_PROFILE_OPTION], selectedReEvaluationProfileId: SYSTEM_PROFILE_ID, currentReportProfileId: SYSTEM_PROFILE_ID, versionInputRef: { current: null }, branchName: '', branchNotes: '', branchFile: null, ...patch }
 }
 function renderScreen(vm, props = {}) {
   const { AdminResultsScreen } = loadWebSource('components/admin/results/admin-results-screen.tsx', { 'next/navigation': { useRouter: () => ({ push: forbidden }) }, '@/lib/evaluation/admin-results/use-admin-results': { useAdminResults: () => vm } })
@@ -518,7 +535,7 @@ test('failed-assignment panel retains human entries and re-evaluation modal show
   const html = renderScreen(screenVm({ failedAssignments: [{ assignment_id: 'human', assignment_type: 'human', status: 'failed', judges: { name: 'Human judge' } }], showReEvaluation: true, selectedReEvaluationProfileId: 'custom', evaluationProfiles: [SYSTEM_PROFILE_OPTION, { profile_id: 'custom', name: 'Custom' }] }))
   assert.ok(html.includes('Human judge'))
   assert.ok(html.includes('Custom'))
-  assert.ok(html.includes('Detailed'))
+  assert.ok(!html.includes('Evaluation depth'))
   assert.ok(html.includes('Judges will be selected from this profile instead of reusing the previous panel.'))
 })
 

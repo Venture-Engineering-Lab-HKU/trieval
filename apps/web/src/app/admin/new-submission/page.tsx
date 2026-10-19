@@ -25,6 +25,7 @@ import {
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
+import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
 
 type JudgeOption = {
   reviewer_id: string
@@ -55,7 +56,6 @@ type EvaluationJobPayload = {
 }
 
 type Phase = 'form' | 'setup' | 'progress'
-type EvaluationDepth = 'fast' | 'detailed'
 
 type CohortOption = {
   cohort_id: string
@@ -94,7 +94,6 @@ export default function AdminNewSubmissionPage() {
   const [reviewerReload, setReviewerReload] = useState(0)
   const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
-  const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [starting, setStarting] = useState(false)
 
@@ -108,6 +107,7 @@ export default function AdminNewSubmissionPage() {
   const lockedMode = selectedCohort?.evaluation_mode_policy === 'locked'
     ? selectedCohort.locked_evaluation_mode
     : null
+  const usesDefaultPitchTemplate = !selectedCohortId
 
   useEffect(() => {
     if (phase !== 'setup' || !authorized) return
@@ -121,7 +121,13 @@ export default function AdminNewSubmissionPage() {
       .then((payload) => {
         if (!Array.isArray(payload.data)) throw new Error('Invalid reviewer response')
         if (cancelled) return
-        setJudges(payload.data)
+        const nextJudges = payload.data as JudgeOption[]
+        setJudges(nextJudges)
+        if (!selectedCohortId) {
+          const availableIds = new Set(nextJudges.map((judge) => judge.reviewer_id))
+          setJudgeSelection('manual')
+          setSelectedJudgeIds(DEFAULT_PITCH_DECK_JUDGE_IDS.filter((id) => availableIds.has(id)).slice(0, 3))
+        }
         setReviewerState('ready')
       })
       .catch(() => {
@@ -175,8 +181,11 @@ export default function AdminNewSubmissionPage() {
     if (lockedMode) {
       setEvaluationType(lockedMode)
     }
+    if (!selectedCohortId) {
+      setJudgeSelection('manual')
+    }
     setSelectedJudgeIds([])
-  }, [lockedMode])
+  }, [lockedMode, selectedCohortId])
 
   const completedShelfItems = useRef(new Map<string, { submissionId: string; deckId: string }>())
   const submissionInFlight = useRef(false)
@@ -315,15 +324,16 @@ export default function AdminNewSubmissionPage() {
   const toggleJudge = (id: string) => {
     if (selectedJudgeIds.includes(id)) {
       setSelectedJudgeIds(selectedJudgeIds.filter((j) => j !== id))
-    } else if (selectedJudgeIds.length < 10) {
+    } else {
       setSelectedJudgeIds([...selectedJudgeIds, id])
     }
   }
 
   const handleStartEvaluation = async () => {
     if (branchIds.length === 0) { toast.error('No version found'); return }
-    if (judgeSelection === 'manual' && selectedJudgeIds.length !== 3) {
-      toast.error('Choose exactly 3 judges')
+    const effectiveJudgeSelection = judgeSelection
+    if (effectiveJudgeSelection === 'manual' && selectedJudgeIds.length < 3) {
+      toast.error('Choose at least 3 judges')
       return
     }
 
@@ -331,9 +341,9 @@ export default function AdminNewSubmissionPage() {
     try {
       const body = {
         mode: 'standard',
-        evaluation_depth: evaluationDepth,
-        reviewer_selection: judgeSelection,
-        judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+        evaluation_depth: 'detailed',
+        reviewer_selection: effectiveJudgeSelection,
+        judge_ids: effectiveJudgeSelection === 'manual' ? selectedJudgeIds : [],
         avoid_previous_judges: false,
         user_notes: evaluationNotes.trim() || null,
       }
@@ -563,17 +573,21 @@ export default function AdminNewSubmissionPage() {
           <SubmissionWizardSidebar
             eyebrow="Evaluation setup"
             title="Configure the judge panel."
-            description="Choose which judges evaluate this pitch and how deep the analysis should go."
+            description="Choose which judges evaluate this pitch."
             steps={[
               { label: 'Read deck', detail: 'The system extracts pitch facts, visuals, charts, and missing information.' },
               {
-                label: evaluationDepth === 'detailed' ? 'Detailed review' : 'Fast review',
-                detail: evaluationDepth === 'detailed'
-                  ? 'Judges return fuller reasoning and more specific recommendations.'
-                  : 'Judges return the required scores and concise report text quickly.',
+                label: 'Judge panel',
+                detail: usesDefaultPitchTemplate
+                  ? 'Your selected judges score the same shared evidence through their own review profiles.'
+                  : 'The configured judges score the same evidence using the active team rubric.',
               },
-              { label: 'Judge panel', detail: 'Three judges score the same evidence using the active rubric.' },
-              { label: 'Report ready', detail: 'Panel average, pass rate, criteria scores, and judge notes.' },
+              {
+                label: 'Report ready',
+                detail: usesDefaultPitchTemplate
+                  ? 'Judge-owned category scores, evidence, reasoning, concerns, and actions without a panel aggregate.'
+                  : 'The report defined by the active team evaluation profile.',
+              },
             ]}
           />
         }
@@ -584,38 +598,14 @@ export default function AdminNewSubmissionPage() {
           description={`Evaluating ${shelfItems.length} pitch${shelfItems.length !== 1 ? 'es' : ''}`}
         >
           <div className="space-y-8">
-            <SubmissionFormSection
-              title="Judge selection"
-              description="Choose whether the system should balance the panel automatically or let you pick the reviewers."
-            >
-              <SubmissionOptionCards
-                label="Judge selection"
-                value={judgeSelection}
-                onChange={setJudgeSelection}
-                columnsClassName="md:grid-cols-2"
-                options={[
-                  {
-                    value: 'random',
-                    label: 'Auto-select 3 judges',
-                    description: 'Balanced selection with workload awareness.',
-                  },
-                  {
-                    value: 'manual',
-                    label: 'Choose judges',
-                    description: 'Pick exactly 3 judges from the panel.',
-                  },
-                ]}
-              />
-            </SubmissionFormSection>
-
-            {judgeSelection === 'manual' && (
+            {usesDefaultPitchTemplate ? (
               <SubmissionFormSection
                 title="Select judges"
-                description="Pick exactly three judges from the available panel."
+                description="Select at least 3 judges. Add more when you want a broader range of opinions."
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-muted-foreground">
-                    {selectedJudgeIds.length}/3 selected
+                    {selectedJudgeIds.length} selected · minimum 3
                   </span>
                 </div>
                 <div className="grid gap-3 @sm:grid-cols-2">
@@ -627,43 +617,78 @@ export default function AdminNewSubmissionPage() {
                       <Button type="button" variant="outline" onClick={() => setReviewerReload((value) => value + 1)}>Retry reviewers</Button>
                     </div>
                   ) : judges.length === 0 ? (
-                    <p className="col-span-full rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">Judges are not available right now. Use auto-select or try again.</p>
-                  ) : judges.map((judge) => (
+                    <p className="col-span-full rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">The default judges are not available right now.</p>
+                  ) : judges.filter((judge) => DEFAULT_PITCH_DECK_JUDGE_IDS.includes(judge.reviewer_id as typeof DEFAULT_PITCH_DECK_JUDGE_IDS[number])).map((judge) => (
                     <SubmissionJudgeCard
                       key={judge.reviewer_id}
                       judge={judge}
                       selected={selectedJudgeIds.includes(judge.reviewer_id)}
-                      disabled={!selectedJudgeIds.includes(judge.reviewer_id) && selectedJudgeIds.length >= 3}
+                      disabled={false}
                       onToggle={() => toggleJudge(judge.reviewer_id)}
                     />
                   ))}
                 </div>
               </SubmissionFormSection>
-            )}
+            ) : (
+              <>
+                <SubmissionFormSection
+                  title="Judge selection"
+                  description="Use the configured team panel or choose at least three reviewers."
+                >
+                  <SubmissionOptionCards
+                    label="Judge selection"
+                    value={judgeSelection}
+                    onChange={setJudgeSelection}
+                    columnsClassName="md:grid-cols-2"
+                    options={[
+                      {
+                        value: 'random',
+                        label: 'Use configured judge panel',
+                        description: 'Apply the judge configuration saved for this team.',
+                      },
+                      {
+                        value: 'manual',
+                        label: 'Choose judges',
+                        description: 'Pick at least 3 judges from the panel.',
+                      },
+                    ]}
+                  />
+                </SubmissionFormSection>
 
-            <SubmissionFormSection
-              title="Evaluation depth"
-              description="Choose this before running. Fast returns concise results; Detailed asks the same judges for fuller reasoning."
-            >
-              <SubmissionOptionCards
-                label="Evaluation depth"
-                value={evaluationDepth}
-                onChange={setEvaluationDepth}
-                columnsClassName="md:grid-cols-2"
-                options={[
-                  {
-                    value: 'fast',
-                    label: 'Fast',
-                    description: 'Required scores and concise judge feedback.',
-                  },
-                  {
-                    value: 'detailed',
-                    label: 'Detailed',
-                    description: 'Fuller judge reasoning and recommendations.',
-                  },
-                ]}
-              />
-            </SubmissionFormSection>
+                {judgeSelection === 'manual' && (
+                  <SubmissionFormSection
+                    title="Select judges"
+                    description="Pick at least three judges from the available panel."
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold text-muted-foreground">
+                        {selectedJudgeIds.length} selected · minimum 3
+                      </span>
+                    </div>
+                    <div className="grid gap-3 @sm:grid-cols-2">
+                      {reviewerState === 'loading' ? (
+                        <p role="status" className="col-span-full text-sm text-muted-foreground">Loading reviewers…</p>
+                      ) : reviewerState === 'unavailable' ? (
+                        <div role="alert" className="col-span-full space-y-3 rounded-[var(--radius-control)] border border-border p-4">
+                          <p className="text-sm text-destructive">Reviewers could not be loaded.</p>
+                          <Button type="button" variant="outline" onClick={() => setReviewerReload((value) => value + 1)}>Retry reviewers</Button>
+                        </div>
+                      ) : judges.length === 0 ? (
+                        <p className="col-span-full rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">Judges are not available right now. Use the configured panel or try again.</p>
+                      ) : judges.map((judge) => (
+                        <SubmissionJudgeCard
+                          key={judge.reviewer_id}
+                          judge={judge}
+                          selected={selectedJudgeIds.includes(judge.reviewer_id)}
+                          disabled={false}
+                          onToggle={() => toggleJudge(judge.reviewer_id)}
+                        />
+                      ))}
+                    </div>
+                  </SubmissionFormSection>
+                )}
+              </>
+            )}
 
             <SubmissionFormSection
               title="Context notes (optional)"
@@ -683,7 +708,7 @@ export default function AdminNewSubmissionPage() {
               <Button
                 type="button"
                 onClick={handleStartEvaluation}
-                disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
+                disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length < 3)}
               >
                 {starting ? 'Starting...' : 'Start evaluation'}
               </Button>

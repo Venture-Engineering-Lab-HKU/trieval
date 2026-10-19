@@ -5,6 +5,8 @@ import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { claimEvaluationJob } from '@/lib/evaluation-agent/persistence'
 import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
 
+export const maxDuration = 300
+
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ jobId: string }> }

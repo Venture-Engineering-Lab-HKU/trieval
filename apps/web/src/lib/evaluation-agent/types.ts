@@ -156,6 +156,7 @@ export type EvaluationJobSnapshot = {
   prompt_snapshot?: string | null
   evaluation_profile_id?: string | null
   evaluation_profile_snapshot?: Record<string, unknown>
+  model_snapshot?: Record<string, unknown>
   rubric_snapshot?: {
     metrics?: EvaluationMetric[]
     rejection_reasons?: string[]

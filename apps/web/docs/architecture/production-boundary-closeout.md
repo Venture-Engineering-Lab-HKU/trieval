@@ -7,6 +7,22 @@ publication; no browser, development server, provider call, live migration or
 deployment was performed for these checks. Committing and pushing source is a
 separate delivery step and does not complete the remaining rollout gates.
 
+## Subsequent approved default-agent replacement — 2026-10-18
+
+The owner subsequently approved replacing the default Pitch Deck evaluator with
+the [judge-owned Pitch Deck agent](judge-owned-pitch-agent.md). That implementation
+uses three score-free shared-evidence reads, ten fixed judge profiles and only
+judge × category scores with one decimal. Compatibility aggregate columns remain
+internal because the present schema requires them; result UI, report/job APIs,
+raw views, exports, version summaries and analytics withhold them. PDF, image,
+video and multi-version support remain on their existing material paths.
+
+This is a narrowly approved evaluation-pipeline change. Statements below that
+the agent files were unchanged describe the earlier boundary baseline, not the
+current checkout. LangGraph, a durable worker/checkpointer, migration 49,
+deployment and live acceptance remain paused or incomplete. Migration 52 remains
+corrected but unapplied.
+
 ## Implemented
 
 - Migration **52** explicitly enables RLS on sixteen remaining public tables when
@@ -112,13 +128,15 @@ includes earlier work, not only this correction.
    Reuse the supplied URL/anon key when its existing bindings are available.
 3. Public bucket downloads **remain public**. RLS protects SDK listing/mutation
    permissions, not public-object URLs. Private media requires a coordinated
-   signed-reader cutover, including the currently paused agent's material reader.
+   signed-reader cutover, including the active evaluation agent's material reader.
    Do not flip `storage.buckets.public` and break current evaluation/media reads.
-4. LangGraph, crash-durable execution/report publication and migration 49's
-   approval-ledger boundary remain paused. These tenant policies do not make
-   user-scoped report writes canonical server-only research evidence. Scientific
-   normalization/history policy still requires an explicit research decision;
-   unknown scales are disclosed/withheld rather than guessed.
+4. The default Pitch Deck evaluation path is replaced as documented above, but
+   LangGraph, crash-durable execution/report publication and migration 49's
+   approval-ledger boundary remain paused. The current `after()` dispatcher is
+   not a durable queue. These tenant policies do not make user-scoped report
+   writes canonical server-only research evidence. Scientific normalization and
+   history policy still requires an explicit research decision; unknown scales
+   are disclosed/withheld rather than guessed.
 
 Only application URL/anon access is authorized. No management-token or privileged
 credential request is part of this workflow. An anon key cannot execute these

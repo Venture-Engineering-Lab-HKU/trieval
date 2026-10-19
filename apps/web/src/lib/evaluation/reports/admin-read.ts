@@ -12,6 +12,7 @@ import type {
 import { asOne } from './relations'
 import { reportVisualEvidence } from './evidence'
 import { joinFeedback } from './feedback'
+import { isJudgeOwnedEvaluationJob } from './report-contract'
 export { joinFeedback } from './feedback'
 
 // Admin contracts intentionally retain legacy zero omission, feedback punctuation,
@@ -30,6 +31,7 @@ export function mapAgentReviewerToEvaluation(
     evaluation_id: reviewer.reviewer_evaluation_id,
     criterion_scores: reviewer.criterion_scores || {},
     created_at: reviewer.created_at,
+    raw_response: reviewer.raw_response,
     visual_evidence: reportVisualEvidence(reviewer.reviewer_rubric_evaluations, reviewer.raw_response, 'admin'),
     overall_score: Number(reviewer.overall_score || 0),
     feedback_pros: joinFeedback(reviewer.pros),
@@ -80,7 +82,7 @@ export function toEvaluationResultsReport(evaluation: EvaluationWithJudge): Eval
     judge_expertise: evaluation.assignments?.judges?.expertise || null,
     judge_personality: evaluation.assignments?.judges?.personality || null,
     judge_years_in_vc: evaluation.assignments?.judges?.years_in_vc ?? null,
-    raw_response: null,
+    raw_response: evaluation.raw_response ?? null,
     visual_evidence: evaluation.visual_evidence || null,
   }
 }
@@ -101,7 +103,7 @@ export function getDisplayScores(evaluation: EvaluationWithJudge): Record<string
 }
 
 export function makeVersionReportFromAgent(report: AgentReport): EvaluationReport | null {
-  if (!report.report_id || typeof report.average_score !== 'number') return null
+  if (!report.report_id || typeof report.average_score !== 'number' || isJudgeOwnedEvaluationJob(report.evaluation_jobs)) return null
   const job = asOne(report.evaluation_jobs)
   return {
     evaluation_id: report.report_id,

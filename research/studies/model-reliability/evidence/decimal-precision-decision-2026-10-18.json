@@ -1,0 +1,63 @@
+{
+  "record_version": "decimal-precision-decision-v1",
+  "updated": "2026-10-18",
+  "scope": "Provider-free display-precision comparison on the accepted transparent multi-facet synthetic run. No evidence, profile, scoring coefficient, priority, score ceiling, model output, production graph, checkpoint, migration, or website application code changed.",
+  "run": "data/interim/model-reliability/full-pitch-panel/decimal-precision-experiment/20261018T062408376891Z",
+  "source_confirmation": "data/interim/model-reliability/full-pitch-panel/multifacet-score-experiment/20261017T184642345469Z",
+  "source_control_portfolio": "data/interim/model-reliability/full-pitch-panel/multifacet-calibration-portfolio/20261017T184733203664Z",
+  "method": "Read each stored pre-round total, clamp it to the original minimum, maximum, and evidence ceiling, then round half-up to one decimal. The whole-number result remains the independently calculated accepted judgment.",
+  "provider_calls": 0,
+  "checksums": {
+    "plan_sha256": "ecf2031327d920d01155a7dda63c16d7e24e5be71a525d90fe11691b75a81d04",
+    "summary_sha256": "f65b65d28a242afd54069f7558500c607def3a1209890dc317ff938e490c918a",
+    "bundle_sha256": "ad70b700f0fd7df37823af78a233474a4893944650ad864fe0f2aa67461a8783",
+    "visible_result_sha256": "5ced73e2d36de2bfcb5068289e897d0ee4dfc14d80b6494ebefb0be6276fe92e"
+  },
+  "mixed_deck": {
+    "scores": 50,
+    "same_category_judge_pairs": 225,
+    "whole_number": {
+      "distinct_displayed_values": 7,
+      "exact_tied_pairs": 39,
+      "largest_exact_score_share": 0.28,
+      "counts": {
+        "3": 1,
+        "4": 3,
+        "5": 9,
+        "6": 9,
+        "7": 14,
+        "8": 12,
+        "9": 2
+      }
+    },
+    "one_decimal": {
+      "distinct_displayed_values": 28,
+      "exact_tied_pairs": 7,
+      "largest_exact_score_share": 0.10,
+      "minimum": 3.1,
+      "maximum": 9.0
+    },
+    "whole_number_ties_split": 32,
+    "tie_reduction_fraction": 0.8205,
+    "rank_inversions": 0,
+    "maximum_decimal_repeat_drift": 0,
+    "rounding_boundary_warning": "Five of the 50 one-decimal displays land exactly on x.5 even though the stored raw total lies just below that boundary. Re-rounding the displayed decimal can therefore disagree with the independently rounded whole-number judgment. The decimal must not be treated as a more authoritative score."
+  },
+  "ordered_control_portfolio": {
+    "scores": 250,
+    "one_decimal_distinct_values": 15,
+    "minimum": 1.0,
+    "maximum": 10.0,
+    "monotonic_judge_category_sequences": 50,
+    "judge_category_sequences": 50
+  },
+  "decision": {
+    "primary_product_display": "whole_numbers",
+    "optional_audit_display": "one_decimal",
+    "rationale": "One decimal materially reduces visible repetition and exposes calculation differences that already exist, but it introduces no new evidence or judge-personality signal. Whole numbers better match the coarse 0-4 evidence anchors and avoid false precision. One decimal remains useful for transparent inspection.",
+    "score_variation_conclusion_changed": false,
+    "judge_ordering_changed": false
+  },
+  "visible_result": "research/studies/model-reliability/reports/final-product-acceptance-preview.html",
+  "visible_result_contents": "Interactive 10-judge by 5-category score matrix plus per-result inspection, controlled by the shared whole-number/one-decimal toggle."
+}

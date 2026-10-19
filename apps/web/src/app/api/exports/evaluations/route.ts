@@ -4,6 +4,7 @@ import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { formatVersionName } from '@/lib/versions/version-format'
 import { csvCell, csvHeader } from '@/lib/exports/csv'
 import { readExportPages } from '@/lib/exports/read-pages'
+import { isJudgeOwnedModelSnapshot } from '@/lib/evaluation/reports/report-contract'
 
 interface FlatRow {
   result_source: string
@@ -26,7 +27,7 @@ interface FlatRow {
   judge_id: string
   judge_name: string
   llm_model: string
-  overall_score: number
+  overall_score: number | ''
   pass_fail: string
   recommend_vote: string
   duration_sec: number | ''
@@ -100,6 +101,8 @@ type AgentReportRow = {
   evaluation_jobs?: {
     model_snapshot?: {
       reviewer?: string
+      aggregation?: string
+      report_contract_version?: string
     } | null
     rubric_snapshot?: {
       metrics?: unknown[]
@@ -107,6 +110,8 @@ type AgentReportRow = {
   } | {
     model_snapshot?: {
       reviewer?: string
+      aggregation?: string
+      report_contract_version?: string
     } | null
     rubric_snapshot?: {
       metrics?: unknown[]
@@ -363,6 +368,7 @@ export async function GET(request: NextRequest) {
       const deck = asSingle(report.decks)
       const team = asSingle(deck?.teams)
       const job = asSingle(report.evaluation_jobs)
+      const judgeOwned = isJudgeOwnedModelSnapshot(job?.model_snapshot)
       const metrics = job?.rubric_snapshot?.metrics
       const reviewers = report.reviewer_evaluations || []
       if (!Number.isSafeInteger(report.reviewer_count) || report.reviewer_count < 0 || !Array.isArray(reviewers) || reviewers.length !== report.reviewer_count) {
@@ -405,9 +411,9 @@ export async function GET(request: NextRequest) {
           judge_id: judgeId,
           judge_name: judge?.name || reviewer.judge_snapshot?.name || 'Reviewer',
           llm_model: job?.model_snapshot?.reviewer || '',
-          overall_score: Number(reviewer.overall_score || 0),
-          pass_fail: reviewer.pass_fail ? 'PASS' : 'FAIL',
-          recommend_vote: reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
+          overall_score: judgeOwned ? '' : Number(reviewer.overall_score || 0),
+          pass_fail: judgeOwned ? '' : reviewer.pass_fail ? 'PASS' : 'FAIL',
+          recommend_vote: judgeOwned ? '' : reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
           duration_sec: '',
           score_investor_readiness: scoreFrom(criteria, 'investor_readiness'),
           score_evidence_traction: scoreFrom(criteria, 'evidence_traction'),

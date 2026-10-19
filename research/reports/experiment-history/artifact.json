@@ -541,7 +541,7 @@
         "type": "markdown",
         "layout": "full",
         "sourceId": "experiment-register",
-        "body": "## The experiments survived, but their evidentiary strength is uneven\n\nThe recovery identified **109 research activities** across five eras, **195 curated evidence files**, and **3298 tracked research artifacts**. The recovered foundation now includes the early PDF audits, source acquisition, paired-deck codebooks, the 500-record manual multi-model pilot, and official blind-dataset construction. The strongest controlled body is the July reliability suite. The most serious exception is the 39-team cohort archive: it completed structurally but is **invalidated as an independent three-judge result** because the audit found copied rationales and implausibly low judge independence."
+        "body": "## The experiments survived, but their evidentiary strength is uneven\n\nThe recovery identified **109 research activities** across five eras, **203 curated evidence files**, and **3389 tracked research artifacts**. The recovered foundation now includes the early PDF audits, source acquisition, paired-deck codebooks, the 500-record manual multi-model pilot, and official blind-dataset construction. The strongest controlled body is the July reliability suite. The most serious exception is the 39-team cohort archive: it completed structurally but is **invalidated as an independent three-judge result** because the audit found copied rationales and implausibly low judge independence."
       },
       {
         "id": "metrics",
@@ -681,8 +681,8 @@
           "completed_activities": 89,
           "unresolved_activities": 17,
           "invalidated_activities": 3,
-          "evidence_files": 195,
-          "artifact_files": 3298
+          "evidence_files": 203,
+          "artifact_files": 3389
         }
       ],
       "era_summary": [

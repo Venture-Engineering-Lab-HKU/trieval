@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-10-13T11:12:32.781Z. Working-tree source fingerprint: `06938a9d2dd91b0221682087bccea25696541b66478edecb14ea5cd9d68bbcab`.
+Generated: 2026-10-19T08:41:19.015Z. Working-tree source fingerprint: `20751cf100734aab1e75bbec339268dca20ca33c527153eeee7b85d9ce53daa5`.
 
-4,207 files; 650 folders; 223,181,337 bytes; 834 measured source files; 220,078 code lines (cloc 2.06).
+4,252 files; 650 folders; 230,818,637 bytes; 867 measured source files; 229,269 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -41,25 +41,25 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | File | Code lines | Bytes |
 |---|---:|---:|
 | `apps/web/src/lib/evaluation-agent/gemini-direct-pdf-lab.ts` | 1459 | 56269 |
-| `apps/web/src/app/user/new-submission/page.tsx` | 994 | 47729 |
-| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 921 | 45275 |
-| `apps/web/src/lib/evaluation-agent/job-runner.ts` | 915 | 34987 |
-| `apps/web/src/app/admin/new-submission/page.tsx` | 715 | 34052 |
-| `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 697 | 29296 |
+| `apps/web/src/app/user/new-submission/page.tsx` | 994 | 47966 |
+| `apps/web/src/lib/evaluation-agent/job-runner.ts` | 988 | 38447 |
+| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 930 | 45665 |
+| `apps/web/src/app/admin/new-submission/page.tsx` | 741 | 35844 |
+| `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 729 | 30343 |
+| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 684 | 35137 |
 | `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 662 | 28450 |
 | `apps/web/src/lib/assistant/surfaces/profile-editor/agent.ts` | 659 | 29380 |
 | `apps/web/src/lib/evaluation/evaluation-generator.ts` | 615 | 28705 |
-| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 588 | 29365 |
 | `apps/web/src/lib/evaluation/prompt-generator.ts` | 587 | 26636 |
 | `apps/web/src/lib/evaluation-agent/calibrated-reviewer.ts` | 576 | 23845 |
 | `apps/web/src/lib/profiles/user-evaluation-config.ts` | 538 | 19805 |
 | `apps/web/src/lib/evaluation-agent/manual-architecture-test.ts` | 527 | 21544 |
 | `apps/web/src/lib/profiles/settings-manager.ts` | 525 | 23599 |
-| `apps/web/src/app/user/submissions/[id]/page.tsx` | 524 | 20759 |
+| `apps/web/src/app/user/submissions/[id]/page.tsx` | 519 | 20492 |
 | `apps/web/src/lib/media/gemini-video.ts` | 517 | 19465 |
-| `apps/web/src/lib/evaluation-agent/openai-direct-pdf-lab.ts` | 491 | 17249 |
+| `apps/web/src/lib/evaluation-agent/openai-direct-pdf-lab.ts` | 515 | 18411 |
 | `apps/web/src/components/admin/labs/gemini-lab-screen.tsx` | 486 | 25047 |
-| `apps/web/src/app/api/exports/evaluations/route.ts` | 465 | 15871 |
+| `apps/web/src/app/api/exports/evaluations/route.ts` | 471 | 16219 |
 
 ## Largest text files across the whole repository
 
@@ -71,7 +71,7 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results.json` | 59962 | 2779565 |
 | `data/exports/model-reliability/csv/trieval-reproducibility-inventory.csv` | 50809 | 15457639 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/stage1_gemini_direct_20_pdf_2026-06-29/stage1_gemini_direct_20_pdf_results.json` | 26871 | 1698459 |
-| `data/manifests/artifact-inventory.json` | 23365 | 1121721 |
+| `data/manifests/artifact-inventory.json` | 23848 | 1143946 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/cohort4_a8_scores_provenance_2026-08-04/evidence/workbook_ooxml_audit.json` | 19731 | 514868 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/openai_distribution_bakeoff_2026-06-29/openai_distribution_bakeoff_results.json` | 16437 | 881450 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/stage1_gemini_direct_next15_2026-06-29/multimodal_pdf_pipeline_bakeoff_results.json` | 16296 | 1104690 |

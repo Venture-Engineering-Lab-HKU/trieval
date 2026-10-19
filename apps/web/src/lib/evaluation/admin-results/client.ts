@@ -98,7 +98,7 @@ export function createAdminResultsClient({ db, request, now = Date.now }: Depend
       const versionRows = adminVersionRows(normalizedDeck, versionRowsData as DeckVersionRow[] | null)
 
       const versionDeckIds = versionRows.map((row) => row.deck_id)
-      const latestReportByDeckId = new Map<string, EvaluationReport>()
+      const latestReportByDeckId = new Map<string, EvaluationReport | null>()
 
       if (versionDeckIds.length > 0) {
         const { data: versionAgentReports } = await db
@@ -111,7 +111,8 @@ export function createAdminResultsClient({ db, request, now = Date.now }: Depend
             created_at,
             evaluation_jobs (
               evaluation_depth,
-              evaluation_profile_id
+              evaluation_profile_id,
+              model_snapshot
             )
           `)
           .in('deck_id', versionDeckIds)
@@ -157,7 +158,8 @@ export function createAdminResultsClient({ db, request, now = Date.now }: Depend
           created_at,
           evaluation_jobs (
             evaluation_depth,
-            evaluation_profile_id
+            evaluation_profile_id,
+            model_snapshot
           ),
           reviewer_evaluations (
             reviewer_evaluation_id,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
+import { isJudgeOwnedEvaluationJob } from '@/lib/evaluation/reports/report-contract'
 
 type TeamRow = {
   team_id: string
@@ -17,6 +18,7 @@ type DeckRow = {
 }
 
 type ReportRow = {
+  evaluation_jobs?: unknown
   report_id: string
   deck_id: string
   team_id: string
@@ -103,17 +105,19 @@ export async function GET(request: NextRequest) {
     const teamById = new Map(teamRows.map((team) => [team.team_id, team]))
 
     let reportRows: ReportRow[] = []
+    let allReportRows: ReportRow[] = []
     let reviewerRows: ReviewerRow[] = []
 
     if (deckIds.length > 0) {
       const { data: reports, error: reportsError } = await db
         .from('evaluation_reports')
-        .select('report_id, deck_id, team_id, average_score, pass_count, reviewer_count, pass_rate, decision, criteria_averages, created_at')
+        .select('report_id, deck_id, team_id, average_score, pass_count, reviewer_count, pass_rate, decision, criteria_averages, created_at, evaluation_jobs!inner(model_snapshot)')
         .in('deck_id', deckIds)
         .order('created_at', { ascending: false })
 
       if (reportsError) throw new Error(reportsError.message)
-      reportRows = (reports || []) as ReportRow[]
+      allReportRows = (reports || []) as ReportRow[]
+      reportRows = allReportRows.filter((report) => !isJudgeOwnedEvaluationJob(report.evaluation_jobs))
 
       const reportIds = reportRows.map((report) => report.report_id)
       if (reportIds.length > 0) {
@@ -141,7 +145,8 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const totalReports = reportRows.length
+    const totalReports = allReportRows.length
+    const aggregateReportCount = reportRows.length
     const scoreTotal = reportRows.reduce((sum, report) => sum + Number(report.average_score || 0), 0)
     const passReports = reportRows.filter((report) => report.decision === 'recommended').length
     const bestReport = reportRows.reduce<ReportRow | null>((best, report) => {
@@ -232,6 +237,7 @@ export async function GET(request: NextRequest) {
     const submissions = teamRows.map((team) => {
       const teamDecks = deckRows.filter((deck) => deck.team_id === team.team_id)
       const teamReports = reportRows.filter((report) => report.team_id === team.team_id)
+      const teamReportCount = allReportRows.filter((report) => report.team_id === team.team_id).length
       const best = teamReports.reduce<ReportRow | null>((current, report) => {
         if (!current) return report
         return report.average_score > current.average_score ? report : current
@@ -240,7 +246,7 @@ export async function GET(request: NextRequest) {
         submission_id: team.team_id,
         title: team.team_name,
         versions: teamDecks.length,
-        reports: teamReports.length,
+        reports: teamReportCount,
         averageScore: teamReports.length
           ? Number((teamReports.reduce((sum, report) => sum + report.average_score, 0) / teamReports.length).toFixed(2))
           : null,
@@ -253,8 +259,8 @@ export async function GET(request: NextRequest) {
         submissions: teamRows.length,
         versions: deckRows.length,
         reports: totalReports,
-        averageScore: totalReports ? Number((scoreTotal / totalReports).toFixed(2)) : null,
-        passRate: totalReports ? Math.round((passReports / totalReports) * 100) : null,
+        averageScore: aggregateReportCount ? Number((scoreTotal / aggregateReportCount).toFixed(2)) : null,
+        passRate: aggregateReportCount ? Math.round((passReports / aggregateReportCount) * 100) : null,
         bestVersion: bestReport
           ? {
               submission: teamById.get(bestReport.team_id)?.team_name || 'Submission',

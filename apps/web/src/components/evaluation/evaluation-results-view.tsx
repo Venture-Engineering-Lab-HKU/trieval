@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
+import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
 import {
   arrayText,
   firstText,
@@ -29,6 +30,9 @@ import {
   reportStrengthItems,
   reportConcernItems,
   reportActionItems,
+  buildPitchImprovementPlan,
+  evidenceReferenceLabel,
+  type PitchImprovement,
 } from '@/lib/evaluation/reports/results-view'
 
 export type { EvaluationResultsReport, EvaluationResultsRubric } from '@/lib/evaluation/reports/contracts'
@@ -138,26 +142,28 @@ function TextList({
   )
 }
 
-function JudgeScoreCard({ report, index }: { report: EvaluationResultsReport; index: number }) {
+function JudgeScoreCard({ report, index, rubric }: { report: EvaluationResultsReport; index: number; rubric: RubricView | null }) {
+  const score = rubric?.score ?? report.overall_score
+  const recommended = rubric ? rubric.recommendation === 'yes' : report.pass_fail
   return (
     <aside className="h-fit rounded-[var(--radius-panel)] bg-muted p-4 text-foreground">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-semibold uppercase text-muted-foreground">Overall score</div>
+          <div className="text-xs font-semibold uppercase text-muted-foreground">{rubric ? rubric.name : 'Overall score'}</div>
           <h3 className="mt-1 break-words text-2xl font-semibold leading-tight">{reviewerName(report, index)}</h3>
         </div>
-        <Badge className={cn(report.pass_fail ? 'bg-success-surface text-success hover:bg-success-surface' : 'bg-warning text-warning-foreground hover:bg-warning')}>
-          {report.pass_fail ? 'Recommended' : 'Not recommended'}
+        <Badge className={cn(recommended ? 'bg-success-surface text-success hover:bg-success-surface' : 'bg-warning text-warning-foreground hover:bg-warning')}>
+          {rubric ? recommendationLabel(rubric.recommendation) || scoreLabel(score) : report.pass_fail ? 'Recommended' : 'Not recommended'}
         </Badge>
       </div>
 
       <div className="mt-5 flex justify-center">
-        <ScoreRing score={report.overall_score} size="size-32" dark />
+        <ScoreRing score={score} size="size-32" dark />
       </div>
 
       <div className="mt-5 rounded-[var(--radius-card)] bg-muted p-3">
-        <div className="text-[10px] font-semibold uppercase text-muted-foreground">Vote</div>
-        <div className="mt-1 text-lg font-semibold">{formatVote(report.recommend_vote, report.pass_fail)}</div>
+        <div className="text-[10px] font-semibold uppercase text-muted-foreground">{rubric ? 'Score ownership' : 'Vote'}</div>
+        <div className="mt-1 text-sm font-semibold">{rubric ? 'This judge · this category' : formatVote(report.recommend_vote, report.pass_fail)}</div>
       </div>
     </aside>
   )
@@ -211,23 +217,26 @@ function JudgeProfileCard({
 function CompactJudgeSummary({
   report,
   index,
+  rubric,
   onOpenProfile,
 }: {
   report: EvaluationResultsReport
   index: number
+  rubric: RubricView | null
   onOpenProfile: () => void
 }) {
+  const score = rubric?.score ?? report.overall_score
   return (
     <section className="flex min-w-0 items-center gap-3 rounded-[var(--radius-card)] bg-muted p-3.5 text-foreground">
-      <ScoreRing score={report.overall_score} size="size-20" dark />
+      <ScoreRing score={score} size="size-20" dark />
       <div className="min-w-0 flex-1">
         <div className="break-words text-sm font-semibold">{reviewerName(report, index)}</div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5">
-          <span className={cn('rounded-full px-2 py-1 text-[10px] font-semibold', report.pass_fail ? 'bg-success-surface text-success' : 'bg-warning text-warning-foreground')}>
-            {report.pass_fail ? 'Recommended' : 'Not recommended'}
+          <span className={cn('rounded-full px-2 py-1 text-[10px] font-semibold', rubric || report.pass_fail ? 'bg-success-surface text-success' : 'bg-warning text-warning-foreground')}>
+            {rubric?.name || (report.pass_fail ? 'Recommended' : 'Not recommended')}
           </span>
           <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-semibold text-muted-foreground">
-            Vote {formatVote(report.recommend_vote, report.pass_fail)}
+            {rubric ? recommendationLabel(rubric.recommendation) || scoreLabel(score) : `Vote ${formatVote(report.recommend_vote, report.pass_fail)}`}
           </span>
         </div>
       </div>
@@ -349,7 +358,61 @@ function RubricDetail({ rubric }: { rubric: RubricView }) {
   )
 }
 
+function PitchImprovementPlan({ improvements }: { improvements: PitchImprovement[] }) {
+  return (
+    <section className="mt-4 rounded-[var(--radius-panel)] border border-border bg-muted p-3.5 sm:p-4" aria-labelledby="pitch-improvement-heading">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-xs font-semibold uppercase text-muted-foreground">Next steps</div>
+          <h3 id="pitch-improvement-heading" className="mt-1 text-xl font-semibold leading-tight sm:text-2xl">How to improve this pitch</h3>
+          <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-muted-foreground">
+            Start with these evidence-grounded changes before the next submission.
+          </p>
+        </div>
+        {improvements.length ? <Badge variant="outline">{improvements.length} priorities</Badge> : null}
+      </div>
+
+      {improvements.length ? (
+        <ol className="mt-4 grid gap-3 @3xl:grid-cols-2">
+          {improvements.map((improvement, index) => {
+            const references = improvement.slideReferences
+              .map(evidenceReferenceLabel)
+              .filter((value): value is string => Boolean(value))
+            return (
+              <li key={improvement.id} className="min-w-0 rounded-[var(--radius-card)] border border-border bg-card p-3.5 sm:p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{index + 1}</span>
+                  <Badge variant="outline">{improvement.priority} priority</Badge>
+                  <span className="text-xs font-semibold text-muted-foreground">{improvement.categoryName}</span>
+                </div>
+                <p className="mt-3 break-words text-base font-semibold leading-6 text-foreground">{improvement.action}</p>
+                {improvement.reason ? (
+                  <p className="mt-2 break-words text-sm font-semibold leading-6 text-muted-foreground">
+                    <span className="text-foreground">Why: </span>{improvement.reason}
+                  </p>
+                ) : null}
+                {references.length ? (
+                  <div className="mt-3 flex flex-wrap gap-2" aria-label="Related source references">
+                    {references.map((reference) => (
+                      <span key={reference} className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">{reference}</span>
+                    ))}
+                  </div>
+                ) : null}
+              </li>
+            )
+          })}
+        </ol>
+      ) : (
+        <p className="mt-4 rounded-[var(--radius-card)] border border-border bg-card p-4 text-sm font-semibold text-muted-foreground">
+          No grounded improvement recommendations were returned.
+        </p>
+      )}
+    </section>
+  )
+}
+
 function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
+  const judgeOwned = reports.some(isJudgeOwnedReportPayload)
   const rubrics = useMemo(() => {
     const map = new Map<string, RubricView>()
     reports.forEach((report) => {
@@ -383,7 +446,7 @@ function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
       </div>
       <div role="region" aria-label="Judge score matrix" tabIndex={0} className="mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-x-auto rounded-[var(--radius-panel)] bg-muted p-3 border border-border">
         <table className="w-max min-w-full border-separate border-spacing-2 text-left">
-          <caption className="sr-only">Rubric scores by judge, with raw averages and spread</caption>
+          <caption className="sr-only">{judgeOwned ? 'Category scores owned by each judge' : 'Rubric scores by judge, with raw averages and spread'}</caption>
           <thead>
             <tr className="text-xs font-semibold uppercase text-muted-foreground">
               <th scope="col" className="sticky left-0 z-10 min-w-[220px] rounded-[var(--radius-card)] bg-muted px-3 py-2">Rubric</th>
@@ -392,8 +455,8 @@ function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
                   {reviewerName(report, index)}
                 </th>
               ))}
-              <th scope="col" className="min-w-[110px] rounded-[var(--radius-card)] bg-muted px-3 py-2">Avg</th>
-              <th scope="col" className="min-w-[110px] rounded-[var(--radius-card)] bg-muted px-3 py-2">Spread</th>
+              {!judgeOwned ? <th scope="col" className="min-w-[110px] rounded-[var(--radius-card)] bg-muted px-3 py-2">Avg</th> : null}
+              {!judgeOwned ? <th scope="col" className="min-w-[110px] rounded-[var(--radius-card)] bg-muted px-3 py-2">Spread</th> : null}
             </tr>
           </thead>
           <tbody>
@@ -422,14 +485,14 @@ function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
                       </div>
                     </td>
                   ))}
-                  <td className="min-w-[110px] rounded-[var(--radius-card)] bg-card p-3 border border-border">
+                  {!judgeOwned ? <td className="min-w-[110px] rounded-[var(--radius-card)] bg-card p-3 border border-border">
                     <div className="text-xs font-semibold uppercase text-muted-foreground">Average</div>
                     <div className="mt-2 text-xl font-semibold">{formatScore(average)}</div>
-                  </td>
-                  <td className="min-w-[110px] rounded-[var(--radius-card)] bg-card p-3 border border-border">
+                  </td> : null}
+                  {!judgeOwned ? <td className="min-w-[110px] rounded-[var(--radius-card)] bg-card p-3 border border-border">
                     <div className="text-xs font-semibold uppercase text-muted-foreground">Spread</div>
                     <div className="mt-2 text-xl font-semibold">{formatScore(spread)}</div>
-                  </td>
+                  </td> : null}
                 </tr>
               )
             })}
@@ -456,16 +519,9 @@ function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
                 {report.judge_expertise ? <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">{report.judge_expertise}</p> : null}
               </div>
               <div className="rounded-[var(--radius-card)] bg-card p-4 border border-border">
-                <div className="text-xs font-semibold uppercase text-muted-foreground">Score</div>
-                <div className="mt-1 text-3xl font-semibold">{formatScore(report.overall_score)}</div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', report.pass_fail ? 'bg-success-surface text-success' : 'bg-warning text-warning-foreground')}>
-                    {report.pass_fail ? 'Recommended' : 'Not recommended'}
-                  </span>
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-                    Vote {formatVote(report.recommend_vote, report.pass_fail)}
-                  </span>
-                </div>
+                <div className="text-xs font-semibold uppercase text-muted-foreground">Category scores</div>
+                <div className="mt-1 text-3xl font-semibold">{reportRubrics(report).length}</div>
+                <div className="mt-3 text-xs font-semibold text-muted-foreground">No overall judge score</div>
               </div>
               <div className="rounded-[var(--radius-card)] bg-warning p-4 border border-border">
                 <div className="text-xs font-semibold uppercase text-warning-foreground">Comment</div>
@@ -519,6 +575,9 @@ export function EvaluationResultsView({
   }, [selectedRubricId, selectedRubrics])
 
   const selectedRubric = selectedRubrics.find((rubric) => rubric.id === selectedRubricId) || selectedRubrics[0] || null
+  const judgeOwned = reports.some(isJudgeOwnedReportPayload)
+  const sharedRubrics = useMemo(() => reports[0] ? reportRubrics(reports[0]) : [], [reports])
+  const pitchImprovements = useMemo(() => judgeOwned ? buildPitchImprovementPlan(reports) : [], [judgeOwned, reports])
   const passCount = reports.filter((report) => report.pass_fail).length
   const average = reports.length ? reports.reduce((sum, report) => sum + report.overall_score, 0) / reports.length : null
 
@@ -536,8 +595,37 @@ export function EvaluationResultsView({
   return (
     <div className="min-w-0 @container space-y-4 sm:space-y-5">
       <section className="min-w-0 overflow-hidden rounded-[var(--radius-panel)] bg-card p-3 border border-border sm:p-4">
-        <h2 className="text-xl font-semibold sm:text-2xl">Evaluation report</h2>
+        <h2 className="text-xl font-semibold sm:text-2xl">{judgeOwned ? 'Judge opinions' : 'Evaluation report'}</h2>
         {header}
+        {judgeOwned ? (
+          <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-muted p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-base font-semibold">Pitch Deck <Badge variant="outline" className="ml-2">Default template</Badge></div>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground">10 default judges · 5 categories · one decimal · no panel aggregate</p>
+              </div>
+              <span className="rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground">1.0–10.0</span>
+            </div>
+          </div>
+        ) : null}
+        {judgeOwned ? <PitchImprovementPlan improvements={pitchImprovements} /> : null}
+        {judgeOwned ? (
+          <div role="tablist" aria-label="Evaluation categories" className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-1">
+            {sharedRubrics.map((rubric) => (
+              <Button
+                key={rubric.id}
+                type="button"
+                role="tab"
+                aria-selected={rubric.id === selectedRubricId}
+                variant={rubric.id === selectedRubricId ? 'default' : 'outline'}
+                className="h-auto min-h-11 shrink-0 rounded-full"
+                onClick={() => setSelectedRubricId(rubric.id)}
+              >
+                {rubric.name}
+              </Button>
+            ))}
+          </div>
+        ) : null}
         <div className={cn('flex flex-col gap-3 border-b border-border pb-4 2xl:flex-row 2xl:items-center 2xl:justify-between', 'mt-4')}>
           <div role="group" aria-label="Judge reports" className="flex min-w-0 max-w-full flex-wrap gap-2">
             {reports.map((report, index) => (
@@ -546,18 +634,28 @@ export function EvaluationResultsView({
                 active={report.evaluation_id === selectedReport?.evaluation_id}
                 onClick={() => selectReport(report.evaluation_id)}
               >
-                {reviewerName(report, index)} {formatScore(report.overall_score)}
+                {reviewerName(report, index)} {formatScore(
+                  judgeOwned
+                    ? reportRubrics(report).find((rubric) => rubric.id === selectedRubricId)?.score
+                    : report.overall_score,
+                  judgeOwned ? 10 : undefined
+                )}
               </ResultPill>
             ))}
           </div>
-          <div className="grid min-w-0 shrink-0 grid-cols-2 gap-2 sm:grid-cols-5">
-            {[
+          <div className={cn('grid min-w-0 shrink-0 grid-cols-2 gap-2', judgeOwned ? 'sm:grid-cols-4' : 'sm:grid-cols-5')}>
+            {(judgeOwned ? [
+              ['Template', 'Pitch Deck'],
+              ['Judges', reports.length],
+              ['Scale', '1.0–10.0'],
+              ['Categories', selectedRubrics.length],
+            ] : [
               ['Report', reportModeLabel(selectedReport)],
               ['Judges', reports.length],
               ['Avg', formatScore(average)],
               ['Pass', reports.length ? `${Math.round((passCount / reports.length) * 100)}%` : '-'],
               ['Rubrics', selectedRubrics.length],
-            ].map(([label, value]) => (
+            ]).map(([label, value]) => (
               <div key={label} className="min-w-0 rounded-[var(--radius-card)] bg-muted px-3 py-2">
                 <div className="text-[10px] font-semibold uppercase text-muted-foreground">{label}</div>
                 <div className="mt-0.5 break-words text-base font-semibold">{value}</div>
@@ -569,12 +667,12 @@ export function EvaluationResultsView({
         {selectedReport ? (
           <>
             <div className="mt-3 2xl:hidden">
-              <CompactJudgeSummary report={selectedReport} index={selectedIndex} onOpenProfile={() => setProfileOpen(true)} />
+              <CompactJudgeSummary report={selectedReport} index={selectedIndex} rubric={judgeOwned ? selectedRubric : null} onOpenProfile={() => setProfileOpen(true)} />
             </div>
 
             <div className="mt-3 grid min-w-0 gap-3 2xl:mt-4 @5xl:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] 2xl:gap-4">
               <div className="hidden space-y-3 self-start 2xl:block">
-                <JudgeScoreCard report={selectedReport} index={selectedIndex} />
+                <JudgeScoreCard report={selectedReport} index={selectedIndex} rubric={judgeOwned ? selectedRubric : null} />
                 <JudgeProfileCard report={selectedReport} index={selectedIndex} onOpenProfile={() => setProfileOpen(true)} />
               </div>
 

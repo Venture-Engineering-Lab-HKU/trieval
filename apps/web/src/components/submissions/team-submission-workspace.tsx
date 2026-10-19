@@ -13,11 +13,11 @@ export function TeamSubmissionWorkspace({ controller, context }: {
 }) {
   const {
     submission, branches, selectedBranch, selectedReport, inputRef, branchName, branchNotes, branchFile, addingBranch,
-    showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showEvaluationPanel, reviewers, reviewerState, retryReviewers, evaluationDepth,
+    showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showEvaluationPanel, reviewers, reviewerState, retryReviewers,
     reviewerSelection, selectedReviewerIds, useDifferentJudges, evaluationNotes, runningBranchId, removingBranchId,
     activeJob, jobEvents, retryingJob, setBranchName, setBranchNotes, setBranchFile, setSelectedBranchId,
     setSelectedReportId, setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowEvaluationPanel,
-    setEvaluationDepth, setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
+    setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
     handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, closeProgress,
   } = controller
   if (!submission) return null
@@ -48,14 +48,12 @@ export function TeamSubmissionWorkspace({ controller, context }: {
           judges={reviewers}
           reviewerState={reviewerState}
           onRetryReviewers={retryReviewers}
-          evaluationDepth={evaluationDepth}
           judgeSelection={reviewerSelection}
           selectedJudgeIds={selectedReviewerIds}
           useDifferentJudges={useDifferentJudges}
           hasPreviousVersionsEvaluated={branches.some((b) => b.branch_id !== selectedBranch.branch_id && b.latest_report !== null)}
           notes={evaluationNotes}
           starting={runningBranchId === selectedBranch.branch_id}
-          onEvaluationDepthChange={setEvaluationDepth}
           onJudgeSelectionChange={setReviewerSelection}
           onSelectedJudgeIdsChange={setSelectedReviewerIds}
           onUseDifferentJudgesChange={setUseDifferentJudges}

@@ -26,6 +26,10 @@ import {
 } from '@/components/submissions/submission-detail'
 import { ContentState } from '@/components/layout/content-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
+import {
+  isJudgeOwnedReportPayload,
+  withoutJudgeOwnedReviewerAggregates,
+} from '@/lib/evaluation/reports/report-contract'
 import type { BranchPayload, EvaluationReport } from '@/lib/workspace/submissions/contracts'
 import {
   formatScore,
@@ -671,6 +675,9 @@ export function SubmissionRawDataModal({
   selectedReport: EvaluationReport | null
   onClose: () => void
 }) {
+  const safeSelectedReport = selectedReport
+    ? withoutJudgeOwnedReviewerAggregates(selectedReport)
+    : null
   const payload = {
     submission: {
       title,
@@ -682,8 +689,8 @@ export function SubmissionRawDataModal({
       requested_evaluation_mode: branch.requested_evaluation_mode,
       request_notes: branch.request_notes,
     },
-    selected_report: selectedReport,
-    reports: branch.reports,
+    selected_report: safeSelectedReport,
+    reports: branch.reports.map((report) => withoutJudgeOwnedReviewerAggregates(report)),
   }
   const json = JSON.stringify(payload, null, 2)
 
@@ -753,7 +760,9 @@ export function BranchRail({
           {branches.length === 0 ? <ContentState kind="empty" level={3} title="No versions" description="No versions found for this submission." /> : null}
           {branches.map((branch, index) => {
             const selected = selectedBranchId === branch.branch_id
-            const score = branch.latest_report?.overall_score ?? null
+            const score = isJudgeOwnedReportPayload(branch.latest_report)
+              ? null
+              : branch.latest_report?.overall_score ?? null
             const removing = removingBranchId === branch.branch_id
             const modeLabel = reportModeLabel(branch.latest_report)
             return (

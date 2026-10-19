@@ -231,7 +231,8 @@ test('sample coverage discloses complete report/legacy windows, exact available 
   assert.equal(response.status, 200); assert.equal(data.totalReports, 200); assert.equal(data.averageScore, 7)
   assert.deepEqual(data.coverage, { reportLimit: 200, reportsReturned: 200, reportsAvailable: 350, reportsSampled: true,
     legacyLimit: 1000, legacyReturned: 1000, legacyAvailable: 1200, legacySampled: true,
-    reviewerRows: 1, reviewerDetailsIncluded: true, scoresNormalized: false, scoreScaleMax: 10, scoreAggregatesWithheld: false, snapshot: 'independent_reads' })
+    reviewerRows: 1, reviewerDetailsIncluded: true, scoresNormalized: false, scoreScaleMax: 10, scoreAggregatesWithheld: false,
+    judgeOwnedReportsExcluded: 0, snapshot: 'independent_reads' })
 })
 test('reviewer detail pages include rows beyond the Supabase page boundary', async () => {
   const rows = Array.from({ length: 501 }, (_, i) => ({ reviewer_evaluation_id: `v${i}`, report_id: 'r1', judge_id: 'J101', overall_score: 6, created_at: report.created_at }))
