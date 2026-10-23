@@ -63,7 +63,7 @@ export function judgeOverall(report: EvaluationResultsReport): JudgeOverall {
   const ordered = [...scored].sort((left, right) => right.score - left.score)
   const best = ordered[0]
   const worst = ordered.length > 1 ? ordered[ordered.length - 1] : null
-  const liked = rubricStrengthItems(best)[0] || null
+  const liked = best.strengths[0] || rubricStrengthItems(best)[0] || null
   const wants = worst ? distinctItems(rubricConcernItems(worst), [liked])[0] || null : null
   return { best, worst, liked, wants }
 }
