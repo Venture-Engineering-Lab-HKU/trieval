@@ -527,6 +527,7 @@ export default function UserSubmissionDetailsPage({
         {selectedBranch ? (
           <ReportWorkspace
             branch={selectedBranch}
+            actorId={user?.id}
             selectedReport={selectedReport}
             selectedReportId={selectedReport?.evaluation_id || null}
             onReportSelect={setSelectedReportId}

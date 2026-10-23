@@ -18,7 +18,7 @@ export async function GET(
       return NextResponse.json({ error: 'Group id is required' }, { status: 400 })
     }
 
-    const summary = await fetchComparisonGroupSummary(db, id)
+    const summary = await fetchComparisonGroupSummary(db, id, { includeCategoryRankings: true })
     if (!summary) {
       return NextResponse.json({ error: 'Comparison group not found' }, { status: 404 })
     }

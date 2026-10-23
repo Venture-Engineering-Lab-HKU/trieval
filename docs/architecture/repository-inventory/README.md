@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-10-19T22:10:02.724Z. Working-tree source fingerprint: `920f514c83add41f6bd6e30306966710756d968d1f1d750a523c92146695db2b`.
+Generated: 2026-10-22T15:47:02.738Z. Working-tree source fingerprint: `62aeca611412ba7ddc1bd255a3603069442c846cbacc24b2b84b93749820b981`.
 
-4,285 files; 657 folders; 232,146,656 bytes; 892 measured source files; 231,488 code lines (cloc 2.06).
+4,298 files; 657 folders; 232,257,029 bytes; 905 measured source files; 233,033 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -43,8 +43,8 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/lib/evaluation-agent/gemini-direct-pdf-lab.ts` | 1459 | 56269 |
 | `apps/web/src/app/user/new-submission/page.tsx` | 1009 | 56194 |
 | `apps/web/src/lib/evaluation-agent/job-runner.ts` | 988 | 38447 |
-| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 951 | 46866 |
-| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 841 | 49505 |
+| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 958 | 47312 |
+| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 867 | 50736 |
 | `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 775 | 33444 |
 | `apps/web/src/app/admin/new-submission/page.tsx` | 742 | 36924 |
 | `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 729 | 30343 |
@@ -56,7 +56,7 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/lib/evaluation-agent/openai-direct-pdf-lab.ts` | 528 | 19008 |
 | `apps/web/src/lib/evaluation-agent/manual-architecture-test.ts` | 527 | 21544 |
 | `apps/web/src/lib/profiles/settings-manager.ts` | 525 | 23599 |
-| `apps/web/src/app/user/submissions/[id]/page.tsx` | 519 | 20492 |
+| `apps/web/src/app/user/submissions/[id]/page.tsx` | 520 | 20523 |
 | `apps/web/src/lib/media/gemini-video.ts` | 517 | 19465 |
 | `apps/web/src/components/admin/labs/gemini-lab-screen.tsx` | 486 | 25047 |
 | `apps/web/src/app/api/exports/evaluations/route.ts` | 471 | 16219 |

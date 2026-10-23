@@ -14,6 +14,46 @@ verification totals below are the original fifth-slice handoff.
 No browser, dev server, live database, storage or provider was used. Existing cloud
 dependencies were reused; no environment configuration was changed.
 
+## Simple category ranking — 2026-10-22
+
+The owner requested ranking using existing saved results, with scraping deferred.
+The review-group detail now has a **Category ranking** table. Choose a saved
+category/judge/settings set and inspect the qualifying submissions' results.
+This compares submissions in this group; it is not CB Rank, a global startup
+ranking, an investment prediction or a new panel aggregate.
+
+- `lib/workspace/comparison/ranking-read.ts` groups the latest published report
+  per deck by the exact saved model, rubric, instructions, profile, depth, notes
+  and judge configuration. Administrative judge workload/status/display fields
+  do not split scoring settings. JSON object key order is immaterial.
+- Only completed, explicitly typed PDFs with v5 judge-owned category scores
+  qualify. That persisted contract defines **1.0–10.0 with one decimal**;
+  legacy direct-provider 100-point metadata does not redefine its categories.
+  Unknown contracts/settings, errors, missing/out-of-range scores, duplicate
+  cells and mismatched report/job references are excluded. A newer incompatible
+  or incomplete report blocks fallback to an older score.
+- Each set needs at least two submissions. Scores sort descending, ties share
+  competition ranks (1, 1, 3), and the table discloses its eligible/group counts.
+  No cross-judge/category average, pass vote or compatibility overall score is
+  used. No persisted scores, prompts, evaluator runtime or schema are changed.
+- `ranking-contracts.ts` contains the small client DTO; saved prompts and
+  snapshots stay on the server. `summary-client.ts` opts into the ranking source
+  only for the existing super-admin detail endpoint. Other summary/export reads
+  retain their existing read cost and output. Category rows are independently
+  paged through the authorized group parent with exact counts, stable IDs and
+  the existing 10,000-row limit. Unavailable/truncated sources fail the read;
+  they never produce partial ranks. Independent reads are not a DB snapshot.
+- `components/admin/comparison/category-ranking.tsx` owns the selector, accessible
+  table, coverage/empty state and existing result-drawer action. Surrounding
+  geometry and charts remain. The earlier vote-based ranks are now labeled
+  **Summary rank** / **Summary leaderboard** to distinguish their policy. They
+  and the summary CSV are separate legacy projections, not exports of this table.
+
+Offline regressions: `pnpm --dir apps/web run test:rankings`. They cover ordering,
+ties, score boundaries, settings isolation, latest-report precedence, source
+coverage failures, transport scope, privacy and selection recovery. No new AI
+calls, scraping, server session, provider check, migration or deployment.
+
 ## Ownership
 
 Paths below are relative to `apps/web/src`.

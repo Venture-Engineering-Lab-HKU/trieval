@@ -1,5 +1,6 @@
 import type { EvaluationResultsReport, RubricView } from './contracts'
 import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
+import { pitchImprovementGuidance, type PitchImprovementFocus } from './pitch-improvement-guidance'
 
 export const RUBRIC_ORDER = [
   'investor_readiness',
@@ -17,6 +18,8 @@ export type PitchImprovement = {
   categoryName: string
   action: string
   reason: string | null
+  focus: PitchImprovementFocus | null
+  nextStep: string | null
   priority: PitchImprovementPriority
   slideReferences: Array<{ slide_number?: number | string; reason?: string }>
 }
@@ -157,12 +160,20 @@ function improvementCandidate(rubric: RubricView) {
   const weakestName = weakestCriterion?.[0] || null
   const weakestScore = weakestCriterion?.[1] ?? (typeof rubric.score === 'number' && Number.isFinite(rubric.score) ? rubric.score : null)
   const fallbackReason = weakestName ? rubric.criterionReasoning[weakestName] : null
-  const actions = rubric.actions.length ? rubric.actions : rubricActionItems(rubric)
-  const normalizedCriterion = normalizedText(weakestName ? humanizeKey(weakestName) : '')
-  const matchedAction = normalizedCriterion
-    ? actions.find((action) => normalizedText(action).includes(normalizedCriterion))
+  const guidance = weakestName ? pitchImprovementGuidance(rubric.id, weakestName) : null
+  const actions = rubric.actions.length ? rubric.actions : guidance ? [] : rubricActionItems(rubric)
+  const criterionNames = [guidance?.criterionName, weakestName ? humanizeKey(weakestName) : null]
+    .map((name) => normalizedText(name)).filter(Boolean)
+  const matchedAction = criterionNames.length
+    ? actions.find((action) => criterionNames.some((name) => normalizedText(recommendationParts(action).action).includes(name)))
     : null
-  const sourceAction = matchedAction || (rubric.score === null && !rubric.actions.length
+  // A stored category may contain only the first few recommendations. Do not
+  // attach an unrelated recommendation to the weakest criterion's explanation.
+  const sourceAction = matchedAction || (guidance
+    ? weakestScore !== null && weakestScore <= 5.5
+      ? `Improve ${guidance.criterionName.toLowerCase()}`
+      : null
+    : rubric.score === null && !rubric.actions.length
     ? `Add the source evidence needed to assess ${rubric.name.toLowerCase()}`
     : actions[0] || null)
 
@@ -178,7 +189,11 @@ function improvementCandidate(rubric: RubricView) {
       categoryId: rubric.id,
       categoryName: rubric.name,
       action: parts.action,
-      reason: parts.reason,
+      reason: guidance ? firstText(fallbackReason, parts.reason) : parts.reason,
+      focus: guidance?.focus || (weakestScore === null ? 'Source material' : null),
+      nextStep: guidance?.nextStep || (weakestScore === null
+        ? 'Provide the complete, readable source material and run the review again.'
+        : null),
       priority: improvementPriority(weakestScore),
       slideReferences: uniqueSlideReferences(rubric.slideReferences),
     } satisfies PitchImprovement,

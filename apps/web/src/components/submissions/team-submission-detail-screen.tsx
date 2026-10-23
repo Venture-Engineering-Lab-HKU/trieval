@@ -11,11 +11,12 @@ import { TeamSubmissionWorkspace } from './team-submission-workspace'
 import { useTeamSubmissionDetail } from '@/lib/workspace/submissions/client/use-team-submission-detail'
 import { teamSubmissionBackHref, type TeamSubmissionContext } from '@/lib/workspace/submissions/team-submission-detail'
 
-export function TeamSubmissionDetailScreen({ deckId, checking, authorized, context }: {
+export function TeamSubmissionDetailScreen({ deckId, checking, authorized, context, actorId }: {
   deckId: string
   checking: boolean
   authorized: boolean
   context: TeamSubmissionContext
+  actorId?: string
 }) {
   const controller = useTeamSubmissionDetail({ deckId, authorized, context })
   const backHref = teamSubmissionBackHref(context)
@@ -38,7 +39,7 @@ export function TeamSubmissionDetailScreen({ deckId, checking, authorized, conte
     )
   }
 
-  const workspace = <TeamSubmissionWorkspace controller={controller} context={context} />
+  const workspace = <TeamSubmissionWorkspace controller={controller} context={context} actorId={actorId} />
   return (
     <PageFrame width="wide">
       {context.kind === 'team' ? (

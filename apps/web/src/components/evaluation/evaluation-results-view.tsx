@@ -407,7 +407,7 @@ function PitchImprovementPlan({ improvements }: { improvements: PitchImprovement
           <div className="text-xs font-semibold uppercase text-muted-foreground">Next steps</div>
           <h3 id="pitch-improvement-heading" className="mt-1 text-xl font-semibold leading-tight sm:text-2xl">How to improve this pitch</h3>
           <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-muted-foreground">
-            Start with these evidence-grounded changes before the next submission.
+            Check the business evidence and pitch presentation separately. Missing evidence means it was not shown in this submission.
           </p>
         </div>
         {improvements.length ? <Badge variant="outline">{improvements.length} priorities</Badge> : null}
@@ -424,12 +424,17 @@ function PitchImprovementPlan({ improvements }: { improvements: PitchImprovement
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{index + 1}</span>
                   <Badge variant="outline">{improvement.priority} priority</Badge>
-                  <span className="text-xs font-semibold text-muted-foreground">{improvement.categoryName}</span>
+                  <span className="text-xs font-semibold text-muted-foreground">{improvement.focus ? `${improvement.focus} · ` : ''}{improvement.categoryName}</span>
                 </div>
                 <p className="mt-3 break-words text-base font-semibold leading-6 text-foreground">{improvement.action}</p>
                 {improvement.reason ? (
                   <p className="mt-2 break-words text-sm font-semibold leading-6 text-muted-foreground">
                     <span className="text-foreground">Why: </span>{improvement.reason}
+                  </p>
+                ) : null}
+                {improvement.nextStep ? (
+                  <p className="mt-2 break-words text-sm font-semibold leading-6 text-muted-foreground">
+                    <span className="text-foreground">Try next: </span>{improvement.nextStep}
                   </p>
                 ) : null}
                 {references.length ? (
@@ -681,9 +686,30 @@ function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRub
       </div>
     </section>
 
-    {showRecommendations && improvements.length ? <section aria-labelledby="action-plan-heading"><h2 id="action-plan-heading" className="text-2xl font-bold">Action plan</h2><p className="mt-1 text-sm font-medium text-muted-foreground">What to change before your next version, most important first. Drawn from all {reports.length} reviews.</p>
-      <ol className="mt-4 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card divide-y divide-border">{improvements.map((improvement, index) => <li key={improvement.id} className="grid gap-4 p-5 sm:grid-cols-[2rem_minmax(0,1fr)_minmax(10rem,0.35fr)_2rem] sm:items-center"><span className="text-2xl font-bold">{index + 1}</span><div><p className="text-sm font-bold">{improvement.action}</p>{improvement.reason ? <p className="mt-1 text-sm font-medium leading-5 text-muted-foreground">{improvement.reason}</p> : null}</div><div><p className={cn('text-xs font-bold', improvement.priority === 'High' ? 'text-destructive' : 'text-foreground')}>{improvement.priority} priority</p><p className="mt-1 text-xs font-semibold text-muted-foreground">{improvement.categoryName}</p></div><span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"><ArrowUpRight className="size-4" /></span></li>)}</ol>
-    </section> : null}
+    {showRecommendations && improvements.length ? (
+      <section aria-labelledby="action-plan-heading">
+        <h2 id="action-plan-heading" className="text-2xl font-bold">Action plan</h2>
+        <p className="mt-1 text-sm font-medium text-muted-foreground">What to change before your next version, most important first. Missing evidence means it was not shown in this submission.</p>
+        <ol className="mt-4 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card divide-y divide-border">
+          {improvements.map((improvement, index) => (
+            <li key={improvement.id} className="grid gap-4 p-5 sm:grid-cols-[2rem_minmax(0,1fr)_minmax(10rem,0.35fr)_2rem] sm:items-center">
+              <span className="text-2xl font-bold">{index + 1}</span>
+              <div>
+                <p className="text-sm font-bold">{improvement.action}</p>
+                {improvement.reason ? <p className="mt-1 text-sm font-medium leading-5 text-muted-foreground"><span className="text-foreground">Why: </span>{improvement.reason}</p> : null}
+                {improvement.nextStep ? <p className="mt-1 text-sm font-medium leading-5 text-muted-foreground"><span className="text-foreground">Try next: </span>{improvement.nextStep}</p> : null}
+              </div>
+              <div>
+                <p className={cn('text-xs font-bold', improvement.priority === 'High' ? 'text-destructive' : 'text-foreground')}>{improvement.priority} priority</p>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground">{improvement.focus ? `${improvement.focus} · ` : ''}{improvement.categoryName}</p>
+                {showEvidence && improvement.slideReferences.length ? <p className="mt-1 text-xs font-semibold text-muted-foreground">{improvement.slideReferences.map(evidenceReferenceLabel).filter(Boolean).join(' · ')}</p> : null}
+              </div>
+              <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"><ArrowUpRight className="size-4" /></span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ) : null}
     {comparisonOpen ? <JudgeComparisonDialog reports={reports} onClose={() => setComparisonOpen(false)} /> : null}
   </div>
 }
@@ -723,7 +749,7 @@ export function EvaluationResultsView({
   const selectedRubric = selectedRubrics.find((rubric) => rubric.id === selectedRubricId) || selectedRubrics[0] || null
   const judgeOwned = reports.some(isJudgeOwnedReportPayload)
   const sharedRubrics = useMemo(() => reports[0] ? reportRubrics(reports[0]) : [], [reports])
-  const pitchImprovements = useMemo(() => judgeOwned ? buildPitchImprovementPlan(reports) : [], [judgeOwned, reports])
+  const pitchImprovements = useMemo(() => judgeOwned ? buildPitchImprovementPlan(reports.filter(isJudgeOwnedReportPayload)) : [], [judgeOwned, reports])
   const passCount = reports.filter((report) => report.pass_fail).length
   const average = reports.length ? reports.reduce((sum, report) => sum + report.overall_score, 0) / reports.length : null
 

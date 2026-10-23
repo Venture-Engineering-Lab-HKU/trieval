@@ -1,6 +1,7 @@
 import type { DeckContentType, DeckSourceType, LLMProvider, VideoAnalysisStatus } from '@/lib/types'
 import type { ComparisonTrack } from '@/lib/workspace/comparison-track'
 import type { ComparisonGroupJudgeAssignmentMode, ComparisonGroupStatus } from './config'
+import type { GroupCategoryRanking } from './ranking-contracts'
 
 export type ComparisonGroupRow = {
   group_id: string
@@ -64,6 +65,7 @@ export type ComparisonDeckSummary = {
 }
 
 export type ComparisonGroupSummary = {
+  category_rankings?: GroupCategoryRanking[]
   group: ComparisonGroupRow
   judges: Array<{
     judge_id: string

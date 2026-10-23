@@ -11,6 +11,8 @@ import { PageLoader } from '@/components/layout/page-loader'
 import { PageFrame } from '@/components/layout/page-frame'
 import { PageState } from '@/components/layout/page-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
+import { CompetitorComparisons } from '@/components/submissions/competitor-comparisons'
+import { StartupOpportunities } from '@/components/submissions/startup-opportunities'
 import { BranchRail, DeckModal } from '@/components/submissions/submission-report-workspace'
 import { SubmissionDetailDrawer } from '@/components/submissions/submission-detail'
 import { useAdminResults } from '@/lib/evaluation/admin-results/use-admin-results'
@@ -22,13 +24,14 @@ import { RawDataModal } from './raw-data-modal'
 import { EvaluationProgressDialog } from './evaluation-progress-dialog'
 
 type Props = {
+  actorId?: string
   deckId: string
   checking: boolean
   authorized: boolean
   autoGenerateRequested: boolean
 }
 
-export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateRequested }: Props) {
+export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateRequested, actorId }: Props) {
   const router = useRouter()
   const [progressDismissed, setProgressDismissed] = useState(false)
   const {
@@ -198,6 +201,9 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
             onReportSelect={setSelectedEvaluationId}
           />
         )}
+
+        {actorId ? <CompetitorComparisons key={`${actorId}:${deck.deck_id}`} actorId={actorId} versionId={deck.deck_id} /> : null}
+        {actorId ? <StartupOpportunities key={`opportunities:${actorId}:${deck.deck_id}`} /> : null}
 
         {/* No evaluations yet */}
         {evaluations.length === 0 && deck.status !== 'assigned' && deck.status !== 'evaluating' && deck.status !== 'failed' && (

@@ -17,23 +17,43 @@ or checkpointer work.
 - The output unit is one named judge × one rubric category.
 - The default score is `1.0`–`10.0`, displayed with one decimal.
 - The result surface shows judge opinions and a judge × category matrix.
-- It does **not** publish a judge overall, panel average, consensus, ranking,
-  pass rate or panel decision.
+- The single-deck report does **not** publish a judge overall, panel average,
+  consensus, pass rate or panel decision.
 - Missing, unreadable or unresolved evidence is unavailable. It is not converted
   to zero and is omitted from the compatibility criterion map.
 - Every opinion retains category reasoning, evidence references, concerns and
   requested next evidence.
 
+The owner's subsequent ranking request (2026-10-22) adds a separate
+[review-group category ranking](comparison-workflow-responsibilities.md#simple-category-ranking--2026-10-22).
+It orders existing scores from one judge/category under matching saved settings
+across at least two completed PDFs in the same group. It does not create an
+overall score, average judges, alter the agent or expose compatibility columns.
+Unknown/missing scores stay excluded and ties share a rank. Global ranking and
+scraping remain outside this implementation.
+
 ### Improvement guidance
 
-Completed default Pitch Deck reports also expose a read-only **How to improve
-this pitch** summary. This is not another model call or score. The pure report
+Completed default Pitch Deck reports also expose a read-only **Action plan**.
+This is not another model call or score. The pure report
 projection deduplicates stored judge/category recommendations, selects the
 weakest evidenced criterion in each category, prioritizes missing and weak
 evidence, and retains available source references. The result surface shows at
 most five actions before the individual judge views. Legacy and custom report
 formats keep their existing presentation, and unavailable evidence is described
 as unavailable rather than converted to a score or invented recommendation.
+
+The plan separates **Business evidence**, **Pitch presentation** and **Source
+material**. For known built-in criteria, `pitch-improvement-guidance.ts` adds one
+suggested check or small test beside the stored explanation. These are authored
+suggestions, not additional model findings or proof that work has not been done.
+Missing support means it was not shown in the submission. Recommendations are
+matched using criterion names in their headings; a truncated category list cannot
+attach another criterion's recommendation to the weakest criterion's reason.
+Supported criteria without a stored recommendation receive no invented weakness.
+Unknown/custom criteria receive no built-in classification or test. Source
+references remain available under the report's evidence display preference, and
+legacy/custom reports are excluded from the default plan even in mixed histories.
 
 The current database schema still requires reviewer and report aggregate columns.
 The persistence adapter therefore stores deterministic compatibility values so

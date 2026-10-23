@@ -28,6 +28,7 @@ Paths below are relative to `apps/web/src/lib/evaluation/reports` unless noted.
 | `relations.ts` | Existing first-row object/array relation behavior |
 | `summary-read.ts` | Pure, input-order-preserving legacy summary fold and agent replacement policy |
 | `results-view.ts` | Rubric/read-view ordering, text precedence, fallback notes, reviewer labels and score-display derivation |
+| `pitch-improvement-guidance.ts` | Authored business/presentation checks for built-in criteria; suggested next steps, with no scoring or provider calls |
 | `submission-view.ts` | Existing submission criterion labels/order/range and distinct compaction/formatting policy; shared report-mode label |
 | `../admin-evaluation-results.ts` | Existing database summary wrapper, query contracts and compatible public type exports |
 

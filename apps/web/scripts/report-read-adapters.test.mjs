@@ -353,9 +353,85 @@ test('pitch improvement plan handles unavailable evidence truthfully and respect
     categoryName: 'Risk and execution',
     action: 'Add the source evidence needed to assess risk and execution',
     reason: 'The category could not be assessed because the source was incomplete.',
+    focus: 'Source material',
+    nextStep: 'Provide the complete, readable source material and run the review again.',
     priority: 'High',
     slideReferences: [],
   }])
+})
+
+test('pitch feedback separates business evidence from presentation within the same category', () => {
+  const planFor = (criterion, reason) => view.buildPitchImprovementPlan([deepFreeze(result({ visual_evidence: [{
+    rubric_id: 'narrative_emotion', rubric_name: 'Narrative & Emotion', score: 3,
+    criterion_scores: { [criterion]: 3.25 }, criterion_reasoning: { [criterion]: reason },
+  }] }))])[0]
+  const business = planFor('pain_urgency', 'The cost of the problem has no customer support in the pitch.')
+  const presentation = planFor('clarity', 'The intended user is hard to identify.')
+
+  assert.equal(business.focus, 'Business evidence')
+  assert.match(business.nextStep, /Ask target customers/)
+  assert.equal(presentation.focus, 'Pitch presentation')
+  assert.match(presentation.nextStep, /plain language/)
+  assert.equal(presentation.reason, 'The intended user is hard to identify.')
+})
+
+test('pitch feedback uses actual criterion labels and retains the explanation separately from the next step', () => {
+  const [item] = view.buildPitchImprovementPlan([result({ visual_evidence: [{
+    rubric_id: 'evidence_traction', rubric_name: 'Evidence & Traction', score: 4,
+    criterion_scores: { quant_metrics: 3.25, customer_validation: 5.5 },
+    criterion_reasoning: { quant_metrics: 'The numbers have no dates or denominators.' },
+    recommendations: [
+      'Provide stronger evidence for Customer validation: A customer quote is not a paid contract.',
+      'Provide stronger evidence for Quantified metrics: The numbers have no dates or denominators.',
+    ],
+  }] })])
+
+  assert.equal(item.action, 'Provide stronger evidence for Quantified metrics')
+  assert.equal(item.reason, 'The numbers have no dates or denominators.')
+  assert.match(item.nextStep, /source, date, unit and sample size/)
+  assert.doesNotMatch(item.action + item.reason, /customer quote/)
+})
+
+test('pitch feedback does not pair a truncated recommendation list with an unrelated weakest criterion', () => {
+  const [item] = view.buildPitchImprovementPlan([result({ visual_evidence: [{
+    rubric_id: 'risk_execution', rubric_name: 'Risk & Execution', score: 4,
+    criterion_scores: { gtm: 5.5, feasibility: 1 },
+    criterion_reasoning: { feasibility: 'The core delivery mechanism is untested.' },
+    recommendations: ['Provide stronger evidence for Go-to-market: Channels are untested.'],
+  }] })])
+
+  assert.equal(item.action, 'Improve operational feasibility')
+  assert.equal(item.reason, 'The core delivery mechanism is untested.')
+  assert.match(item.nextStep, /small prototype/)
+  assert.doesNotMatch(item.action + item.reason + item.nextStep, /Channels are untested/)
+})
+
+test('pitch feedback matches the recommendation heading rather than a different criterion mentioned in its explanation', () => {
+  const [item] = view.buildPitchImprovementPlan([result({ visual_evidence: [{
+    rubric_id: 'narrative_emotion', rubric_name: 'Narrative & Emotion', score: 4,
+    criterion_scores: { clarity: 1, pain_urgency: 5.5 },
+    criterion_reasoning: { clarity: 'The user and product are not identifiable.' },
+    recommendations: ['Provide stronger evidence for Pain and urgency: The pain lacks clarity about its cost.'],
+  }] })])
+
+  assert.equal(item.action, 'Improve clarity')
+  assert.equal(item.focus, 'Pitch presentation')
+  assert.equal(item.reason, 'The user and product are not identifiable.')
+})
+
+test('pitch feedback does not invent weaknesses for supported criteria or classify unknown criteria', () => {
+  assert.deepEqual(view.buildPitchImprovementPlan([result({ visual_evidence: [{
+    rubric_id: 'narrative_emotion', rubric_name: 'Narrative & Emotion', score: 8,
+    criterion_scores: { clarity: 7.75 }, criterion_reasoning: { clarity: 'The explanation is clear and specific.' },
+  }] })]), [])
+
+  const [custom] = view.buildPitchImprovementPlan([result({ visual_evidence: [{
+    rubric_id: 'custom', rubric_name: 'Custom criterion', score: 3,
+    criterion_scores: { clarity: 3.25 }, recommendations: ['Review this with the founder'],
+  }] })])
+  assert.equal(custom.action, 'Review this with the founder')
+  assert.equal(custom.focus, null)
+  assert.equal(custom.nextStep, null)
 })
 
 test('text compaction policies stay separate and repeated rubric context is suppressed as before', () => {
@@ -512,8 +588,8 @@ test('judge-owned report presents one prioritized improvement summary without ch
   const render = props => renderToStaticMarkup(React.createElement(EvaluationResultsView, props))
   const visual_evidence = [{
     rubric_id: 'evidence_traction', rubric_name: 'Evidence and traction', score: 3,
-    recommendations: ['Provide stronger evidence for Customer traction: Add interviews or pilot results'],
-    criterion_scores: { customer_traction: 3.25 }, criterion_reasoning: { customer_traction: 'Customer demand is asserted but not demonstrated.' },
+    recommendations: ['Provide stronger evidence for Customer validation: Customer demand is asserted but not demonstrated.'],
+    criterion_scores: { customer_validation: 3.25 }, criterion_reasoning: { customer_validation: 'Customer demand is asserted but not demonstrated.' },
     slide_references: [{ slide_number: 'page-2' }],
   }]
   const raw_response = { pipeline: 'judge_owned_shared_evidence', report_contract_version: 'judge-owned-pitch-report-v5' }
@@ -524,11 +600,25 @@ test('judge-owned report presents one prioritized improvement summary without ch
 
   assert.match(markup, /Action plan/)
   assert.match(markup, /What to change before your next version/)
-  assert.equal((markup.match(/Provide stronger evidence for Customer traction/g) || []).length >= 1, true)
+  const actionPlan = markup.slice(markup.indexOf('aria-labelledby="action-plan-heading"'))
+  assert.equal((actionPlan.match(/Provide stronger evidence for Customer validation/g) || []).length, 1)
   assert.match(markup, /High priority/)
-  assert.match(markup, /Add interviews or pilot results/)
+  assert.match(actionPlan, /Business evidence/)
+  assert.match(actionPlan, /Why:/)
+  assert.match(actionPlan, /Customer demand is asserted but not demonstrated/)
+  assert.match(actionPlan, /Try next:/)
+  assert.match(actionPlan, /test the need with target customers/)
+  assert.match(actionPlan, /Missing evidence means it was not shown in this submission/)
   assert.match(markup, /Page 2/)
   assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /Action plan/)
+
+  const mixed = render({ reports: [result({ raw_response, visual_evidence }), result({
+    evaluation_id: 'legacy', visual_evidence: [{
+      rubric_id: 'risk_execution', rubric_name: 'Risk & Execution', score: 1,
+      criterion_scores: { feasibility: 1 }, recommendations: ['Legacy-only recommendation'],
+    }],
+  })] })
+  assert.doesNotMatch(mixed.slice(mixed.indexOf('aria-labelledby="action-plan-heading"')), /operational feasibility|Legacy-only recommendation/)
 })
 
 test('actual submission report, criteria and evidence views preserve retained historical presentation paths', () => {

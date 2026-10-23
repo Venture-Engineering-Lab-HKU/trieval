@@ -24,6 +24,8 @@ import {
 } from '@/components/submissions/submission-detail'
 import { ContentState } from '@/components/layout/content-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
+import { CompetitorComparisons } from './competitor-comparisons'
+import { StartupOpportunities } from './startup-opportunities'
 import { RawDataDialog } from '@/components/submissions/raw-data-dialog'
 import {
   isJudgeOwnedReportPayload,
@@ -656,34 +658,38 @@ export function EvaluationReportView({
 
 export function ReportWorkspace({
   branch,
+  actorId,
   selectedReport,
   selectedReportId,
   onReportSelect,
 }: {
   branch: BranchPayload
+  actorId?: string
   selectedReport: EvaluationReport | null
   selectedReportId: string | null
   onReportSelect: (reportId: string) => void
   viewMode?: ReportViewMode
 }) {
-  if (branch.reports.length === 0) {
-    return (
-      <SubmissionDetailWorkspace
-        title="Evaluation report"
-        badges={<SubmissionDetailBadgeRow items={[branch.branch_name, reportModeLabel(branch.latest_report), formatBranchStatus(branch.status)]} />}
-        description="No report has been generated for this version yet."
-      >
-        <ContentState kind="empty" level={3} title="No evaluations" description="No evaluations have been run for this version." />
-      </SubmissionDetailWorkspace>
-    )
-  }
-
   return (
-    <EvaluationResultsView
-      reports={branch.reports}
-      selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
-      onReportSelect={onReportSelect}
-    />
+    <>
+      {branch.reports.length === 0 ? (
+        <SubmissionDetailWorkspace
+          title="Evaluation report"
+          badges={<SubmissionDetailBadgeRow items={[branch.branch_name, reportModeLabel(branch.latest_report), formatBranchStatus(branch.status)]} />}
+          description="No report has been generated for this version yet."
+        >
+          <ContentState kind="empty" level={3} title="No evaluations" description="No evaluations have been run for this version." />
+        </SubmissionDetailWorkspace>
+      ) : (
+        <EvaluationResultsView
+          reports={branch.reports}
+          selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
+          onReportSelect={onReportSelect}
+        />
+      )}
+      {actorId ? <CompetitorComparisons key={`${actorId}:${branch.branch_id}`} actorId={actorId} versionId={branch.branch_id} /> : null}
+      {actorId ? <StartupOpportunities key={`opportunities:${actorId}:${branch.branch_id}`} /> : null}
+    </>
   )
 }
 
