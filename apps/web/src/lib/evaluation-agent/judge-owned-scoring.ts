@@ -4,7 +4,7 @@ import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judge
 import type { GeminiDirectRubric } from './gemini-direct-pdf-lab'
 import type { EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult } from './types'
 
-export const JUDGE_OWNED_REPORT_VERSION = 'judge-owned-pitch-report-v6'
+export const JUDGE_OWNED_REPORT_VERSION = 'judge-owned-pitch-report-v7'
 export { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
 export const MINIMUM_PITCH_DECK_JUDGE_COUNT = 3
 
@@ -167,13 +167,15 @@ function oneDecimal(value: number) {
   return Math.round((value + Number.EPSILON) * 10) / 10
 }
 
-// Anchor levels map onto the same 2/4/6/8/10 positions a human 1-5 panel
-// rating occupies on a ten-point scale: level 2 (adequate) reads as 6 and
-// level 3 (strong) as 8. The v5 map (1 + level × 2.25) put "strong" at 7.75,
-// which, combined with deck-only evidence rarely reaching level 4, capped
-// almost every category below 8.
+// Anchor levels describe how much support the material shows, and level 4
+// needs traceable external support a deck alone rarely has. v7 places level 2
+// (what a competent deck shows) at 7 and level 3 (a strong deck) at 9, so a
+// good pitch can clear the 7 "back it" line. The v6 map (2 + level × 2) put
+// competent decks at 6, and no judge backed even well-known funded decks.
+const LEVEL_POSITIONS = [2, 4.5, 7, 9, 10] as const
+
 function criterionPosition(level: number | null): number | null {
-  return typeof level === 'number' ? 2 + clamp(level, 0, 4) * 2 : null
+  return typeof level === 'number' ? LEVEL_POSITIONS[clamp(Math.round(level), 0, 4)] : null
 }
 
 function criterionMap(category: SharedCategoryAssessment) {
@@ -191,6 +193,18 @@ function sharedCategoryPosition(category: SharedCategoryAssessment, rubric: Gemi
     weight += criterion.weight
   }
   return weight > 0 ? total / weight : null
+}
+
+const LEVEL_DESCRIPTIONS = ['not shown', 'only asserted', 'adequately shown', 'strongly shown', 'traceably proven'] as const
+
+function levelDescription(level: number | null | undefined) {
+  return typeof level === 'number' ? LEVEL_DESCRIPTIONS[clamp(Math.round(level), 0, 4)] : 'unavailable'
+}
+
+function stanceDescription(judgeSeverity: number) {
+  if (judgeSeverity >= 0.5) return `a risk-tolerant stance adds ${judgeSeverity.toFixed(1)}`
+  if (judgeSeverity <= -0.5) return `a strict stance takes off ${Math.abs(judgeSeverity).toFixed(1)}`
+  return 'a balanced stance leaves it near the evidence'
 }
 
 function severity(judge: Judge) {
@@ -287,10 +301,10 @@ export function buildJudgeOwnedReviewerEvaluations(input: {
         .filter((item) => (item.level ?? 5) <= 2)
         .map((item) => `Provide stronger evidence for ${rubric.criteria.find((criterion) => criterion.id === item.criterion_id)?.name || item.criterion_id}: ${item.reason}`))
       const perspective = judge.role_label || judge.title || judge.expertise || 'Reviewer'
-      const priorityDescription = `${scored.priorities.decisive.replace(/_/g, ' ')} and ${scored.priorities.secondary.replace(/_/g, ' ')}`
+      const criterionName = (id: string) => (rubric.criteria.find((criterion) => criterion.id === id)?.name || id.replace(/_/g, ' ')).toLowerCase()
       const scoreTake = scored.score === null
         ? `${judge.name} could not score this category because the shared source evidence was incomplete.`
-        : `${judge.name} gives ${scored.score.toFixed(1)}/10. As ${perspective}, this opinion gives extra weight to ${priorityDescription}; the underlying evidence remains identical for every judge.`
+        : `${judge.name} gives ${scored.score.toFixed(1)}/10. As ${perspective}, ${judge.name} weighs ${criterionName(scored.priorities.decisive)} most (${levelDescription(decisive?.level)}) and ${criterionName(scored.priorities.secondary)} next (${levelDescription(secondary?.level)}); ${stanceDescription(severity(judge))}.`
 
       return {
         rubric_id: rubric.id,
@@ -332,7 +346,7 @@ export function buildJudgeOwnedReviewerEvaluations(input: {
       .map((item) => item.overall_score)
       .filter((score): score is number => typeof score === 'number')
     // Existing legacy columns require a judge-level numeric value. This value
-    // is compatibility metadata only and is never rendered by the v5 report.
+    // is compatibility metadata only and is never rendered by the judge-owned report.
     const compatibilityScore = validScores.length
       ? oneDecimal(validScores.reduce((sum, score) => sum + score, 0) / validScores.length)
       : 0
@@ -351,7 +365,7 @@ export function buildJudgeOwnedReviewerEvaluations(input: {
       pros: firstItems(rubricEvaluations.flatMap((item) => item.strengths)),
       cons: firstItems(rubricEvaluations.flatMap((item) => item.concerns)),
       recommendations: firstItems(rubricEvaluations.flatMap((item) => item.recommendations)),
-      prompt_used: 'judge-owned-shared-evidence-v6',
+      prompt_used: 'judge-owned-shared-evidence-v7',
       raw_response: {
         pipeline: 'judge_owned_shared_evidence',
         report_contract_version: JUDGE_OWNED_REPORT_VERSION,

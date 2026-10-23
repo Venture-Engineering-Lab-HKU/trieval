@@ -123,7 +123,7 @@ test('identical evidence produces deterministic but strongly different profile-o
   assert.ok(first.flatMap((row) => row.rubric_evaluations).some((row) => !Number.isInteger(row.overall_score)))
 })
 
-test('score scale lets adequate evidence read as mid-scale and strong evidence reach eight', () => {
+test('score scale lets a competent deck reach the backing line and a strong deck reach nine', () => {
   const neutral = [judge('J104', 'Neutral', 3, 3)]
   const scoreAt = (level) => buildJudgeOwnedReviewerEvaluations({
     judges: neutral,
@@ -131,9 +131,24 @@ test('score scale lets adequate evidence read as mid-scale and strong evidence r
     ledger: ledger(Object.fromEntries(rubrics.flatMap((rubric) => rubric.criteria.map((criterion) => [criterion.id, level])))),
     evaluationDepth: 'standard',
   })[0].rubric_evaluations.map((row) => row.overall_score)
-  assert.deepEqual(scoreAt(2), [6, 6, 6, 6, 6])
-  assert.deepEqual(scoreAt(3), [8, 8, 8, 8, 8])
+  assert.deepEqual(scoreAt(2), [7, 7, 7, 7, 7])
+  assert.deepEqual(scoreAt(3), [9, 9, 9, 9, 9])
   assert.deepEqual(scoreAt(4), [10, 10, 10, 10, 10])
+})
+
+test('judge take names the profile priorities, their evidence and the stance', () => {
+  const [maya, daniel] = buildJudgeOwnedReviewerEvaluations({
+    judges: [judge('J101', 'Maya', 2, 5), judge('J102', 'Daniel', 5, 1)],
+    rubrics,
+    ledger: ledger(Object.fromEntries(rubrics.flatMap((rubric) => rubric.criteria.map((criterion) => [criterion.id, 2])))),
+    evaluationDepth: 'standard',
+  })
+  const mayaTake = maya.rubric_evaluations[0].judge_specific_take
+  const danielTake = daniel.rubric_evaluations[0].judge_specific_take
+  assert.match(mayaTake, /weighs .+ most \(adequately shown\)/)
+  assert.match(mayaTake, /risk-tolerant stance adds/)
+  assert.match(danielTake, /strict stance takes off/)
+  assert.doesNotMatch(mayaTake, /identical for every judge/)
 })
 
 test('missing canonical evidence remains unavailable instead of becoming zero', () => {
