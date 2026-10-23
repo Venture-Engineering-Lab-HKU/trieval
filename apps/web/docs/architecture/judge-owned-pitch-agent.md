@@ -68,7 +68,7 @@ secondary. The mapping is fixed before reading a deck and lives in
 `judge-owned-scoring.ts`. A category starts from the anchored source evidence:
 
 ```text
-anchor position = 1 + (anchor level × 2.25)
+anchor position = 2 + (anchor level × 2)
 profile evidence = 0.50 × decisive
                  + 0.25 × secondary
                  + 0.25 × weighted category evidence
@@ -77,13 +77,21 @@ rater severity = (3 - strictness) × 0.4075
 score = profile evidence + rater severity + priority-attainment adjustment
 ```
 
-Priority attainment contributes `-2` for failed, `-1` for partial, `0` for
-satisfied and `+1` for exceeded. Results are clamped to `1`–`9` unless both
-priority criteria reach anchor level four, in which case `10` is available, then
-rounded once to one decimal. This produces opinion differences from declared
+Priority attainment contributes `-1` when the decisive priority fails (level
+zero, or both priorities at level one or below), `+0.5` when both priorities reach
+level four, and `0` otherwise. Results are clamped to `1`–`10` and rounded once to
+one decimal. This produces opinion differences from declared
 priorities and severity while keeping the underlying facts identical.
 
-The system is intentionally not calibrated to copy one human reference panel.
+Report contract v6 recalibrated the scale. Anchor levels now sit on the same
+2/4/6/8/10 positions a human 1–5 panel rating occupies on a ten-point scale, so
+adequate evidence (level 2) reads as 6 and strong evidence (level 3) as 8 for a
+neutral judge. v5 used `1 + level × 2.25`, a `-1` penalty for an adequate
+decisive priority and a `9` ceiling unless both priorities reached level four;
+with deck-only evidence rarely reaching level four, that capped almost every
+category below 8.
+
+The system is still not fitted to one human reference panel.
 Its claim is narrower: the declared judge profile must causally and repeatably
 affect the category opinion. Variation is not forced for its own sake; identical
 scores remain valid when different profiles genuinely reach the same result.

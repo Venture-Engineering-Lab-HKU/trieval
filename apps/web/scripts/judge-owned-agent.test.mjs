@@ -123,6 +123,19 @@ test('identical evidence produces deterministic but strongly different profile-o
   assert.ok(first.flatMap((row) => row.rubric_evaluations).some((row) => !Number.isInteger(row.overall_score)))
 })
 
+test('score scale lets adequate evidence read as mid-scale and strong evidence reach eight', () => {
+  const neutral = [judge('J104', 'Neutral', 3, 3)]
+  const scoreAt = (level) => buildJudgeOwnedReviewerEvaluations({
+    judges: neutral,
+    rubrics,
+    ledger: ledger(Object.fromEntries(rubrics.flatMap((rubric) => rubric.criteria.map((criterion) => [criterion.id, level])))),
+    evaluationDepth: 'standard',
+  })[0].rubric_evaluations.map((row) => row.overall_score)
+  assert.deepEqual(scoreAt(2), [6, 6, 6, 6, 6])
+  assert.deepEqual(scoreAt(3), [8, 8, 8, 8, 8])
+  assert.deepEqual(scoreAt(4), [10, 10, 10, 10, 10])
+})
+
 test('missing canonical evidence remains unavailable instead of becoming zero', () => {
   const shared = ledger()
   const criterion = shared.categories[0].criteria[0]
