@@ -5,9 +5,9 @@ import type { GroupCategoryRanking } from './ranking-contracts'
 
 // Only these persisted contracts define category scores on a 1.0–10.0 scale.
 // Direct-provider metadata describes other legacy outputs and is not this scale.
-// v5 and v6 use different score math; the contract version is part of the
-// model snapshot in every pool signature, so the two never share a ranking.
-const RANKABLE_CONTRACTS = new Set(['judge-owned-pitch-report-v5', 'judge-owned-pitch-report-v6'])
+// v5, v6 and v7 use different score math; the contract version is part of the
+// model snapshot in every pool signature, so they never share a ranking.
+const RANKABLE_CONTRACTS = new Set(['judge-owned-pitch-report-v5', 'judge-owned-pitch-report-v6', 'judge-owned-pitch-report-v7'])
 
 export type RankingReportRow = {
   report_id: string
