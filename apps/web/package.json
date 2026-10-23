@@ -39,6 +39,7 @@
     "test:profiles": "node --test scripts/profile-editor.test.mjs",
     "test:teams": "node --test scripts/team-settings.test.mjs",
     "test:reports": "node --test scripts/report-read-adapters.test.mjs",
+    "calibrate:scores": "node --experimental-strip-types --experimental-loader ./scripts/ts-path-loader.mjs scripts/calibrate-against-human-scores.mjs",
     "test:competitors": "node --test scripts/competitor-comparisons.test.mjs",
     "test:opportunities": "node --test scripts/startup-opportunities.test.mjs",
     "test:rankings": "node --test scripts/submission-ranking.test.mjs",

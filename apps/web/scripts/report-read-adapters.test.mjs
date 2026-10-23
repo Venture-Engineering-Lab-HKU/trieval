@@ -375,6 +375,15 @@ test('pitch feedback separates business evidence from presentation within the sa
   assert.equal(presentation.reason, 'The intended user is hard to identify.')
 })
 
+test('pitch feedback priorities bucket v5 and v6 criterion positions the same way', () => {
+  const priorityAt = (position) => view.buildPitchImprovementPlan([result({ visual_evidence: [{
+    rubric_id: 'narrative_emotion', rubric_name: 'Narrative & Emotion', score: 5,
+    criterion_scores: { clarity: position }, criterion_reasoning: { clarity: 'The intended user is hard to identify.' },
+  }] })])[0]?.priority
+  // Anchor level 1 is 3.25 (v5) or 4 (v6); level 2 is 5.5 (v5) or 6 (v6).
+  assert.deepEqual([3.25, 4, 5.5, 6].map(priorityAt), ['High', 'High', 'Medium', 'Medium'])
+})
+
 test('pitch feedback uses actual criterion labels and retains the explanation separately from the next step', () => {
   const [item] = view.buildPitchImprovementPlan([result({ visual_evidence: [{
     rubric_id: 'evidence_traction', rubric_name: 'Evidence & Traction', score: 4,

@@ -135,9 +135,14 @@ function recommendationParts(action: string, fallbackReason?: string | null) {
   }
 }
 
+// Thresholds sit at the anchor level 1 and level 2 criterion positions of the
+// v6 scale (4 and 6). They also bucket v5 positions (3.25 and 5.5) the same way.
+const WEAK_CRITERION_POSITION = 4
+const ADEQUATE_CRITERION_POSITION = 6
+
 function improvementPriority(score: number | null): PitchImprovementPriority {
-  if (score === null || score <= 3.25) return 'High'
-  if (score <= 5.5) return 'Medium'
+  if (score === null || score <= WEAK_CRITERION_POSITION) return 'High'
+  if (score <= ADEQUATE_CRITERION_POSITION) return 'Medium'
   return 'Low'
 }
 
@@ -170,7 +175,7 @@ function improvementCandidate(rubric: RubricView) {
   // A stored category may contain only the first few recommendations. Do not
   // attach an unrelated recommendation to the weakest criterion's explanation.
   const sourceAction = matchedAction || (guidance
-    ? weakestScore !== null && weakestScore <= 5.5
+    ? weakestScore !== null && weakestScore <= ADEQUATE_CRITERION_POSITION
       ? `Improve ${guidance.criterionName.toLowerCase()}`
       : null
     : rubric.score === null && !rubric.actions.length

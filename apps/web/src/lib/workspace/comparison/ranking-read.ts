@@ -3,9 +3,11 @@ import { asOne } from '@/lib/evaluation/reports/relations'
 import type { DeckRow } from './summary-contracts'
 import type { GroupCategoryRanking } from './ranking-contracts'
 
-// Only this persisted contract defines category scores on a 1.0–10.0 scale.
+// Only these persisted contracts define category scores on a 1.0–10.0 scale.
 // Direct-provider metadata describes other legacy outputs and is not this scale.
-const RANKABLE_CONTRACT = 'judge-owned-pitch-report-v5'
+// v5 and v6 use different score math; the contract version is part of the
+// model snapshot in every pool signature, so the two never share a ranking.
+const RANKABLE_CONTRACTS = new Set(['judge-owned-pitch-report-v5', 'judge-owned-pitch-report-v6'])
 
 export type RankingReportRow = {
   report_id: string
@@ -58,7 +60,7 @@ export function latestRankingReports(reports: RankingReportRow[]): RankingReport
 
 export function hasRankableContract(report: RankingReportRow): boolean {
   const model = asOne(report.evaluation_jobs)?.model_snapshot
-  return record(model) && model.report_contract_version === RANKABLE_CONTRACT && model.aggregation === 'none'
+  return record(model) && RANKABLE_CONTRACTS.has(String(model.report_contract_version)) && model.aggregation === 'none'
 }
 
 /** Compare saved category opinions only; never read compatibility aggregates. */

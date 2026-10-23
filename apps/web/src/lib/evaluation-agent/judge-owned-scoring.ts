@@ -4,7 +4,7 @@ import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judge
 import type { GeminiDirectRubric } from './gemini-direct-pdf-lab'
 import type { EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult } from './types'
 
-export const JUDGE_OWNED_REPORT_VERSION = 'judge-owned-pitch-report-v5'
+export const JUDGE_OWNED_REPORT_VERSION = 'judge-owned-pitch-report-v6'
 export { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
 export const MINIMUM_PITCH_DECK_JUDGE_COUNT = 3
 
@@ -167,8 +167,13 @@ function oneDecimal(value: number) {
   return Math.round((value + Number.EPSILON) * 10) / 10
 }
 
+// Anchor levels map onto the same 2/4/6/8/10 positions a human 1-5 panel
+// rating occupies on a ten-point scale: level 2 (adequate) reads as 6 and
+// level 3 (strong) as 8. The v5 map (1 + level × 2.25) put "strong" at 7.75,
+// which, combined with deck-only evidence rarely reaching level 4, capped
+// almost every category below 8.
 function criterionPosition(level: number | null): number | null {
-  return typeof level === 'number' ? 1 + clamp(level, 0, 4) * 2.25 : null
+  return typeof level === 'number' ? 2 + clamp(level, 0, 4) * 2 : null
 }
 
 function criterionMap(category: SharedCategoryAssessment) {
@@ -201,7 +206,10 @@ function attainment(decisive: number, secondary: number) {
   return 'satisfied' as const
 }
 
-const ATTAINMENT_ADJUSTMENT = { failed: -2, partial: -1, satisfied: 0, exceeded: 1 } as const
+// Symmetric and small. Adequate evidence on a priority is not penalised: the
+// 0.5/0.25 priority weighting already moves the score, and a large step here
+// made a single one-level evidence flip swing a category by two points.
+const ATTAINMENT_ADJUSTMENT = { failed: -1, partial: 0, satisfied: 0, exceeded: 0.5 } as const
 
 function prioritiesFor(judge: Judge, rubric: GeminiDirectRubric): PriorityPair {
   const fixed = FIXED_PROFILE_PRIORITIES[judge.judge_id]?.[rubric.id]
@@ -228,9 +236,8 @@ function scoreCategory(judge: Judge, category: SharedCategoryAssessment, rubric:
     0.25 * sharedPosition
   )
   const judgeSeverity = severity(judge)
-  const ceiling = decisiveLevel === 4 && secondaryLevel === 4 && priorityState === 'exceeded' ? 10 : 9
   const raw = profilePosition + judgeSeverity + ATTAINMENT_ADJUSTMENT[priorityState]
-  const score = oneDecimal(clamp(raw, 1, ceiling))
+  const score = oneDecimal(clamp(raw, 1, 10))
 
   return {
     score,
@@ -241,7 +248,7 @@ function scoreCategory(judge: Judge, category: SharedCategoryAssessment, rubric:
       rater_severity: oneDecimal(judgeSeverity),
       priority_attainment: priorityState,
       priority_attainment_adjustment: ATTAINMENT_ADJUSTMENT[priorityState],
-      evidence_ceiling: ceiling,
+      evidence_ceiling: 10,
       pre_round_total: Number(raw.toFixed(4)),
     },
   }
@@ -344,7 +351,7 @@ export function buildJudgeOwnedReviewerEvaluations(input: {
       pros: firstItems(rubricEvaluations.flatMap((item) => item.strengths)),
       cons: firstItems(rubricEvaluations.flatMap((item) => item.concerns)),
       recommendations: firstItems(rubricEvaluations.flatMap((item) => item.recommendations)),
-      prompt_used: 'judge-owned-shared-evidence-v5',
+      prompt_used: 'judge-owned-shared-evidence-v6',
       raw_response: {
         pipeline: 'judge_owned_shared_evidence',
         report_contract_version: JUDGE_OWNED_REPORT_VERSION,
