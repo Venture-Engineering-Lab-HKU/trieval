@@ -9,7 +9,8 @@ import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
 import { ReportDisplayFieldPicker } from './report-display-field-picker'
 import { useReportDisplayPreferences } from './use-report-display-preferences'
-import { ActionChecklist, JudgeReasoning, ReportVerdict, ScoreTable } from './founder-report'
+import { ActionPlan, JudgeDetails, ReportOverview, ReportSteps } from './founder-report'
+import { ScoreRing } from './score-ring'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
 import type { ReportOutputField } from '@/lib/evaluation/reports/display-preferences'
@@ -19,7 +20,6 @@ import {
   compactText,
   scoreScale,
   formatScore,
-  scorePercent,
   scoreLabel,
   formatVote,
   humanizeKey,
@@ -49,51 +49,6 @@ function reviewerIdentity(report: EvaluationResultsReport, index: number) {
     name: match?.[1]?.trim() || fullName,
     role: match?.[2]?.trim() || firstText(report.judge_title, report.panel_name, report.assignment_type === 'human' ? 'Human reviewer' : 'Reviewer'),
   }
-}
-
-function ScoreRing({
-  score,
-  scale = scoreScale(score),
-  size = 'size-32',
-  dark = false,
-}: {
-  score?: number | null
-  scale?: number
-  size?: string
-  dark?: boolean
-}) {
-  const degrees = scorePercent(score, scale) * 3.6
-  const track = 'var(--border)'
-  const isCompact = size === 'size-[42px]'
-  const showCaption = size === 'size-32' || size === 'size-36'
-  const textClass = size === 'size-32' || size === 'size-36'
-    ? 'text-2xl'
-    : size === 'size-24'
-      ? 'text-lg'
-      : isCompact
-        ? 'text-[0.8125rem]'
-        : 'text-sm'
-
-  return (
-    <div
-      className={cn('grid shrink-0 place-items-center rounded-full', size)}
-      role="img" aria-label={typeof score === 'number' && Number.isFinite(score) ? `Score ${formatScore(score)} out of ${scale}` : 'Score unavailable'}
-      style={{ background: `conic-gradient(var(--primary) 0deg ${degrees}deg, ${track} ${degrees}deg 360deg)` }}
-    >
-      <div className="grid size-[78%] place-items-center rounded-full bg-card">
-        <div className="flex h-full min-h-0 flex-col items-center justify-center text-center">
-          <div className={cn('font-semibold leading-none', dark ? 'text-success' : 'text-foreground', textClass)}>
-            {formatScore(score)}
-          </div>
-          {showCaption ? (
-            <div className="mt-1.5 text-[10px] font-semibold uppercase leading-none text-muted-foreground">
-              Score
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  )
 }
 
 function ScorePill({ score, scale }: { score?: number | null; scale?: number }) {
@@ -600,26 +555,27 @@ function JudgeOwnedResults({ reports, selectedReport, selectedRubric, improvemen
   onOpenProfile: () => void
 }) {
   const identities = reports.map((report, index) => reviewerIdentity(report, index))
-  const selectedIndex = Math.max(0, reports.findIndex((report) => report.evaluation_id === selectedReport.evaluation_id))
   const showRecommendations = visibleOutputFields.includes('recommendations')
   const showEvidence = visibleOutputFields.includes('evidence')
-  const selectScore = (reportId: string, rubricId: string) => {
-    onReportSelect(reportId)
+  const selectArea = (rubricId: string) => {
     onRubricSelect(rubricId)
-    document.getElementById('judge-reasoning')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    document.getElementById('judge-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  return <div className="min-w-0 @container space-y-6">
-    <ReportVerdict reports={reports} identities={identities} selectedReportId={selectedReport.evaluation_id} topImprovement={improvements[0] || null} onJudgeSelect={onReportSelect} />
-    {showRecommendations && improvements.length ? <ActionChecklist improvements={improvements} reports={reports} showEvidence={showEvidence} /> : null}
-    <ScoreTable reports={reports} identities={identities} selectedReportId={selectedReport.evaluation_id} selectedRubricId={selectedRubric?.id || null} onSelect={selectScore} />
-    <JudgeReasoning
-      report={selectedReport}
-      identity={identities[selectedIndex]}
-      rubric={selectedRubric}
+  return <div className="min-w-0 @container space-y-8">
+    <ReportSteps />
+    <ReportOverview reports={reports} identities={identities} selectedReportId={selectedReport.evaluation_id} topImprovement={showRecommendations ? improvements[0] || null : null} onJudgeSelect={onReportSelect} onAreaSelect={selectArea} />
+    {showRecommendations && improvements.length ? <ActionPlan improvements={improvements} reports={reports} showEvidence={showEvidence} /> : null}
+    <JudgeDetails
+      reports={reports}
+      identities={identities}
+      selectedReport={selectedReport}
+      selectedRubric={selectedRubric}
       showReasoning={visibleOutputFields.includes('reasoning')}
       showEvidence={showEvidence}
       showRisks={visibleOutputFields.includes('risks')}
+      onReportSelect={onReportSelect}
+      onRubricSelect={onRubricSelect}
       onOpenProfile={onOpenProfile}
     />
   </div>

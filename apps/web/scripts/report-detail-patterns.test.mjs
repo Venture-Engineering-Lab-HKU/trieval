@@ -277,7 +277,7 @@ test('score ring keeps dynamic scales and clamped arcs while making zero/unknown
   assert.match(html, /aria-label="Score 0.0 out of 10"/)
   assert.match(html, /aria-label="Score unavailable"/)
   assert.match(html, /conic-gradient\(var\(--primary\) 0deg 0deg/)
-  assert.match(src, /const showCaption = size === 'size-32' \|\| size === 'size-36'/)
+  assert.match(source('components/evaluation/score-ring.tsx'), /const showCaption = size === 'size-32' \|\| size === 'size-36'/)
   assert.doesNotMatch(src, /size="size-10"/)
 })
 test('judge-owned breakdown bars remain visible with a readable track', () => {

@@ -1,10 +1,10 @@
 import type { EvaluationResultsReport, RubricView } from './contracts'
 import { normalizedText, reportRubrics, sortRubrics, evidenceReferenceLabel, type PitchImprovement } from './results-view'
 
-// Founder-facing reading of judge-owned reports. Nothing here creates a new
-// score: judge-level and panel-level aggregates stay unpublished, so leanings
-// reuse the pipeline's own rule (a judge backs a pitch when more than half of
-// its scored categories reach 7) and areas are described by their score range.
+// Founder-facing reading of judge-owned reports. There is no panel-level
+// score: leanings reuse the pipeline's own rule (a judge backs a pitch when more
+// than half of its scored categories reach 7), areas are described by their
+// range across judges, and a judge's ring shows the mean of that judge's areas.
 export const STRONG_CATEGORY_SCORE = 7
 export const WEAK_CATEGORY_SCORE = 6
 
@@ -15,13 +15,6 @@ export type JudgeLean = {
 }
 
 export type ReadinessLevel = 'ready' | 'close' | 'not_ready'
-
-export type AreaRange = {
-  id: string
-  name: string
-  low: number
-  high: number
-}
 
 export type FounderVerdict = {
   level: ReadinessLevel
@@ -40,6 +33,18 @@ export function judgeLean(report: EvaluationResultsReport): JudgeLean {
   const scores = scoredRubrics(report).map((rubric) => rubric.score)
   const strongCount = scores.filter((score) => score >= STRONG_CATEGORY_SCORE).length
   return { backs: scores.length > 0 && strongCount > scores.length / 2, strongCount, scoredCount: scores.length }
+}
+
+export function judgeAverage(report: EvaluationResultsReport) {
+  const scores = scoredRubrics(report).map((rubric) => rubric.score)
+  return scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null
+}
+
+export type AreaRange = {
+  id: string
+  name: string
+  low: number
+  high: number
 }
 
 export function areaRanges(reports: EvaluationResultsReport[]): AreaRange[] {
