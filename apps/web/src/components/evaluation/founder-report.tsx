@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ArrowDown, Check } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
@@ -27,6 +27,7 @@ import {
   judgeAverage,
   judgeLean,
   judgeNote,
+  judgeOverall,
   STRONG_CATEGORY_SCORE,
   type ReadinessLevel,
 } from '@/lib/evaluation/reports/founder-summary'
@@ -36,25 +37,25 @@ type JudgeIdentity = { name: string; role: string | null }
 
 const READINESS: Record<ReadinessLevel, { label: string; tone: string }> = {
   ready: { label: 'Ready to pitch', tone: 'bg-success-surface text-success' },
-  close: { label: 'Close to ready', tone: 'bg-warning text-warning-foreground' },
-  not_ready: { label: 'Not investor-ready yet', tone: 'bg-danger-surface text-destructive' },
+  close: { label: 'Getting close', tone: 'bg-success-surface text-success' },
+  not_ready: { label: 'A few fixes before investors', tone: 'bg-warning text-warning-foreground' },
 }
 
 const STEPS = [
-  { id: 'report-overview', label: 'Where you stand' },
+  { id: 'report-overview', label: 'What the judges think' },
   { id: 'action-plan', label: 'What to fix first' },
-  { id: 'judge-details', label: 'Judge details' },
+  { id: 'judge-details', label: 'Full evaluation by area' },
 ] as const
 
 function scoreTone(score?: number | null) {
   if (typeof score !== 'number' || !Number.isFinite(score)) return 'bg-muted text-muted-foreground'
   if (score >= STRONG_CATEGORY_SCORE) return 'bg-success-surface text-success'
-  if (score < 5) return 'bg-danger-surface text-destructive'
-  return 'bg-warning text-warning-foreground'
+  if (score < 5) return 'bg-warning text-warning-foreground'
+  return 'bg-muted text-foreground'
 }
 
 function LeanBadge({ backs }: { backs: boolean }) {
-  return <span className={cn('inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-bold', backs ? 'bg-success-surface text-success' : 'bg-danger-surface text-destructive')}>{backs ? 'Would back it' : 'Not yet'}</span>
+  return <span className={cn('inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-bold', backs ? 'bg-success-surface text-success' : 'bg-muted text-muted-foreground')}>{backs ? 'Would back it' : 'Not convinced yet'}</span>
 }
 
 function StepHeading({ step, id, title, description, aside }: { step: number; id: string; title: string; description?: string; aside?: ReactNode }) {
@@ -83,84 +84,103 @@ export function ReportSteps() {
   )
 }
 
-export function ReportOverview({ reports, identities, selectedReportId, topImprovement, onJudgeSelect, onAreaSelect }: {
+export function ReportOverview({ reports, identities, topImprovement, onJudgeOpen }: {
   reports: EvaluationResultsReport[]
   identities: JudgeIdentity[]
-  selectedReportId: string
   topImprovement: PitchImprovement | null
-  onJudgeSelect: (id: string) => void
-  onAreaSelect: (rubricId: string) => void
+  onJudgeOpen: (id: string) => void
 }) {
   const verdict = useMemo(() => founderVerdict(reports), [reports])
-  const areas = useMemo(() => areaRanges(reports), [reports])
   const readiness = READINESS[verdict.level]
   const summary = verdict.judges === 0
-    ? 'No area could be scored from this submission.'
+    ? 'No area could be scored from this submission yet.'
     : verdict.backers === 0
-      ? `None of the ${verdict.judges} judges would back this pitch yet.`
+      ? `None of the ${verdict.judges} judges would back it yet, but each one says what would change their mind.`
       : `${verdict.backers} of ${verdict.judges} judges would back this pitch today.`
 
   return (
     <section aria-labelledby="report-overview" className="min-w-0 scroll-mt-6 space-y-4">
-      <StepHeading step={1} id="report-overview" title="Where you stand" />
-      <div className="grid min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-        <div className="min-w-0 border-b border-border p-6 @5xl:border-b-0 @5xl:border-r">
+      <StepHeading step={1} id="report-overview" title="What the judges think" />
+      <div className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-panel)] border border-border bg-card p-6 @4xl:flex-row @4xl:items-center @4xl:justify-between">
+        <div className="min-w-0">
           <span className={cn('inline-flex rounded-full px-3 py-1 text-xs font-bold', readiness.tone)}>{readiness.label}</span>
-          <p className="mt-3 text-balance text-2xl font-black leading-8 tracking-[-0.02em]">{summary}</p>
-          {topImprovement ? (
-            <a href="#action-plan" className="mt-4 flex items-start gap-2 rounded-[var(--radius-control)] bg-muted/60 px-3 py-2.5 text-sm font-medium leading-5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <ArrowDown className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <span><span className="font-bold">Start here: </span>{topImprovement.action}</span>
-            </a>
-          ) : null}
-          <ul className="mt-6 grid grid-cols-3 gap-2" aria-label="Judges">
-            {reports.map((report, index) => {
-              const lean = judgeLean(report)
-              const selected = report.evaluation_id === selectedReportId
-              return (
-                <li key={report.evaluation_id} className="min-w-0">
-                  <Button type="button" variant="ghost" aria-pressed={selected} onClick={() => onJudgeSelect(report.evaluation_id)} className={cn('h-auto w-full flex-col gap-2 whitespace-normal rounded-[var(--radius-control)] border px-2 py-3', selected ? 'border-foreground' : 'border-transparent')}>
-                    <ScoreRing score={judgeAverage(report)} scale={10} size="size-20" />
-                    <span className="text-sm font-bold">{identities[index].name}</span>
-                    <LeanBadge backs={lean.backs} />
-                  </Button>
-                </li>
-              )
-            })}
-          </ul>
-          <p className="mt-3 text-xs font-medium leading-5 text-muted-foreground">Each ring is the average of that judge&apos;s areas. A judge backs a pitch when most areas score {STRONG_CATEGORY_SCORE} or higher.</p>
+          <p className="mt-2 max-w-2xl text-balance text-xl font-bold leading-7">{summary}</p>
         </div>
-
-        <div className="min-w-0 p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-base font-bold">Scores by area</h3>
-            <p className="text-xs font-semibold text-muted-foreground">Each dot is one judge · out of 10</p>
-          </div>
-          <ul className="mt-4 space-y-1">
-            {areas.map((area) => {
-              const scores = reports.map((report, index) => ({ index, score: reportRubrics(report).find((rubric) => rubric.id === area.id)?.score }))
-              return (
-                <li key={area.id}>
-                  <Button type="button" variant="ghost" onClick={() => onAreaSelect(area.id)} aria-label={`${area.name}: ${scores.map(({ index, score }) => `${identities[index].name} ${formatScore(score)}`).join(', ')}`} className="grid h-auto w-full grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-3 gap-y-1 whitespace-normal px-2 py-2.5 text-left font-normal @xl:grid-cols-[minmax(0,9rem)_minmax(0,1fr)_3.5rem] @5xl:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_4rem]">
-                    <span className="col-span-2 truncate text-sm font-bold @xl:col-span-1">{area.name}</span>
-                    <span aria-hidden="true" className="relative h-6">
-                      <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-border" />
-                      <span className="absolute top-1/2 h-px w-px" style={{ left: `${STRONG_CATEGORY_SCORE * 10}%` }}><span className="absolute -top-3 h-6 border-l border-dashed border-muted-foreground/60" /></span>
-                      <span className={cn('absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full', area.low >= STRONG_CATEGORY_SCORE ? 'bg-success' : area.high < 5 ? 'bg-destructive' : 'bg-foreground/60')} style={{ left: `${scorePercent(area.low, 10)}%`, width: `${Math.max(scorePercent(area.high, 10) - scorePercent(area.low, 10), 0.8)}%` }} />
-                      {scores.map(({ index, score }) => typeof score === 'number' ? (
-                        <span key={index} title={`${identities[index].name}: ${formatScore(score)}`} className={cn('absolute top-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-card text-[0.625rem] font-bold', scoreTone(score))} style={{ left: `${scorePercent(score, 10)}%` }}>{identities[index].name.charAt(0)}</span>
-                      ) : null)}
-                    </span>
-                    <span className="text-right text-xs font-semibold tabular-nums text-muted-foreground">{area.low === area.high ? formatScore(area.low) : `${formatScore(area.low)}–${formatScore(area.high)}`}</span>
-                  </Button>
-                </li>
-              )
-            })}
-          </ul>
-          <p className="mt-3 text-xs font-medium text-muted-foreground">The dashed line marks {STRONG_CATEGORY_SCORE}, the level judges treat as strong. Select an area to read the reasoning.</p>
-        </div>
+        {topImprovement ? (
+          <a href="#action-plan" className="flex shrink-0 items-start gap-2 rounded-[var(--radius-control)] bg-primary/15 px-4 py-3 text-sm font-medium leading-5 hover:bg-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring @4xl:max-w-sm">
+            <ArrowDown className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span><span className="font-bold">Start here: </span>{topImprovement.action}</span>
+          </a>
+        ) : null}
       </div>
+
+      <ul className="grid min-w-0 gap-4 @4xl:grid-cols-3" aria-label="Each judge's overall evaluation">
+        {reports.map((report, index) => {
+          const identity = identities[index]
+          const lean = judgeLean(report)
+          const overall = judgeOverall(report)
+          return (
+            <li key={report.evaluation_id} className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-panel)] border border-border bg-card p-5">
+              <div className="flex items-center gap-4">
+                <ScoreRing score={judgeAverage(report)} scale={10} size="size-24" />
+                <div className="min-w-0">
+                  <p className="text-xl font-black tracking-[-0.02em]">{identity.name}</p>
+                  {identity.role ? <p className="text-xs font-semibold text-muted-foreground">{identity.role}</p> : null}
+                  <div className="mt-2"><LeanBadge backs={lean.backs} /></div>
+                </div>
+              </div>
+              {overall.best ? (
+                <p className="text-sm font-medium leading-6">
+                  Rates <strong>{overall.best.name}</strong> highest ({formatScore(overall.best.score)}){overall.worst ? <> and <strong>{overall.worst.name}</strong> lowest ({formatScore(overall.worst.score)})</> : null}.
+                </p>
+              ) : null}
+              {overall.liked ? <div className="rounded-[var(--radius-control)] bg-success-surface px-3 py-2.5 text-sm font-medium leading-5"><p className="text-xs font-bold text-success">What {identity.name} liked</p><p className="mt-1">{overall.liked}</p></div> : null}
+              {overall.wants ? <div className="rounded-[var(--radius-control)] bg-muted/70 px-3 py-2.5 text-sm font-medium leading-5"><p className="text-xs font-bold text-muted-foreground">What {identity.name} wants to see</p><p className="mt-1">{overall.wants}</p></div> : null}
+              <Button type="button" variant="outline" size="sm" className="mt-auto self-start" onClick={() => onJudgeOpen(report.evaluation_id)}>Read {identity.name}&apos;s full evaluation<ArrowRight className="size-4" /></Button>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="text-xs font-medium text-muted-foreground">Each ring is the average of that judge&apos;s five areas, out of 10. A judge backs a pitch when most areas score {STRONG_CATEGORY_SCORE} or higher.</p>
     </section>
+  )
+}
+
+export function AreaComparison({ reports, identities, onAreaSelect }: {
+  reports: EvaluationResultsReport[]
+  identities: JudgeIdentity[]
+  onAreaSelect: (rubricId: string) => void
+}) {
+  const areas = useMemo(() => areaRanges(reports), [reports])
+  if (reports.length < 2 || !areas.length) return null
+  return (
+    <details className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card">
+      <summary className="min-h-11 cursor-pointer rounded-[var(--radius-panel)] px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Compare judges by area</summary>
+      <div className="border-t border-border p-5">
+        <p className="text-xs font-semibold text-muted-foreground">Each dot is one judge, out of 10. The dashed line marks {STRONG_CATEGORY_SCORE}, the level judges treat as strong.</p>
+        <ul className="mt-3 space-y-1">
+          {areas.map((area) => {
+            const scores = reports.map((report, index) => ({ index, score: reportRubrics(report).find((rubric) => rubric.id === area.id)?.score }))
+            return (
+              <li key={area.id}>
+                <Button type="button" variant="ghost" onClick={() => onAreaSelect(area.id)} aria-label={`${area.name}: ${scores.map(({ index, score }) => `${identities[index].name} ${formatScore(score)}`).join(', ')}`} className="grid h-auto w-full grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-3 gap-y-1 whitespace-normal px-2 py-2.5 text-left font-normal @xl:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_4rem]">
+                  <span className="col-span-2 truncate text-sm font-bold @xl:col-span-1">{area.name}</span>
+                  <span aria-hidden="true" className="relative h-6">
+                    <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-border" />
+                    <span className="absolute top-1/2 h-px w-px" style={{ left: `${STRONG_CATEGORY_SCORE * 10}%` }}><span className="absolute -top-3 h-6 border-l border-dashed border-muted-foreground/60" /></span>
+                    <span className={cn('absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full', area.low >= STRONG_CATEGORY_SCORE ? 'bg-success' : 'bg-foreground/40')} style={{ left: `${scorePercent(area.low, 10)}%`, width: `${Math.max(scorePercent(area.high, 10) - scorePercent(area.low, 10), 0.8)}%` }} />
+                    {scores.map(({ index, score }) => typeof score === 'number' ? (
+                      <span key={index} title={`${identities[index].name}: ${formatScore(score)}`} className={cn('absolute top-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-card text-[0.625rem] font-bold', scoreTone(score))} style={{ left: `${scorePercent(score, 10)}%` }}>{identities[index].name.charAt(0)}</span>
+                    ) : null)}
+                  </span>
+                  <span className="text-right text-xs font-semibold tabular-nums text-muted-foreground">{area.low === area.high ? formatScore(area.low) : `${formatScore(area.low)}–${formatScore(area.high)}`}</span>
+                </Button>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </details>
   )
 }
 
@@ -214,7 +234,7 @@ export function ActionPlan({ improvements, reports, showEvidence }: {
             <li key={improvement.id} className={cn('flex min-w-0 flex-col gap-3 rounded-[var(--radius-panel)] border border-border bg-card p-5', checked && 'opacity-60')}>
               <div className="flex items-center justify-between gap-2">
                 <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-black text-primary-foreground">{index + 1}</span>
-                <span className={cn('text-xs font-bold', improvement.priority === 'High' ? 'text-destructive' : 'text-muted-foreground')}>{improvement.priority} priority</span>
+                <span className={cn('text-xs font-bold', improvement.priority === 'High' ? 'text-foreground' : 'text-muted-foreground')}>{improvement.priority} priority</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <FixCheckbox id={titleId} checked={checked} onToggle={() => toggle(improvement.id)} />
@@ -285,7 +305,7 @@ export function JudgeDetails({ reports, identities, selectedReport, selectedRubr
 
   return (
     <section aria-labelledby="judge-details" className="min-w-0 scroll-mt-6 space-y-4">
-      <StepHeading step={3} id="judge-details" title="Judge details" description="Pick a judge, then an area, to see why it scored the way it did." />
+      <StepHeading step={3} id="judge-details" title="Full evaluation by area" description="Pick a judge, then an area, to see why it scored the way it did." />
       <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-panel)] border border-border bg-card p-1.5" role="group" aria-label="Judge reports">
         {reports.map((report, index) => <Button key={report.evaluation_id} type="button" aria-pressed={report.evaluation_id === selectedReport.evaluation_id} variant={report.evaluation_id === selectedReport.evaluation_id ? 'outline' : 'ghost'} className="shrink-0" onClick={() => onReportSelect(report.evaluation_id)}>{identities[index].name} <span className="tabular-nums text-muted-foreground">{formatScore(judgeAverage(report))}</span></Button>)}
       </div>
@@ -310,7 +330,7 @@ export function JudgeDetails({ reports, identities, selectedReport, selectedRubr
             {listedStrengths.length || listedConcerns.length ? (
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {listedStrengths.length ? <div><p className="text-xs font-bold text-success">What works</p><ul className="mt-2 space-y-1.5 text-sm font-medium leading-5">{listedStrengths.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
-                {listedConcerns.length ? <div><p className="text-xs font-bold text-destructive">What holds it back</p><ul className="mt-2 space-y-1.5 text-sm font-medium leading-5">{listedConcerns.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
+                {listedConcerns.length ? <div><p className="text-xs font-bold text-warning-foreground">What to strengthen</p><ul className="mt-2 space-y-1.5 text-sm font-medium leading-5">{listedConcerns.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
               </div>
             ) : null}
             {criteria.length ? (

@@ -9,7 +9,7 @@ import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
 import { ReportDisplayFieldPicker } from './report-display-field-picker'
 import { useReportDisplayPreferences } from './use-report-display-preferences'
-import { ActionPlan, JudgeDetails, ReportOverview, ReportSteps } from './founder-report'
+import { ActionPlan, AreaComparison, JudgeDetails, ReportOverview, ReportSteps } from './founder-report'
 import { ScoreRing } from './score-ring'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
@@ -557,14 +557,13 @@ function JudgeOwnedResults({ reports, selectedReport, selectedRubric, improvemen
   const identities = reports.map((report, index) => reviewerIdentity(report, index))
   const showRecommendations = visibleOutputFields.includes('recommendations')
   const showEvidence = visibleOutputFields.includes('evidence')
-  const selectArea = (rubricId: string) => {
-    onRubricSelect(rubricId)
-    document.getElementById('judge-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  const showDetails = () => document.getElementById('judge-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const openJudge = (reportId: string) => { onReportSelect(reportId); showDetails() }
+  const selectArea = (rubricId: string) => { onRubricSelect(rubricId); showDetails() }
 
   return <div className="min-w-0 @container space-y-8">
     <ReportSteps />
-    <ReportOverview reports={reports} identities={identities} selectedReportId={selectedReport.evaluation_id} topImprovement={showRecommendations ? improvements[0] || null : null} onJudgeSelect={onReportSelect} onAreaSelect={selectArea} />
+    <ReportOverview reports={reports} identities={identities} topImprovement={showRecommendations ? improvements[0] || null : null} onJudgeOpen={openJudge} />
     {showRecommendations && improvements.length ? <ActionPlan improvements={improvements} reports={reports} showEvidence={showEvidence} /> : null}
     <JudgeDetails
       reports={reports}
@@ -578,6 +577,7 @@ function JudgeOwnedResults({ reports, selectedReport, selectedRubric, improvemen
       onRubricSelect={onRubricSelect}
       onOpenProfile={onOpenProfile}
     />
+    <AreaComparison reports={reports} identities={identities} onAreaSelect={selectArea} />
   </div>
 }
 

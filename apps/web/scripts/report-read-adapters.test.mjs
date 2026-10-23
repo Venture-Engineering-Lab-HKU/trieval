@@ -684,3 +684,17 @@ test('founder summary hides method boilerplate, repeats and duplicate page label
   assert.deepEqual(founder.distinctItems(['A gap.', 'a gap.', 'Another'], ['Another one']), ['A gap.'])
   assert.equal(founder.criterionLabel('market_scale'), 'Market scale')
 })
+
+test('judge overall names the highest and lowest areas with the reasons behind them', () => {
+  const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
+  const overall = founder.judgeOverall({ evaluation_id: 'maya', visual_evidence: [
+    { rubric_id: 'narrative_emotion', rubric_name: 'Narrative', score: 8.5, strengths: ['Clear founder story.'] },
+    { rubric_id: 'investor_readiness', rubric_name: 'Investor readiness', score: 3.1, concerns: ['No fundraising ask is stated.'] },
+    { rubric_id: 'risk_execution', rubric_name: 'Risk', score: 5 },
+  ] })
+  assert.equal(overall.best.name, 'Narrative')
+  assert.equal(overall.worst.name, 'Investor readiness')
+  assert.equal(overall.liked, 'Clear founder story.')
+  assert.equal(overall.wants, 'No fundraising ask is stated.')
+  assert.deepEqual(founder.judgeOverall({ evaluation_id: 'empty', visual_evidence: [] }), { best: null, worst: null, liked: null, wants: null })
+})

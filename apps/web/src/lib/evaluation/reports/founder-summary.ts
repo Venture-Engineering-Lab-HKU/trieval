@@ -1,5 +1,5 @@
 import type { EvaluationResultsReport, RubricView } from './contracts'
-import { normalizedText, reportRubrics, sortRubrics, evidenceReferenceLabel, type PitchImprovement } from './results-view'
+import { normalizedText, reportRubrics, rubricConcernItems, rubricStrengthItems, sortRubrics, evidenceReferenceLabel, type PitchImprovement } from './results-view'
 
 // Founder-facing reading of judge-owned reports. There is no panel-level
 // score: leanings reuse the pipeline's own rule (a judge backs a pitch when more
@@ -45,6 +45,27 @@ export type AreaRange = {
   name: string
   low: number
   high: number
+}
+
+export type JudgeOverall = {
+  best: (RubricView & { score: number }) | null
+  worst: (RubricView & { score: number }) | null
+  liked: string | null
+  wants: string | null
+}
+
+// One judge's overall evaluation in plain words: where they score highest and
+// lowest, the first strength behind the high score and the first concern
+// behind the low one.
+export function judgeOverall(report: EvaluationResultsReport): JudgeOverall {
+  const scored = scoredRubrics(report)
+  if (!scored.length) return { best: null, worst: null, liked: null, wants: null }
+  const ordered = [...scored].sort((left, right) => right.score - left.score)
+  const best = ordered[0]
+  const worst = ordered.length > 1 ? ordered[ordered.length - 1] : null
+  const liked = rubricStrengthItems(best)[0] || null
+  const wants = worst ? distinctItems(rubricConcernItems(worst), [liked])[0] || null : null
+  return { best, worst, liked, wants }
 }
 
 export function areaRanges(reports: EvaluationResultsReport[]): AreaRange[] {
