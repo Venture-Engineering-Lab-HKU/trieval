@@ -74,7 +74,7 @@ export function DeckResultsDrawer({
                 <StatusPill status={deck.status} />
                 {deck.rank ? (
                   <Badge variant="secondary" className="rounded-full px-2.5 py-1 text-[11px] font-semibold">
-                    Rank #{deck.rank}
+                    Summary rank #{deck.rank}
                   </Badge>
                 ) : null}
               </div>

@@ -20,6 +20,7 @@ import { JudgePanelModal } from './judge-panel-modal'
 import { ExportModal } from './export-modal'
 import { DeckResultsDrawer } from './deck-results-drawer'
 import { PdfPreviewModal } from './pdf-preview-modal'
+import { CategoryRanking } from './category-ranking'
 
 export function ComparisonGroupScreen({groupId, checking, authorized}: {groupId: string; checking: boolean; authorized: boolean}) {
   const {
@@ -121,6 +122,11 @@ export function ComparisonGroupScreen({groupId, checking, authorized}: {groupId:
             <MetricCard label="Failed" value={derived.failedDecks} icon={<RefreshCw className="size-4" />} />
           </div>
         </ReportPageHeader>
+
+        <CategoryRanking key={groupId} rankings={payload.category_rankings || []} totalPdfs={derived.pdfDecks.length} onResults={deckId => {
+          const deck = payload.decks.find(row => row.deck_id === deckId)
+          if (deck) void openDeckResults(deck)
+        }} />
 
         <GroupAnalytics derived={derived} />
 

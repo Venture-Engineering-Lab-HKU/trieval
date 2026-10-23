@@ -7,9 +7,10 @@ import { AddVersionPanel, EvaluationSetupPanel, EvaluationProgressPanel } from '
 import type { TeamSubmissionDetailController } from '@/lib/workspace/submissions/client/use-team-submission-detail'
 import type { TeamSubmissionContext } from '@/lib/workspace/submissions/team-submission-detail'
 
-export function TeamSubmissionWorkspace({ controller, context }: {
+export function TeamSubmissionWorkspace({ controller, context, actorId }: {
   controller: TeamSubmissionDetailController
   context: TeamSubmissionContext
+  actorId?: string
 }) {
   const {
     submission, branches, selectedBranch, selectedReport, inputRef, branchName, branchNotes, branchFile, addingBranch,
@@ -76,6 +77,7 @@ export function TeamSubmissionWorkspace({ controller, context }: {
       {selectedBranch ? (
         <ReportWorkspace
           branch={selectedBranch}
+          actorId={actorId}
           selectedReport={selectedReport}
           selectedReportId={selectedReport?.evaluation_id || null}
           onReportSelect={setSelectedReportId}

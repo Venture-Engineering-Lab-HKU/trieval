@@ -14,7 +14,7 @@ const loadScoreDistributionPlot = () => import('./group-analytics-plots').then(m
 export function GroupAnalytics({ derived }: { derived: ReturnType<typeof comparisonGroupAnalytics> }) {
   return (<>
         <div className="grid gap-5 @5xl:grid-cols-[minmax(0,1.38fr)_minmax(0,0.82fr)]">
-          <ChartPanel title="Leaderboard" subtitle="Ranked by recommendation votes first, then average score.">
+          <ChartPanel title="Summary leaderboard" subtitle="Summary ranks use recommendation votes first, then average score. Category ranks are shown separately above.">
             {derived.scoreBarData.length > 0 ? (
               <DeferredChart load={loadLeaderboardPlot} chartProps={{ data: derived.scoreBarData }} label="Leaderboard" className="h-[360px]" />
             ) : (

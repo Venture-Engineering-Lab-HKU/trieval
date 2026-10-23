@@ -2,6 +2,7 @@ import type { DeckContentType } from '@/lib/types'
 import type { ComparisonTrack } from '@/lib/workspace/comparison-track'
 
 export type GroupDetailsPayload = {
+  category_rankings?: import('./ranking-contracts').GroupCategoryRanking[]
   group: {
     group_id: string
     name: string

@@ -24,6 +24,84 @@ separate reader and is **not** included. Shared submission modal/drawer surfaces
 and close controls also reach existing creation/progress/comparison consumers;
 their content, callbacks and dismissal policies are retained.
 
+## Manual competitor comparisons
+
+Personal and team submission workspaces and the admin results screen include
+the same `components/submissions/competitor-comparisons.tsx` section, including
+versions without evaluations. Routes supply the current account ID; the parent
+keys the component by account and version so unsaved forms do not follow a
+selection change. No existing report score, provider request or API payload is
+changed.
+
+`lib/workspace/submissions/competitor-comparison.ts` owns the bounded five-company
+record format, source-link validation and shared spreadsheet-safe CSV projection.
+Its `client/use-competitor-comparisons.ts` hook owns browser storage, acknowledgments
+and recovery. Company descriptions, overlap, proposed differences and optional
+tests are entered by the viewer. Source URLs are links only; they are never
+fetched, scraped or sent to an AI service.
+
+Notes are local to an account and submission version in this browser. They are
+not synchronized to Supabase or shared with teammates, and the UI states that
+boundary beside the controls. CSV download preserves the notes outside browser
+storage. Invalid/unreadable stored data blocks writes rather than becoming a
+successful empty list. Failed saves keep the form open. A check against the last
+read value detects intervening tab writes and asks for an explicit reload; this
+is best-effort conflict detection, not a cross-tab transaction. Account/version
+changes and unmounts invalidate stale commands. Differences remain proposals to
+test, not verified advantages or novelty scores.
+
+`pnpm --dir apps/web run test:competitors` covers offline records, command/state
+transitions, account/version isolation, failed reads/writes, conflict recovery,
+CSV safety and actual React markup. Browser layout, native download behavior and
+live acceptance remain unverified; no browser/dev server is authorized.
+
+## Competition and accelerator suggestions
+
+The same personal/team/admin version surfaces also compose
+`components/submissions/startup-opportunities.tsx`. Sector, stage, participation
+location and an optional social/environmental-impact confirmation are supplied by
+the viewer; there is no inferred founder profile or blanket recommendation list.
+Filters reset when the account/version key changes and are not persisted or sent
+to a service. At most three matches appear, ordered by application deadline.
+
+`lib/workspace/submissions/startup-opportunities.ts` owns the manually checked
+catalog and pure matching/date rules; its `client/use-startup-opportunities.ts`
+hook owns local filters and the browser clock. Records include the organizer
+source, eligibility reference where needed, verification time, published deadline,
+participation requirements and separate program dates. These four sources were
+read on 22 October 2026:
+
+| Program | Published application deadline | Organizer source |
+|---|---|---|
+| Y Combinator Winter 2027 | 2 November 2026, 8 pm Pacific, on-time deadline | [Application](https://www.ycombinator.com/apply), [eligibility](https://www.ycombinator.com/faq) |
+| MIT Solve 2027 Global Climate Challenge | 6 November 2026, noon EST | [Challenge and eligibility](https://solve.mit.edu/challenges/2027-global-climate-challenge) |
+| HumanTech Startup Challenge 2026 | 10 November 2026, 23:59 CET | [Challenge](https://humantechsummit.com/startup-challenge/) |
+| Techstars London Spring 2027 | 18 November 2026; no closing time published | [Program](https://www.techstars.com/accelerators/london), [accelerator details](https://www.techstars.com/accelerator-hub) |
+
+The window runs strictly after the current instant through two UTC calendar
+months later, inclusive, clamping the target day at month-end. Program start
+dates are not application deadlines. Exact source times use explicit UTC offsets.
+Date-only deadlines are included only while every possible closing time across
+UTC+14 through UTC-12 falls inside the window; they disappear conservatively
+before that date rather than receiving an invented end-of-day time. A timer
+checks at least every minute and at the next deadline, and tab return refreshes
+the clock. Server rendering shows no dated recommendations before client time is
+available.
+
+Closed/unconfirmed records, unknown deadlines, future verification dates and
+nonmatching profiles are excluded. Prototype/early-customer matching for
+Techstars is deliberately conservative. MIT's concept-stage fellowship route is
+not offered; selected Solver teams' US event attendance is respected. HumanTech
+requires impact, an MVP and Warsaw attendance. Organizer pages remain the final
+eligibility/terms authority; this checked list is not comprehensive or live
+availability verification. New cohorts require a new manual source check.
+
+`pnpm --dir apps/web run test:opportunities` covers time boundaries, month-end,
+time zones, profile exclusions, source safety, clock cleanup and actual markup.
+No scraping, provider call, schema change, application submission, browser or
+development server is involved. Existing scores and evaluation prompts are
+unchanged; browser/live acceptance remains unverified.
+
 ## Ownership
 
 Source paths are relative to `apps/web/src`.

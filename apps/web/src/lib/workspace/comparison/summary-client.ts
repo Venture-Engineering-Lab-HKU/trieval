@@ -3,10 +3,11 @@ import { adminDeckEvaluationSummaries, type AgentReportRow, type LegacyEvaluatio
 import { readExportPages } from '@/lib/exports/read-pages'
 import type { ComparisonGroupRow, ComparisonGroupJudgeRow, ComparisonGroupSummary, DeckRow, EvaluationRow, VideoAnalysisRow } from './summary-contracts'
 import { comparisonSummaryJudges, comparisonGroupSummary } from './summary-read'
+import { groupCategoryRankings, hasRankableContract, latestRankingReports, type RankingReportRow, type RankingCategoryRow } from './ranking-read'
 
 // Required source failures and incomplete pages are unavailable, never empty
 // success. Group-derived FK filters avoid capped discovery/large ID-list URLs.
-export async function fetchComparisonGroupSummary(db: SupabaseClient, groupId: string): Promise<ComparisonGroupSummary | null> {
+export async function fetchComparisonGroupSummary(db: SupabaseClient, groupId: string, options: { includeCategoryRankings?: boolean } = {}): Promise<ComparisonGroupSummary | null> {
   const { data: group, error } = await db.from('comparison_groups').select('*').eq('group_id', groupId).maybeSingle()
   if (error) throw new Error('Comparison group unavailable')
   if (!group) return null
@@ -23,7 +24,9 @@ export async function fetchComparisonGroupSummary(db: SupabaseClient, groupId: s
   if (!decks.length) return comparisonGroupSummary(group as ComparisonGroupRow, judges, [], new Map(), [], [])
 
   const reportQuery = db.from('evaluation_reports')
-    .select('report_id, deck_id, average_score, pass_count, reviewer_count, created_at, evaluation_jobs!inner(rubric_snapshot, model_snapshot, status), decks!inner(comparison_group_id)', { count: 'exact' })
+    .select(options.includeCategoryRankings
+      ? 'report_id, job_id, deck_id, average_score, pass_count, reviewer_count, created_at, evaluation_jobs!inner(rubric_snapshot, model_snapshot, status, prompt_snapshot, evaluation_profile_snapshot, evaluation_depth, user_notes), decks!inner(comparison_group_id)'
+      : 'report_id, deck_id, average_score, pass_count, reviewer_count, created_at, evaluation_jobs!inner(rubric_snapshot, model_snapshot, status), decks!inner(comparison_group_id)', { count: 'exact' })
     .eq('decks.comparison_group_id', groupId).in('evaluation_jobs.status', ['completed','partial'])
     .order('created_at', { ascending: false }).order('report_id', { ascending: false })
   const evaluationQuery = db.from('evaluations')
@@ -33,9 +36,20 @@ export async function fetchComparisonGroupSummary(db: SupabaseClient, groupId: s
     .select('video_analysis_id, deck_id, status, summary, decks!inner(comparison_group_id)', { count: 'exact' })
     .eq('decks.comparison_group_id', groupId).order('video_analysis_id', { ascending: true })
   const [reports, evaluations, videoAnalyses] = await Promise.all([
-    readExportPages<AgentReportRow>((from, to) => reportQuery.range(from, to), 'report_id'),
+    readExportPages<AgentReportRow & RankingReportRow>((from, to) => reportQuery.range(from, to), 'report_id'),
     readExportPages<EvaluationRow & LegacyEvaluationRow>((from, to) => evaluationQuery.range(from, to), 'evaluation_id'),
     readExportPages<VideoAnalysisRow>((from, to) => videoQuery.range(from, to), 'video_analysis_id'),
   ])
-  return comparisonGroupSummary(group as ComparisonGroupRow, judges, decks, adminDeckEvaluationSummaries(reports, evaluations), evaluations, videoAnalyses)
+  const summary = comparisonGroupSummary(group as ComparisonGroupRow, judges, decks, adminDeckEvaluationSummaries(reports, evaluations), evaluations, videoAnalyses)
+  if (!options.includeCategoryRankings) return summary
+  let categories: RankingCategoryRow[] = []
+  if (latestRankingReports(reports).some(hasRankableContract)) {
+    // Page the category source itself; nested to-many embeds can silently cap it.
+    const categoryQuery = db.from('reviewer_rubric_evaluations')
+      .select('reviewer_rubric_evaluation_id, report_id, job_id, judge_id, custom_judge_id, judge_snapshot, rubric_id, rubric_name, overall_score, error, evaluation_reports!inner(decks!inner(comparison_group_id))', { count: 'exact' })
+      .eq('evaluation_reports.decks.comparison_group_id', groupId)
+      .order('reviewer_rubric_evaluation_id', { ascending: true })
+    categories = await readExportPages<RankingCategoryRow>((from, to) => categoryQuery.range(from, to), 'reviewer_rubric_evaluation_id')
+  }
+  return { ...summary, category_rankings: groupCategoryRankings(decks, reports, categories) }
 }
