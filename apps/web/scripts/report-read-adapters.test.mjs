@@ -654,3 +654,33 @@ test('report domain owns no UI, request, SDK or provider dependency; admin consu
   assert.match(adminController, /reports\/admin-read/)
   assert.match(adminRead, /reports\/admin-read/)
 })
+
+test('founder summary derives leanings and areas without publishing an aggregate score', () => {
+  const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
+  const judge = (id, scores) => ({ evaluation_id: id, overall_score: 0, pass_fail: false, visual_evidence: Object.entries(scores).map(([rubric_id, score]) => ({ rubric_id, rubric_name: rubric_id, score })) })
+  const reports = [
+    judge('maya', { investor_readiness: 3.6, evidence_traction: 3.9, narrative_emotion: 7.7, risk_execution: 5.9, visual_deck_quality: 8.3 }),
+    judge('daniel', { investor_readiness: 7.2, evidence_traction: 7.1, narrative_emotion: 7.4, risk_execution: 3.0, visual_deck_quality: 6.0 }),
+  ]
+  assert.deepEqual(founder.judgeLean(reports[0]), { backs: false, strongCount: 2, scoredCount: 5 })
+  assert.equal(founder.judgeLean(reports[1]).backs, true)
+  const verdict = founder.founderVerdict(reports)
+  assert.equal(verdict.level, 'close')
+  assert.equal(verdict.backers, 1)
+  assert.deepEqual([verdict.strongest.id, verdict.strongest.low, verdict.strongest.high], ['narrative_emotion', 7.4, 7.7])
+  assert.equal(verdict.weakest.id, 'risk_execution')
+  assert.ok(!('average' in verdict) && !('score' in verdict))
+  assert.equal(founder.founderVerdict([reports[0]]).level, 'not_ready')
+})
+
+test('founder summary hides method boilerplate, repeats and duplicate page labels', () => {
+  const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
+  const rubric = (takeaway) => ({ takeaway, slideReferences: [] })
+  assert.equal(founder.findingTakeaway(rubric('Maya gives 3.6/10. As Early-Stage Vision Investor, this opinion gives extra weight to market scale; the underlying evidence remains identical for every judge.')), null)
+  assert.equal(founder.findingTakeaway(rubric('Fix X: because Y'), ['Fix X: because Y']), null)
+  assert.equal(founder.findingTakeaway(rubric('Pricing is untested.')), 'Pricing is untested.')
+  assert.equal(founder.judgeNote({ comments: 'This report contains category-specific judge opinions. No judge-level or panel-level overall score is published.' }), null)
+  assert.deepEqual(founder.distinctReferenceLabels([{ slide_number: 'p. 1' }, { slide_number: 'p1' }, { slide_number: 'page-1' }, { slide_number: 'p13' }, { slide_number: 2 }]), ['Page 1', 'Page 13', 'Slide 2'])
+  assert.deepEqual(founder.distinctItems(['A gap.', 'a gap.', 'Another'], ['Another one']), ['A gap.'])
+  assert.equal(founder.criterionLabel('market_scale'), 'Market scale')
+})
