@@ -90,8 +90,15 @@ test('partial jobs can contribute successful categories but error cells, stale j
   assert.deepEqual(rank([cell('a'), cell('b'), cell('b', 9, { reviewer_rubric_evaluation_id: 'duplicate' })]), [])
 })
 
+test('v6 reports rank, but never in the same pool as v5 reports', () => {
+  const v6 = job({ model_snapshot: { ...job().model_snapshot, report_contract_version: 'judge-owned-pitch-report-v6' } })
+  const [pool] = rank([cell('a', 7), cell('b', 9)], [report('a', { evaluation_jobs: v6 }), report('b', { evaluation_jobs: v6 })])
+  assert.deepEqual(pool.rows.map(row => [row.deck_id, row.rank]), [['b', 1], ['a', 2]])
+  assert.deepEqual(rank([cell('a'), cell('b')], [report('a'), report('b', { evaluation_jobs: v6 })]), [])
+})
+
 test('missing provenance and unknown contracts withhold a ranking rather than guess settings or scale', () => {
-  for (const change of [{ prompt_snapshot: null }, { evaluation_profile_snapshot: null }, { evaluation_depth: null }, { rubric_snapshot: {} }, { status: 'running' }, { model_snapshot: { ...job().model_snapshot, reviewer: null } }, { model_snapshot: { ...job().model_snapshot, report_contract_version: 'judge-owned-pitch-report-v6' } }]) {
+  for (const change of [{ prompt_snapshot: null }, { evaluation_profile_snapshot: null }, { evaluation_depth: null }, { rubric_snapshot: {} }, { status: 'running' }, { model_snapshot: { ...job().model_snapshot, reviewer: null } }, { model_snapshot: { ...job().model_snapshot, report_contract_version: 'judge-owned-pitch-report-v7' } }]) {
     assert.deepEqual(rank(undefined, [report('a'), report('b', { evaluation_jobs: job(change) })]), [])
   }
 })
