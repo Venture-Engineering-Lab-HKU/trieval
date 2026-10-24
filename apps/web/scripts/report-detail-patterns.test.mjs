@@ -277,17 +277,13 @@ test('score ring keeps dynamic scales and clamped arcs while making zero/unknown
   assert.match(html, /aria-label="Score 0.0 out of 10"/)
   assert.match(html, /aria-label="Score unavailable"/)
   assert.match(html, /conic-gradient\(var\(--primary\) 0deg 0deg/)
-  assert.match(src, /size="size-\[42px\]"/)
-  assert.match(src, /const showCaption = size === 'size-32' \|\| size === 'size-36'/)
+  assert.match(source('components/evaluation/score-ring.tsx'), /const showCaption = size === 'size-32' \|\| size === 'size-36'/)
   assert.doesNotMatch(src, /size="size-10"/)
-  assert.doesNotMatch(src, /size="size-\[42px\]" caption/)
 })
-test('judge-owned sub-score bars remain visible and expand at wide breakpoints', () => {
-  const src = source('components/evaluation/evaluation-results-view.tsx')
-  assert.match(src, /grid-cols-\[minmax\(0,1fr\)_5rem_2rem\]/)
-  assert.match(src, /xl:grid-cols-\[minmax\(0,1fr\)_7rem_2rem\]/)
+test('judge-owned area bars remain visible with a readable track', () => {
+  const src = source('components/evaluation/founder-report.tsx')
   assert.match(src, /h-1\.5 overflow-hidden rounded-full bg-border/)
-  assert.doesNotMatch(src, /grid-cols-\[minmax\(0,1fr\)_4rem_2rem\]/)
+  assert.match(src, /scorePercent\(area\.score, 10\)/)
 })
 test('judge profile uses common native dialog and retains existing omitted-zero experience and vote fallback', () => {
   const html = render(profile.JudgeProfileDialog, { report: report({ judge_title: null, assignment_type: 'human', judge_years_in_vc: 0, recommend_vote: null, pass_fail: false }), index: 0, onClose: noop })

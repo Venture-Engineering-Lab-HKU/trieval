@@ -607,19 +607,12 @@ test('judge-owned report presents one prioritized improvement summary without ch
     result({ evaluation_id: 'review-2', raw_response, visual_evidence }),
   ] })
 
-  assert.match(markup, /Action plan/)
-  assert.match(markup, /What to change before your next version/)
-  const actionPlan = markup.slice(markup.indexOf('aria-labelledby="action-plan-heading"'))
+  assert.match(markup, /What to fix before your next version/)
+  const actionPlan = markup.slice(markup.indexOf('id="action-plan"'))
   assert.equal((actionPlan.match(/Provide stronger evidence for Customer validation/g) || []).length, 1)
-  assert.match(markup, /High priority/)
-  assert.match(actionPlan, /Business evidence/)
-  assert.match(actionPlan, /Why:/)
-  assert.match(actionPlan, /Customer demand is asserted but not demonstrated/)
-  assert.match(actionPlan, /Try next:/)
+  assert.match(actionPlan, /Evidence and traction/)
   assert.match(actionPlan, /test the need with target customers/)
-  assert.match(actionPlan, /Missing evidence means it was not shown in this submission/)
-  assert.match(markup, /Page 2/)
-  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /Action plan/)
+  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /What to fix before your next version/)
 
   const mixed = render({ reports: [result({ raw_response, visual_evidence }), result({
     evaluation_id: 'legacy', visual_evidence: [{
@@ -627,7 +620,7 @@ test('judge-owned report presents one prioritized improvement summary without ch
       criterion_scores: { feasibility: 1 }, recommendations: ['Legacy-only recommendation'],
     }],
   })] })
-  assert.doesNotMatch(mixed.slice(mixed.indexOf('aria-labelledby="action-plan-heading"')), /operational feasibility|Legacy-only recommendation/)
+  assert.doesNotMatch(mixed.slice(mixed.indexOf('id="action-plan"')), /operational feasibility|Legacy-only recommendation/)
 })
 
 test('actual submission report, criteria and evidence views preserve retained historical presentation paths', () => {
@@ -653,4 +646,25 @@ test('report domain owns no UI, request, SDK or provider dependency; admin consu
   const adminRead = readFileSync(new URL('../src/lib/evaluation/admin-results/read.ts', import.meta.url), 'utf8')
   assert.match(adminController, /reports\/admin-read/)
   assert.match(adminRead, /reports\/admin-read/)
+})
+
+test('founder summary derives leanings and judge averages without a panel score', () => {
+  const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
+  const judge = (id, scores) => ({ evaluation_id: id, overall_score: 0, pass_fail: false, visual_evidence: Object.entries(scores).map(([rubric_id, score]) => ({ rubric_id, rubric_name: rubric_id, score })) })
+  const maya = judge('maya', { investor_readiness: 3.6, evidence_traction: 3.9, narrative_emotion: 7.7, risk_execution: 5.9, visual_deck_quality: 8.3 })
+  const daniel = judge('daniel', { investor_readiness: 7.2, evidence_traction: 7.1, narrative_emotion: 7.4, risk_execution: 3.0, visual_deck_quality: 6.0 })
+  assert.deepEqual(founder.judgeLean(maya), { backs: false, strongCount: 2, scoredCount: 5 })
+  assert.equal(founder.judgeLean(daniel).backs, true)
+  assert.equal(founder.judgeAverage(maya).toFixed(2), '5.88')
+  assert.equal(founder.judgeAverage(judge('empty', {})), null)
+  assert.deepEqual(founder.founderVerdict([maya, daniel]), { backers: 1, judges: 2 })
+})
+
+test('founder summary hides method boilerplate and repeated text', () => {
+  const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
+  const rubric = (takeaway) => ({ takeaway, slideReferences: [] })
+  assert.equal(founder.findingTakeaway(rubric('Maya gives 3.6/10. As Early-Stage Vision Investor, this opinion gives extra weight to market scale; the underlying evidence remains identical for every judge.')), null)
+  assert.equal(founder.findingTakeaway(rubric('Fix X: because Y'), ['Fix X: because Y']), null)
+  assert.equal(founder.findingTakeaway(rubric('Pricing is untested.')), 'Pricing is untested.')
+  assert.deepEqual(founder.distinctItems(['A gap.', 'a gap.', 'Another'], ['Another one']), ['A gap.'])
 })
