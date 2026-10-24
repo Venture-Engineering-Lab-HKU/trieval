@@ -9,7 +9,7 @@ import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
 import { ReportDisplayFieldPicker } from './report-display-field-picker'
 import { useReportDisplayPreferences } from './use-report-display-preferences'
-import { ActionPlan, AreaComparison, JudgeDetails, ReportOverview } from './founder-report'
+import { JudgeOwnedReport } from './founder-report'
 import { ScoreRing } from './score-ring'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
@@ -544,46 +544,24 @@ function JudgeComparison({ reports }: { reports: EvaluationResultsReport[] }) {
   )
 }
 
-function JudgeOwnedResults({ reports, selectedReport, selectedRubric, improvements, visibleOutputFields, onReportSelect, onRubricSelect, onOpenProfile }: {
+function JudgeOwnedResults({ reports, selectedReport, improvements, visibleOutputFields, onReportSelect, onOpenProfile }: {
   reports: EvaluationResultsReport[]
   selectedReport: EvaluationResultsReport
-  selectedRubric: RubricView | null
   improvements: PitchImprovement[]
   visibleOutputFields: ReportOutputField[]
   onReportSelect: (id: string) => void
-  onRubricSelect: (id: string) => void
   onOpenProfile: () => void
 }) {
-  const identities = reports.map((report, index) => reviewerIdentity(report, index))
-  const showRecommendations = visibleOutputFields.includes('recommendations')
-  const showEvidence = visibleOutputFields.includes('evidence')
-  const [detailsOpen, setDetailsOpen] = useState(false)
-  const showDetails = () => {
-    setDetailsOpen(true)
-    window.requestAnimationFrame(() => document.getElementById('judge-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-  }
-  const openJudge = (reportId: string) => { onReportSelect(reportId); showDetails() }
-  const selectArea = (rubricId: string) => { onRubricSelect(rubricId); showDetails() }
-
-  return <div className="min-w-0 @container space-y-4">
-    <ReportOverview reports={reports} identities={identities} onJudgeOpen={openJudge} />
-    {showRecommendations && improvements.length ? <ActionPlan improvements={improvements} reports={reports} showEvidence={showEvidence} /> : null}
-    <details id="judge-details" open={detailsOpen} onToggle={(event) => setDetailsOpen(event.currentTarget.open)} className="min-w-0 scroll-mt-6 rounded-[var(--radius-panel)] border border-border bg-card">
-      <summary className="min-h-11 cursor-pointer rounded-[var(--radius-panel)] px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Full evaluation by judge</summary>
-      <JudgeDetails
-        reports={reports}
-        identities={identities}
-        selectedReport={selectedReport}
-        selectedRubric={selectedRubric}
-        showReasoning={visibleOutputFields.includes('reasoning')}
-        showEvidence={showEvidence}
-        showRisks={visibleOutputFields.includes('risks')}
-        onReportSelect={onReportSelect}
-        onRubricSelect={onRubricSelect}
-        onOpenProfile={onOpenProfile}
-      />
-    </details>
-    <AreaComparison reports={reports} identities={identities} onAreaSelect={selectArea} />
+  return <div className="min-w-0 @container">
+    <JudgeOwnedReport
+      reports={reports}
+      identities={reports.map((report, index) => reviewerIdentity(report, index))}
+      selectedReport={selectedReport}
+      improvements={visibleOutputFields.includes('recommendations') ? improvements : []}
+      showReasoning={visibleOutputFields.includes('reasoning')}
+      onReportSelect={onReportSelect}
+      onOpenProfile={onOpenProfile}
+    />
   </div>
 }
 
@@ -644,11 +622,9 @@ export function EvaluationResultsView({
         <JudgeOwnedResults
           reports={reports}
           selectedReport={selectedReport}
-          selectedRubric={selectedRubric}
           improvements={pitchImprovements}
           visibleOutputFields={visibleOutputFields}
           onReportSelect={selectReport}
-          onRubricSelect={setSelectedRubricId}
           onOpenProfile={() => setProfileOpen(true)}
         />
         <ReportDisplayControls visibleFields={visibleOutputFields} onToggle={toggleOutputField} />

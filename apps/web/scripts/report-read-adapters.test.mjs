@@ -607,18 +607,12 @@ test('judge-owned report presents one prioritized improvement summary without ch
     result({ evaluation_id: 'review-2', raw_response, visual_evidence }),
   ] })
 
-  assert.match(markup, /What to fix first/)
-  assert.match(markup, /Before your next version/)
-  const actionPlan = markup.slice(markup.indexOf('aria-labelledby="action-plan"'), markup.indexOf('id="judge-details"'))
+  assert.match(markup, /What to fix before your next version/)
+  const actionPlan = markup.slice(markup.indexOf('id="action-plan"'))
   assert.equal((actionPlan.match(/Provide stronger evidence for Customer validation/g) || []).length, 1)
-  assert.match(markup, /High priority/)
-  assert.match(actionPlan, /Business evidence/)
-  assert.match(actionPlan, /Why:/)
-  assert.match(actionPlan, /Customer demand is asserted but not demonstrated/)
-  assert.match(actionPlan, /Try next:/)
+  assert.match(actionPlan, /Evidence and traction/)
   assert.match(actionPlan, /test the need with target customers/)
-  assert.match(markup, /Page 2/)
-  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /What to fix first/)
+  assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /What to fix before your next version/)
 
   const mixed = render({ reports: [result({ raw_response, visual_evidence }), result({
     evaluation_id: 'legacy', visual_evidence: [{
@@ -626,7 +620,7 @@ test('judge-owned report presents one prioritized improvement summary without ch
       criterion_scores: { feasibility: 1 }, recommendations: ['Legacy-only recommendation'],
     }],
   })] })
-  assert.doesNotMatch(mixed.slice(mixed.indexOf('aria-labelledby="action-plan"'), mixed.indexOf('id="judge-details"')), /operational feasibility|Legacy-only recommendation/)
+  assert.doesNotMatch(mixed.slice(mixed.indexOf('id="action-plan"')), /operational feasibility|Legacy-only recommendation/)
 })
 
 test('actual submission report, criteria and evidence views preserve retained historical presentation paths', () => {
@@ -654,46 +648,23 @@ test('report domain owns no UI, request, SDK or provider dependency; admin consu
   assert.match(adminRead, /reports\/admin-read/)
 })
 
-test('founder summary derives leanings and areas without publishing an aggregate score', () => {
+test('founder summary derives leanings and judge averages without a panel score', () => {
   const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
   const judge = (id, scores) => ({ evaluation_id: id, overall_score: 0, pass_fail: false, visual_evidence: Object.entries(scores).map(([rubric_id, score]) => ({ rubric_id, rubric_name: rubric_id, score })) })
-  const reports = [
-    judge('maya', { investor_readiness: 3.6, evidence_traction: 3.9, narrative_emotion: 7.7, risk_execution: 5.9, visual_deck_quality: 8.3 }),
-    judge('daniel', { investor_readiness: 7.2, evidence_traction: 7.1, narrative_emotion: 7.4, risk_execution: 3.0, visual_deck_quality: 6.0 }),
-  ]
-  assert.deepEqual(founder.judgeLean(reports[0]), { backs: false, strongCount: 2, scoredCount: 5 })
-  assert.equal(founder.judgeLean(reports[1]).backs, true)
-  const verdict = founder.founderVerdict(reports)
-  assert.equal(verdict.level, 'close')
-  assert.equal(verdict.backers, 1)
-  assert.deepEqual([verdict.strongest.id, verdict.strongest.low, verdict.strongest.high], ['narrative_emotion', 7.4, 7.7])
-  assert.equal(verdict.weakest.id, 'risk_execution')
-  assert.ok(!('average' in verdict) && !('score' in verdict))
-  assert.equal(founder.founderVerdict([reports[0]]).level, 'not_ready')
+  const maya = judge('maya', { investor_readiness: 3.6, evidence_traction: 3.9, narrative_emotion: 7.7, risk_execution: 5.9, visual_deck_quality: 8.3 })
+  const daniel = judge('daniel', { investor_readiness: 7.2, evidence_traction: 7.1, narrative_emotion: 7.4, risk_execution: 3.0, visual_deck_quality: 6.0 })
+  assert.deepEqual(founder.judgeLean(maya), { backs: false, strongCount: 2, scoredCount: 5 })
+  assert.equal(founder.judgeLean(daniel).backs, true)
+  assert.equal(founder.judgeAverage(maya).toFixed(2), '5.88')
+  assert.equal(founder.judgeAverage(judge('empty', {})), null)
+  assert.deepEqual(founder.founderVerdict([maya, daniel]), { backers: 1, judges: 2 })
 })
 
-test('founder summary hides method boilerplate, repeats and duplicate page labels', () => {
+test('founder summary hides method boilerplate and repeated text', () => {
   const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
   const rubric = (takeaway) => ({ takeaway, slideReferences: [] })
   assert.equal(founder.findingTakeaway(rubric('Maya gives 3.6/10. As Early-Stage Vision Investor, this opinion gives extra weight to market scale; the underlying evidence remains identical for every judge.')), null)
   assert.equal(founder.findingTakeaway(rubric('Fix X: because Y'), ['Fix X: because Y']), null)
   assert.equal(founder.findingTakeaway(rubric('Pricing is untested.')), 'Pricing is untested.')
-  assert.equal(founder.judgeNote({ comments: 'This report contains category-specific judge opinions. No judge-level or panel-level overall score is published.' }), null)
-  assert.deepEqual(founder.distinctReferenceLabels([{ slide_number: 'p. 1' }, { slide_number: 'p1' }, { slide_number: 'page-1' }, { slide_number: 'p13' }, { slide_number: 2 }]), ['Page 1', 'Page 13', 'Slide 2'])
   assert.deepEqual(founder.distinctItems(['A gap.', 'a gap.', 'Another'], ['Another one']), ['A gap.'])
-  assert.equal(founder.criterionLabel('market_scale'), 'Market scale')
-})
-
-test('judge overall names the highest and lowest areas with the reasons behind them', () => {
-  const founder = loadWebSource('lib/evaluation/reports/founder-summary.ts')
-  const overall = founder.judgeOverall({ evaluation_id: 'maya', visual_evidence: [
-    { rubric_id: 'narrative_emotion', rubric_name: 'Narrative', score: 8.5, strengths: ['Clear founder story.'] },
-    { rubric_id: 'investor_readiness', rubric_name: 'Investor readiness', score: 3.1, concerns: ['No fundraising ask is stated.'] },
-    { rubric_id: 'risk_execution', rubric_name: 'Risk', score: 5 },
-  ] })
-  assert.equal(overall.best.name, 'Narrative')
-  assert.equal(overall.worst.name, 'Investor readiness')
-  assert.equal(overall.liked, 'Clear founder story.')
-  assert.equal(overall.wants, 'No fundraising ask is stated.')
-  assert.deepEqual(founder.judgeOverall({ evaluation_id: 'empty', visual_evidence: [] }), { best: null, worst: null, liked: null, wants: null })
 })

@@ -280,11 +280,10 @@ test('score ring keeps dynamic scales and clamped arcs while making zero/unknown
   assert.match(source('components/evaluation/score-ring.tsx'), /const showCaption = size === 'size-32' \|\| size === 'size-36'/)
   assert.doesNotMatch(src, /size="size-10"/)
 })
-test('judge-owned breakdown bars remain visible with a readable track', () => {
+test('judge-owned area bars remain visible with a readable track', () => {
   const src = source('components/evaluation/founder-report.tsx')
-  assert.match(src, /grid-cols-\[minmax\(0,1fr\)_6rem_2rem\]/)
   assert.match(src, /h-1\.5 overflow-hidden rounded-full bg-border/)
-  assert.doesNotMatch(src, /grid-cols-\[minmax\(0,1fr\)_4rem_2rem\]/)
+  assert.match(src, /scorePercent\(area\.score, 10\)/)
 })
 test('judge profile uses common native dialog and retains existing omitted-zero experience and vote fallback', () => {
   const html = render(profile.JudgeProfileDialog, { report: report({ judge_title: null, assignment_type: 'human', judge_years_in_vc: 0, recommend_vote: null, pass_fail: false }), index: 0, onClose: noop })
