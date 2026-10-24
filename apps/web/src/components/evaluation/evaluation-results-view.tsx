@@ -9,7 +9,7 @@ import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
 import { ReportDisplayFieldPicker } from './report-display-field-picker'
 import { useReportDisplayPreferences } from './use-report-display-preferences'
-import { ActionPlan, AreaComparison, JudgeDetails, ReportOverview, ReportSteps } from './founder-report'
+import { ActionPlan, AreaComparison, JudgeDetails, ReportOverview } from './founder-report'
 import { ScoreRing } from './score-ring'
 import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
@@ -557,26 +557,32 @@ function JudgeOwnedResults({ reports, selectedReport, selectedRubric, improvemen
   const identities = reports.map((report, index) => reviewerIdentity(report, index))
   const showRecommendations = visibleOutputFields.includes('recommendations')
   const showEvidence = visibleOutputFields.includes('evidence')
-  const showDetails = () => document.getElementById('judge-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const [detailsOpen, setDetailsOpen] = useState(false)
+  const showDetails = () => {
+    setDetailsOpen(true)
+    window.requestAnimationFrame(() => document.getElementById('judge-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
   const openJudge = (reportId: string) => { onReportSelect(reportId); showDetails() }
   const selectArea = (rubricId: string) => { onRubricSelect(rubricId); showDetails() }
 
-  return <div className="min-w-0 @container space-y-8">
-    <ReportSteps />
-    <ReportOverview reports={reports} identities={identities} topImprovement={showRecommendations ? improvements[0] || null : null} onJudgeOpen={openJudge} />
+  return <div className="min-w-0 @container space-y-4">
+    <ReportOverview reports={reports} identities={identities} onJudgeOpen={openJudge} />
     {showRecommendations && improvements.length ? <ActionPlan improvements={improvements} reports={reports} showEvidence={showEvidence} /> : null}
-    <JudgeDetails
-      reports={reports}
-      identities={identities}
-      selectedReport={selectedReport}
-      selectedRubric={selectedRubric}
-      showReasoning={visibleOutputFields.includes('reasoning')}
-      showEvidence={showEvidence}
-      showRisks={visibleOutputFields.includes('risks')}
-      onReportSelect={onReportSelect}
-      onRubricSelect={onRubricSelect}
-      onOpenProfile={onOpenProfile}
-    />
+    <details id="judge-details" open={detailsOpen} onToggle={(event) => setDetailsOpen(event.currentTarget.open)} className="min-w-0 scroll-mt-6 rounded-[var(--radius-panel)] border border-border bg-card">
+      <summary className="min-h-11 cursor-pointer rounded-[var(--radius-panel)] px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Full evaluation by judge</summary>
+      <JudgeDetails
+        reports={reports}
+        identities={identities}
+        selectedReport={selectedReport}
+        selectedRubric={selectedRubric}
+        showReasoning={visibleOutputFields.includes('reasoning')}
+        showEvidence={showEvidence}
+        showRisks={visibleOutputFields.includes('risks')}
+        onReportSelect={onReportSelect}
+        onRubricSelect={onRubricSelect}
+        onOpenProfile={onOpenProfile}
+      />
+    </details>
     <AreaComparison reports={reports} identities={identities} onAreaSelect={selectArea} />
   </div>
 }

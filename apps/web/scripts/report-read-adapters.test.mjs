@@ -608,8 +608,8 @@ test('judge-owned report presents one prioritized improvement summary without ch
   ] })
 
   assert.match(markup, /What to fix first/)
-  assert.match(markup, /what to change before your next version/)
-  const actionPlan = markup.slice(markup.indexOf('aria-labelledby="action-plan"'))
+  assert.match(markup, /Before your next version/)
+  const actionPlan = markup.slice(markup.indexOf('aria-labelledby="action-plan"'), markup.indexOf('id="judge-details"'))
   assert.equal((actionPlan.match(/Provide stronger evidence for Customer validation/g) || []).length, 1)
   assert.match(markup, /High priority/)
   assert.match(actionPlan, /Business evidence/)
@@ -617,7 +617,6 @@ test('judge-owned report presents one prioritized improvement summary without ch
   assert.match(actionPlan, /Customer demand is asserted but not demonstrated/)
   assert.match(actionPlan, /Try next:/)
   assert.match(actionPlan, /test the need with target customers/)
-  assert.match(actionPlan, /Missing evidence means it was not shown in this submission/)
   assert.match(markup, /Page 2/)
   assert.doesNotMatch(render({ reports: [result({ visual_evidence })] }), /What to fix first/)
 
@@ -627,7 +626,7 @@ test('judge-owned report presents one prioritized improvement summary without ch
       criterion_scores: { feasibility: 1 }, recommendations: ['Legacy-only recommendation'],
     }],
   })] })
-  assert.doesNotMatch(mixed.slice(mixed.indexOf('aria-labelledby="action-plan"'), mixed.indexOf('aria-labelledby="judge-details"')), /operational feasibility|Legacy-only recommendation/)
+  assert.doesNotMatch(mixed.slice(mixed.indexOf('aria-labelledby="action-plan"'), mixed.indexOf('id="judge-details"')), /operational feasibility|Legacy-only recommendation/)
 })
 
 test('actual submission report, criteria and evidence views preserve retained historical presentation paths', () => {
