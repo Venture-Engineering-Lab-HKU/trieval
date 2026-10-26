@@ -85,6 +85,8 @@ export function parseSection<K extends GrowthSection>(section: K, value: unknown
 export const researchResultSchema = z.object({
   candidates: z.array(competitorSchema).max(5).refine(uniqueIds), queries: z.array(text(700)).max(3),
   checkedAt: z.string().datetime(), warnings: z.array(text(500)).max(8),
+  brief: startupContextSchema.optional(),
+  opportunities: z.array(z.object({ opportunity: opportunitySnapshotSchema, quote: text(450), deadlineQuote: text(450) }).strict()).max(6).default([]),
 }).strict()
 export type CompetitorResearchResult = z.infer<typeof researchResultSchema>
 export const searchRecordSchema = z.object({

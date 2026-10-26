@@ -1,17 +1,14 @@
 'use client'
 
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { ArrowRight, Check, CheckCheck, Circle, CircleCheck, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Field } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { NativeSelect } from '@/components/ui/native-select'
+import { cn } from '@/lib/utils'
 import type { EvaluationResultsReport } from '@/lib/evaluation/reports/contracts'
-import { actionSchema, type GrowthAction } from '@/lib/workspace/submissions/growth/contracts'
-import { evaluationActionCandidates, mergeEvaluationActions, newGrowthAction } from '@/lib/workspace/submissions/growth/actions'
+import type { GrowthAction } from '@/lib/workspace/submissions/growth/contracts'
+import { evaluationActionCandidates, mergeEvaluationActions } from '@/lib/workspace/submissions/growth/actions'
 import type { GrowthResource } from '@/lib/workspace/submissions/growth/use-growth-section'
-import { SubmissionActionDialog } from './submission-action-dialog'
 import { GrowthState } from './growth-state'
 
 export const ACTION_STATUSES = { todo: 'To do', in_progress: 'In progress', done: 'Done', dismissed: 'Dismissed' } as const
@@ -23,46 +20,31 @@ export function SubmissionActionPlan({ reports, resource, materialUrl }: { repor
   const seeded = useRef('')
   const [filter, setFilter] = useState('active')
   const [expanded, setExpanded] = useState(false)
-  const [draft, setDraft] = useState<GrowthAction | null>(null)
-  const [formError, setFormError] = useState<string | null>(null)
   const changed = JSON.stringify(merged) !== JSON.stringify(resource.data.items)
-  const omitted = candidates.filter(candidate => !merged.some(item => item.id === candidate.id)).length
   useEffect(() => {
     const signature = `${resource.revision}:${JSON.stringify(candidates)}`
     if (!resource.ready || resource.saving || resource.error || !changed || seeded.current === signature) return
     seeded.current = signature
     void resource.save({ items: merged })
   }, [resource, candidates, merged, changed])
-  const items = merged.filter(item => filter === 'all' || (filter === 'active' ? !['done', 'dismissed'].includes(item.status) : item.status === filter))
+  const active = merged.filter(item => !['done', 'dismissed'].includes(item.status))
+  const complete = merged.filter(item => item.status === 'done')
+  const items = filter === 'done' ? complete : active
   const visible = expanded ? items : items.slice(0, 5)
-  const open = (item?: GrowthAction) => { setDraft(item || newGrowthAction({ id: crypto.randomUUID(), title: '', origin: 'manual', sourceId: '' })); setFormError(null) }
-  const save = async (event: FormEvent) => {
-    event.preventDefault()
-    const parsed = actionSchema.safeParse(draft)
-    if (!parsed.success) { setFormError(parsed.error.issues[0]?.message || 'Check this action.'); return }
-    const next = merged.some(item => item.id === parsed.data.id) ? merged.map(item => item.id === parsed.data.id ? parsed.data : item) : [...merged, parsed.data]
-    if (await resource.save({ items: next })) { setDraft(null); setFormError(null) }
-  }
-  return <section aria-labelledby={heading} className="mt-5 min-w-0 space-y-4 rounded-[var(--radius-panel)] border border-border bg-card p-5">
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 id={heading} className="text-2xl font-bold">Action plan</h2><p className="mt-1 text-sm text-muted-foreground">What to change before your next version. Missing evidence means it was not shown in this submission.</p></div><Button type="button" disabled={!resource.ready || resource.saving || merged.length >= 100} onClick={() => open()}>Add action</Button></div>
-    <GrowthState {...resource} />
-    {resource.loaded ? <>
-      <div className="flex flex-wrap items-end justify-between gap-3"><p className="text-sm text-muted-foreground">{merged.filter(item => item.status === 'done').length} of {merged.filter(item => item.status !== 'dismissed').length} completed</p><Field label="Show actions">{control => <NativeSelect {...control} value={filter} onChange={event => setFilter(event.target.value)}><option value="active">Active</option><option value="all">All actions</option>{Object.entries(ACTION_STATUSES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</NativeSelect>}</Field></div>
-      {!items.length ? <p className="text-sm text-muted-foreground">{merged.length ? 'No actions match this filter.' : 'Grounded feedback will appear here after a default Pitch Deck evaluation. You can also add an action.'}</p> : <ol className="divide-y divide-border">{visible.map((item, index) => <li key={item.id} className="grid min-w-0 gap-3 py-4 sm:grid-cols-[2rem_minmax(0,1fr)_auto]">
-        <span className="text-xl font-bold">{index + 1}</span><div className="min-w-0 space-y-2"><div className="flex flex-wrap gap-2"><Badge variant="outline">{item.priority} priority</Badge><Badge variant="outline">{ACTION_STATUSES[item.status]}</Badge><span className="text-xs text-muted-foreground">{item.category || item.origin}</span></div><p className="break-words text-sm font-bold">{item.title}</p>{item.reason ? <p className="break-words text-sm text-muted-foreground"><strong>Why: </strong>{item.reason}</p> : null}{item.nextStep ? <p className="break-words text-sm text-muted-foreground"><strong>Try next: </strong>{item.nextStep}</p> : null}{item.owner || item.dueDate ? <p className="text-xs text-muted-foreground">{item.owner ? `Owner: ${item.owner}` : 'No owner'}{item.dueDate ? ` · Due ${item.dueDate}` : ''}</p> : null}
-          <details className="text-sm"><summary className="cursor-pointer font-semibold">Evidence and completion criteria</summary><div className="mt-2 space-y-2 text-muted-foreground"><p>{item.completion || 'Record the result and supporting evidence in your notes.'}</p>{item.references.map(reference => <p key={reference} className="break-words">{/^https?:\/\//.test(reference) ? <a href={reference} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="break-all underline">{reference}</a> : reference}</p>)}{materialUrl && /^https?:\/\//.test(materialUrl) && item.origin === 'evaluation' ? <a href={materialUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline">Open submission evidence</a> : null}{item.reportIds.length ? <p>From {item.reportIds.length} saved judge report{item.reportIds.length === 1 ? '' : 's'} · {item.criterionId}</p> : null}{item.notes ? <p className="whitespace-pre-wrap break-words">{item.notes}</p> : null}</div></details>
-        </div><Button type="button" variant="outline" size="sm" disabled={!resource.ready || resource.saving} onClick={() => open(item)}>Update action</Button></li>)}</ol>}
-      {items.length > 5 ? <Button type="button" variant="outline" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show top five' : `Show all ${items.length} actions`}</Button> : null}
-      {omitted ? <p role="status" className="text-sm text-muted-foreground">The plan has reached its 100-action limit. {omitted} additional recommendations remain available in the original judge reports.</p> : null}
-      {changed && !resource.saving ? <Button type="button" variant="outline" disabled={!resource.ready} onClick={() => void resource.save({ items: merged })}>Save current feedback</Button> : null}
-    </> : null}
-    {draft ? <SubmissionActionDialog label="Action details" eyebrow="Action plan" title={draft.origin === 'manual' ? 'Your action' : 'Update action'} description="Changes are saved with this submission version." onClose={() => setDraft(null)}><form className="space-y-4" onSubmit={save} noValidate>
-      <Field label="Action" required>{control => <Input {...control} value={draft.title} maxLength={1000} onChange={e => setDraft({ ...draft, title: e.target.value })} />}</Field>
-      <div className="grid gap-4 sm:grid-cols-2"><Field label="Status">{control => <NativeSelect {...control} value={draft.status} onChange={e => setDraft({ ...draft, status: e.target.value as GrowthAction['status'] })}>{Object.entries(ACTION_STATUSES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</NativeSelect>}</Field><Field label="Priority">{control => <NativeSelect {...control} value={draft.priority} onChange={e => setDraft({ ...draft, priority: e.target.value as GrowthAction['priority'] })}>{['High', 'Medium', 'Low'].map(value => <option key={value}>{value}</option>)}</NativeSelect>}</Field><Field label="Owner" hint="Name or role responsible for this action.">{control => <Input {...control} value={draft.owner} maxLength={120} onChange={e => setDraft({ ...draft, owner: e.target.value })} />}</Field><Field label="Target date">{control => <Input {...control} type="date" value={draft.dueDate} onChange={e => setDraft({ ...draft, dueDate: e.target.value })} />}</Field></div>
-      <Field label="Next step">{control => <Textarea {...control} value={draft.nextStep} maxLength={1600} onChange={e => setDraft({ ...draft, nextStep: e.target.value })} />}</Field><Field label="What does done look like?">{control => <Textarea {...control} value={draft.completion} maxLength={1000} onChange={e => setDraft({ ...draft, completion: e.target.value })} />}</Field><Field label="Notes and evidence links">{control => <Textarea {...control} value={draft.notes} maxLength={2500} onChange={e => setDraft({ ...draft, notes: e.target.value })} />}</Field>
-      {formError || resource.error ? <p role="alert" className="text-sm text-destructive">{formError || resource.error}</p> : null}
-      {resource.error ? <Button type="button" variant="outline" disabled={resource.saving} onClick={resource.reload}>Reload saved work; keep this draft</Button> : null}
-      <div className="flex justify-end gap-2"><Button type="button" variant="outline" onClick={() => setDraft(null)}>Cancel</Button><Button type="submit" disabled={!resource.ready || resource.saving}>{resource.saving ? 'Saving…' : 'Save action'}</Button></div>
-    </form></SubmissionActionDialog> : null}
+  const update = (item: GrowthAction, status: GrowthAction['status']) => resource.save({ items: merged.map(row => row.id === item.id ? { ...row, status } : row) })
+  const disabled = !resource.ready || resource.saving
+  const total = active.length + complete.length
+  return <section aria-labelledby={heading} className="space-y-5">
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 id={heading} className="text-lg font-bold">Make your next version stronger</h3><p className="mt-1 max-w-prose text-sm text-muted-foreground">The most useful changes from your saved feedback, already prioritized. Start one, make the change, then check it off.</p></div>{total > 0 ? <div className="flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground"><CheckCheck className="size-4" aria-hidden="true" />{complete.length} of {total} done</div> : null}</div>
+    <GrowthState {...resource} updatedAt={null} />
+    {total > 0 ? <div className="space-y-4"><div role="progressbar" aria-label="Action plan completion" aria-valuemin={0} aria-valuemax={total} aria-valuenow={complete.length} className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${complete.length / total * 100}%` }} /></div><div className="flex gap-2" role="group" aria-label="Filter action plan">{[{ id: 'active', label: `Next steps · ${active.length}` }, { id: 'done', label: `Completed · ${complete.length}` }].map(tab => <Button key={tab.id} type="button" size="sm" variant={filter === tab.id ? 'secondary' : 'ghost'} aria-pressed={filter === tab.id} onClick={() => setFilter(tab.id)}>{tab.label}</Button>)}</div></div> : null}
+    {resource.loaded ? visible.length ? <ol className="space-y-3">{visible.map((item, index) => <li key={item.id} className={cn('rounded-[var(--radius-card)] border p-4 sm:p-5', index === 0 && filter === 'active' ? 'border-primary bg-secondary/30' : 'border-border bg-card')}>
+      <div className="flex items-start gap-3"><Button type="button" size="icon-sm" variant={item.status === 'done' ? 'secondary' : 'ghost'} disabled={disabled} aria-label={item.status === 'done' ? `Reopen: ${item.title}` : `Mark done: ${item.title}`} onClick={() => void update(item, item.status === 'done' ? 'todo' : 'done')}>{item.status === 'done' ? <CircleCheck aria-hidden="true" /> : <Circle aria-hidden="true" />}</Button><div className="min-w-0 flex-1 space-y-2"><div className="flex flex-wrap items-center gap-2">{index === 0 && filter === 'active' ? <span className="text-xs font-bold text-success">NEXT UP</span> : null}<span className="text-xs text-muted-foreground">{item.category.split(' · ').at(-1) || item.origin}</span>{item.priority === 'High' ? <Badge variant="outline">High priority</Badge> : null}{item.status === 'in_progress' ? <Badge variant="secondary">In progress</Badge> : null}</div><h4 className={cn('break-words text-sm font-bold sm:text-base', item.status === 'done' && 'text-muted-foreground line-through')}>{item.title}</h4>{item.nextStep ? <p className="max-w-prose break-words text-sm leading-relaxed text-muted-foreground">{item.nextStep}</p> : null}
+        <details className="pt-1 text-xs"><summary className="cursor-pointer font-semibold text-muted-foreground hover:text-foreground">Why this matters{item.reportIds.length > 1 ? ` · ${item.reportIds.length} judge reports` : ''}</summary><div className="mt-3 space-y-3 border-t border-border pt-3 leading-relaxed text-muted-foreground">{item.reason ? <p>{item.reason}</p> : null}{item.completion ? <p><span className="font-semibold text-foreground">Done when: </span>{item.completion}</p> : null}{item.references.length ? <div className="flex flex-wrap gap-2">{item.references.map(reference => /^https?:\/\//.test(reference) ? <a key={reference} href={reference} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="break-all underline">Source</a> : <span key={reference} className="rounded-md bg-muted px-2 py-1">{reference}</span>)}</div> : null}{materialUrl && /^https?:\/\//.test(materialUrl) && item.origin === 'evaluation' ? <a href={materialUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline">Open submission evidence</a> : null}{item.notes ? <p className="whitespace-pre-wrap">{item.notes}</p> : null}{item.owner || item.dueDate ? <p>{item.owner}{item.dueDate ? ` · ${item.dueDate}` : ''}</p> : null}</div></details>
+        <div className="flex flex-wrap gap-2 pt-2">{item.status === 'done' ? <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => void update(item, 'todo')}><RotateCcw aria-hidden="true" />Reopen</Button> : <>{item.status === 'todo' ? <Button type="button" variant={index === 0 ? 'default' : 'outline'} size="sm" disabled={disabled} onClick={() => void update(item, 'in_progress')}>Start this<ArrowRight aria-hidden="true" /></Button> : null}<Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => void update(item, 'done')}><Check aria-hidden="true" />Mark done</Button></>}</div>
+      </div></div>
+    </li>)}</ol> : <div className="flex flex-col items-center gap-2 rounded-[var(--radius-card)] bg-muted/40 px-5 py-10 text-center"><CircleCheck className="size-7 text-success" aria-hidden="true" /><p className="text-sm font-semibold">{filter === 'done' ? 'Your progress starts with one change' : complete.length ? 'You’ve worked through your action plan' : 'Your next steps will appear here'}</p><p className="max-w-md text-sm text-muted-foreground">{filter === 'done' ? 'Completed actions stay here so you can see what changed.' : reports.length ? 'No additional weak criteria were identified in the available default Pitch Deck feedback. Competitor and program tasks can also be added here.' : 'Complete an evaluation to turn the judges’ feedback into a prioritized checklist.'}</p></div> : null}
+    {items.length > 5 ? <Button type="button" variant="ghost" size="sm" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show fewer' : `See ${items.length - 5} more actions`}</Button> : null}
+    {changed && resource.error ? <Button type="button" variant="outline" disabled={disabled} onClick={() => void resource.save({ items: merged })}>Save feedback again</Button> : null}
   </section>
 }

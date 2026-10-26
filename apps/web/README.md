@@ -4,7 +4,8 @@ An AI and human evaluation workspace for startup submissions, pitch decks, video
 
 The current saved action-plan, automatic competitor-research and application
 workflow is documented in [submission growth workspaces](docs/architecture/submission-growth-workspaces.md).
-Its source requires migration 53 after 52 before rollout; automatic discovery
+Discovery now runs from saved deck evidence without a questionnaire and persists
+competitors plus program matches. Existing migration 53 (after 52) is sufficient; discovery
 also requires the approved `TAVILY_API_KEY` and `GROQ_API_KEY` server bindings.
 Missing setup is shown explicitly. Implementation does not imply live rollout.
 

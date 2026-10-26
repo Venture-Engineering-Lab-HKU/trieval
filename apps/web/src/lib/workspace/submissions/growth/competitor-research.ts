@@ -68,5 +68,5 @@ export function groundedCompetitorResult(input: {
     if (candidates.length === 5) break
   }
   if (!candidates.length && parsed.companies.length) warnings.push('No candidate passed the source checks. Refine the business description and try again later.')
-  return { candidates, checkedAt: input.checkedAt, queries: input.queries, warnings: [...new Set(warnings)].slice(0, 8) }
+  return { candidates, checkedAt: input.checkedAt, queries: input.queries, warnings: [...new Set(warnings)].slice(0, 8), opportunities: [] }
 }

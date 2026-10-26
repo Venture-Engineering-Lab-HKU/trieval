@@ -136,32 +136,34 @@ test('clock removes a result at its deadline, refreshes on tab return, and clean
 
 const hookModule = '@/lib/workspace/submissions/client/use-startup-opportunities'
 const componentPath = 'components/submissions/startup-opportunities.tsx'
-function renderView(value) {
+function renderView(value, researchPatch = {}) {
+  const { snapshotOpportunity } = loadWebSource('lib/workspace/submissions/growth/opportunities.ts')
+  const opportunities = value.suggestions.map(item => ({ opportunity: snapshotOpportunity(item), quote: 'A sourced program description.', deadlineQuote: item.deadline.label }))
+  const research = { searches: [{ status: 'completed', result: { opportunities } }], loading: false, running: false, configured: true, error: null, now: now.getTime(), reload() {}, ...researchPatch }
   const { StartupOpportunities } = loadWebSource(componentPath, { [hookModule]: { useStartupOpportunities: () => value } })
-  return renderToStaticMarkup(React.createElement(StartupOpportunities, { resource: { data: { profile: value.profile, shortlist: [] }, ready: true, loaded: true, loading: false, error: null, saving: false, updatedAt: null, reload() {}, save: async () => true }, addAction: async () => true }))
+  return renderToStaticMarkup(React.createElement(StartupOpportunities, { resource: { data: { profile: value.profile, shortlist: [] }, ready: true, loaded: true, loading: false, error: null, saving: false, updatedAt: null, reload() {}, save: async () => true }, research, addAction: async () => true }))
 }
 const vm = (patch = {}) => ({ profile: profile(), setProfile() {}, hasProfile: true, now, suggestions: model.suggestStartupOpportunities(profile(), now), ...patch })
 
-test('suggestion markup includes published deadlines, fit reasons, source dates and safe application links', () => {
+test('program cards show discovered source-backed deadlines and application links without a questionnaire', () => {
   const html = renderView(vm())
-  for (const label of ['Competitions and accelerators', 'Why it may fit', 'Details and application', 'program dates may be later', 'Source checked 2026-10-26']) assert.ok(html.includes(label))
+  for (const label of ['Competitions and accelerators', 'View application', 'Requirements and source evidence', 'checked 2026-10-26']) assert.ok(html.includes(label))
   assert.match(html, /2 November 2026, 8 pm Pacific Time/)
   assert.match(html, /closing time not published/)
-  assert.match(html, /href="https:\/\/www.ycombinator.com\/apply"/)
+  assert.match(html, /href="https:\/\/www.ycombinator.com\/(apply|faq)"/)
   assert.match(html, /rel="noopener noreferrer"/)
-  assert.match(html, /confirm full eligibility, attendance and costs/)
-  assert.doesNotMatch(html, /MIT Solve/)
+  assert.match(html, /Confirm full eligibility, attendance, fees/)
+  assert.doesNotMatch(html, /<form|<input|<select|<textarea|Choose all three/)
 })
 
-test('missing profile and genuine no-match states do not claim that no opportunities exist globally', () => {
-  const missing = renderView(vm({ profile: model.emptyOpportunityProfile(), hasProfile: false, suggestions: [] }))
-  assert.match(missing, /Choose all three options/)
-  assert.doesNotMatch(missing, /Details and application/)
-  const empty = renderView(vm({ profile: profile({ attendance: 'remote' }), suggestions: [] }))
-  assert.match(empty, /No matching, recently checked deadlines in this small catalog/)
-  assert.match(empty, /not a global search/)
-  const loading = renderView(vm({ now: null, suggestions: [] }))
-  assert.match(loading, /Checking deadline window/)
+test('discovery distinguishes loading, unsupported deadlines and deployment setup without asking users to type', () => {
+  const empty = renderView(vm({ profile: model.emptyOpportunityProfile(), suggestions: [] }))
+  assert.match(empty, /No current deadlines passed the source checks/)
+  assert.doesNotMatch(empty, /Choose all three|No opportunities exist/)
+  const loading = renderView(vm({ now: null, suggestions: [] }), { searches: [], loading: true })
+  assert.match(loading, /Loading your discovery/)
+  const unconfigured = renderView(vm({ suggestions: [] }), { configured: false, searches: [] })
+  assert.match(unconfigured, /Web discovery is unavailable/)
 })
 
 test('opportunity profile resets with account/version context and is absent without an account context', () => {

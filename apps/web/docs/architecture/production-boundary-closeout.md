@@ -1,5 +1,21 @@
 # Production boundary closeout
 
+## Subsequent results-first growth revision — 27 October 2026
+
+The owner rejected the form-heavy growth UI and approved automatic discovery
+from the submitted deck. The three sections now share a tabbed workspace, direct
+action completion, automatic company/program cards and saved application shortcuts.
+The default reader's placeholder summary is replaced by a projection of already
+saved canonical observations; no evaluator/agent execution was changed. Existing
+migration 53 stores the expanded JSON snapshots; no new SQL is required.
+
+The owner reported applying migration 53 manually. No live database inspection
+certifies the entire migration-52 policy rollout. Browser/mobile acceptance and
+real-provider quality remain unverified; source publication is a separate gate.
+See [the current implementation](submission-growth-workspaces.md) for contracts.
+
+The previous implementation and its verification below are historical.
+
 ## Subsequent saved growth workspaces — 27 October 2026
 
 The owner approved implementing saved action checklists, automatic source-backed

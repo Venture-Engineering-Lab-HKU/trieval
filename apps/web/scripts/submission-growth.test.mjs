@@ -18,6 +18,7 @@ const report = (patch = {}) => ({ evaluation_id: 'judge-a', raw_response: { pipe
     criterion_scores: { quant_metrics: null, customer_validation: 4 }, criterion_reasoning: { quant_metrics: 'A source was unreadable.', customer_validation: 'No interviews shown.' }, slide_references: [{ slide_number: 'page-2' }] }], ...patch })
 const local = (patch = {}) => ({ id: 'manual-one', companyName: 'Example', sourceUrl: 'https://example.com', companySummary: 'Manual description', similarity: 'Similar customer', difference: 'A hypothesis', nextTest: 'Interview customers', updatedAt: T, ...patch })
 const resource = (section, patch = {}) => ({ data: contracts.emptySection(section), revision: 0, updatedAt: null, ready: true, loaded: true, loading: false, saving: false, error: null, blocked: false, save: async () => true, reload() {}, ...patch })
+const researchState = (patch = {}) => ({ searches: [], configured: true, loading: false, running: false, error: null, now: Date.parse(T), needsReload: false, requestInFlight: false, run: async () => true, reload() {}, ...patch })
 const render = (Component, props) => renderToStaticMarkup(React.createElement(Component, props))
 
 test('actions preserve unavailable criteria alongside assessed criteria, all priorities and judge provenance', () => {
@@ -147,25 +148,25 @@ test('actor/version changes, A-to-B-to-A and unmounts invalidate old save callba
   assert.equal(await original.save({ items: [] }), false)
   const latest = f.render(); f.unmount(); assert.equal(await latest.save({ items: [] }), false); assert.equal(writes, 0)
 })
-test('action UI displays provenance, saved completion and real edit controls without invoking a provider', () => {
+test('action UI displays direct progress controls and provenance without forms', () => {
   const { SubmissionActionPlan } = loadWebSource('components/submissions/submission-action-plan.tsx')
   const task = { ...actions.evaluationActionCandidates([report()])[0], status: 'done', notes: 'Recorded evidence' }
   const html = render(SubmissionActionPlan, { reports: [report()], resource: resource('actions', { data: { items: [task] } }), materialUrl: 'https://example.com/pitch.pdf' })
-  assert.match(html, /Action plan/); assert.match(html, /1 of 2 completed/); assert.match(html, /Update action/)
+  assert.match(html, /Action plan/); assert.match(html, /1 of 2 done/); assert.match(html, /Start this/); assert.match(html, /Mark done/); assert.doesNotMatch(html, /<form|<input|<select|<textarea/)
   assert.match(html, /Open submission evidence/); assert.doesNotMatch(html, /ArrowUpRight/)
 })
 test('competitor UI shows source-backed manual rows and safely escaped text', () => {
   const { CompetitorComparisons } = loadWebSource('components/submissions/competitor-comparisons.tsx')
   const entry = competitors.upgradeLocalComparison(local({ companyName: '<script>name</script>' }))
-  const html = render(CompetitorComparisons, { actorId: A, versionId: V, resource: resource('competitors', { data: { context, entries: [entry], dismissed: [] } }), addAction: async () => true })
-  assert.match(html, /&lt;script&gt;name/); assert.match(html, /Company source/); assert.match(html, /Add validation task/)
+  const html = render(CompetitorComparisons, { actorId: A, versionId: V, resource: resource('competitors', { data: { context, entries: [entry], dismissed: [] } }), research: researchState(), addAction: async () => true })
+  assert.match(html, /&lt;script&gt;name/); assert.match(html, /Company source/); assert.match(html, /Test this difference/); assert.doesNotMatch(html, /Add competitor|<form|<input|<textarea|Keep in comparison/)
   assert.doesNotMatch(html, /Saved only in this browser/)
 })
 test('opportunity UI retains saved applications even while no current suggestions are available', () => {
   const { StartupOpportunities } = loadWebSource('components/submissions/startup-opportunities.tsx')
   const catalog = loadWebSource('lib/workspace/submissions/startup-opportunities.ts')
   const opportunity = opportunities.snapshotOpportunity({ ...catalog.STARTUP_OPPORTUNITIES[0], reason: 'Sector and stage match' })
-  const html = render(StartupOpportunities, { resource: resource('opportunities', { data: { profile: { sector: '', stage: '', attendance: '', impact: false }, shortlist: [{ opportunity, status: 'applied', notes: 'Our saved note' }] } }), addAction: async () => true })
+  const html = render(StartupOpportunities, { research: researchState(), resource: resource('opportunities', { data: { profile: { sector: '', stage: '', attendance: '', impact: false }, shortlist: [{ opportunity, status: 'applied', notes: 'Our saved note' }] } }), addAction: async () => true })
   assert.match(html, /Saved applications/); assert.match(html, /Applied/); assert.match(html, /Our saved note/)
 })
 
@@ -186,21 +187,21 @@ test('research uses only the fixed search endpoint, tolerates partial search fai
     return json({ results: [{ url: documents[0].url, title: documents[0].title, raw_content: documents[0].content }] })
   })
   const provider = loadWebSource('lib/workspace/submissions/growth/research-provider.ts', {
-    'groq-sdk': { __esModule: true, default: class { chat = { completions: { create: async () => { modelCalls++; return { choices: [{ message: { content: JSON.stringify({ companies: [company()] }) }, finish_reason: 'stop' }] } } } } } },
+    'groq-sdk': { __esModule: true, default: class { chat = { completions: { create: async () => { modelCalls++; return { choices: [{ message: { content: JSON.stringify(modelCalls === 1 ? context : { companies: [company()], programs: [] }) }, finish_reason: 'stop' }] } } } } } },
   })
   const output = await provider.discoverCompetitors(context, V)
-  assert.equal(requests, 3); assert.equal(modelCalls, 1); assert.equal(output.candidates.length, 1)
+  assert.equal(requests, 3); assert.equal(modelCalls, 2); assert.equal(output.candidates.length, 1)
   assert.match(output.warnings.join(' '), /One search failed/)
 })
-test('all search failures do not become successful empty research or invoke the model', async t => {
+test('all search failures reject discovery without a second model call or false empty success', async t => {
   const priorSearchKey = process.env.TAVILY_API_KEY, priorModelKey = process.env.GROQ_API_KEY
   process.env.TAVILY_API_KEY = 'offline'; process.env.GROQ_API_KEY = 'offline'
   t.after(() => { if (priorSearchKey === undefined) delete process.env.TAVILY_API_KEY; else process.env.TAVILY_API_KEY = priorSearchKey; if (priorModelKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = priorModelKey })
   t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }))
   let modelCalls = 0
-  const provider = loadWebSource('lib/workspace/submissions/growth/research-provider.ts', { 'groq-sdk': { __esModule: true, default: class { constructor() { modelCalls++ } } } })
+  const provider = loadWebSource('lib/workspace/submissions/growth/research-provider.ts', { 'groq-sdk': { __esModule: true, default: class { chat = { completions: { create: async () => { modelCalls++; return { choices: [{ message: { content: JSON.stringify(context) }, finish_reason: 'stop' }] } } } } } } })
   await assert.rejects(provider.discoverCompetitors(context, V), /All web searches failed/)
-  assert.equal(modelCalls, 0)
+  assert.equal(modelCalls, 1)
 })
 test('API denies unauthorized growth access before reads or research and does not trust the client actor', async () => {
   const { NextRequest } = await import('next/server.js')
@@ -221,22 +222,6 @@ test('API saves enforce server validation and reject unknown commit acknowledgem
   assert.equal(saves, 0)
   const response = await route.PATCH(request({ revision: 0, data: { items: [] } }), params)
   assert.equal(response.status, 503); assert.equal((await response.json()).write_committed, 'unknown'); assert.equal(saves, 1)
-})
-test('comparison editor keeps the entered draft open after a failed save', async () => {
-  let closed = 0, saved
-  const initial = competitors.upgradeLocalComparison(local())
-  const f = hookCommandFixture('components/submissions/competitor-comparison-editor.tsx', 'CompetitorComparisonEditor', {
-    initial, pending: false, error: 'Save failed', save: async entry => { saved = entry; return false }, onClose: () => { closed++ },
-  })
-  const nodes = value => Array.isArray(value) ? value.flatMap(nodes) : React.isValidElement(value) ? [value, ...nodes(value.props.children)] : []
-  let tree = f.render()
-  const description = nodes(tree).find(node => node.props.label === 'What they do').props.children({})
-  description.props.onChange({ target: { value: 'My unsaved new description' } })
-  tree = f.render()
-  await nodes(tree).find(node => node.type === 'form').props.onSubmit({ preventDefault() {} })
-  assert.equal(closed, 0); assert.equal(saved.companySummary, 'My unsaved new description')
-  assert.equal(nodes(f.render()).find(node => node.props.label === 'What they do').props.children({}).props.value, 'My unsaved new description')
-  f.unmount()
 })
 test('saved comparison CSV retains research provenance and protects spreadsheet formulas', () => {
   const entry = { ...result([company()]).candidates[0], companyName: '=DANGER()', pricing: '@price' }

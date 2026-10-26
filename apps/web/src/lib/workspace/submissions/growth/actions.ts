@@ -51,7 +51,7 @@ export function evaluationActionCandidates(reports: EvaluationResultsReport[]): 
           : rubric.slideReferences.map(reference => { const label = evidenceReferenceLabel(reference); return label ? `Category reference: ${label}` : null })
         found.set(id, newGrowthAction({ id, origin: 'evaluation', sourceId: criterionId, criterionId,
           title: (score === null ? `Provide readable evidence for ${name}` : recommendation?.split(':')[0] || `Improve ${name.toLowerCase()}`).slice(0, 1000),
-          reason: reason.slice(0, 2000), nextStep: score === null ? 'Provide the missing source material and run the review again.' : guidance?.nextStep || '',
+          reason: reason.slice(0, 2000), nextStep: (score === null ? 'Provide the missing source material and run the review again.' : guidance?.nextStep || recommendation?.slice(recommendation.indexOf(':') + 1).trim() || '').slice(0, 1600),
           completion: score === null ? 'The source is readable and this criterion can be assessed in the next review.' : 'Record the result of the suggested check and link the supporting evidence in your next version.',
           category: `${guidance?.focus || (score === null ? 'Source material' : 'Evaluation feedback')} · ${rubric.name}`.slice(0, 200), priority,
           reportIds: [report.evaluation_id], references: [...new Set(references.filter((v): v is string => !!v))].slice(0, 12),
@@ -60,7 +60,7 @@ export function evaluationActionCandidates(reports: EvaluationResultsReport[]): 
     }
   }
   return [...found.values()].sort((a, b) => Number(unavailable.has(b.id)) - Number(unavailable.has(a.id))
-    || Number(b.priority === 'High') - Number(a.priority === 'High') || a.id.localeCompare(b.id))
+    || Number(b.priority === 'High') - Number(a.priority === 'High') || b.reportIds.length - a.reportIds.length || a.id.localeCompare(b.id))
 }
 
 /** Adding current feedback never overwrites edits, completion or older report provenance. */
