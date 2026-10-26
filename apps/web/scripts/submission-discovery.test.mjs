@@ -45,6 +45,8 @@ test('program discovery accepts only matching source excerpts and explicit curre
   assert.equal(found[0].opportunity.sourceUrl, documents[0].url)
   assert.equal(contracts.researchResultSchema.parse(result({ opportunities: found })).opportunities.length, 1)
   assert.deepEqual(programs.groundedPrograms([program()], documents, '2026-11-19T00:00:00.000Z'), [])
+  const opens = 'Applications open November 18, 2026.'
+  assert.deepEqual(programs.groundedPrograms([program({ deadlineQuote: opens })], [{ ...documents[0], content: `${quote} ${opens}` }], T), [])
 })
 for (const [date, text, valid] of [
   ['2026-11-18', '18 November 2026', true], ['2026-11-18', 'Nov 18, 2026 at noon', true],
@@ -160,5 +162,6 @@ test('the shared workspace exposes keyboard-accessible tabs and zero competitor 
   const html = renderToStaticMarkup(React.createElement(SubmissionGrowthWorkspace, { actorId: A, versionId: V, reports: [], onReportSelect() {} }))
   assert.match(html, /role="tablist"/); assert.equal((html.match(/role="tabpanel"/g) || []).length, 3)
   assert.match(html, /aria-selected="true"/); assert.match(html, /Your next move/)
+  assert.match(html, /Evaluate this version to discover competitors automatically/)
   assert.doesNotMatch(html, /<form|<input|<select|<textarea|Add competitor|Keep in comparison/)
 })

@@ -1,8 +1,8 @@
 path,files,direct_files,bytes,text_lines,code_lines
-".",4325,10,232469644,1490380,235426
+".",4325,10,232470289,1490383,235429
 ".github",1,0,1529,55,0
 ".github/workflows",1,1,1529,55,0
-"apps",831,0,29659763,150760,107670
+"apps",831,0,29660408,150763,107673
 "apps/desktop",106,12,1435380,35002,24067
 "apps/desktop/scripts",1,1,848,22,19
 "apps/desktop/src",6,1,255754,9266,8491
@@ -26,7 +26,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/desktop/src/components",1,1,3590,165,161
 "apps/desktop/src/domain",1,1,10761,452,409
 "apps/desktop/src/lib",1,1,7754,246,221
-"apps/web",725,14,28224383,115758,83603
+"apps/web",725,14,28225028,115761,83606
 "apps/web/data",3,0,144932,144,0
 "apps/web/data/imports",3,0,144932,144,0
 "apps/web/data/imports/hku",3,3,144932,144,0
@@ -48,9 +48,9 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/reports/product-polish",3,3,50290,616,0
 "apps/web/reports/trieval-report",5,3,313593,718,628
 "apps/web/reports/trieval-report/assets",2,2,41419,0,0
-"apps/web/scripts",63,60,1283673,17484,16544
+"apps/web/scripts",63,60,1283955,17487,16547
 "apps/web/scripts/test-support",3,3,8888,184,161
-"apps/web/src",553,1,3017143,72073,64572
+"apps/web/src",553,1,3017506,72073,64572
 "apps/web/src/app",134,5,805065,20298,17919
 "apps/web/src/app/admin",22,1,160391,3857,3482
 "apps/web/src/app/admin/analytics",1,1,1566,27,23
@@ -209,7 +209,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/app/user/teams/[id]/settings",1,1,1139,34,29
 "apps/web/src/app/user/teams/[id]/submissions",2,1,6023,145,134
 "apps/web/src/app/user/teams/[id]/submissions/[deckId]",1,1,937,23,21
-"apps/web/src/components",181,0,980057,19929,18539
+"apps/web/src/components",181,0,980391,19929,18539
 "apps/web/src/components/admin",32,1,217556,4253,4003
 "apps/web/src/components/admin/assignment",1,1,6110,100,94
 "apps/web/src/components/admin/comparison",17,17,94452,1983,1867
@@ -234,7 +234,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/components/research",7,7,44281,729,674
 "apps/web/src/components/settings",18,8,103883,2140,2010
 "apps/web/src/components/settings/profiles",10,10,53192,1043,987
-"apps/web/src/components/submissions",32,28,249641,4775,4438
+"apps/web/src/components/submissions",32,28,249975,4775,4438
 "apps/web/src/components/submissions/directory",1,1,2716,61,57
 "apps/web/src/components/submissions/personal",3,3,11906,161,151
 "apps/web/src/components/teams",23,4,97673,2076,1958
@@ -244,7 +244,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/components/ui",20,20,40009,1212,1088
 "apps/web/src/data",1,1,1189,57,0
 "apps/web/src/hooks",1,1,1331,48,38
-"apps/web/src/lib",234,7,1228966,31720,28058
+"apps/web/src/lib",234,7,1228995,31720,28058
 "apps/web/src/lib/assistant",26,0,90178,2151,1953
 "apps/web/src/lib/assistant/approvals",5,5,9989,181,160
 "apps/web/src/lib/assistant/observability",2,2,1745,42,40
@@ -270,7 +270,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/lib/research",6,2,16710,373,347
 "apps/web/src/lib/research/client",4,4,12644,214,200
 "apps/web/src/lib/versions",1,1,1618,44,39
-"apps/web/src/lib/workspace",84,10,316043,7371,6513
+"apps/web/src/lib/workspace",84,10,316072,7371,6513
 "apps/web/src/lib/workspace/analytics",5,4,20985,398,351
 "apps/web/src/lib/workspace/analytics/client",1,1,3151,53,45
 "apps/web/src/lib/workspace/comparison",16,16,74762,2110,1872
@@ -278,9 +278,9 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/lib/workspace/dashboard/client",1,1,3417,63,52
 "apps/web/src/lib/workspace/navigation",3,3,6742,131,113
 "apps/web/src/lib/workspace/reviews",5,5,5783,140,120
-"apps/web/src/lib/workspace/submissions",26,12,107515,2015,1831
+"apps/web/src/lib/workspace/submissions",26,12,107544,2015,1831
 "apps/web/src/lib/workspace/submissions/client",3,3,14501,349,315
-"apps/web/src/lib/workspace/submissions/growth",11,11,50237,702,656
+"apps/web/src/lib/workspace/submissions/growth",11,11,50266,702,656
 "apps/web/src/lib/workspace/team-management",2,2,3966,77,66
 "apps/web/src/lib/workspace/team-settings",7,5,33709,911,830
 "apps/web/src/lib/workspace/team-settings/client",2,2,20127,587,540

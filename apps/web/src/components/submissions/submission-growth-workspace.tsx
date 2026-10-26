@@ -60,8 +60,8 @@ export function SubmissionGrowthWorkspace({ actorId, versionId, reports, selecte
       </div>
       <div className="p-5 sm:p-7">{taskError ? <p role="alert" className="mb-4 text-sm text-destructive">{taskError}</p> : null}
         <div hidden={selected !== 'actions'} role="tabpanel" id={`${id}-actions-panel`} aria-labelledby={`${id}-actions-tab`} tabIndex={0}><SubmissionActionPlan reports={reports} resource={actions} materialUrl={materialUrl} /></div>
-        <div hidden={selected !== 'competitors'} role="tabpanel" id={`${id}-competitors-panel`} aria-labelledby={`${id}-competitors-tab`} tabIndex={0}><CompetitorComparisons actorId={actorId} versionId={versionId} resource={competitors} research={research} addAction={addAction} /></div>
-        <div hidden={selected !== 'opportunities'} role="tabpanel" id={`${id}-opportunities-panel`} aria-labelledby={`${id}-opportunities-tab`} tabIndex={0}><StartupOpportunities resource={opportunities} research={research} addAction={addAction} /></div>
+        <div hidden={selected !== 'competitors'} role="tabpanel" id={`${id}-competitors-panel`} aria-labelledby={`${id}-competitors-tab`} tabIndex={0}>{reports.length ? <CompetitorComparisons actorId={actorId} versionId={versionId} resource={competitors} research={research} addAction={addAction} /> : <p className="py-8 text-center text-sm text-muted-foreground">Evaluate this version to discover competitors automatically from your deck.</p>}</div>
+        <div hidden={selected !== 'opportunities'} role="tabpanel" id={`${id}-opportunities-panel`} aria-labelledby={`${id}-opportunities-tab`} tabIndex={0}>{reports.length ? <StartupOpportunities resource={opportunities} research={research} addAction={addAction} /> : <p className="py-8 text-center text-sm text-muted-foreground">Evaluate this version to find relevant competitions and accelerators automatically.</p>}</div>
       </div>
     </section>
   </>

@@ -1,6 +1,6 @@
 # Complete repository folder tree
 
-Source snapshot: 2026-10-26T19:37:45.129Z. See [scope and definitions](README.md#scope-and-counting-rules).
+Source snapshot: 2026-10-26T19:41:30.553Z. See [scope and definitions](README.md#scope-and-counting-rules).
 Each folder shows recursive included-file count and exact bytes, not disk usage.
 Empty or ignored-content-only in-scope folders have zero included files.
 Generated inventory outputs themselves are excluded.
@@ -9,7 +9,7 @@ Generated inventory outputs themselves are excluded.
 trieval/
 ├── .github/ [1 files; 1529 bytes]
 │   └── workflows/ [1 files; 1529 bytes]
-├── apps/ [831 files; 29659763 bytes]
+├── apps/ [831 files; 29660408 bytes]
 │   ├── desktop/ [106 files; 1435380 bytes]
 │   │   ├── scripts/ [1 files; 848 bytes]
 │   │   ├── src/ [6 files; 255754 bytes]
@@ -33,7 +33,7 @@ trieval/
 │   │       ├── private/ [1 files; 347 bytes]
 │   │       ├── resources/ [5 files; 23420 bytes]
 │   │       └── src/ [16 files; 601204 bytes]
-│   └── web/ [725 files; 28224383 bytes]
+│   └── web/ [725 files; 28225028 bytes]
 │       ├── data/ [3 files; 144932 bytes]
 │       │   └── imports/ [3 files; 144932 bytes]
 │       │       └── hku/ [3 files; 144932 bytes]
@@ -55,9 +55,9 @@ trieval/
 │       │   ├── product-polish/ [3 files; 50290 bytes]
 │       │   └── trieval-report/ [5 files; 313593 bytes]
 │       │       └── assets/ [2 files; 41419 bytes]
-│       ├── scripts/ [63 files; 1283673 bytes]
+│       ├── scripts/ [63 files; 1283955 bytes]
 │       │   └── test-support/ [3 files; 8888 bytes]
-│       └── src/ [553 files; 3017143 bytes]
+│       └── src/ [553 files; 3017506 bytes]
 │           ├── app/ [134 files; 805065 bytes]
 │           │   ├── admin/ [22 files; 160391 bytes]
 │           │   │   ├── analytics/ [1 files; 1566 bytes]
@@ -216,7 +216,7 @@ trieval/
 │           │               ├── settings/ [1 files; 1139 bytes]
 │           │               └── submissions/ [2 files; 6023 bytes]
 │           │                   └── [deckId]/ [1 files; 937 bytes]
-│           ├── components/ [181 files; 980057 bytes]
+│           ├── components/ [181 files; 980391 bytes]
 │           │   ├── admin/ [32 files; 217556 bytes]
 │           │   │   ├── assignment/ [1 files; 6110 bytes]
 │           │   │   ├── comparison/ [17 files; 94452 bytes]
@@ -241,7 +241,7 @@ trieval/
 │           │   ├── research/ [7 files; 44281 bytes]
 │           │   ├── settings/ [18 files; 103883 bytes]
 │           │   │   └── profiles/ [10 files; 53192 bytes]
-│           │   ├── submissions/ [32 files; 249641 bytes]
+│           │   ├── submissions/ [32 files; 249975 bytes]
 │           │   │   ├── directory/ [1 files; 2716 bytes]
 │           │   │   └── personal/ [3 files; 11906 bytes]
 │           │   ├── teams/ [23 files; 97673 bytes]
@@ -251,7 +251,7 @@ trieval/
 │           │   └── ui/ [20 files; 40009 bytes]
 │           ├── data/ [1 files; 1189 bytes]
 │           ├── hooks/ [1 files; 1331 bytes]
-│           ├── lib/ [234 files; 1228966 bytes]
+│           ├── lib/ [234 files; 1228995 bytes]
 │           │   ├── assistant/ [26 files; 90178 bytes]
 │           │   │   ├── approvals/ [5 files; 9989 bytes]
 │           │   │   ├── observability/ [2 files; 1745 bytes]
@@ -277,7 +277,7 @@ trieval/
 │           │   ├── research/ [6 files; 16710 bytes]
 │           │   │   └── client/ [4 files; 12644 bytes]
 │           │   ├── versions/ [1 files; 1618 bytes]
-│           │   └── workspace/ [84 files; 316043 bytes]
+│           │   └── workspace/ [84 files; 316072 bytes]
 │           │       ├── analytics/ [5 files; 20985 bytes]
 │           │       │   └── client/ [1 files; 3151 bytes]
 │           │       ├── comparison/ [16 files; 74762 bytes]
@@ -285,9 +285,9 @@ trieval/
 │           │       │   └── client/ [1 files; 3417 bytes]
 │           │       ├── navigation/ [3 files; 6742 bytes]
 │           │       ├── reviews/ [5 files; 5783 bytes]
-│           │       ├── submissions/ [26 files; 107515 bytes]
+│           │       ├── submissions/ [26 files; 107544 bytes]
 │           │       │   ├── client/ [3 files; 14501 bytes]
-│           │       │   └── growth/ [11 files; 50237 bytes]
+│           │       │   └── growth/ [11 files; 50266 bytes]
 │           │       ├── team-management/ [2 files; 3966 bytes]
 │           │       ├── team-settings/ [7 files; 33709 bytes]
 │           │       │   └── client/ [2 files; 20127 bytes]

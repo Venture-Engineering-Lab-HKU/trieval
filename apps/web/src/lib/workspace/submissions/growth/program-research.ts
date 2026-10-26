@@ -36,7 +36,7 @@ export function groundedPrograms(output: unknown, documents: ResearchDocument[],
     if (!source || companyDomain(source.url) !== companyDomain(item.website)
       || !normalize(source.content).includes(normalize(item.quote))
       || !normalize(source.content).includes(normalize(item.deadlineQuote))
-      || !/\b(?:appl(?:y|ication)s?|deadline|submission|closes?|due)\b/i.test(item.deadlineQuote)
+      || !/\b(?:deadline|closes?|closing|due|(?:apply|applications?|submissions?)\s+(?:by|until))\b/i.test(item.deadlineQuote)
       || !quotedDeadlineMatches(item.deadlineDate, item.deadlineQuote)) continue
     const bounds = opportunityDeadlineBounds({ kind: 'date', date: item.deadlineDate, label: item.deadlineQuote })
     if (!bounds || bounds.earliest <= now.getTime() || bounds.latest > upper) continue
