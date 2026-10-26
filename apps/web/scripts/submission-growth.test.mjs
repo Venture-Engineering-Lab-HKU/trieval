@@ -152,14 +152,14 @@ test('action UI displays direct progress controls and provenance without forms',
   const { SubmissionActionPlan } = loadWebSource('components/submissions/submission-action-plan.tsx')
   const task = { ...actions.evaluationActionCandidates([report()])[0], status: 'done', notes: 'Recorded evidence' }
   const html = render(SubmissionActionPlan, { reports: [report()], resource: resource('actions', { data: { items: [task] } }), materialUrl: 'https://example.com/pitch.pdf' })
-  assert.match(html, /Action plan/); assert.match(html, /1 of 2 done/); assert.match(html, /Start this/); assert.match(html, /Mark done/); assert.doesNotMatch(html, /<form|<input|<select|<textarea/)
+  assert.match(html, /Action plan/); assert.match(html, /1 of 2 done/); assert.match(html, /Start this/); assert.match(html, /Mark done/); assert.doesNotMatch(html, /<form|<select|<textarea/); assert.match(html, /type="checkbox"/)
   assert.match(html, /Open submission evidence/); assert.doesNotMatch(html, /ArrowUpRight/)
 })
 test('competitor UI shows source-backed manual rows and safely escaped text', () => {
   const { CompetitorComparisons } = loadWebSource('components/submissions/competitor-comparisons.tsx')
   const entry = competitors.upgradeLocalComparison(local({ companyName: '<script>name</script>' }))
   const html = render(CompetitorComparisons, { actorId: A, versionId: V, resource: resource('competitors', { data: { context, entries: [entry], dismissed: [] } }), research: researchState(), addAction: async () => true })
-  assert.match(html, /&lt;script&gt;name/); assert.match(html, /Company source/); assert.match(html, /Test this difference/); assert.doesNotMatch(html, /Add competitor|<form|<input|<textarea|Keep in comparison/)
+  assert.match(html, /&lt;script&gt;name/); assert.match(html, /Company source/); assert.match(html, /Add validation task/); assert.doesNotMatch(html, /Add competitor|<form|<input|<textarea|Keep in comparison/)
   assert.doesNotMatch(html, /Saved only in this browser/)
 })
 test('opportunity UI retains saved applications even while no current suggestions are available', () => {

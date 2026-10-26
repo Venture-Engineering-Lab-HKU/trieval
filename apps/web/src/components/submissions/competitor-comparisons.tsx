@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Download, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { readCompetitorComparisons, competitorStorageKey } from '@/lib/workspace/submissions/competitor-comparison'
 import { mergeLocalComparisons, growthCompetitorsCsv } from '@/lib/workspace/submissions/growth/competitors'
@@ -53,11 +52,11 @@ export function CompetitorComparisons({ actorId, versionId, resource, research, 
     finally { if (url) URL.revokeObjectURL(url) }
   }
   return <section className="space-y-5" aria-label="Competitor discovery">
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-lg font-bold">Who else solves this problem?</h3><p className="mt-1 max-w-prose text-sm text-muted-foreground">Found from your deck. Compare the overlap, explore a possible edge, and inspect the evidence.</p></div>{visible.length ? <Button type="button" variant="ghost" size="sm" onClick={exportCsv}><Download aria-hidden="true" />Export</Button> : null}</div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-2xl font-bold tracking-tight">Competitors</h2><p className="mt-1 max-w-prose text-sm text-muted-foreground">Alternatives to your business, with overlap, differences and source evidence.</p></div>{visible.length ? <Button type="button" variant="ghost" size="sm" onClick={exportCsv}>Download CSV</Button> : null}</div>
     <GrowthState {...resource} updatedAt={null} />
     <DiscoveryState research={research} />
-    {latest?.result?.brief ? <p className="rounded-[var(--radius-control)] bg-muted/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Researching your business: </span>{latest.result.brief.description}</p> : null}
-    {visible.length ? <CompetitorResearchPanel entries={visible} dismissed={resource.data.dismissed} disabled={!resource.ready || resource.saving} promote={promote} dismiss={dismiss} /> : latest && !research.running ? <div className="flex flex-col items-center gap-2 py-10 text-center"><Search className="size-6 text-muted-foreground" aria-hidden="true" /><p className="text-sm font-semibold">{entries.length ? 'All companies are hidden' : 'No competitors passed the source checks'}</p><p className="max-w-md text-sm text-muted-foreground">{entries.length ? 'Show hidden companies to restore them.' : 'We found too little company-site evidence to publish a comparison. Refresh discovery to try again.'}</p></div> : null}
+    {latest?.result?.brief ? <p className="text-xs leading-6 text-muted-foreground"><span className="font-semibold text-foreground">Researching your business: </span>{latest.result.brief.description}</p> : null}
+    {visible.length ? <CompetitorResearchPanel entries={visible} dismissed={resource.data.dismissed} disabled={!resource.ready || resource.saving} promote={promote} dismiss={dismiss} /> : latest && !research.running ? <div className="flex flex-col items-center gap-2 py-10 text-center"><p className="text-sm font-semibold">{entries.length ? 'All companies are hidden' : 'No competitors passed the source checks'}</p><p className="max-w-md text-sm text-muted-foreground">{entries.length ? 'Show hidden companies to restore them.' : 'We found too little company-site evidence to publish a comparison. Refresh discovery to try again.'}</p></div> : null}
     {entries.some(entry => resource.data.dismissed.includes(entry.id)) ? <Button type="button" variant="ghost" size="sm" onClick={() => setShowHidden(value => !value)}>{showHidden ? 'Hide dismissed companies' : 'Show hidden companies'}</Button> : null}
     {importAvailable ? <Button type="button" variant="ghost" size="sm" disabled={!resource.ready || resource.saving} onClick={() => void importLocal()}>Recover previous browser notes</Button> : null}
     {latest?.result ? <div className="space-y-2 text-xs text-muted-foreground"><p>Sources checked {latest.result.checkedAt.slice(0, 10)}. Summaries, relevance and possible differences are AI interpretations; inspect the source evidence.{research.now && research.now - Date.parse(latest.result.checkedAt) > 7 * 86400000 ? ' These results are over a week old; refresh before relying on them.' : ''}</p>{latest.result.warnings.length ? <details><summary className="cursor-pointer font-semibold">Research notes</summary><ul className="mt-2 space-y-1">{latest.result.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></details> : null}</div> : null}

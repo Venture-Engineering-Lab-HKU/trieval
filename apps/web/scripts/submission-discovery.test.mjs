@@ -150,18 +150,128 @@ test('action completion is one acknowledged command and does not overwrite notes
   const f = hookCommandFixture('components/submissions/submission-action-plan.tsx', 'SubmissionActionPlan', { reports: [], resource: resource('actions', { data: { items: [task] }, save: async data => { saved = data; return true } }) })
   t.after(() => f.unmount())
   const button = nodes(f.render()).find(node => node.props['aria-label'] === `Mark done: ${task.title}`)
-  await button.props.onClick()
+  await button.props.onChange()
   assert.equal(saved.items[0].status, 'done'); assert.equal(saved.items[0].notes, 'Retain this'); assert.deepEqual(saved.items[0].references, ['Page 3'])
 })
-test('the shared workspace exposes keyboard-accessible tabs and zero competitor inputs', () => {
+test('existing pitches use the shared report selector and allow discovery without evaluations', () => {
+  let enabled
   const { SubmissionGrowthWorkspace } = loadWebSource('components/submissions/submission-growth-workspace.tsx', {
     '@/lib/workspace/submissions/growth/use-growth-section': { useGrowthSection: ({ section }) => resource(section) },
-    '@/lib/workspace/submissions/growth/use-competitor-research': { useCompetitorResearch: () => research() },
+    '@/lib/workspace/submissions/growth/use-competitor-research': { useCompetitorResearch: (_actor, _version, value) => { enabled = value; return research() } },
     '@/components/evaluation/evaluation-results-view': { EvaluationResultsView: () => null },
   })
   const html = renderToStaticMarkup(React.createElement(SubmissionGrowthWorkspace, { actorId: A, versionId: V, reports: [], onReportSelect() {} }))
-  assert.match(html, /role="tablist"/); assert.equal((html.match(/role="tabpanel"/g) || []).length, 3)
-  assert.match(html, /aria-selected="true"/); assert.match(html, /Your next move/)
-  assert.match(html, /Evaluate this version to discover competitors automatically/)
+  assert.match(html, /aria-label="Submission next steps"/); assert.equal((html.match(/role="region"/g) || []).length, 3)
+  assert.equal(enabled, true); assert.match(html, /aria-pressed="true"/)
+  assert.doesNotMatch(html, /Evaluate this version|Your next move|FROM YOUR DECK|lucide-sparkles|lucide-compass|lucide-trophy/)
   assert.doesNotMatch(html, /<form|<input|<select|<textarea|Add competitor|Keep in comparison/)
+})
+
+test('existing pitches with extracted text need no evaluation evidence or new evaluation', async () => {
+  const calls = []
+  const { readSubmissionSource } = loadWebSource('lib/workspace/submissions/growth/submission-context.ts')
+  const source = await readSubmissionSource(database({ decks: [{ file_url: 'https://project.supabase.co/storage/v1/object/public/pitch-decks/pitch.pdf', content_type: 'pdf', extracted_text: context.description, teams: { team_name: 'Clinic pitch' } }] }, calls), V)
+  assert.equal(source.sourceText, context.description)
+  assert.equal(source.context.name, 'Clinic pitch')
+  assert.equal(source.material, undefined)
+  assert.ok(calls.some(call => call.table === 'decks' && call.key === 'deck_id' && call.value === V))
+  assert.ok(!calls.some(call => call.name?.includes('evaluation')))
+})
+test('older direct-provider reports supply source observations without a shared evidence ledger', async () => {
+  const calls = []
+  const { readSubmissionSource } = loadWebSource('lib/workspace/submissions/growth/submission-context.ts')
+  const source = await readSubmissionSource(database({ decks: [{ content_type: 'pdf' }], reviewer_rubric_evaluations: [{ visual_grounding: context.description }] }, calls), V)
+  assert.equal(source.context.description, context.description)
+  assert.ok(calls.some(call => call.table === 'reviewer_rubric_evaluations' && call.key === 'evaluation_reports.deck_id' && call.value === V))
+})
+test('saved parsed pitch documents and video transcripts are usable before evaluation', async () => {
+  const { readSubmissionSource } = loadWebSource('lib/workspace/submissions/growth/submission-context.ts')
+  const parsed = await readSubmissionSource(database({ decks: [{ content_type: 'pdf' }], deck_parse_jobs: [{ combined_markdown: context.description }] }, []), V)
+  assert.equal(parsed.sourceText, context.description)
+  const video = await readSubmissionSource(database({ decks: [{ content_type: 'video' }], video_analyses: [{ transcript_text: context.description }] }, []), V)
+  assert.equal(video.sourceText, context.description)
+})
+test('a stored file remains eligible for discovery even without any reports, extracted text or parse jobs', async () => {
+  const { readSubmissionSource } = loadWebSource('lib/workspace/submissions/growth/submission-context.ts')
+  const url = 'https://project.supabase.co/storage/v1/object/public/pitch-decks/pitch.pdf'
+  const source = await readSubmissionSource(database({ decks: [{ content_type: 'pdf', file_url: url }] }, []), V)
+  assert.deepEqual(source.material, { url, contentType: 'pdf' })
+  assert.equal(source.context.description, '')
+  const preferred = await readSubmissionSource(database({ decks: [{ content_type: 'pdf', file_url: url }], reviewer_rubric_evaluations: [{ visual_grounding: 'No customer validation or useful business context was shown in the evaluation.' }] }, []), V)
+  assert.equal(preferred.material.url, url)
+})
+
+const projectUrl = 'https://project.supabase.co'
+const materialUrl = `${projectUrl}/storage/v1/object/public/pitch-decks/owner/pitch.pdf`
+const signedUrl = `${projectUrl}/storage/v1/object/sign/pitch-decks/owner/pitch.pdf?token=offline`
+function materialEnvironment(t) {
+  const project = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.OPENAI_API_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = projectUrl
+  delete process.env.OPENAI_API_KEY
+  t.after(() => {
+    if (project === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL; else process.env.NEXT_PUBLIC_SUPABASE_URL = project
+    if (key === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = key
+  })
+}
+function materialDatabase() {
+  return { storage: { from: bucket => { assert.equal(bucket, 'pitch-decks'); return { createSignedUrl: async (path, seconds) => { assert.equal(path, 'owner/pitch.pdf'); assert.equal(seconds, 60); return { data: { signedUrl }, error: null } } } } } }
+}
+test('material reads accept only canonical workspace storage paths and reject arbitrary or credential-bearing URLs', () => {
+  const { pitchStoragePath } = loadWebSource('lib/workspace/submissions/growth/material-context.ts')
+  assert.equal(pitchStoragePath(materialUrl, projectUrl), 'owner/pitch.pdf')
+  assert.equal(pitchStoragePath(signedUrl, projectUrl), 'owner/pitch.pdf')
+  for (const url of ['https://other.example.org/file.pdf', 'http://169.254.169.254/', `${projectUrl}/storage/v1/object/public/other-bucket/pitch.pdf`, `${projectUrl}/storage/v1/object/public/pitch-decks/owner/%2e%2e%2fpitch.pdf`, 'https://name:secret@project.supabase.co/storage/v1/object/public/pitch-decks/pitch.pdf']) assert.throws(() => pitchStoragePath(url, projectUrl))
+})
+test('original PDF text is extracted after claim without invoking a vision provider or creating evaluations', async t => {
+  materialEnvironment(t)
+  let reads = 0
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    reads++; assert.equal(url, reads === 1 ? signedUrl : materialUrl); assert.equal(init.redirect, 'error')
+    return new Response('%PDF-offline fixture', { headers: { 'Content-Type': 'application/pdf' } })
+  })
+  const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts', {
+    'pdf-parse-fork': { __esModule: true, default: async (_bytes, options) => { assert.equal(options.max, 60); return { text: context.description } } },
+    openai: { __esModule: true, default: class { constructor() { throw Error('unexpected vision provider') } } },
+  })
+  const source = await prepareResearchSource(materialDatabase(), { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
+  assert.equal(source.sourceText, context.description); assert.equal(reads, 1)
+  const publicDb = { storage: { from: () => ({ createSignedUrl: async () => ({ data: null, error: { message: 'Signing unavailable' } }) }) } }
+  const olderPublic = await prepareResearchSource(publicDb, { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
+  assert.equal(olderPublic.sourceText, context.description); assert.equal(reads, 2)
+})
+test('oversized saved material fails within the download bound and never reaches a model', async t => {
+  materialEnvironment(t)
+  t.mock.method(globalThis, 'fetch', async () => new Response('%PDF-too large', { headers: { 'Content-Length': String(21 * 1024 * 1024) } }))
+  const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts')
+  await assert.rejects(prepareResearchSource(materialDatabase(), { context, material: { url: materialUrl, contentType: 'pdf' } }), /20 MB/)
+})
+test('scanned existing pitches use the configured image reader rather than demand a new evaluation', async t => {
+  materialEnvironment(t); process.env.OPENAI_API_KEY = 'offline-model-key'
+  t.mock.method(globalThis, 'fetch', async () => new Response('%PDF-scanned fixture', { headers: { 'Content-Type': 'application/pdf' } }))
+  let visionReads = 0
+  const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts', {
+    'pdf-parse-fork': { __esModule: true, default: async () => ({ text: '' }) },
+    openai: { __esModule: true, default: class { responses = { create: async body => {
+      visionReads++; assert.equal(body.store, false); assert.equal(body.input[0].content[0].type, 'input_file')
+      assert.match(body.instructions, /Do not score, evaluate/)
+      return { output_text: JSON.stringify(context), status: 'completed' }
+    } } } },
+  })
+  const prepared = await prepareResearchSource(materialDatabase(), { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
+  assert.deepEqual(prepared.context, context); assert.equal(visionReads, 1)
+})
+test('discovery claims its quota before reading an original file, independent of evaluation existence', async () => {
+  const { NextRequest } = await import('next/server.js')
+  const calls = [], db = database({ decks: [{ file_url: materialUrl, content_type: 'pdf' }] }, calls)
+  let materialReads = 0
+  const route = loadWebSource('app/api/user/versions/[versionId]/growth/competitors/research/route.ts', {
+    '@/lib/server-auth': { requireAuth: async () => ({ user: { id: A }, supabase: db }) },
+    '@/lib/workspace/submissions/growth/material-context': { prepareResearchSource: async (_db, source) => {
+      assert.equal(calls.at(-1).name, 'start_submission_competitor_search'); assert.equal(source.material.url, materialUrl); materialReads++; return { context }
+    } },
+    '@/lib/workspace/submissions/growth/research-provider': { researchConfiguration: () => true, discoverCompetitors: async () => result() },
+  })
+  const response = await route.POST(new NextRequest('https://app.example.org/research', { method: 'POST', body: JSON.stringify({ requestId: V }) }), { params: Promise.resolve({ versionId: V }) })
+  assert.equal(response.status, 200); assert.equal(materialReads, 1)
+  assert.equal(calls.at(-1).name, 'finish_submission_competitor_search')
 })

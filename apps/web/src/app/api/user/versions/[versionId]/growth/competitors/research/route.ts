@@ -3,7 +3,8 @@ import { z } from 'zod'
 import { searchRecordSchema, researchResultSchema } from '@/lib/workspace/submissions/growth/contracts'
 import { growthAccess, growthBody, growthCommand, growthFailure, GrowthError } from '@/lib/workspace/submissions/growth/server'
 import { discoverCompetitors, researchConfiguration } from '@/lib/workspace/submissions/growth/research-provider'
-import { readSubmissionContext } from '@/lib/workspace/submissions/growth/submission-context'
+import { readSubmissionSource } from '@/lib/workspace/submissions/growth/submission-context'
+import { prepareResearchSource } from '@/lib/workspace/submissions/growth/material-context'
 
 export const maxDuration = 180
 type Context = { params: Promise<{ versionId: string }> }
@@ -36,15 +37,18 @@ export async function POST(request: NextRequest, { params }: Context) {
       }
     }
     if (!researchConfiguration()) throw new GrowthError('Web discovery is not available on this deployment. Please contact your workspace administrator.')
-    const context = await readSubmissionContext(auth.supabase, versionId)
-    const claim = await growthCommand(auth.supabase, 'start_submission_competitor_search', { p_deck: versionId, p_request: body.requestId, p_context: context })
+    const source = await readSubmissionSource(auth.supabase, versionId)
+    const claim = await growthCommand(auth.supabase, 'start_submission_competitor_search', { p_deck: versionId, p_request: body.requestId, p_context: source.context })
     const claimedSearch = searchRecordSchema.parse(claim.search)
     if (claimedSearch.deck_id !== versionId || claimedSearch.request_id !== body.requestId) throw new GrowthError('Research acknowledgement unavailable. Reload saved research.', 503, 'unknown')
     if (claim.claimed === false) return NextResponse.json({ search: claimedSearch })
     if (claim.claimed !== true) throw new GrowthError('Research acknowledgement unavailable. Reload saved research.', 503, 'unknown')
     requestId = body.requestId
     let result
-    try { result = researchResultSchema.parse(await discoverCompetitors(context, requestId)) }
+    try {
+      const prepared = await prepareResearchSource(auth.supabase, source)
+      result = researchResultSchema.parse(await discoverCompetitors(prepared.context, requestId, prepared.sourceText))
+    }
     catch (error) {
       if (error instanceof z.ZodError) throw new GrowthError('Discovery returned incomplete information. Earlier results are saved; try refreshing later.')
       throw error
@@ -55,7 +59,8 @@ export async function POST(request: NextRequest, { params }: Context) {
   } catch (error) {
     if (requestId) {
       try {
-        await growthCommand(auth.supabase, 'finish_submission_competitor_search', { p_request: requestId, p_result: null, p_error: 'Research did not complete. Saved comparisons were retained. You can try again after the research cooldown.' })
+        await growthCommand(auth.supabase, 'finish_submission_competitor_search', { p_request: requestId, p_result: null,
+          p_error: error instanceof GrowthError ? error.message.slice(0, 500) : 'Research did not complete. Saved comparisons were retained. You can try again after the research cooldown.' })
       } catch { /* Unknown commit/lease outcome: the client must reload; no compensation. */ }
     }
     return growthFailure(error)

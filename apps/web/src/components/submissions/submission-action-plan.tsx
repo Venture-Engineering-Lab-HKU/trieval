@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Check, CheckCheck, Circle, CircleCheck, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import type { EvaluationResultsReport } from '@/lib/evaluation/reports/contracts'
 import type { GrowthAction } from '@/lib/workspace/submissions/growth/contracts'
@@ -34,17 +32,44 @@ export function SubmissionActionPlan({ reports, resource, materialUrl }: { repor
   const update = (item: GrowthAction, status: GrowthAction['status']) => resource.save({ items: merged.map(row => row.id === item.id ? { ...row, status } : row) })
   const disabled = !resource.ready || resource.saving
   const total = active.length + complete.length
-  return <section aria-labelledby={heading} className="space-y-5">
-    <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 id={heading} className="text-lg font-bold">Make your next version stronger</h3><p className="mt-1 max-w-prose text-sm text-muted-foreground">The most useful changes from your saved feedback, already prioritized. Start one, make the change, then check it off.</p></div>{total > 0 ? <div className="flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground"><CheckCheck className="size-4" aria-hidden="true" />{complete.length} of {total} done</div> : null}</div>
+  return <section aria-labelledby={heading} className="space-y-4">
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <div><h2 id={heading} className="text-2xl font-bold tracking-tight">Action plan</h2><p className="mt-1 text-sm text-muted-foreground">Priorities from your saved feedback, with the next step and evidence for each change.</p></div>
+      {total ? <p className="text-xs text-muted-foreground">{complete.length} of {total} done</p> : null}
+    </div>
     <GrowthState {...resource} updatedAt={null} />
-    {total > 0 ? <div className="space-y-4"><div role="progressbar" aria-label="Action plan completion" aria-valuemin={0} aria-valuemax={total} aria-valuenow={complete.length} className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${complete.length / total * 100}%` }} /></div><div className="flex gap-2" role="group" aria-label="Filter action plan">{[{ id: 'active', label: `Next steps · ${active.length}` }, { id: 'done', label: `Completed · ${complete.length}` }].map(tab => <Button key={tab.id} type="button" size="sm" variant={filter === tab.id ? 'secondary' : 'ghost'} aria-pressed={filter === tab.id} onClick={() => setFilter(tab.id)}>{tab.label}</Button>)}</div></div> : null}
-    {resource.loaded ? visible.length ? <ol className="space-y-3">{visible.map((item, index) => <li key={item.id} className={cn('rounded-[var(--radius-card)] border p-4 sm:p-5', index === 0 && filter === 'active' ? 'border-primary bg-secondary/30' : 'border-border bg-card')}>
-      <div className="flex items-start gap-3"><Button type="button" size="icon-sm" variant={item.status === 'done' ? 'secondary' : 'ghost'} disabled={disabled} aria-label={item.status === 'done' ? `Reopen: ${item.title}` : `Mark done: ${item.title}`} onClick={() => void update(item, item.status === 'done' ? 'todo' : 'done')}>{item.status === 'done' ? <CircleCheck aria-hidden="true" /> : <Circle aria-hidden="true" />}</Button><div className="min-w-0 flex-1 space-y-2"><div className="flex flex-wrap items-center gap-2">{index === 0 && filter === 'active' ? <span className="text-xs font-bold text-success">NEXT UP</span> : null}<span className="text-xs text-muted-foreground">{item.category.split(' · ').at(-1) || item.origin}</span>{item.priority === 'High' ? <Badge variant="outline">High priority</Badge> : null}{item.status === 'in_progress' ? <Badge variant="secondary">In progress</Badge> : null}</div><h4 className={cn('break-words text-sm font-bold sm:text-base', item.status === 'done' && 'text-muted-foreground line-through')}>{item.title}</h4>{item.nextStep ? <p className="max-w-prose break-words text-sm leading-relaxed text-muted-foreground">{item.nextStep}</p> : null}
-        <details className="pt-1 text-xs"><summary className="cursor-pointer font-semibold text-muted-foreground hover:text-foreground">Why this matters{item.reportIds.length > 1 ? ` · ${item.reportIds.length} judge reports` : ''}</summary><div className="mt-3 space-y-3 border-t border-border pt-3 leading-relaxed text-muted-foreground">{item.reason ? <p>{item.reason}</p> : null}{item.completion ? <p><span className="font-semibold text-foreground">Done when: </span>{item.completion}</p> : null}{item.references.length ? <div className="flex flex-wrap gap-2">{item.references.map(reference => /^https?:\/\//.test(reference) ? <a key={reference} href={reference} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="break-all underline">Source</a> : <span key={reference} className="rounded-md bg-muted px-2 py-1">{reference}</span>)}</div> : null}{materialUrl && /^https?:\/\//.test(materialUrl) && item.origin === 'evaluation' ? <a href={materialUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline">Open submission evidence</a> : null}{item.notes ? <p className="whitespace-pre-wrap">{item.notes}</p> : null}{item.owner || item.dueDate ? <p>{item.owner}{item.dueDate ? ` · ${item.dueDate}` : ''}</p> : null}</div></details>
-        <div className="flex flex-wrap gap-2 pt-2">{item.status === 'done' ? <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => void update(item, 'todo')}><RotateCcw aria-hidden="true" />Reopen</Button> : <>{item.status === 'todo' ? <Button type="button" variant={index === 0 ? 'default' : 'outline'} size="sm" disabled={disabled} onClick={() => void update(item, 'in_progress')}>Start this<ArrowRight aria-hidden="true" /></Button> : null}<Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => void update(item, 'done')}><Check aria-hidden="true" />Mark done</Button></>}</div>
-      </div></div>
-    </li>)}</ol> : <div className="flex flex-col items-center gap-2 rounded-[var(--radius-card)] bg-muted/40 px-5 py-10 text-center"><CircleCheck className="size-7 text-success" aria-hidden="true" /><p className="text-sm font-semibold">{filter === 'done' ? 'Your progress starts with one change' : complete.length ? 'You’ve worked through your action plan' : 'Your next steps will appear here'}</p><p className="max-w-md text-sm text-muted-foreground">{filter === 'done' ? 'Completed actions stay here so you can see what changed.' : reports.length ? 'No additional weak criteria were identified in the available default Pitch Deck feedback. Competitor and program tasks can also be added here.' : 'Complete an evaluation to turn the judges’ feedback into a prioritized checklist.'}</p></div> : null}
-    {items.length > 5 ? <Button type="button" variant="ghost" size="sm" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show fewer' : `See ${items.length - 5} more actions`}</Button> : null}
+    {total ? <div className="flex gap-2" role="group" aria-label="Filter action plan">
+      {[{ id: 'active', label: `Next steps · ${active.length}` }, { id: 'done', label: `Completed · ${complete.length}` }].map(tab => <Button key={tab.id} type="button" size="sm" variant={filter === tab.id ? 'default' : 'outline'} aria-pressed={filter === tab.id} onClick={() => setFilter(tab.id)}>{tab.label}</Button>)}
+    </div> : null}
+    {resource.loaded ? visible.length ? <ol className="divide-y divide-border overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card">
+      {visible.map((item, index) => <li key={item.id} className="grid min-w-0 grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3 px-5 py-5 sm:grid-cols-[2rem_minmax(0,1fr)_9rem_2rem] sm:items-center sm:px-6">
+        <span className="text-center text-2xl font-extrabold tabular-nums">{index + 1}</span>
+        <div className="min-w-0 space-y-2">
+          <h3 className={cn('break-words text-[17px] font-extrabold leading-6', item.status === 'done' && 'text-muted-foreground line-through')}>{item.title}</h3>
+          {item.nextStep ? <p className="break-words text-sm leading-6 text-muted-foreground">{item.nextStep}</p> : null}
+          <details className="text-xs"><summary className="cursor-pointer font-semibold text-muted-foreground">Evidence and reasoning{item.reportIds.length > 1 ? ` · ${item.reportIds.length} judge reports` : ''}</summary>
+            <div className="mt-3 space-y-2 leading-6 text-muted-foreground">
+              {item.reason ? <p>{item.reason}</p> : null}
+              {item.completion ? <p><span className="font-semibold text-foreground">Done when: </span>{item.completion}</p> : null}
+              {item.references.map(reference => /^https?:\/\//.test(reference) ? <a key={reference} href={reference} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="block break-all underline">Source</a> : <p key={reference}>{reference}</p>)}
+              {materialUrl && /^https?:\/\//.test(materialUrl) && item.origin === 'evaluation' ? <a href={materialUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline">Open submission evidence</a> : null}
+              {item.notes ? <p className="whitespace-pre-wrap">{item.notes}</p> : null}
+              {item.owner || item.dueDate ? <p>{item.owner}{item.dueDate ? ` · ${item.dueDate}` : ''}</p> : null}
+            </div>
+          </details>
+        </div>
+        <div className="col-start-2 space-y-1 text-xs text-muted-foreground sm:col-start-auto">
+          <p className={cn('font-semibold', item.priority === 'High' && 'text-destructive')}>{item.priority} priority</p>
+          <p>{item.category.split(' · ').at(-1) || item.origin}</p>
+          {item.status === 'in_progress' ? <p>In progress</p> : item.status === 'todo' ? <Button type="button" variant="link" size="sm" className="h-auto p-0 text-xs" disabled={disabled} onClick={() => void update(item, 'in_progress')}>Start this</Button> : null}
+        </div>
+        <label className="col-start-2 flex items-center gap-2 text-xs text-muted-foreground sm:col-start-auto sm:justify-end">
+          <input type="checkbox" checked={item.status === 'done'} disabled={disabled} aria-label={item.status === 'done' ? `Reopen: ${item.title}` : `Mark done: ${item.title}`} onChange={() => void update(item, item.status === 'done' ? 'todo' : 'done')} className="size-4 accent-foreground" />
+          <span className="sm:sr-only">{item.status === 'done' ? 'Done' : 'Mark done'}</span>
+        </label>
+      </li>)}
+    </ol> : <p className="py-6 text-sm text-muted-foreground">{filter === 'done' ? 'Completed actions will appear here.' : reports.length ? 'No additional priorities were identified in the available default Pitch Deck feedback. You can add competitor validation and program preparation tasks here.' : 'An action plan will appear when feedback is available. Competitor and program discovery can be used now.'}</p> : null}
+    {items.length > 5 ? <Button type="button" variant="outline" size="sm" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show fewer' : `See ${items.length - 5} more actions`}</Button> : null}
     {changed && resource.error ? <Button type="button" variant="outline" disabled={disabled} onClick={() => void resource.save({ items: merged })}>Save feedback again</Button> : null}
   </section>
 }

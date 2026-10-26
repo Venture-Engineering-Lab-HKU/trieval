@@ -35,6 +35,16 @@ The historical record below remains useful context for why visual approval must
 be explicit. Where it conflicts with this amendment for authenticated workspace
 surfaces, this amendment is the current owner decision.
 
+## Owner correction — submission growth, 27 October 2026
+
+The action plan, competitor discovery and competitions/accelerators must use the
+website's existing submission-report design language. The owner rejected the
+feature's decorative star/sparkle icons and unrelated visual treatment. Reuse
+the report selector, compact numbered/divided rows, shared controls and tokens;
+do not add an AI-themed header, decorative icon tiles, invented letter avatars
+or a separate card language. Functional controls retain their existing semantics.
+This is a correction request, not acceptance of the current implementation.
+
 ## Authority and scope
 
 This document records the earlier web design and the required direction for

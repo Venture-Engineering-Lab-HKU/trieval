@@ -7,6 +7,8 @@ workflow is documented in [submission growth workspaces](docs/architecture/submi
 Discovery now runs from saved deck evidence without a questionnaire and persists
 competitors plus program matches. Existing migration 53 (after 52) is sufficient; discovery
 also requires the approved `TAVILY_API_KEY` and `GROQ_API_KEY` server bindings.
+Existing pitches can use saved text or their original PDF/image without another
+evaluation. Scanned PDFs/images also use the existing `OPENAI_API_KEY` binding.
 Missing setup is shown explicitly. Implementation does not imply live rollout.
 
 ## Features

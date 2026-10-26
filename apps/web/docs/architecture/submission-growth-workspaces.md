@@ -7,27 +7,58 @@ recommendations, and direct progress controls for the action plan. This approval
 covers these three sections, not surrounding application navigation or evaluation
 scoring. Agent execution, LangGraph, report publication and migration 49 stay paused.
 
+## Design correction and existing-pitch compatibility
+
+The owner rejected the decorative discovery presentation. The visual authority
+is `design.md` and the supplied `/Users/harsimran/Downloads/TriEval redesign.html`
+submission-report board: numbered action rows, compact supporting text, flat white
+surfaces, restrained dividers and the existing lime/outline report controls.
+Source inspection used the reference's `.plan`, `.act`, `.num`, `.at` and `.am`
+styles. It is not a browser comparison or owner acceptance.
+
+The shared `SubmissionDetailPillSelector` replaces the feature-local navigation.
+The custom “Your next move” header, sparkle/compass/trophy decorations, letter
+avatars, lime highlighted task cards and nested competitor/program cards are
+removed. Company/program results are divided rows, and actions use the reference's
+numbered layout with functional completion checkboxes.
+
+Existing pitches can use discovery without evaluation reports. The server tries
+saved structured/canonical evidence, existing extracted text, parsed document
+markdown and saved video transcripts. Older rubric evidence remains a fallback.
+When text is absent, the original workspace PDF/image is read after the research
+quota claim. PDF text uses the already-installed parser, up to sixty pages and
+12,000 retained characters. Scanned PDFs/images can use the existing OpenAI
+material capability when its server key is configured. No evaluation is created,
+rerun or rescored, and the agent execution code is untouched.
+
+Original-file reads accept only this Supabase project's `pitch-decks` storage
+paths. A caller-scoped signed URL is validated before download; redirects are
+denied, downloads have a twenty-second timeout and twenty-MB streaming bound.
+Arbitrary external URLs are not fetched. Missing/unreadable material produces a
+file-specific recovery message rather than an instruction to run an evaluation.
+
 ## Experience and owners
 
 `components/submissions/submission-growth-workspace.tsx` renders the existing
-judge reports followed by one **Your next move** workspace. Three keyboard-accessible
-tabs show the action plan, competitors, and competitions/accelerators. Panels stay
+judge reports followed by the existing report pill selector for the action plan,
+competitors, and competitions/accelerators. Native buttons provide keyboard
+operation and selected-state semantics. Panels stay
 mounted while hidden so switching tabs retains state. Personal/team `ReportWorkspace`
 and the admin results screen key this workspace by actor and canonical version.
 Reviewers without growth-write scope retain their report display.
 
-- `submission-action-plan.tsx`: prioritized feedback, a highlighted next action,
-  completion progress, direct Start/Done/Reopen commands and expandable reasoning/
+- `submission-action-plan.tsx`: prioritized feedback in numbered rows,
+  a completion count, direct Start/Done/Reopen commands and expandable reasoning/
   evidence. No task-entry or update form is required. Current default judge-owned
   feedback seeds the saved plan and merges provenance without overwriting earlier
   status, notes or edits. Existing completed tasks remain accessible.
 - `competitor-comparisons.tsx` and `competitor-research-panel.tsx`: display the
-  persisted discovered companies directly as comparison cards. Users never have
+  persisted discovered companies directly as flat comparison rows. Users never have
   to type a description, add a competitor, or keep a candidate before seeing the
   comparison. Each card has overlap, a difference to validate, source excerpts,
   optional sourced pricing and a task shortcut. Hide/restore, CSV and explicit
   recovery of old browser notes remain optional. Existing saved notes are retained.
-- `startup-opportunities.tsx`: live-discovery program cards, source-backed dates,
+- `startup-opportunities.tsx`: live-discovery program rows, source-backed dates,
   expandable requirements/evidence, application links, optional bookmarks and
   direct application status buttons. Existing application notes/status/snapshots
   survive deadlines and search refreshes. Preparing a task does not submit an
@@ -42,8 +73,8 @@ plan in the new tabs. Other report consumers retain their existing behavior.
 
 ## Automatic discovery
 
-`growth/use-competitor-research.ts` activates only after the authorized competitor
-section loads and reports are available. It first loads the latest five persisted
+`growth/use-competitor-research.ts` has its own authenticated version-scoped read and claim boundary.
+Neither an evaluation report nor the notes document is a prerequisite. It first loads the latest five persisted
 attempts. If none exist, it starts discovery automatically. Completed snapshots are
 reused on reopening; failed attempts do not create automatic retry loops. Previous
 snapshots without the new business brief get one upgrade attempt. Explicit Refresh
@@ -53,14 +84,13 @@ polled through reads, never a second provider request.
 The POST body is only `{ requestId, refresh? }`. Client-authored descriptions are
 rejected. The server authenticates and independently checks version write scope.
 Before a new run it reuses an existing current snapshot when refresh was not
-requested. It then reads this version's completed/partial evaluation evidence.
+requested. It then resolves readable source material for this version, including older
+pitches without any evaluation evidence.
 
 `growth/submission-context.ts` rejects the direct material reader's placeholder
-summary. It reads the useful `raw_model_output.shared_evidence_ledger` projection
-and assembles assessable canonical observations, or uses a real structured business
-summary when available. Missing material produces an evaluation-needed state;
-users are not asked to rewrite their deck into a form. This does not modify the
-evaluator or make another PDF/material request.
+summary and resolves the available saved source. `growth/material-context.ts`
+reads the original file only when needed and only after the database claim.
+This does not modify the evaluator or require another evaluation job.
 
 After the database claims the request and enforces quotas:
 
@@ -125,7 +155,7 @@ API routes under `/api/user/versions/[versionId]/growth`:
 | Route | Contract |
 |---|---|
 | `[section]` GET/PATCH | Read/save actions, competitor notes/dismissals, applications with checked revisions |
-| `competitors/context` GET | Read business observations from this version's saved evidence; no inference |
+| `competitors/context` GET | Read existing business text/observations or identify a stored material source; no inference |
 | `competitors/research` GET | Read latest five attempts and configuration availability |
 | `competitors/research` POST | Reuse or claim discovery, infer/search/ground, persist combined results |
 
@@ -150,7 +180,9 @@ Tests use deterministic fixtures and do not establish real provider quality or
 browser layout/accessibility acceptance. No browser/dev server, provider-backed
 check, live migration or independent deployment is run by these commands.
 
-Server `TAVILY_API_KEY` and `GROQ_API_KEY` bindings remain necessary. The existing
+Server `TAVILY_API_KEY` and `GROQ_API_KEY` bindings remain necessary.
+The existing `OPENAI_API_KEY` additionally enables scanned-PDF/image reading;
+selectable PDF text and saved text do not require it. The existing
 optional `WORKSPACE_ASSISTANT_GROQ_MODEL` override is reused. No dependencies,
 accounts or paid services were added. Full release build, provider quality,
 production permissions and visual/mobile acceptance remain separate from source

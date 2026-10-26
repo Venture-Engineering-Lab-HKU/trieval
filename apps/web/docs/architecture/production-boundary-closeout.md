@@ -1,5 +1,20 @@
 # Production boundary closeout
 
+## Subsequent design correction and existing pitches — 27 October 2026
+
+The owner rejected the decorative growth treatment. The corrected sections use
+existing report controls and the supplied report board's flat numbered/divided
+rows, without sparkle icons, decorative header, avatars or nested feature cards.
+Discovery no longer depends on reports: saved text, parsed documents, older
+source evidence or the uploaded PDF/image can identify the business directly.
+Material reads happen after quota claims, through bounded workspace-storage
+access. Scanned files use the existing configured vision provider. No evaluation,
+score, report publication, agent implementation or migration is changed.
+
+The implementation is validated offline. No browser session or real-provider
+check is authorized by this source correction; no visual/live acceptance is
+inferred from the checks. See [current contracts](submission-growth-workspaces.md).
+
 ## Subsequent results-first growth revision — 27 October 2026
 
 The owner rejected the form-heavy growth UI and approved automatic discovery
