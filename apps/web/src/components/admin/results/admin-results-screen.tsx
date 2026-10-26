@@ -11,8 +11,7 @@ import { PageLoader } from '@/components/layout/page-loader'
 import { PageFrame } from '@/components/layout/page-frame'
 import { PageState } from '@/components/layout/page-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
-import { CompetitorComparisons } from '@/components/submissions/competitor-comparisons'
-import { StartupOpportunities } from '@/components/submissions/startup-opportunities'
+import { SubmissionGrowthWorkspace } from '@/components/submissions/submission-growth-workspace'
 import { BranchRail, DeckModal } from '@/components/submissions/submission-report-workspace'
 import { SubmissionDetailDrawer } from '@/components/submissions/submission-detail'
 import { useAdminResults } from '@/lib/evaluation/admin-results/use-admin-results'
@@ -194,7 +193,7 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
         )}
 
         {/* Evaluation workspace */}
-        {evaluations.length > 0 && (
+        {!actorId && evaluations.length > 0 && (
           <EvaluationResultsView
             reports={resultReports}
             selectedReportId={selectedEvaluation?.evaluation_id || selectedEvaluationId}
@@ -202,8 +201,9 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
           />
         )}
 
-        {actorId ? <CompetitorComparisons key={`${actorId}:${deck.deck_id}`} actorId={actorId} versionId={deck.deck_id} /> : null}
-        {actorId ? <StartupOpportunities key={`opportunities:${actorId}:${deck.deck_id}`} /> : null}
+        {actorId ? <SubmissionGrowthWorkspace key={`${actorId}:${deck.deck_id}`} actorId={actorId} versionId={deck.deck_id}
+          reports={resultReports} selectedReportId={selectedEvaluation?.evaluation_id || selectedEvaluationId}
+          onReportSelect={setSelectedEvaluationId} materialUrl={deck.file_url} /> : null}
 
         {/* No evaluations yet */}
         {evaluations.length === 0 && deck.status !== 'assigned' && deck.status !== 'evaluating' && deck.status !== 'failed' && (

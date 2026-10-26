@@ -8,7 +8,7 @@ import { hookCommandFixture } from './test-support/hook-command-fixture.mjs'
 // Deterministic date/matching, command and static-render checks only. No source
 // page, API, provider, application form or browser is contacted by this suite.
 const model = loadWebSource('lib/workspace/submissions/startup-opportunities.ts')
-const now = new Date('2026-10-22T18:00:00.000Z')
+const now = new Date('2026-10-27T00:00:00.000Z')
 const profile = (patch = {}) => ({ sector: 'ai', stage: 'prototype', attendance: 'anywhere', impact: true, ...patch })
 const base = (patch = {}) => ({ ...model.STARTUP_OPPORTUNITIES[0], verifiedAt: '2026-01-01T00:00:00.000Z', ...patch })
 const deadlineAt = (at) => ({ kind: 'timestamp', at, label: at })
@@ -33,7 +33,7 @@ test('no generic recommendations are shown until all profile fields are known', 
 })
 
 test('the next two months are calendar months, preserving time and clamping short target months', () => {
-  assert.equal(model.addTwoCalendarMonths(now).toISOString(), '2026-12-22T18:00:00.000Z')
+  assert.equal(model.addTwoCalendarMonths(now).toISOString(), '2026-12-27T00:00:00.000Z')
   assert.equal(model.addTwoCalendarMonths(new Date('2026-12-31T12:30:45.123Z')).toISOString(), '2027-02-28T12:30:45.123Z')
   assert.equal(model.addTwoCalendarMonths(new Date('2027-12-31T12:30:45.123Z')).toISOString(), '2028-02-29T12:30:45.123Z')
 })
@@ -138,18 +138,18 @@ const hookModule = '@/lib/workspace/submissions/client/use-startup-opportunities
 const componentPath = 'components/submissions/startup-opportunities.tsx'
 function renderView(value) {
   const { StartupOpportunities } = loadWebSource(componentPath, { [hookModule]: { useStartupOpportunities: () => value } })
-  return renderToStaticMarkup(React.createElement(StartupOpportunities))
+  return renderToStaticMarkup(React.createElement(StartupOpportunities, { resource: { data: { profile: value.profile, shortlist: [] }, ready: true, loaded: true, loading: false, error: null, saving: false, updatedAt: null, reload() {}, save: async () => true }, addAction: async () => true }))
 }
 const vm = (patch = {}) => ({ profile: profile(), setProfile() {}, hasProfile: true, now, suggestions: model.suggestStartupOpportunities(profile(), now), ...patch })
 
 test('suggestion markup includes published deadlines, fit reasons, source dates and safe application links', () => {
   const html = renderView(vm())
-  for (const label of ['Competitions and accelerators', 'Why it fits', 'Details and application', 'Program dates may be later', 'Source checked 2026-10-22']) assert.ok(html.includes(label))
+  for (const label of ['Competitions and accelerators', 'Why it may fit', 'Details and application', 'program dates may be later', 'Source checked 2026-10-26']) assert.ok(html.includes(label))
   assert.match(html, /2 November 2026, 8 pm Pacific Time/)
   assert.match(html, /closing time not published/)
   assert.match(html, /href="https:\/\/www.ycombinator.com\/apply"/)
   assert.match(html, /rel="noopener noreferrer"/)
-  assert.match(html, /Confirm eligibility, attendance and costs/)
+  assert.match(html, /confirm full eligibility, attendance and costs/)
   assert.doesNotMatch(html, /MIT Solve/)
 })
 
@@ -157,8 +157,8 @@ test('missing profile and genuine no-match states do not claim that no opportuni
   const missing = renderView(vm({ profile: model.emptyOpportunityProfile(), hasProfile: false, suggestions: [] }))
   assert.match(missing, /Choose all three options/)
   assert.doesNotMatch(missing, /Details and application/)
-  const empty = renderView(vm({ suggestions: [] }))
-  assert.match(empty, /No matching deadlines in this small checked list/)
+  const empty = renderView(vm({ profile: profile({ attendance: 'remote' }), suggestions: [] }))
+  assert.match(empty, /No matching, recently checked deadlines in this small catalog/)
   assert.match(empty, /not a global search/)
   const loading = renderView(vm({ now: null, suggestions: [] }))
   assert.match(loading, /Checking deadline window/)
@@ -168,7 +168,7 @@ test('opportunity profile resets with account/version context and is absent with
   const { ReportWorkspace } = loadWebSource('components/submissions/submission-report-workspace.tsx')
   const nodes = (value) => Array.isArray(value) ? value.flatMap(nodes) : React.isValidElement(value) ? [value, ...nodes(value.props.children)] : []
   const props = { actorId: 'actor-a', branch: { branch_id: 'version-a', branch_name: 'Version A', reports: [], status: 'uploaded' }, selectedReport: null, selectedReportId: null, onReportSelect() {} }
-  const panel = (input) => nodes(ReportWorkspace(input)).find((node) => node.type?.name === 'StartupOpportunities')
+  const panel = (input) => nodes(ReportWorkspace(input)).find((node) => node.type?.name === 'SubmissionGrowthWorkspace')
   assert.ok(panel(props))
   assert.notEqual(panel(props).key, panel({ ...props, actorId: 'actor-b' }).key)
   assert.notEqual(panel(props).key, panel({ ...props, branch: { ...props.branch, branch_id: 'version-b' } }).key)

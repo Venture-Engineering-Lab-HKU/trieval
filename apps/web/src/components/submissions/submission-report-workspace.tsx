@@ -24,8 +24,7 @@ import {
 } from '@/components/submissions/submission-detail'
 import { ContentState } from '@/components/layout/content-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
-import { CompetitorComparisons } from './competitor-comparisons'
-import { StartupOpportunities } from './startup-opportunities'
+import { SubmissionGrowthWorkspace } from './submission-growth-workspace'
 import { RawDataDialog } from '@/components/submissions/raw-data-dialog'
 import {
   isJudgeOwnedReportPayload,
@@ -680,15 +679,16 @@ export function ReportWorkspace({
         >
           <ContentState kind="empty" level={3} title="No evaluations" description="No evaluations have been run for this version." />
         </SubmissionDetailWorkspace>
-      ) : (
+      ) : !actorId ? (
         <EvaluationResultsView
           reports={branch.reports}
           selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
           onReportSelect={onReportSelect}
         />
-      )}
-      {actorId ? <CompetitorComparisons key={`${actorId}:${branch.branch_id}`} actorId={actorId} versionId={branch.branch_id} /> : null}
-      {actorId ? <StartupOpportunities key={`opportunities:${actorId}:${branch.branch_id}`} /> : null}
+      ) : null}
+      {actorId ? <SubmissionGrowthWorkspace key={`${actorId}:${branch.branch_id}`} actorId={actorId} versionId={branch.branch_id}
+        reports={branch.reports} selectedReportId={selectedReportId || selectedReport?.evaluation_id || null} onReportSelect={onReportSelect}
+        materialUrl={branch.file_url} /> : null}
     </>
   )
 }

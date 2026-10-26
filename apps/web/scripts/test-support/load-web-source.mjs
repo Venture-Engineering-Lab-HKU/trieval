@@ -29,6 +29,9 @@ export function loadWebSource(relativePath, overrides = {}) {
     })
     const requireSource = (specifier) => {
       if (Object.hasOwn(overrides, specifier)) return overrides[specifier]
+      // Offline component tests may import controllers without exercising them.
+      // Require an explicit transport fixture before any authenticated request.
+      if (specifier === '@/lib/api-client' && !Object.hasOwn(overrides, '@/lib/supabase')) return { authFetch: async () => { throw new Error('This offline test needs an authFetch or Supabase session fixture') } }
       if (specifier.startsWith('@/')) return load(sourcePath(path.join(sourceRoot, specifier.slice(2))))
       if (specifier.startsWith('.')) return load(sourcePath(path.resolve(path.dirname(file), specifier)))
       return requirePackage(specifier)

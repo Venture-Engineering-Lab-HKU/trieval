@@ -76,8 +76,9 @@ const plotCases = [
 ]
 for (const [file, name, data, key] of plotCases) test('deferred plot retains source data, dimensions and plotted key: ' + name, () => {
   const Plot = loadWebSource('components/' + file)[name], tree = Plot({ data, scoreScaleMax: 100, scoreMax: 100 })
-  assert.equal(tree.props.height, '100%'); assert.equal(tree.props.width, '100%')
   const children = nodes(tree)
+  const container = children.find(node => node.props.height === '100%' && node.props.width === '100%')
+  assert.ok(container, 'The plot must retain a full-size responsive chart container, including inside a layout wrapper')
   assert.ok(children.some(node => node.props.data === data)); assert.ok(children.some(node => node.props.dataKey === key))
   const plot = children.find(node => Object.hasOwn(node.props, 'accessibilityLayer'))
   assert.ok(plot); assert.equal(plot.props.accessibilityLayer, false)

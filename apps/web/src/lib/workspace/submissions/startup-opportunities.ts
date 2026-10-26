@@ -39,9 +39,10 @@ export type StartupOpportunity = {
   verifiedAt: string
   sourceUrl: string
   eligibilityUrl?: string
+  terms?: string
 }
 
-// Manually checked on 22 October 2026 against the linked organizer pages.
+// Organizer pages rechecked 26 October UTC / 27 October 2026 India time.
 // No rolling/unknown deadlines, inferred next-year dates, scraping or AI calls.
 // New cohorts require a source check and an explicit catalog update.
 export const STARTUP_OPPORTUNITIES: readonly StartupOpportunity[] = [
@@ -52,7 +53,7 @@ export const STARTUP_OPPORTUNITIES: readonly StartupOpportunity[] = [
     requirements: 'Open to founders worldwide, including idea-stage teams. In-person San Francisco batch and full-time work on the company if accepted. Review investment and incorporation terms.',
     schedule: 'January–March 2027 · San Francisco',
     deadline: { kind: 'timestamp', at: '2026-11-03T04:00:00.000Z', label: '2 November 2026, 8 pm Pacific Time (on-time deadline)' },
-    status: 'open', verifiedAt: '2026-10-22T15:03:57.000Z',
+    status: 'open', verifiedAt: '2026-10-26T18:43:53.000Z',
     sourceUrl: 'https://www.ycombinator.com/apply', eligibilityUrl: 'https://www.ycombinator.com/faq',
   },
   {
@@ -62,7 +63,7 @@ export const STARTUP_OPPORTUNITIES: readonly StartupOpportunity[] = [
     requirements: 'At least a working prototype for this route. Selected Solver teams attend US events. If you were selected by Solve before, apply with a different solution.',
     schedule: 'Virtual finalist judging; US program events if selected',
     deadline: { kind: 'timestamp', at: '2026-11-06T17:00:00.000Z', label: '6 November 2026, noon EST' },
-    status: 'open', verifiedAt: '2026-10-22T15:03:57.000Z',
+    status: 'open', verifiedAt: '2026-10-26T18:43:53.000Z',
     sourceUrl: 'https://solve.mit.edu/challenges/2027-global-climate-challenge',
   },
   {
@@ -72,7 +73,8 @@ export const STARTUP_OPPORTUNITIES: readonly StartupOpportunity[] = [
     requirements: 'Bring a working MVP aligned with a listed theme. A founder must attend the Warsaw final on 3 December and present in English. No entry fee.',
     schedule: '3 December 2026 · Warsaw, Poland',
     deadline: { kind: 'timestamp', at: '2026-11-10T22:59:00.000Z', label: '10 November 2026, 23:59 CET' },
-    status: 'open', verifiedAt: '2026-10-22T15:03:57.000Z',
+    status: 'open', verifiedAt: '2026-10-26T18:43:53.000Z',
+    terms: 'Application is free. Confirm any travel and attendance costs with the organizer.',
     sourceUrl: 'https://humantechsummit.com/startup-challenge/',
   },
   {
@@ -82,8 +84,28 @@ export const STARTUP_OPPORTUNITIES: readonly StartupOpportunity[] = [
     requirements: 'Welcomes founders worldwide. Check London attendance arrangements and the investment terms before applying.',
     schedule: '8 March–3 June 2027 · London',
     deadline: { kind: 'date', date: '2026-11-18', label: '18 November 2026 — closing time not published' },
-    status: 'open', verifiedAt: '2026-10-22T15:03:57.000Z',
+    status: 'open', verifiedAt: '2026-10-26T18:43:53.000Z',
     sourceUrl: 'https://www.techstars.com/accelerators/london', eligibilityUrl: 'https://www.techstars.com/accelerator-hub',
+  },
+  {
+    id: 'mit-solve-health-2027', name: 'MIT Solve — 2027 Global Health Challenge', kind: 'Competition',
+    sectors: ['health'], stages: ['prototype', 'early-customers'], attendance: 'us', requiresImpact: true,
+    summary: 'Technology improving equitable access to health and quality care.',
+    requirements: 'A functioning prototype or later-stage solution for this route. Concept-stage work is only reviewed under the separate Indigenous Communities Fellowship. Check program-event participation and prior-Solver restrictions.',
+    schedule: 'Virtual finalist judging; confirm US program-event requirements with Solve',
+    deadline: { kind: 'timestamp', at: '2026-11-06T17:00:00.000Z', label: '6 November 2026, noon EST' },
+    status: 'open', verifiedAt: '2026-10-26T18:43:53.000Z',
+    sourceUrl: 'https://solve.mit.edu/challenges/2027-global-health-challenge',
+  },
+  {
+    id: 'mit-solve-learning-2027', name: 'MIT Solve — 2027 Global Learning Challenge', kind: 'Competition',
+    sectors: ['education-work'], stages: ['prototype', 'early-customers'], attendance: 'us', requiresImpact: true,
+    summary: 'Technology addressing education gaps and improving learning outcomes.',
+    requirements: 'A functioning prototype or later-stage solution for this route. Concept-stage work is only reviewed under the separate Indigenous Communities Fellowship. Check program-event participation and prior-Solver restrictions.',
+    schedule: 'Virtual finalist judging; confirm US program-event requirements with Solve',
+    deadline: { kind: 'timestamp', at: '2026-11-06T17:00:00.000Z', label: '6 November 2026, noon EST' },
+    status: 'open', verifiedAt: '2026-10-26T18:43:53.000Z',
+    sourceUrl: 'https://solve.mit.edu/challenges/2027-global-learning-challenge',
   },
 ]
 
@@ -127,7 +149,7 @@ function safeSourceLink(value: string) {
   } catch { return false }
 }
 
-export function suggestStartupOpportunities(profile: OpportunityProfile, now: Date, catalog = STARTUP_OPPORTUNITIES) {
+export function suggestStartupOpportunities(profile: OpportunityProfile, now: Date, catalog = STARTUP_OPPORTUNITIES, limit = 3) {
   if (!hasOpportunityProfile(profile) || !Number.isFinite(now.getTime())) return []
   const upper = addTwoCalendarMonths(now).getTime()
   return catalog.flatMap((opportunity) => {
@@ -140,9 +162,9 @@ export function suggestStartupOpportunities(profile: OpportunityProfile, now: Da
       || !opportunity.stages.includes(profile.stage) || (opportunity.requiresImpact && !profile.impact)
       || (opportunity.attendance !== 'remote' && profile.attendance !== 'anywhere' && profile.attendance !== opportunity.attendance)) return []
     return [{ ...opportunity, sortDeadline: deadline.earliest,
-      reason: `${opportunity.sectors === 'all' ? 'Open across sectors' : 'Matches your sector'}; accepts your selected stage; fits where you can participate.`,
+      reason: `${opportunity.sectors === 'all' ? 'Open across sectors' : 'Matches your sector'}; accepts your selected stage; fits where you can participate. Full eligibility still requires organizer confirmation.`,
     }]
-  }).sort((left, right) => left.sortDeadline - right.sortDeadline || left.name.localeCompare(right.name)).slice(0, 3)
+  }).sort((left, right) => left.sortDeadline - right.sortDeadline || left.name.localeCompare(right.name)).slice(0, Math.max(0, limit))
 }
 
 export function nextOpportunityRefreshDelay(now: number, catalog = STARTUP_OPPORTUNITIES) {

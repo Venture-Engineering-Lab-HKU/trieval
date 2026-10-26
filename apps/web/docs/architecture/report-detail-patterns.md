@@ -26,6 +26,13 @@ their content, callbacks and dismissal policies are retained.
 
 ## Manual competitor comparisons
 
+**Superseded for active consumers on 27 October 2026:** the owner approved saved
+action plans, automatic competitor discovery and saved applications. See
+[submission growth workspaces](submission-growth-workspaces.md) for current
+controllers, Supabase migration 53, permissions, import, freshness and rollout
+boundaries. The browser-only behavior below is historical; its codec remains for
+explicit import. Evaluation-only consumers keep the read-only action summary.
+
 Personal and team submission workspaces and the admin results screen include
 the same `components/submissions/competitor-comparisons.tsx` section, including
 versions without evaluations. Routes supply the current account ID; the parent

@@ -105,6 +105,8 @@ before(async () => {
     CREATE TABLE public.evaluations(evaluation_id uuid PRIMARY KEY,assignment_id uuid REFERENCES public.assignments(assignment_id) ON DELETE CASCADE,evaluation_source text,evaluator_user_id uuid);
     GRANT SELECT,INSERT,UPDATE,DELETE ON public.comparison_group_judges,public.evaluation_jobs,public.evaluation_reports,public.reviewer_evaluations,public.evaluation_evidence,public.evaluation_job_events,public.evaluations TO authenticated;`)
   await db.exec(migration('52_workspace_security_boundaries.sql'))
+  await db.exec(migration('53_submission_growth_workspaces.sql'))
+  await db.exec(migration('53_submission_growth_workspaces.sql'))
   await db.exec('GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.teams, public.decks, public.judges, public.assignments, public.video_assets, public.video_analyses, public.rubric_groups, public.cohort_evaluation_settings, public.admin_evaluation_settings, public.user_settings TO service_role')
 })
 after(async () => { await db?.close() })
@@ -553,4 +555,109 @@ test('missing cohort-membership RLS fails closed and rolls back additive changes
 test('thrown transport and invalid request body have distinct commit knowledge',async()=>{
   await assert.rejects(writes.workspaceCommand({rpc:async()=>{throw Error('Lost response')}},'command',{},'group'),e=>e.committed==='unknown')
   await assert.rejects(writes.workspaceRequestBody(new Request('https://example.invalid',{method:'POST',body:'null'})),e=>e.status===400&&e.committed===false)
+})
+
+async function growthSave(uid, deck, section, revision, data) {
+  return asActor(uid, async () => (await db.query('SELECT public.save_submission_growth_section($1,$2,$3,$4::jsonb) AS result', [deck, section, revision, JSON.stringify(data)])).rows[0].result)
+}
+async function growthStart(uid, deck, request = TOKEN) {
+  return asActor(uid, async () => (await db.query('SELECT public.start_submission_competitor_search($1,$2,$3::jsonb) AS result', [deck, request, '{"description":"Offline public business summary"}'])).rows[0].result)
+}
+async function growthFinish(uid, request, result, error = null) {
+  return asActor(uid, async () => (await db.query('SELECT public.finish_submission_competitor_search($1,$2::jsonb,$3) AS result', [request, result === null ? null : JSON.stringify(result), error])).rows[0].result)
+}
+test('growth migration requires 52 and rolls back without creating tables', async () => {
+  const isolated = new PGlite()
+  try {
+    await assert.rejects(isolated.exec(migration('53_submission_growth_workspaces.sql')), /Apply migration 52/)
+    await isolated.exec('ROLLBACK')
+    assert.equal((await isolated.query("SELECT to_regclass('public.submission_growth_sections') AS table_name")).rows[0].table_name, null)
+  } finally { await isolated.close() }
+})
+test('growth saves return acknowledged revisions, reject stale first inserts and preserve saved data', async () => {
+  const own = await material()
+  const first = await growthSave(A, own.deck_id, 'actions', 0, { items: [] })
+  assert.equal(first.revision, 1); assert.equal(first.write_committed, true); assert.equal(first.updated_by, A)
+  await assert.rejects(growthSave(A, own.deck_id, 'actions', 0, { items: ['stale'] }), e => e.code === '23505')
+  const second = await growthSave(A, own.deck_id, 'actions', 1, { items: [{ title: 'Saved work' }] })
+  assert.equal(second.revision, 2)
+  assert.deepEqual(second.data, { items: [{ title: 'Saved work' }] })
+})
+test('growth sections isolate versions and cannot be read or written by another submitter', async () => {
+  const own = await material(), other = await material(B)
+  await growthSave(A, own.deck_id, 'actions', 0, { items: [] })
+  await assert.rejects(growthSave(B, own.deck_id, 'actions', 1, {}), e => e.code === '42501')
+  assert.equal((await asActor(B, () => db.query('SELECT * FROM public.submission_growth_sections WHERE deck_id=$1', [own.deck_id]))).rows.length, 0)
+  assert.equal((await asActor(A, () => db.query('SELECT * FROM public.submission_growth_sections WHERE deck_id=$1', [other.deck_id]))).rows.length, 0)
+})
+test('growth notes are shared with scoped managers but never merely assigned reviewers', async () => {
+  const own = await material(A, { cohort_id: C })
+  await growthSave(A, own.deck_id, 'actions', 0, { items: [] })
+  await asActor(A, () => db.query('INSERT INTO public.assignments(deck_id,evaluator_user_id,assigned_by_user_id) VALUES ($1,$2,$3)', [own.deck_id, B, A]))
+  assert.equal((await asActor(B, () => db.query('SELECT * FROM public.submission_growth_sections'))).rows.length, 0)
+  await assert.rejects(growthSave(B, own.deck_id, 'actions', 1, {}), e => e.code === '42501')
+  await db.query('INSERT INTO public.cohort_admins(cohort_id,user_id) VALUES ($1,$2)', [C, B])
+  assert.equal((await growthSave(B, own.deck_id, 'actions', 1, { items: [] })).revision, 2)
+  assert.equal((await growthSave(S, own.deck_id, 'actions', 2, { items: [] })).revision, 3)
+})
+test('direct growth DML cannot bypass revisions or reparent records', async () => {
+  const own = await material(), other = await material()
+  await growthSave(A, own.deck_id, 'actions', 0, { items: [] })
+  for (const statement of ["UPDATE public.submission_growth_sections SET data='{}'", `UPDATE public.submission_growth_sections SET deck_id='${other.deck_id}'`, 'DELETE FROM public.submission_growth_sections']) {
+    await assert.rejects(asActor(A, () => db.exec(statement)), e => e.code === '42501')
+  }
+  await assert.rejects(asActor(A, () => db.exec(`INSERT INTO public.submission_growth_sections(deck_id,section,data) VALUES ('${other.deck_id}','actions','{}')`)), e => e.code === '42501')
+})
+test('growth commands reject inactive and anonymous accounts and malformed/oversized documents', async () => {
+  const own = await material()
+  for (const [section, revision, data] of [['unknown', 0, {}], ['actions', -1, {}], ['actions', 0, []], ['actions', 0, { text: 'x'.repeat(180001) }]]) {
+    await assert.rejects(growthSave(A, own.deck_id, section, revision, data), e => e.code === '22023')
+  }
+  await db.query('UPDATE public.profiles SET is_active=false WHERE user_id=$1', [A])
+  await assert.rejects(growthSave(A, own.deck_id, 'actions', 0, {}), e => e.code === '42501')
+  await assert.rejects(asActor(A, () => db.exec("SELECT public.save_submission_growth_section(NULL,'actions',0,'{}')"), 'anon'), e => e.code === '42501')
+})
+test('research claims are idempotent and concurrent refreshes are rate-limited before provider calls', async () => {
+  const own = await material()
+  const first = await growthStart(A, own.deck_id)
+  assert.equal(first.claimed, true); assert.equal(first.search.status, 'running')
+  assert.equal((await growthStart(A, own.deck_id)).claimed, false)
+  await assert.rejects(growthStart(A, own.deck_id, D), e => e.code === 'P0001')
+  assert.equal((await db.query('SELECT count(*)::integer AS n FROM public.submission_competitor_searches')).rows[0].n, 1)
+})
+test('research completion is scoped to its initiating actor and never overwrites edited comparisons', async () => {
+  const own = await material(A, { cohort_id: C })
+  await growthSave(A, own.deck_id, 'competitors', 0, { entries: [{ companyName: 'Manually edited' }] })
+  await growthStart(A, own.deck_id)
+  await db.query('INSERT INTO public.cohort_admins(cohort_id,user_id) VALUES ($1,$2)', [C, B])
+  await assert.rejects(growthFinish(B, TOKEN, { candidates: [] }), e => e.code === '42501')
+  const completed = await growthFinish(A, TOKEN, { candidates: [] })
+  assert.equal(completed.status, 'completed'); assert.equal(completed.write_committed, true)
+  assert.equal((await growthFinish(A, TOKEN, null, 'Late failure')).status, 'completed')
+  assert.equal((await db.query('SELECT data FROM public.submission_growth_sections WHERE deck_id=$1', [own.deck_id])).rows[0].data.entries[0].companyName, 'Manually edited')
+})
+test('research leases expire and a late provider response cannot replace a timed-out run', async () => {
+  const own = await material()
+  await growthStart(A, own.deck_id)
+  await db.exec("UPDATE public.submission_competitor_searches SET started_at=clock_timestamp()-interval '4 minutes'")
+  const finished = await growthFinish(A, TOKEN, { candidates: [] })
+  assert.equal(finished.status, 'failed'); assert.equal(finished.result, null); assert.match(finished.error, /timed out/)
+})
+test('research actor quota applies across versions and expired claims allow a later explicit refresh', async () => {
+  const own = await material()
+  await growthStart(A, own.deck_id)
+  await db.exec("UPDATE public.submission_competitor_searches SET started_at=clock_timestamp()-interval '6 minutes'")
+  assert.equal((await growthStart(A, own.deck_id, D)).claimed, true)
+  assert.equal((await db.query('SELECT status FROM public.submission_competitor_searches WHERE request_id=$1', [TOKEN])).rows[0].status, 'failed')
+  await db.exec("UPDATE public.submission_competitor_searches SET started_at=clock_timestamp()-interval '6 minutes'")
+  for (let index=0; index<8; index++) await db.query("INSERT INTO public.submission_competitor_searches(request_id,deck_id,actor_id,context,status,error,started_at,finished_at) VALUES (gen_random_uuid(),$1,$2,'{}','failed','fixture',clock_timestamp()-interval '10 minutes',clock_timestamp())", [own.deck_id, A])
+  await assert.rejects(growthStart(A, (await material()).deck_id, S), e => e.code === 'P0001' && /Daily/.test(e.message))
+})
+test('growth history follows canonical version deletion without touching other versions', async () => {
+  const own = await material(), retained = await material(B)
+  await growthSave(A, own.deck_id, 'actions', 0, { items: [] }); await growthSave(B, retained.deck_id, 'actions', 0, { items: [] })
+  await growthStart(A, own.deck_id)
+  await asActor(A, () => db.query('DELETE FROM public.decks WHERE deck_id=$1', [own.deck_id]))
+  assert.equal((await db.query('SELECT count(*)::integer AS n FROM public.submission_competitor_searches')).rows[0].n, 0)
+  assert.equal((await db.query('SELECT deck_id FROM public.submission_growth_sections')).rows[0].deck_id, retained.deck_id)
 })

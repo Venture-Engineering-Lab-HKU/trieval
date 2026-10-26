@@ -624,7 +624,7 @@ function JudgeComparisonDialog({ reports, onClose }: { reports: EvaluationResult
   </Dialog>
 }
 
-function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRubric, selectedRubricId, improvements, visibleOutputFields, onReportSelect, onRubricSelect, onOpenProfile }: {
+function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRubric, selectedRubricId, improvements, visibleOutputFields, onReportSelect, onRubricSelect, onOpenProfile, actionPlan }: {
   reports: EvaluationResultsReport[]
   selectedReport: EvaluationResultsReport
   selectedIndex: number
@@ -635,6 +635,7 @@ function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRub
   onReportSelect: (id: string) => void
   onRubricSelect: (id: string) => void
   onOpenProfile: () => void
+  actionPlan?: ReactNode
 }) {
   const [comparisonOpen, setComparisonOpen] = useState(false)
   const rubrics = reportRubrics(selectedReport)
@@ -686,7 +687,7 @@ function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRub
       </div>
     </section>
 
-    {showRecommendations && improvements.length ? (
+    {actionPlan || (showRecommendations && improvements.length ? (
       <section aria-labelledby="action-plan-heading">
         <h2 id="action-plan-heading" className="text-2xl font-bold">Action plan</h2>
         <p className="mt-1 text-sm font-medium text-muted-foreground">What to change before your next version, most important first. Missing evidence means it was not shown in this submission.</p>
@@ -709,7 +710,7 @@ function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRub
           ))}
         </ol>
       </section>
-    ) : null}
+    ) : null)}
     {comparisonOpen ? <JudgeComparisonDialog reports={reports} onClose={() => setComparisonOpen(false)} /> : null}
   </div>
 }
@@ -719,11 +720,13 @@ export function EvaluationResultsView({
   selectedReportId,
   onReportSelect,
   header,
+  actionPlan,
 }: {
   reports: EvaluationResultsReport[]
   selectedReportId?: string | null
   onReportSelect?: (reportId: string) => void
   header?: ReactNode
+  actionPlan?: ReactNode
 }) {
   const [internalReportId, setInternalReportId] = useState<string | null>(reports[0]?.evaluation_id || null)
   const activeReportId = selectedReportId || internalReportId || reports[0]?.evaluation_id || null
@@ -780,6 +783,7 @@ export function EvaluationResultsView({
           onReportSelect={selectReport}
           onRubricSelect={setSelectedRubricId}
           onOpenProfile={() => setProfileOpen(true)}
+          actionPlan={actionPlan}
         />
       </div>
       {profileOpen ? <JudgeProfileDialog report={selectedReport} index={selectedIndex} onClose={() => setProfileOpen(false)} /> : null}

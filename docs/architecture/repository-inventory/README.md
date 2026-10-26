@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-10-22T15:47:02.738Z. Working-tree source fingerprint: `62aeca611412ba7ddc1bd255a3603069442c846cbacc24b2b84b93749820b981`.
+Generated: 2026-10-26T19:03:48.988Z. Working-tree source fingerprint: `3561fb455e0c54b7be40d323a07a74c5726dec25b4e9791f9c8ecc794a8e6f6b`.
 
-4,298 files; 657 folders; 232,257,029 bytes; 905 measured source files; 233,033 code lines (cloc 2.06).
+4,318 files; 663 folders; 232,395,851 bytes; 924 measured source files; 234,461 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -43,8 +43,8 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/lib/evaluation-agent/gemini-direct-pdf-lab.ts` | 1459 | 56269 |
 | `apps/web/src/app/user/new-submission/page.tsx` | 1009 | 56194 |
 | `apps/web/src/lib/evaluation-agent/job-runner.ts` | 988 | 38447 |
-| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 958 | 47312 |
-| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 867 | 50736 |
+| `apps/web/src/components/submissions/submission-report-workspace.tsx` | 958 | 47357 |
+| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 871 | 50862 |
 | `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 775 | 33444 |
 | `apps/web/src/app/admin/new-submission/page.tsx` | 742 | 36924 |
 | `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 729 | 30343 |

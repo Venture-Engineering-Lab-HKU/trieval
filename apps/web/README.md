@@ -2,6 +2,12 @@
 
 An AI and human evaluation workspace for startup submissions, pitch decks, video pitches, rubrics, review panels, and decision-ready results.
 
+The current saved action-plan, automatic competitor-research and application
+workflow is documented in [submission growth workspaces](docs/architecture/submission-growth-workspaces.md).
+Its source requires migration 53 after 52 before rollout; automatic discovery
+also requires the approved `TAVILY_API_KEY` and `GROQ_API_KEY` server bindings.
+Missing setup is shown explicitly. Implementation does not imply live rollout.
+
 ## Features
 
 - **Upload Pitch Decks**: Submit PDF pitch decks for evaluation
