@@ -1,5 +1,17 @@
 # Dashboard workspace ownership and patterns
 
+## Scout reply correction — 1 November 2026
+
+`components/assistant/assistant-message-content.tsx` now owns formatted assistant
+text inside the shared Scout bubble. `react-markdown` renders paragraphs,
+emphasis and lists; parsed text transforms link the existing dashboard routes and
+repair an empty destination only when its label is a known route. User messages
+and code examples stay literal. HTML/images and unsafe destinations are excluded.
+The drawer, composer, runtime, prompts, authorization and approval flow are
+unchanged. Twelve rendering regressions include the owner's supplied reply and
+run in `test:dashboard` and `test:phase3`. See the latest production closeout for
+packaging and release evidence. Earlier slice status below is historical.
+
 This nineteenth Phase 3 slice follows the
 [personal submission directories](personal-directory-patterns.md) and covers
 `/user`. It separates dashboard composition, six independent reads, projections

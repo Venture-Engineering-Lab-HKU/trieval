@@ -19,13 +19,11 @@ const nextConfig: NextConfig = {
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
   serverExternalPackages: ['@google/genai', 'groq-sdk', 'openai', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
   // Exclude heavy packages that are not needed by deployed server functions.
-  // Runtime SDKs such as @google/genai and openai must remain traceable so
-  // Next/Vercel includes them with the serverless routes that import them.
+  // Runtime imports, including Scout's groq-sdk and pdf-parse-fork, must remain
+  // traceable so Next/Vercel includes them with their serverless routes.
   outputFileTracingExcludes: {
     '*': [
-      'node_modules/groq-sdk/**',
       'node_modules/pdf-parse/**',
-      'node_modules/pdf-parse-fork/**',
       'node_modules/pdfjs-dist/**',
     ],
   },

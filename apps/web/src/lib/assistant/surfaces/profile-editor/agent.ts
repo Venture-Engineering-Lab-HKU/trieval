@@ -52,23 +52,28 @@ const metricSchema = z.object({
   evidence_requirements: z.array(z.string()).default([]),
 })
 
+const optionalJudgeText = z.string().nullish().transform(value => value ?? '')
+const judgeNumberText = (fallback = '') => z.union([z.string(), z.number()]).nullish()
+  .transform(value => value == null ? fallback : String(value))
+
 const judgeSchema = z.object({
   custom_judge_id: z.string().nullable().optional(),
   source_judge_id: z.string().nullable().optional(),
   name: z.string(),
-  role_label: z.string().default(''),
-  title: z.string().default(''),
-  firm: z.string().default(''),
-  expertise: z.string().default(''),
-  years_in_vc: z.string().default(''),
-  investment_strategy: z.string().default(''),
-  personality: z.string().default(''),
-  strictness: z.string().default('3'),
-  risk_tolerance: z.string().default('3'),
-  experience_level: z.string().default('3'),
-  industry_focus: z.string().default(''),
-  authoring_mode: z.enum(['form', 'prompt']).default('form'),
-  prompt_override: z.string().default(''),
+  role_label: optionalJudgeText,
+  title: optionalJudgeText,
+  firm: optionalJudgeText,
+  expertise: optionalJudgeText,
+  years_in_vc: judgeNumberText(),
+  investment_strategy: optionalJudgeText,
+  personality: optionalJudgeText,
+  strictness: judgeNumberText('3'),
+  risk_tolerance: judgeNumberText('3'),
+  experience_level: judgeNumberText('3'),
+  industry_focus: z.union([z.string(), z.array(z.string())]).nullish()
+    .transform(value => Array.isArray(value) ? value.join(', ') : value ?? ''),
+  authoring_mode: z.enum(['form', 'prompt']).nullish().transform(value => value ?? 'form'),
+  prompt_override: optionalJudgeText,
 })
 
 const toolCallSchema = z.object({

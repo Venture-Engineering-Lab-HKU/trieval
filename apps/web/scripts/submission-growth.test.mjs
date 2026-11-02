@@ -18,7 +18,7 @@ const report = (patch = {}) => ({ evaluation_id: 'judge-a', raw_response: { pipe
     criterion_scores: { quant_metrics: null, customer_validation: 4 }, criterion_reasoning: { quant_metrics: 'A source was unreadable.', customer_validation: 'No interviews shown.' }, slide_references: [{ slide_number: 'page-2' }] }], ...patch })
 const local = (patch = {}) => ({ id: 'manual-one', companyName: 'Example', sourceUrl: 'https://example.com', companySummary: 'Manual description', similarity: 'Similar customer', difference: 'A hypothesis', nextTest: 'Interview customers', updatedAt: T, ...patch })
 const resource = (section, patch = {}) => ({ data: contracts.emptySection(section), revision: 0, updatedAt: null, ready: true, loaded: true, loading: false, saving: false, error: null, blocked: false, save: async () => true, reload() {}, ...patch })
-const researchState = (patch = {}) => ({ searches: [], configured: true, loading: false, running: false, error: null, now: Date.parse(T), needsReload: false, requestInFlight: false, run: async () => true, reload() {}, ...patch })
+const researchState = (patch = {}) => ({ searches: [], configured: true, loading: false, running: false, error: null, now: Date.parse(T), cooldownMinutes: 0, needsReload: false, requestInFlight: false, run: async () => true, reload() {}, ...patch })
 const render = (Component, props) => renderToStaticMarkup(React.createElement(Component, props))
 
 test('actions preserve unavailable criteria alongside assessed criteria, all priorities and judge provenance', () => {

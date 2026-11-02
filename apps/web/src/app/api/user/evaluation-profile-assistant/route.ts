@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { runAssistant } from '@/lib/assistant/runtime/runner'
-import { ApprovalError, assistantSessionId, claimApprovalDecision, ensureOwnedAssistantSession, finishApprovalDecision, persistPendingApprovals } from '@/lib/assistant/approvals/persistence'
+import { ApprovalError, assistantSessionId } from '@/lib/assistant/approvals/persistence'
+import { createAssistantApprovalStore } from '@/lib/assistant/approvals/persistence-store'
 import { detectPromptInjectionSignals } from '@/lib/evaluation-agent/prompt-security'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import type {
@@ -278,14 +279,11 @@ export async function POST(request: NextRequest) {
     }
 
     if (rawDecision && (fileCount || linkCount || exampleCount)) return NextResponse.json({ error: 'Approve the existing proposal separately from new attachments' }, { status: 400 })
-    await ensureOwnedAssistantSession(auth.supabase, auth.user.id, sessionId, !rawDecision)
     const ledgerDb = createServiceRoleClient()
-    const approvalLedger = () => {
-      if (!ledgerDb) throw new ApprovalError('Server approval persistence is not configured', 503)
-      return ledgerDb
-    }
+    const approvalStore = await createAssistantApprovalStore(auth.supabase, ledgerDb, auth.user.id)
+    await approvalStore.ensureSession(sessionId, !rawDecision)
     const approvalDecision: ApprovalDecision | null = rawDecision
-      ? await claimApprovalDecision(approvalLedger(), sessionId, surfaceContext, rawDecision) : null
+      ? await approvalStore.claim(sessionId, surfaceContext, rawDecision) : null
 
     const response = await withOpikTrace({
       project: 'trieval-scout',
@@ -353,9 +351,9 @@ export async function POST(request: NextRequest) {
       })
 
       if (approvalDecision) {
-        await finishApprovalDecision(approvalLedger(), sessionId, approvalDecision, assistantResponse.status === 'Applied')
+        await approvalStore.finish(sessionId, approvalDecision, assistantResponse.status === 'Applied')
       } else if (assistantResponse.approval_requests.some(request => request.status === 'pending')) {
-        await persistPendingApprovals(approvalLedger(), sessionId, surfaceContext, assistantResponse.approval_requests.filter(request => request.status === 'pending'))
+        await approvalStore.persistPending(sessionId, surfaceContext, assistantResponse.approval_requests.filter(request => request.status === 'pending'))
       }
 
       await withOpikSpan({
@@ -369,16 +367,32 @@ export async function POST(request: NextRequest) {
           approval_count: assistantResponse.approval_requests.length,
         },
         output: (persisted) => ({ persisted }),
-      }, () => persistAssistantRun({
-        db: auth.supabase,
-        ledgerDb,
-        ownerUserId: auth.user.id,
-        sessionId,
-        userMessage: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : '[attached material]'),
-        assistantMessages: assistantResponse.messages,
-        toolEvents: assistantResponse.tool_events,
-        sources: assistantResponse.sources,
-      }))
+      }, async () => {
+        if (approvalStore.recordRun) {
+          try {
+            await approvalStore.recordRun(sessionId, {
+              userMessage: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : '[attached material]'),
+              assistantMessages: assistantResponse.messages,
+              toolEvents: assistantResponse.tool_events,
+              sources: assistantResponse.sources,
+            })
+            return true
+          } catch {
+            console.warn('[evaluation-profile-assistant] optional conversation audit could not be saved')
+            return false
+          }
+        }
+        return persistAssistantRun({
+          db: auth.supabase,
+          ledgerDb,
+          ownerUserId: auth.user.id,
+          sessionId,
+          userMessage: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : '[attached material]'),
+          assistantMessages: assistantResponse.messages,
+          toolEvents: assistantResponse.tool_events,
+          sources: assistantResponse.sources,
+        })
+      })
 
       return assistantResponse
     })

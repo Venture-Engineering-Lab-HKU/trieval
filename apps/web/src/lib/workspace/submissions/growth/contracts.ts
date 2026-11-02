@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { companySchema, discoveryStateSchema, programSchema } from '../intelligence/contracts'
 import { OPPORTUNITY_SECTORS, OPPORTUNITY_STAGES, OPPORTUNITY_ATTENDANCE } from '../startup-opportunities'
 
 const text = (max: number) => z.string().trim().max(max)
@@ -64,10 +65,14 @@ export const sectionSchemas = {
   actions: z.object({ items: z.array(actionSchema).max(100).refine(uniqueIds) }).strict(),
   competitors: z.object({
     context: startupContextSchema, entries: z.array(competitorSchema).max(5).refine(uniqueIds), dismissed: z.array(text(180)).max(100),
+    discovery: discoveryStateSchema.optional(), savedCompanies: z.array(companySchema).max(30).refine(uniqueIds).optional(),
   }).strict(),
   opportunities: z.object({
     profile: opportunityProfileSchema, shortlist: z.array(shortlistSchema).max(30)
       .refine(items => new Set(items.map(item => item.opportunity.id)).size === items.length),
+    discovery: discoveryStateSchema.optional(), savedPrograms: z.array(z.object({ program: programSchema,
+      status: z.enum(['saved', 'preparing', 'applied']), notes: text(2500) })).max(30)
+      .refine(items => new Set(items.map(item => item.program.id)).size === items.length).optional(),
   }).strict(),
 }
 export type GrowthSection = keyof typeof sectionSchemas

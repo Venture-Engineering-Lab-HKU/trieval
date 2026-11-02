@@ -16,7 +16,7 @@ const search = (patch = {}) => ({ request_id: V, deck_id: V, actor_id: A, contex
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 const nodes = value => Array.isArray(value) ? value.flatMap(nodes) : React.isValidElement(value) ? [value, ...nodes(value.props.children)] : []
 const resource = (section, patch = {}) => ({ data: contracts.emptySection(section), revision: 0, updatedAt: null, ready: true, loaded: true, loading: false, saving: false, error: null, blocked: false, save: async () => true, reload() {}, ...patch })
-const research = (patch = {}) => ({ searches: [search()], configured: true, loading: false, running: false, error: null, now: Date.parse(T), needsReload: false, requestInFlight: false, run: async () => true, reload() {}, ...patch })
+const research = (patch = {}) => ({ searches: [search()], configured: true, loading: false, running: false, error: null, now: Date.parse(T), cooldownMinutes: 0, needsReload: false, requestInFlight: false, run: async () => true, reload() {}, ...patch })
 
 test('default evaluator placeholders are replaced by saved canonical observations, never shown as a business', () => {
   const structured_evidence = { startup_name: 'Clinic team', summary: 'The original uploaded material is reviewed directly by the configured vision model in the reviewer step.', market: 'Reviewed directly from the attached original material.' }
@@ -98,6 +98,45 @@ test('disabled discovery performs no research reads or provider commands', async
   const state = await f.settle(); assert.equal(await state.run(), false)
 })
 
+test('a saved failed discovery can be explicitly retried after cooldown, without auto-retrying on reload', async t => {
+  let posts = 0
+  let saved = search({ status: 'failed', result: null, error: 'Research did not complete.', started_at: new Date(Date.now() - 360_000).toISOString() })
+  const f = researchFixture(async (_url, init) => {
+    if (init.method === 'POST') {
+      posts++
+      assert.equal(JSON.parse(init.body).refresh, true)
+      saved = search()
+      return json({ search: saved })
+    }
+    return json({ searches: [saved], configured: true })
+  }); t.after(() => f.unmount())
+  let state = await f.settle()
+  assert.equal(state.cooldownMinutes, 0); assert.equal(posts, 0)
+  const { DiscoveryState } = loadWebSource('components/submissions/growth-discovery-state.tsx')
+  const button = nodes(DiscoveryState({ research: state })).find(node => node.props.onClick)
+  assert.equal(button.props.children, 'Retry discovery'); assert.equal(button.props.disabled, false)
+  button.props.onClick()
+  state = await f.settle()
+  assert.equal(posts, 1); assert.equal(state.searches[0].status, 'completed')
+  assert.equal(renderToStaticMarkup(React.createElement(DiscoveryState, { research: state })), '')
+  state.reload(); await f.settle(); assert.equal(posts, 1)
+})
+
+test('failed discovery retry preserves the cooldown and requires reloading unknown outcomes', async t => {
+  const failed = search({ status: 'failed', result: null, error: 'Research did not complete.', started_at: new Date().toISOString() })
+  const f = researchFixture(async () => json({ searches: [failed], configured: true })); t.after(() => f.unmount())
+  const state = await f.settle()
+  assert.equal(state.cooldownMinutes, 5)
+  const { DiscoveryState } = loadWebSource('components/submissions/growth-discovery-state.tsx')
+  const cooling = renderToStaticMarkup(React.createElement(DiscoveryState, { research: state }))
+  assert.match(cooling, /Available in 5m/); assert.match(cooling, /disabled=""/)
+  let reloads = 0, runs = 0
+  const button = nodes(DiscoveryState({ research: { ...state, needsReload: true, reload: () => reloads++, run: () => runs++ } })).find(node => node.props.onClick)
+  assert.equal(button.props.children, 'Check saved results'); assert.equal(button.props.disabled, false)
+  button.props.onClick()
+  assert.equal(reloads, 1); assert.equal(runs, 0)
+})
+
 function database(rows, calls) {
   return {
     rpc: async (name, args) => {
@@ -143,6 +182,76 @@ test('API reuses persisted discovery without another provider call or quota clai
   assert.deepEqual(calls.filter(call => call.name).map(call => call.name), ['workspace_security_deck'])
 })
 
+test('successful retry saves and reloads results that render in both discovery boards', async () => {
+  const { NextRequest } = await import('next/server.js')
+  const { groundedCompetitorResult } = loadWebSource('lib/workspace/submissions/growth/competitor-research.ts')
+  const companyQuote = 'Clinic Planner sends appointment reminders and manages patient scheduling.'
+  const companySource = { id: 'S2', url: 'https://clinicplanner.example.org', title: 'Clinic Planner', content: companyQuote }
+  const discovered = { ...groundedCompetitorResult({ output: { companies: [{ name: 'Clinic Planner', website: companySource.url, kind: 'Direct',
+    summary: { text: companyQuote, sourceId: companySource.id, quote: companyQuote }, pricing: null, reason: 'Serves the same clinics.',
+    proposedDifference: 'Compare reminder workflows.', nextTest: 'Ask clinics to compare both tools.', supportingSourceIds: [] }] },
+    documents: [companySource], context, requestId: V, checkedAt: T, queries: [], warnings: [] }),
+    brief: context, opportunities: programs.groundedPrograms([program()], documents, T) }
+  assert.equal(discovered.candidates.length, 1); assert.equal(discovered.opportunities.length, 1)
+  const rows = { evaluation_evidence: [{ structured_evidence: { summary: context.description } }],
+    submission_competitor_searches: [search({ request_id: A, status: 'failed', result: null, error: 'Research did not complete.' })] }
+  const calls = [], db = database(rows, calls), rpc = db.rpc
+  db.rpc = async (name, args) => {
+    if (name !== 'finish_submission_competitor_search') return rpc(name, args)
+    assert.equal(args.p_error, null)
+    const saved = search({ result: args.p_result })
+    rows.submission_competitor_searches.unshift(saved)
+    return { data: saved }
+  }
+  const route = loadWebSource('app/api/user/versions/[versionId]/growth/competitors/research/route.ts', {
+    '@/lib/server-auth': { requireAuth: async () => ({ user: { id: A }, supabase: db }) },
+    '@/lib/workspace/submissions/growth/research-provider': { researchConfiguration: () => true, discoverCompetitors: async () => discovered },
+  })
+  const params = { params: Promise.resolve({ versionId: V }) }
+  assert.equal((await route.POST(new NextRequest('https://app.example.org/research', { method: 'POST', body: JSON.stringify({ requestId: V, refresh: true }) }), params)).status, 200)
+  const saved = await (await route.GET(new NextRequest('https://app.example.org/research'), params)).json()
+  const state = research({ searches: saved.searches })
+  const { CompetitorComparisons } = loadWebSource('components/submissions/competitor-comparisons.tsx')
+  const { StartupOpportunities } = loadWebSource('components/submissions/startup-opportunities.tsx', {
+    '@/lib/workspace/submissions/client/use-startup-opportunities': { useStartupOpportunities: () => ({ now: new Date(T) }) },
+  })
+  const competitors = renderToStaticMarkup(React.createElement(CompetitorComparisons, { actorId: A, versionId: V, research: state, resource: resource('competitors'), addAction: async () => true }))
+  const opportunities = renderToStaticMarkup(React.createElement(StartupOpportunities, { research: state, resource: resource('opportunities'), addAction: async () => true }))
+  assert.match(competitors, /Clinic Planner/); assert.match(competitors, /clinicplanner\.example\.org/)
+  assert.match(opportunities, /Health Accelerator/); assert.match(opportunities, /2026-11-18/)
+  assert.doesNotMatch(competitors + opportunities, /Research did not complete|Retry discovery/)
+})
+
+for (const [name, details, expectedStatus, message, kind] of [
+  ['missing runtime', { code: 'MODULE_NOT_FOUND' }, 503, /required server component/, 'missing_runtime'],
+  ['model quota', { status: 429 }, 429, /service limit has been reached/, 'provider_limit'],
+  ['model credentials', { status: 401 }, 503, /configuration was rejected/, 'provider_configuration'],
+  ['model size limit', { status: 413 }, 503, /amount of source material/, 'request_too_large'],
+  ['model timeout', { name: 'APIConnectionTimeoutError' }, 503, /timed out/, 'timeout'],
+  ['rejected model request', { status: 400 }, 503, /rejected its research request/, 'provider_rejected'],
+  ['model outage', { status: 503 }, 503, /temporarily unavailable/, 'provider_unavailable'],
+  ['unknown model failure', {}, 503, /Discovery could not finish/, 'unexpected'],
+]) test(`API persists an actionable ${name} error without leaking provider details`, async t => {
+  const { NextRequest } = await import('next/server.js')
+  const calls = [], diagnostics = []
+  t.mock.method(console, 'error', (...args) => diagnostics.push(args))
+  const db = database({ evaluation_evidence: [{ structured_evidence: { summary: context.description } }] }, calls)
+  const privateText = 'PRIVATE_PITCH_TEXT_AND_PROVIDER_SECRET'
+  const route = loadWebSource('app/api/user/versions/[versionId]/growth/competitors/research/route.ts', {
+    '@/lib/server-auth': { requireAuth: async () => ({ user: { id: A }, supabase: db }) },
+    '@/lib/workspace/submissions/growth/research-provider': { researchConfiguration: () => true, discoverCompetitors: async () => {
+      throw Object.assign(new Error(privateText), details, { error: { message: privateText }, headers: { authorization: privateText } })
+    } },
+  })
+  const response = await route.POST(new NextRequest('https://app.example.org/research', { method: 'POST', body: JSON.stringify({ requestId: V }) }), { params: Promise.resolve({ versionId: V }) })
+  const body = await response.json()
+  assert.equal(response.status, expectedStatus); assert.match(body.error, message); assert.equal(body.write_committed, false)
+  const finish = calls.find(call => call.name === 'finish_submission_competitor_search')
+  assert.equal(finish.args.p_result, null); assert.equal(finish.args.p_error, body.error)
+  assert.deepEqual(diagnostics, [['[growth-discovery]', { requestId: V, stage: 'discovery', kind, status: details.status || null }]])
+  assert.ok(!JSON.stringify([body, finish, diagnostics]).includes(privateText))
+})
+
 test('action completion is one acknowledged command and does not overwrite notes or provenance', async t => {
   const { newGrowthAction } = loadWebSource('lib/workspace/submissions/growth/actions.ts')
   const task = newGrowthAction({ id: 'task', title: 'Interview your target customers', origin: 'competitor', sourceId: 'vendor', notes: 'Retain this', references: ['Page 3'] })
@@ -153,18 +262,17 @@ test('action completion is one acknowledged command and does not overwrite notes
   await button.props.onChange()
   assert.equal(saved.items[0].status, 'done'); assert.equal(saved.items[0].notes, 'Retain this'); assert.deepEqual(saved.items[0].references, ['Page 3'])
 })
-test('existing pitches use the shared report selector and allow discovery without evaluations', () => {
-  let enabled
+test('the rebuilt market workspace is available without evaluations and preserves the action plan', () => {
   const { SubmissionGrowthWorkspace } = loadWebSource('components/submissions/submission-growth-workspace.tsx', {
     '@/lib/workspace/submissions/growth/use-growth-section': { useGrowthSection: ({ section }) => resource(section) },
-    '@/lib/workspace/submissions/growth/use-competitor-research': { useCompetitorResearch: (_actor, _version, value) => { enabled = value; return research() } },
     '@/components/evaluation/evaluation-results-view': { EvaluationResultsView: () => null },
   })
   const html = renderToStaticMarkup(React.createElement(SubmissionGrowthWorkspace, { actorId: A, versionId: V, reports: [], onReportSelect() {} }))
-  assert.match(html, /aria-label="Submission next steps"/); assert.equal((html.match(/role="region"/g) || []).length, 3)
-  assert.equal(enabled, true); assert.match(html, /aria-pressed="true"/)
+  assert.match(html, /aria-label="Submission next steps"/)
+  assert.match(html, /aria-label="Action plan"/); assert.match(html, /aria-label="Market research"/)
+  assert.match(html, /Competitors/); assert.match(html, /Programs &amp; competitions/)
   assert.doesNotMatch(html, /Evaluate this version|Your next move|FROM YOUR DECK|lucide-sparkles|lucide-compass|lucide-trophy/)
-  assert.doesNotMatch(html, /<form|<input|<select|<textarea|Add competitor|Keep in comparison/)
+  assert.doesNotMatch(html, /<textarea|Available in|Find competitors and programs|research cooldown/)
 })
 
 test('existing pitches with extracted text need no evaluation evidence or new evaluation', async () => {

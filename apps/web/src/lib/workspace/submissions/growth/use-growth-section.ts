@@ -34,7 +34,7 @@ export function useGrowthSection<K extends GrowthSection>({ actorId, versionId, 
       live.current = null; blockedRef.current = true; setResource(null); setError(null); setBlocked(false); setForbidden(false)
       try {
         const response = await authFetch(endpoint, { cache: 'no-store', signal: controller.signal })
-        const body = await response.json()
+        const body = await response.json().catch(() => { throw new Error('Saved work could not be read. The service returned an unexpected response; please reload.') })
         if (response.status === 403 && active && current()) setForbidden(true)
         if (!response.ok) throw new Error(body.error || 'Saved work could not be loaded.')
         if (!Number.isInteger(body.revision) || body.revision < 0) throw new Error('Saved work has an unreadable revision.')
@@ -61,7 +61,7 @@ export function useGrowthSection<K extends GrowthSection>({ actorId, versionId, 
       const parsed = parseSection(section, data)
       needsReload = true
       const response = await authFetch(endpoint, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ revision: previous.revision, data: parsed }) })
-      const body = await response.json()
+      const body = await response.json().catch(() => { throw new Error('Save acknowledgement unavailable. Reload saved work before retrying.') })
       if (!response.ok) {
         needsReload = response.status === 409 || body.write_committed !== false
         throw new Error(body.error || 'The change could not be saved.')

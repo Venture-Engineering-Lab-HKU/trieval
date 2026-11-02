@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-10-26T19:54:23.460Z. Working-tree source fingerprint: `fdacac8fcaae49d66adb393255b942d725aa8c0ba75163f8380c6f10d9aaa8ae`.
+Generated: 2026-11-02T17:25:08.407Z. Working-tree source fingerprint: `5f79c623cb1dde2c6f9067827928184b43fc10192efe5cdddf4c31d3fbff06f6`.
 
-4,326 files; 663 folders; 232,488,404 bytes; 932 measured source files; 235,686 code lines (cloc 2.06).
+4,363 files; 672 folders; 232,769,051 bytes; 968 measured source files; 238,424 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -48,7 +48,7 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 775 | 33444 |
 | `apps/web/src/app/admin/new-submission/page.tsx` | 742 | 36924 |
 | `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 729 | 30343 |
-| `apps/web/src/lib/assistant/surfaces/profile-editor/agent.ts` | 659 | 29380 |
+| `apps/web/src/lib/assistant/surfaces/profile-editor/agent.ts` | 663 | 29701 |
 | `apps/web/src/lib/evaluation/evaluation-generator.ts` | 615 | 28705 |
 | `apps/web/src/lib/evaluation/prompt-generator.ts` | 587 | 26636 |
 | `apps/web/src/lib/evaluation-agent/calibrated-reviewer.ts` | 576 | 23845 |
@@ -83,5 +83,5 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_openai_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9031 | 408444 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_deepseek_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9004 | 426650 |
 | `research/studies/blind-review/reports/output/pdf/ai-human-evaluation-report/AI-vs-Human-Evaluation-Detailed-Report.html` | 8122 | 932682 |
-| `apps/web/pnpm-lock.yaml` | 6491 | 219275 |
+| `apps/web/pnpm-lock.yaml` | 7163 | 242289 |
 | `research/studies/blind-review/reports/pilot-results/ten-pair-concurrency-6/ai-blind-10-pair-concurrency-6-pilot-results.json` | 6373 | 289395 |

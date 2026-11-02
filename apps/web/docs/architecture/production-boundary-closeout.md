@@ -1,5 +1,159 @@
 # Production boundary closeout
 
+## Scout private-storage repair — deployed 1 November 2026
+
+The owner requested completion of the deployed template flow after the diagnosis
+below. A zero-row recheck with the existing server credential also returns
+`PGRST205` for `agent_sessions` and `agent_tool_calls`; the ordinary profile table
+and `write_manual_evaluation_profile` RPC are available.
+
+Scout can now select `SCOUT_PERSISTENCE_BACKEND=storage` to persist its sessions,
+canonical proposals, decision claims and audit records in the existing Supabase
+service's private `scout-private` bucket. The default remains `database`; this is
+an explicit deployment choice, not a silent fallback on arbitrary SQL errors.
+The API refuses a missing/public bucket. Browser clients must have no object
+read/write/delete grants in this bucket. Server code retains session ownership,
+canonical argument validation and draft/surface fingerprints. Proposals expire
+after 30 minutes. Exclusive object creation (`upsert: false`) claims an approval;
+successful/rejected claims remain durable, so concurrent/replayed requests cannot
+apply the same proposal twice. A validation failure releases only its own claim.
+Conversation auditing is optional; session/proposal/decision persistence fails
+closed. Explicit editor Save still uses the existing atomic profile-write RPC.
+
+The shared proposal validation is reused by both persistence implementations.
+No model, prompt, LangGraph, checkpoint, evaluation pipeline or SQL migration is
+changed. Migration 49 remains paused; the new backend does not grant browser
+writes to its canonical approval records. Switching an existing deployment's
+backend requires users to reset older conversations; records are not implicitly
+moved between stores.
+
+The full offline suite passes 2,621 tests, including seventeen storage/route
+regressions and the judge-field regression below; focused approval/storage/judge
+tests pass 52 cases. TypeScript and
+lint pass, with nine existing lint warnings. The operator-only
+`scripts/scout-production-smoke.mjs --allow-production-writes` provisions a
+private bucket, uses a temporary ordinary account and synthetic material, checks
+anonymous/authenticated storage denial, generates a real proposal, rejects
+tampering and concurrent/replayed approvals, saves/reloads the template, records
+its approval, and cleans up test data/account. Test credentials stay in memory.
+The script is not part of offline test commands. `--via-vercel` uses the
+authenticated Vercel CLI to test a protected candidate before promotion; its
+request credentials are passed through stdin, not process arguments or files.
+
+Full-editor verification also exposed the existing judge normalizer discarding
+an entire proposed group when optional model fields used numeric traits, a list
+of industries or null text. Those compatible representations now normalize to
+the editor's string fields without weakening required names or approval checks.
+An offline model fixture reproduces the previous empty-group failure and now
+passes proposal and application with three judges. The provider/model/prompt
+selection is unchanged. The corrected production candidate passed the complete
+rubric plus three-judge flow, actual editor Save validation, full profile payload
+save/reload and approval audit. The judge request needed one conversational
+follow-up before its proposal; this was recorded, not treated as a first-turn
+generation success. Its temporary account and all test records were removed. The smoke script uses the real blank-draft, approved
+patch merge, editor Save validation and save-payload functions, and generates
+both a rubric and a three-judge group before saving a complete template.
+
+The owner explicitly approved private storage provisioning and temporary-account
+verification after the initial automatic-review rejection. The private bucket is
+provisioned. Live anonymous and authenticated clients cannot list/read, insert,
+overwrite or delete its records. A temporary ordinary user generated a real
+model rubric proposal, rejected a tampered proposal, submitted simultaneous
+approvals (one 200 and one 409), applied the canonical patch, rejected replay,
+saved/reloaded its template and recorded the approval audit. These checks passed
+both on the protected candidate and the ordinary production URL. Test templates,
+storage objects and accounts were removed; credentials stayed in memory.
+
+Final release `dpl_DvGJZg3BMC459XSbjWYuhSSU6G8u`
+(`https://trieval-djngyyuvm-harsimran1869gmailcoms-projects.vercel.app`) completed
+its Vercel production build and all three Scout runtime-package checks. It was
+promoted after candidate acceptance; inspection confirms `https://trieval.vercel.app`
+resolves to that exact release. Vercel Production and the existing local
+environment now explicitly select `SCOUT_PERSISTENCE_BACKEND=storage`, retaining
+the choice for subsequent production deployments. No browser or development
+server was used. The following initial diagnosis is historical; its pending
+SQL migration no longer blocks the selected storage-backed template flow.
+
+## Scout template-creation storage blocker — 1 November 2026
+
+After the runtime-package deployment below, the owner reported that Scout still
+cannot create templates. The profile-assistant route checks an owned
+`agent_sessions` row before model execution and stores proposed changes in
+`agent_tool_calls` before returning an approval. The dashboard does not use these
+prerequisites.
+
+Read-only, zero-row requests using the configured public Supabase inputs return
+HTTP 404 / `PGRST205` for both tables: PostgREST cannot find them in its schema
+cache. The Supabase URL in the deployed application's JavaScript matches the
+checked database. No private rows were read. This establishes unavailable API
+relations, not whether the physical tables are absent or the schema cache needs
+repair. The captured production route logs contain only an unauthenticated smoke
+request, so they do not establish the owner's exact signed-in error.
+
+The existing repair sources are migration **47** (assistant storage) and **49**
+(server-only approval-ledger writes). An ephemeral PGlite check executes both
+actual SQL files and verifies owned session creation, cross-user isolation,
+denial of client-forged approvals, server proposal writes, owner-scoped reads,
+single-use claims and completion. Applying 47 alone would leave client ledger
+writes enabled; these checks do not authorize that intermediate state.
+
+Production schema inspection/repair remains pending: first establish physical
+table state, then repair the missing schema or cache and verify the restricted
+ledger grants. Migration 49 remains explicitly paused by `AGENTS.md`, and no
+approved SQL-admin connection is configured. No migration, runtime change or
+additional deployment was made for this diagnosis. Template creation remains
+unverified and unresolved in production; the earlier bundle/authentication smoke
+checks do not certify this flow.
+
+## Scout reply rendering and release verification — 1 November 2026
+
+The owner confirmed the dashboard failure text and supplied a local reply showing
+literal Markdown and `[/user/new-submission]()`. Shared message rendering now
+formats assistant replies and links recognized app routes, including that empty
+destination. Raw HTML, remote images and unsafe links are excluded; user messages
+and code remain literal. This is the scoped correction recorded in `design.md`;
+no assistant prompt, runtime, session/approval or migration changes are included.
+
+`postbuild` now inspects both production route traces for the actual Groq runtime
+files and the profile route's PDF parser before a build can pass. Deployment
+inputs omit local environment files, incremental caches and non-runtime import,
+report and output folders through `.vercelignore`.
+
+The full offline `test:phase5` run passes 2,603 tests, including twelve new reply
+rendering cases. The final reference-link correction also passes those twelve
+rendering tests. TypeScript, structure, source and lint checks pass; lint retains
+nine existing warnings.
+
+Vercel deployment `dpl_72T1LreJFUiprCRDnj7Tki8v3UPz` completed its production build
+and all three Scout runtime-file checks, then was promoted to the existing
+production domains on 1 November 2026. HTTP checks at `https://trieval.vercel.app`
+confirm `/user` returns 200, all sixteen referenced JavaScript assets load, and
+the new Scout renderer is served. Both Scout POST endpoints return their expected
+JSON 401 response without a bearer token. Production Groq and Supabase variable
+names are present; their secret values were not printed or changed.
+
+No signed-in model reply was tested because no user test bearer is configured.
+These build, bundle and authentication-boundary checks do not certify real
+provider answer quality or the profile approval/session prerequisites. The owner
+requested verification without a browser; no browser session was accessed.
+
+## Scout deployment dependency correction — 1 November 2026
+
+The production tracing configuration excluded `groq-sdk` despite both Scout
+surfaces importing it at runtime. It also excluded `pdf-parse-fork`, used to read
+profile-editor PDF attachments. Both exclusions are removed; their server-only
+externalization remains in place so Next can package the required runtime files.
+The performance-readiness suite checks the loaded configuration with Next's glob
+matcher for both Scout routes and reproduces the previous Groq exclusion failure.
+All 301 targeted performance-readiness, dashboard and approval tests pass.
+`pnpm run check:web`, `pnpm run lint:web` and structure validation pass; lint
+retains nine existing warnings.
+
+The initial packaging correction did not independently confirm the live failure's
+cause. Subsequent build/deployment evidence is recorded above. The assistant
+runtime, approval/session requirements and migrations remain unchanged; the
+agent/checkpointer and migration-49 pause remains in effect.
+
 ## Subsequent design correction and existing pitches — 27 October 2026
 
 The owner rejected the decorative growth treatment. The corrected sections use

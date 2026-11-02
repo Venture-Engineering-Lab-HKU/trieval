@@ -52,6 +52,8 @@ export function useCompetitorResearch(actorId: string, versionId: string, enable
     return () => clearInterval(timer)
   }, [])
   const active = state?.key === key ? state : null
+  const cooldownMinutes = now !== null && active?.searches[0]
+    ? Math.max(0, Math.ceil((Date.parse(active.searches[0].started_at) + 300_000 - now) / 60_000)) : 0
   const pending = active?.searches.find(row => row.status === 'running' && (now === null || Date.parse(row.started_at) + 180_000 > now))
   const run = async (refresh = false) => {
     if (!enabled || !current() || latch.current || pending || reloadRequired.current || !active?.configured) return false
@@ -83,6 +85,6 @@ export function useCompetitorResearch(actorId: string, versionId: string, enable
     const timer = setTimeout(() => setRevision(value => value + 1), 5000)
     return () => clearTimeout(timer)
   }, [pending, running, enabled, revision])
-  return { searches: active?.searches || [], configured: active?.configured || false, loading, error, now, needsReload, requestInFlight: running,
+  return { searches: active?.searches || [], configured: active?.configured || false, loading, error, now, cooldownMinutes, needsReload, requestInFlight: running,
     running: running || !!pending, run, reload: () => { if (!latch.current && current()) setRevision(value => value + 1) } }
 }

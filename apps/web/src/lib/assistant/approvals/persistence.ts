@@ -11,7 +11,7 @@ export function assistantSessionId(value: unknown): string | null {
   return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value) ? value : null
 }
 
-function requestKey(value: unknown) {
+export function requestKey(value: unknown) {
   return typeof value === 'string' && value.startsWith('approval_') ? assistantSessionId(value.slice(9)) : null
 }
 
@@ -24,7 +24,7 @@ function canonical(value: unknown): string {
   return JSON.stringify(value ?? null)
 }
 
-function contextFingerprint(context: SurfaceContext, request: ApprovalRequest) {
+export function contextFingerprint(context: SurfaceContext, request: ApprovalRequest) {
   const keys = request.toolCall.name === 'update_evaluator_prompt'
     ? ['promptName', 'promptDescription', 'promptTemplate', 'visualPromptTemplate', 'guidancePrompt']
     : request.toolCall.name === 'add_judge' || request.toolCall.name === 'update_judges'
@@ -62,32 +62,42 @@ export async function persistPendingApprovals(db: SupabaseClient, sessionId: str
 }
 
 export async function claimApprovalDecision(db: SupabaseClient, sessionId: string, context: SurfaceContext, value: unknown): Promise<ApprovalDecision> {
-  const decision = value as Partial<ApprovalDecision> | null
-  const submittedRequest = decision?.request
-  const key = requestKey(decision?.requestId)
-  if (!key || (decision?.decision !== 'approve' && decision?.decision !== 'reject') || !submittedRequest || submittedRequest.id !== decision.requestId) {
-    throw new ApprovalError('Invalid approval decision', 400)
-  }
+  const { decision, key } = parseApprovalDecision(value)
   const { data, error } = await db.from('agent_tool_calls').select('arguments_summary, result_status, tool_name')
     .eq('session_id', sessionId).eq('tool_call_id', key).maybeSingle()
   if (error) throw new ApprovalError('Approval unavailable', 503)
   if (!data || data.result_status !== 'pending') throw new ApprovalError('Approval is missing or has already been decided')
   let stored: { request: ApprovalRequest; fingerprint: string }
   try { stored = JSON.parse(data.arguments_summary) } catch { throw new ApprovalError('Approval record is invalid', 503) }
+  const accepted = validateStoredApproval(context, decision, stored, data.tool_name)
+  const { data: claimed, error: claimError } = await db.from('agent_tool_calls').update({ result_status: 'running' })
+    .eq('session_id', sessionId).eq('tool_call_id', key).eq('result_status', 'pending').select('tool_call_id').maybeSingle()
+  if (claimError) throw new ApprovalError('Unable to record approval decision', 503)
+  if (!claimed) throw new ApprovalError('Approval has already been claimed')
+  return accepted
+}
+
+export function parseApprovalDecision(value: unknown) {
+  const decision = value as Partial<ApprovalDecision> | null
+  const submittedRequest = decision?.request
+  const key = requestKey(decision?.requestId)
+  if (!key || (decision?.decision !== 'approve' && decision?.decision !== 'reject') || !submittedRequest || submittedRequest.id !== decision.requestId) {
+    throw new ApprovalError('Invalid approval decision', 400)
+  }
+  return { decision: decision as ApprovalDecision, key }
+}
+
+export function validateStoredApproval(context: SurfaceContext, decision: ApprovalDecision, stored: { request: ApprovalRequest; fingerprint: string }, toolName: string): ApprovalDecision {
   const request = stored?.request
   if (!request || request.id !== decision.requestId || request.status !== 'pending' || !request.toolCall ||
-      request.toolCall.name !== data.tool_name || !requiresApproval(request.toolCall)) throw new ApprovalError('Approval record is invalid', 503)
-  if (canonical(submittedRequest.toolCall) !== canonical(request.toolCall)) throw new ApprovalError('Approval proposal was changed; request a revision')
+      request.toolCall.name !== toolName || !requiresApproval(request.toolCall)) throw new ApprovalError('Approval record is invalid', 503)
+  if (canonical(decision.request.toolCall) !== canonical(request.toolCall)) throw new ApprovalError('Approval proposal was changed; request a revision')
   if (context.surface !== 'profile-editor' && context.surface !== 'team-judges') throw new ApprovalError('Approval is not available on this surface')
   if (context.allowedTools && !context.allowedTools.includes(request.toolCall.name)) throw new ApprovalError('Tool is no longer allowed on this surface')
   // Rejection is always safe, even if the user edited the draft after a proposal.
   if (decision.decision === 'approve' && stored.fingerprint !== contextFingerprint(context, request)) {
     throw new ApprovalError('The draft changed after this proposal; request a revision')
   }
-  const { data: claimed, error: claimError } = await db.from('agent_tool_calls').update({ result_status: 'running' })
-    .eq('session_id', sessionId).eq('tool_call_id', key).eq('result_status', 'pending').select('tool_call_id').maybeSingle()
-  if (claimError) throw new ApprovalError('Unable to record approval decision', 503)
-  if (!claimed) throw new ApprovalError('Approval has already been claimed')
   return { requestId: request.id, decision: decision.decision, request }
 }
 

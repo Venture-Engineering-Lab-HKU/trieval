@@ -1,5 +1,12 @@
 # Phase 4: functional reliability
 
+For the subsequently approved Scout repair deployed on 1 November 2026, see
+[production closeout](production-boundary-closeout.md). Production now selects
+private Supabase storage for canonical sessions/proposals and exclusive approval
+claims. The SQL-backend prerequisites below remain historical and paused; they
+are not prerequisites for that explicitly configured storage backend. Ownership,
+draft binding and single-use approvals remain enforced in both implementations.
+
 The owner has moved to [Phase 5 build/performance readiness](phase-5-performance-readiness.md).
 Manual migration 50 is now owner-confirmed applied (not verified here), agent work remains paused, and the live
 acceptance requirements below are not promoted to complete by that transition.

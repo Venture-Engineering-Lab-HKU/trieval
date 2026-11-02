@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import picomatch from 'next/dist/compiled/picomatch/index.js'
 import React from 'react'
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import { loadWebSource } from './test-support/load-web-source.mjs'
@@ -165,6 +169,30 @@ test('compact dashboard responses still omit detailed reviewer/legacy/metadata r
 test('ownership denial occurs before any source query is created or started', async () => {
   const f = analyticsFixture({ scope: 'foreign', denied: true })
   assert.equal((await f.run(false)).status, 403); assert.deepEqual(f.queries, []); assert.deepEqual(f.started, [])
+})
+
+test('Scout and discovery runtime imports survive production trace exclusions', () => {
+  const webRoot = fileURLToPath(new URL('../', import.meta.url))
+  const config = JSON.parse(execFileSync(process.execPath, [
+    '--experimental-strip-types', '--no-warnings', '--input-type=module', '-e',
+    'import config from "./next.config.ts"; console.log(JSON.stringify(config))',
+  ], { cwd: webRoot, encoding: 'utf8' }))
+  const routes = {
+    '/api/user/dashboard-assistant': ['groq-sdk/index.js', 'groq-sdk/index.mjs'],
+    '/api/user/evaluation-profile-assistant': ['groq-sdk/index.js', 'groq-sdk/index.mjs', 'pdf-parse-fork/index.js'],
+    '/api/user/versions/[versionId]/growth/competitors/research': ['groq-sdk/index.js', 'groq-sdk/index.mjs', 'pdf-parse-fork/index.js', 'openai/index.mjs'],
+  }
+  // Use Next's matcher/options, including route globs and absolute file globs.
+  // Check logical package paths: pnpm needs these links even if real files remain.
+  for (const [route, imports] of Object.entries(routes)) {
+    const excludes = Object.entries(config.outputFileTracingExcludes ?? {})
+      .filter(([glob]) => picomatch(glob, { dot: true, contains: true })(route))
+      .flatMap(([, globs]) => globs.map(glob => path.join(webRoot, glob)))
+    const excluded = picomatch(excludes, { dot: true, contains: true })
+    for (const file of imports) {
+      assert.equal(excluded(path.join(webRoot, 'node_modules', file)), false, `${route} must retain ${file}`)
+    }
+  }
 })
 
 // Deliberately non-credential strings only; no authentication call uses them.

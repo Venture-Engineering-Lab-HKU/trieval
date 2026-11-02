@@ -1,5 +1,45 @@
 # TriEval web design: preservation and approval contract
 
+## Owner-requested research UI correction — 2 November 2026
+
+The owner rejected the editable research text, overflowing company table and
+unbounded source text in the consumer application. The approved correction is
+limited to market research: remove the brief editor/sidebar, derive research
+from the saved submission, use full-width compact divided rows, show at most six
+results initially, and reveal full evidence through closed native disclosures.
+Long names, URLs and controls must wrap at narrow widths. Saved companies,
+applications and optional Crunchbase settings remain available through secondary
+disclosures. Keep the existing tokens, shell, reports and action plan. This is
+explicit approval to correct this feature, not a wider redesign. Browser/dev-server
+use remains prohibited; static tests do not establish pixel or accessibility
+acceptance.
+
+## Owner-approved discovery rebuild — 2 November 2026
+
+The owner rejected the combined competitor/program discovery, its pill-tab and
+empty/error layout, and the rerun timer, and explicitly requested a complete
+implementation and visual rebuild. The owner initially selected Crunchbase MCP,
+then explicitly approved default web research with no customer Crunchbase login,
+keeping Crunchbase as an optional source. This consumer-flow correction removes
+the connection gate from company search and labels retrieved excerpts separately
+from AI interpretations of potential overlap. Company research and
+program research have independent lifecycles and saved application tracking.
+The earlier brief editor and comparison table are superseded by the consumer UI
+correction above. Keep the existing site tokens, shell, evaluation reports and action
+plan. Preserve earlier saved comparisons/applications. Browser/dev-server testing
+remains prohibited; script validation does not certify visual/live acceptance.
+
+## Scout reply correction — 1 November 2026
+
+The owner supplied a Scout screenshot showing literal Markdown, numbered text
+and an empty navigation-link destination, and requested a fix alongside the
+production failure. The approved scope is rendering Scout's existing replies as
+formatted text and usable links within the current bubbles. Keep the drawer,
+composer, palette, typography scale and surrounding screens unchanged. Shared
+message rendering serves dashboard and profile-editor Scout; agent behavior and
+profile approvals remain separate. The owner requested code/build verification
+without opening a browser.
+
 ## Owner-approved design-language amendment — 2026-10-19
 
 The owner subsequently supplied the 27-state **TriEval redesign** HTML artifact

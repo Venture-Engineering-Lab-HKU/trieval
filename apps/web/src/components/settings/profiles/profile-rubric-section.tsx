@@ -47,7 +47,16 @@ export function ProfileRubricSection({ draft, totalWeight, lockedSystem, setDraf
           {selected ? (
             <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,1fr)_7rem]">
               <label className="space-y-1"><span className="text-[0.6875rem] font-bold">Criterion name</span><Input value={selected.name} disabled={lockedSystem} onChange={(event) => updateMetric(selected.id, { name: event.target.value })} /></label>
-              <label className="space-y-1"><span className="text-[0.6875rem] font-bold">Weight</span><Input type="number" value={selected.weight} disabled={lockedSystem} onChange={(event) => updateMetric(selected.id, { weight: Number(event.target.value) || 0 })} /></label>
+              <label className="space-y-1">
+                <span className="text-[0.6875rem] font-bold">Weight</span>
+                <Input type="number" value={selected.weight} disabled={lockedSystem} onChange={(event) => {
+                  const input = event.currentTarget
+                  const normalized = input.value.replace(/^0+(?=\d)/, '')
+                  // React keeps numerically equivalent number-input text, including leading zeros.
+                  if (input.value !== normalized) input.value = normalized
+                  updateMetric(selected.id, { weight: Number(normalized) || 0 })
+                }} />
+              </label>
               <label className="space-y-1 md:col-span-2"><span className="text-[0.6875rem] font-bold">What this criterion checks</span><Textarea value={selected.description} disabled={lockedSystem} onChange={(event) => updateMetric(selected.id, { description: event.target.value })} rows={3} /></label>
               <label className="space-y-1 md:col-span-2"><span className="text-[0.6875rem] font-bold">Evidence signals</span><Textarea value={subcriteriaToLines(selected.subcriteria)} disabled={lockedSystem} onChange={(event) => updateMetric(selected.id, { subcriteria: linesToSubcriteria(event.target.value) })} placeholder="One signal per line." rows={4} /><span className="block text-[0.625rem] text-muted-foreground">One signal per line. Judges look for these in the material.</span></label>
               {!lockedSystem ? <Button type="button" variant="outline" size="sm" className="w-fit md:col-span-2" onClick={() => removeMetric(selected.id)}>Remove criterion</Button> : null}

@@ -2,6 +2,7 @@ import { FileText, Film, Image as ImageIcon, Link2, Loader2, Paperclip, Send, X 
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { ApprovalCard } from '@/components/assistant/approvals/approval-card'
+import { AssistantMessageContent } from '@/components/assistant/assistant-message-content'
 import { cn } from '@/lib/utils'
 import type { ReactNode, RefObject } from 'react'
 import type { ApprovalRequest, Attachment, Message } from '@/lib/assistant/runtime/state'
@@ -216,10 +217,12 @@ function ChatBubble({
         >
           <div className="space-y-3">
             {parts.map((part, index) => (
-              part.type === 'text' ? (
+              part.type === 'text' ? isUser ? (
                 <p key={`text-${index}`} className={cn('whitespace-pre-line text-sm font-semibold leading-6', isUser ? 'text-primary-foreground' : 'text-foreground')}>
                   {part.text}
                 </p>
+              ) : (
+                <AssistantMessageContent key={`text-${index}`} text={part.text} />
               ) : (
                 <ApprovalCard
                   key={part.request.id}

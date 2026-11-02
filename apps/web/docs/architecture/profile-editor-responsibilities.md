@@ -6,6 +6,14 @@ contract-preserving refactor, not completion of the whole website redesign or a
 production-runtime certification. No API handler, database schema, policy,
 provider, evaluator, dependency or lockfile changed in this slice.
 
+Subsequent Scout production repair (1 November 2026) is recorded in
+[production closeout](production-boundary-closeout.md). Its server persistence
+owner is `lib/assistant/approvals/persistence-store.ts`: the deployment selects
+either the original SQL ledger or private Supabase storage. Canonical validation
+remains in `persistence.ts`; storage sessions, immutable proposals and exclusive
+approval claims live in `storage-persistence.ts`. The editor still merges only
+approved local patches and explicitly saves through the atomic profile-write API.
+
 ## Composition and ownership
 
 The `/user/evaluation-profiles` route now supplies only its existing role gate:
@@ -38,6 +46,12 @@ to the domain-owned judge draft. The playground shares DTOs, metric/judge
 conversion and patch merging; its diagnostics, conversation and lifecycle are
 not folded into the workbench controller. The existing assistant panel, approval
 logic, attachment handling and runtime remain in their current assistant owner.
+
+The rubric section removes redundant leading zeros from weight input text as it
+changes, so a new criterion's initial `0` cannot leave `040` visible when entering
+`40`. Decimal input is preserved and the controller still receives numeric
+weights for totals and saving. This correction is local to the template editor;
+browser and deployed verification remain separate from offline checks.
 
 ## Preserved contracts
 

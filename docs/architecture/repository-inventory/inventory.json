@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-26T19:54:23.460Z",
-  "source_fingerprint": "fdacac8fcaae49d66adb393255b942d725aa8c0ba75163f8380c6f10d9aaa8ae",
+  "generated_at": "2026-11-02T17:25:08.407Z",
+  "source_fingerprint": "5f79c623cb1dde2c6f9067827928184b43fc10192efe5cdddf4c31d3fbff06f6",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,13 +17,13 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4326,
-    "folders": 663,
-    "bytes": 232488404,
-    "text_files": 4166,
-    "text_lines": 1490718,
-    "source_files": 932,
-    "code_lines": 235686
+    "files": 4363,
+    "folders": 672,
+    "bytes": 232769051,
+    "text_files": 4203,
+    "text_lines": 1494861,
+    "source_files": 968,
+    "code_lines": 238424
   },
   "excluded_listed_paths": [
     {
@@ -34,11 +34,11 @@
   "folders": [
     {
       "path": ".",
-      "files": 4326,
+      "files": 4363,
       "direct_files": 10,
-      "bytes": 232488404,
-      "text_lines": 1490718,
-      "code_lines": 235686
+      "bytes": 232769051,
+      "text_lines": 1494861,
+      "code_lines": 238424
     },
     {
       "path": ".github",
@@ -58,11 +58,11 @@
     },
     {
       "path": "apps",
-      "files": 832,
+      "files": 869,
       "direct_files": 0,
-      "bytes": 29677909,
-      "text_lines": 151088,
-      "code_lines": 107930
+      "bytes": 29956062,
+      "text_lines": 155191,
+      "code_lines": 110668
     },
     {
       "path": "apps/desktop",
@@ -250,11 +250,11 @@
     },
     {
       "path": "apps/web",
-      "files": 726,
-      "direct_files": 14,
-      "bytes": 28242529,
-      "text_lines": 116086,
-      "code_lines": 83863
+      "files": 763,
+      "direct_files": 15,
+      "bytes": 28520682,
+      "text_lines": 120189,
+      "code_lines": 86601
     },
     {
       "path": "apps/web/data",
@@ -284,16 +284,16 @@
       "path": "apps/web/docs",
       "files": 64,
       "direct_files": 24,
-      "bytes": 856013,
-      "text_lines": 14085,
+      "bytes": 889624,
+      "text_lines": 14606,
       "code_lines": 0
     },
     {
       "path": "apps/web/docs/architecture",
       "files": 32,
       "direct_files": 32,
-      "bytes": 395958,
-      "text_lines": 5653,
+      "bytes": 429569,
+      "text_lines": 6174,
       "code_lines": 0
     },
     {
@@ -426,11 +426,11 @@
     },
     {
       "path": "apps/web/scripts",
-      "files": 63,
-      "direct_files": 60,
-      "bytes": 1293155,
-      "text_lines": 17597,
-      "code_lines": 16655
+      "files": 74,
+      "direct_files": 71,
+      "bytes": 1404676,
+      "text_lines": 19059,
+      "code_lines": 18043
     },
     {
       "path": "apps/web/scripts/test-support",
@@ -442,19 +442,19 @@
     },
     {
       "path": "apps/web/src",
-      "files": 554,
+      "files": 579,
       "direct_files": 1,
-      "bytes": 3022669,
-      "text_lines": 72239,
-      "code_lines": 64721
+      "bytes": 3132057,
+      "text_lines": 73680,
+      "code_lines": 66073
     },
     {
       "path": "apps/web/src/app",
-      "files": 134,
+      "files": 138,
       "direct_files": 5,
-      "bytes": 805346,
-      "text_lines": 20303,
-      "code_lines": 17924
+      "bytes": 818732,
+      "text_lines": 20494,
+      "code_lines": 18106
     },
     {
       "path": "apps/web/src/app/admin",
@@ -658,11 +658,11 @@
     },
     {
       "path": "apps/web/src/app/api",
-      "files": 83,
+      "files": 87,
       "direct_files": 0,
-      "bytes": 418277,
-      "text_lines": 11901,
-      "code_lines": 10269
+      "bytes": 431663,
+      "text_lines": 12092,
+      "code_lines": 10451
     },
     {
       "path": "apps/web/src/app/api/admin",
@@ -1049,6 +1049,30 @@
       "code_lines": 105
     },
     {
+      "path": "apps/web/src/app/api/integrations",
+      "files": 1,
+      "direct_files": 0,
+      "bytes": 406,
+      "text_lines": 7,
+      "code_lines": 5
+    },
+    {
+      "path": "apps/web/src/app/api/integrations/crunchbase",
+      "files": 1,
+      "direct_files": 0,
+      "bytes": 406,
+      "text_lines": 7,
+      "code_lines": 5
+    },
+    {
+      "path": "apps/web/src/app/api/integrations/crunchbase/client",
+      "files": 1,
+      "direct_files": 1,
+      "bytes": 406,
+      "text_lines": 7,
+      "code_lines": 5
+    },
+    {
       "path": "apps/web/src/app/api/invitations",
       "files": 1,
       "direct_files": 0,
@@ -1178,11 +1202,11 @@
     },
     {
       "path": "apps/web/src/app/api/user",
-      "files": 33,
+      "files": 36,
       "direct_files": 0,
-      "bytes": 161191,
-      "text_lines": 4461,
-      "code_lines": 3969
+      "bytes": 174171,
+      "text_lines": 4645,
+      "code_lines": 4146
     },
     {
       "path": "apps/web/src/app/api/user/analytics",
@@ -1292,17 +1316,17 @@
       "path": "apps/web/src/app/api/user/evaluation-profile-assistant",
       "files": 2,
       "direct_files": 1,
-      "bytes": 18172,
-      "text_lines": 467,
-      "code_lines": 427
+      "bytes": 18450,
+      "text_lines": 468,
+      "code_lines": 429
     },
     {
       "path": "apps/web/src/app/api/user/evaluation-profile-assistant/approval",
       "files": 1,
       "direct_files": 1,
-      "bytes": 2733,
-      "text_lines": 74,
-      "code_lines": 66
+      "bytes": 2500,
+      "text_lines": 61,
+      "code_lines": 54
     },
     {
       "path": "apps/web/src/app/api/user/evaluation-profiles",
@@ -1319,6 +1343,30 @@
       "bytes": 8290,
       "text_lines": 208,
       "code_lines": 191
+    },
+    {
+      "path": "apps/web/src/app/api/user/integrations",
+      "files": 2,
+      "direct_files": 0,
+      "bytes": 5113,
+      "text_lines": 82,
+      "code_lines": 80
+    },
+    {
+      "path": "apps/web/src/app/api/user/integrations/crunchbase",
+      "files": 2,
+      "direct_files": 1,
+      "bytes": 5113,
+      "text_lines": 82,
+      "code_lines": 80
+    },
+    {
+      "path": "apps/web/src/app/api/user/integrations/crunchbase/callback",
+      "files": 1,
+      "direct_files": 1,
+      "bytes": 3198,
+      "text_lines": 50,
+      "code_lines": 49
     },
     {
       "path": "apps/web/src/app/api/user/material-redaction",
@@ -1450,19 +1498,19 @@
     },
     {
       "path": "apps/web/src/app/api/user/versions",
-      "files": 6,
+      "files": 7,
       "direct_files": 0,
-      "bytes": 15940,
-      "text_lines": 374,
-      "code_lines": 341
+      "bytes": 23529,
+      "text_lines": 475,
+      "code_lines": 436
     },
     {
       "path": "apps/web/src/app/api/user/versions/[versionId]",
-      "files": 6,
+      "files": 7,
       "direct_files": 0,
-      "bytes": 15940,
-      "text_lines": 374,
-      "code_lines": 341
+      "bytes": 23529,
+      "text_lines": 475,
+      "code_lines": 436
     },
     {
       "path": "apps/web/src/app/api/user/versions/[versionId]/evaluate",
@@ -1476,25 +1524,25 @@
       "path": "apps/web/src/app/api/user/versions/[versionId]/growth",
       "files": 3,
       "direct_files": 0,
-      "bytes": 7774,
-      "text_lines": 116,
-      "code_lines": 110
+      "bytes": 8576,
+      "text_lines": 127,
+      "code_lines": 119
     },
     {
       "path": "apps/web/src/app/api/user/versions/[versionId]/growth/[section]",
       "files": 1,
       "direct_files": 1,
-      "bytes": 2337,
-      "text_lines": 34,
-      "code_lines": 33
+      "bytes": 3096,
+      "text_lines": 43,
+      "code_lines": 40
     },
     {
       "path": "apps/web/src/app/api/user/versions/[versionId]/growth/competitors",
       "files": 2,
       "direct_files": 0,
-      "bytes": 5437,
-      "text_lines": 82,
-      "code_lines": 77
+      "bytes": 5480,
+      "text_lines": 84,
+      "code_lines": 79
     },
     {
       "path": "apps/web/src/app/api/user/versions/[versionId]/growth/competitors/context",
@@ -1508,9 +1556,25 @@
       "path": "apps/web/src/app/api/user/versions/[versionId]/growth/competitors/research",
       "files": 1,
       "direct_files": 1,
-      "bytes": 4629,
-      "text_lines": 68,
-      "code_lines": 65
+      "bytes": 4672,
+      "text_lines": 70,
+      "code_lines": 67
+    },
+    {
+      "path": "apps/web/src/app/api/user/versions/[versionId]/intelligence",
+      "files": 1,
+      "direct_files": 0,
+      "bytes": 6787,
+      "text_lines": 90,
+      "code_lines": 86
+    },
+    {
+      "path": "apps/web/src/app/api/user/versions/[versionId]/intelligence/[kind]",
+      "files": 1,
+      "direct_files": 1,
+      "bytes": 6787,
+      "text_lines": 90,
+      "code_lines": 86
     },
     {
       "path": "apps/web/src/app/api/user/versions/[versionId]/re-evaluate",
@@ -1714,11 +1778,11 @@
     },
     {
       "path": "apps/web/src/components",
-      "files": 181,
+      "files": 184,
       "direct_files": 0,
-      "bytes": 975366,
-      "text_lines": 19957,
-      "code_lines": 18565
+      "bytes": 1002584,
+      "text_lines": 20239,
+      "code_lines": 18830
     },
     {
       "path": "apps/web/src/components/admin",
@@ -1810,11 +1874,11 @@
     },
     {
       "path": "apps/web/src/components/assistant",
-      "files": 11,
-      "direct_files": 2,
-      "bytes": 47856,
-      "text_lines": 1151,
-      "code_lines": 1068
+      "files": 12,
+      "direct_files": 3,
+      "bytes": 52115,
+      "text_lines": 1248,
+      "code_lines": 1158
     },
     {
       "path": "apps/web/src/components/assistant/approvals",
@@ -1900,25 +1964,25 @@
       "path": "apps/web/src/components/settings",
       "files": 18,
       "direct_files": 8,
-      "bytes": 103883,
-      "text_lines": 2140,
-      "code_lines": 2010
+      "bytes": 104263,
+      "text_lines": 2149,
+      "code_lines": 2018
     },
     {
       "path": "apps/web/src/components/settings/profiles",
       "files": 10,
       "direct_files": 10,
-      "bytes": 53192,
-      "text_lines": 1043,
-      "code_lines": 987
+      "bytes": 53572,
+      "text_lines": 1052,
+      "code_lines": 995
     },
     {
       "path": "apps/web/src/components/submissions",
-      "files": 32,
-      "direct_files": 28,
-      "bytes": 244950,
-      "text_lines": 4803,
-      "code_lines": 4464
+      "files": 34,
+      "direct_files": 30,
+      "bytes": 267529,
+      "text_lines": 4979,
+      "code_lines": 4631
     },
     {
       "path": "apps/web/src/components/submissions/directory",
@@ -1994,27 +2058,27 @@
     },
     {
       "path": "apps/web/src/lib",
-      "files": 235,
+      "files": 253,
       "direct_files": 7,
-      "bytes": 1238902,
-      "text_lines": 31853,
-      "code_lines": 28176
+      "bytes": 1307686,
+      "text_lines": 32821,
+      "code_lines": 29081
     },
     {
       "path": "apps/web/src/lib/assistant",
-      "files": 26,
+      "files": 28,
       "direct_files": 0,
-      "bytes": 90178,
-      "text_lines": 2151,
-      "code_lines": 1953
+      "bytes": 100087,
+      "text_lines": 2316,
+      "code_lines": 2099
     },
     {
       "path": "apps/web/src/lib/assistant/approvals",
-      "files": 5,
-      "direct_files": 5,
-      "bytes": 9989,
-      "text_lines": 181,
-      "code_lines": 160
+      "files": 7,
+      "direct_files": 7,
+      "bytes": 19577,
+      "text_lines": 341,
+      "code_lines": 302
     },
     {
       "path": "apps/web/src/lib/assistant/observability",
@@ -2036,9 +2100,9 @@
       "path": "apps/web/src/lib/assistant/surfaces",
       "files": 11,
       "direct_files": 0,
-      "bytes": 66782,
-      "text_lines": 1500,
-      "code_lines": 1370
+      "bytes": 67103,
+      "text_lines": 1505,
+      "code_lines": 1374
     },
     {
       "path": "apps/web/src/lib/assistant/surfaces/dashboard",
@@ -2052,9 +2116,9 @@
       "path": "apps/web/src/lib/assistant/surfaces/profile-editor",
       "files": 9,
       "direct_files": 9,
-      "bytes": 61040,
-      "text_lines": 1352,
-      "code_lines": 1238
+      "bytes": 61361,
+      "text_lines": 1357,
+      "code_lines": 1242
     },
     {
       "path": "apps/web/src/lib/assistant/tools",
@@ -2202,11 +2266,11 @@
     },
     {
       "path": "apps/web/src/lib/workspace",
-      "files": 85,
+      "files": 101,
       "direct_files": 10,
-      "bytes": 325979,
-      "text_lines": 7504,
-      "code_lines": 6631
+      "bytes": 384854,
+      "text_lines": 8307,
+      "code_lines": 7390
     },
     {
       "path": "apps/web/src/lib/workspace/analytics",
@@ -2266,11 +2330,11 @@
     },
     {
       "path": "apps/web/src/lib/workspace/submissions",
-      "files": 27,
+      "files": 43,
       "direct_files": 12,
-      "bytes": 117451,
-      "text_lines": 2148,
-      "code_lines": 1949
+      "bytes": 176326,
+      "text_lines": 2951,
+      "code_lines": 2708
     },
     {
       "path": "apps/web/src/lib/workspace/submissions/client",
@@ -2282,11 +2346,19 @@
     },
     {
       "path": "apps/web/src/lib/workspace/submissions/growth",
-      "files": 12,
-      "direct_files": 12,
-      "bytes": 60173,
-      "text_lines": 835,
-      "code_lines": 774
+      "files": 13,
+      "direct_files": 13,
+      "bytes": 63987,
+      "text_lines": 886,
+      "code_lines": 820
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence",
+      "files": 15,
+      "direct_files": 15,
+      "bytes": 55061,
+      "text_lines": 752,
+      "code_lines": 713
     },
     {
       "path": "apps/web/src/lib/workspace/team-management",
@@ -5657,6 +5729,11 @@
       "path": "apps/web/src/app/api/human-assignments/self/route.ts"
     },
     {
+      "route": "/api/integrations/crunchbase/client",
+      "type": "API handler",
+      "path": "apps/web/src/app/api/integrations/crunchbase/client/route.ts"
+    },
+    {
       "route": "/api/invitations/[token]",
       "type": "API handler",
       "path": "apps/web/src/app/api/invitations/[token]/route.ts"
@@ -5782,6 +5859,16 @@
       "path": "apps/web/src/app/api/user/evaluation-settings/route.ts"
     },
     {
+      "route": "/api/user/integrations/crunchbase",
+      "type": "API handler",
+      "path": "apps/web/src/app/api/user/integrations/crunchbase/route.ts"
+    },
+    {
+      "route": "/api/user/integrations/crunchbase/callback",
+      "type": "API handler",
+      "path": "apps/web/src/app/api/user/integrations/crunchbase/callback/route.ts"
+    },
+    {
       "route": "/api/user/material-redaction",
       "type": "API handler",
       "path": "apps/web/src/app/api/user/material-redaction/route.ts"
@@ -5870,6 +5957,11 @@
       "route": "/api/user/versions/[versionId]/growth/competitors/research",
       "type": "API handler",
       "path": "apps/web/src/app/api/user/versions/[versionId]/growth/competitors/research/route.ts"
+    },
+    {
+      "route": "/api/user/versions/[versionId]/intelligence/[kind]",
+      "type": "API handler",
+      "path": "apps/web/src/app/api/user/versions/[versionId]/intelligence/[kind]/route.ts"
     },
     {
       "route": "/api/user/versions/[versionId]/re-evaluate",
@@ -6230,11 +6322,11 @@
     {
       "path": "apps/web/pnpm-lock.yaml",
       "category": "configuration/resource",
-      "bytes": 219275,
+      "bytes": 242289,
       "kind": "text",
-      "lines": 6491,
-      "nonblank_lines": 5152,
-      "sha256": "b82bb30802b5a70bb2b3f4484df5b04d11ad0991049dec59b48dd45049ed2a68",
+      "lines": 7163,
+      "nonblank_lines": 5668,
+      "sha256": "7d5c747ee24825147b490894b0401270ae6f687ec85c3a23afe34c0c22145122",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -10076,6 +10168,19 @@
       "blank_lines": 75
     },
     {
+      "path": "apps/web/src/lib/assistant/surfaces/profile-editor/agent.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 29701,
+      "kind": "text",
+      "lines": 718,
+      "nonblank_lines": 665,
+      "sha256": "058bed09a82f6ad176f725e637a4430fb3c5f6b71354c9142805d77fac97699b",
+      "language": "TypeScript",
+      "code_lines": 663,
+      "comment_lines": 2,
+      "blank_lines": 53
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/325dcaa320f9a089.json",
       "category": "versioned data/processed",
       "bytes": 35799,
@@ -10113,19 +10218,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/lib/assistant/surfaces/profile-editor/agent.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 29380,
-      "kind": "text",
-      "lines": 713,
-      "nonblank_lines": 661,
-      "sha256": "0d2c513ec194a6863abafb3b52e892fd0cba7e6ecd03b80ece701aae1e9d4581",
-      "language": "TypeScript",
-      "code_lines": 659,
-      "comment_lines": 2,
-      "blank_lines": 52
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/ad83eb056e8c8e30.json",
@@ -13066,6 +13158,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/submission-growth-workspaces.md",
+      "category": "documentation/instructions",
+      "bytes": 33527,
+      "kind": "text",
+      "lines": 523,
+      "nonblank_lines": 451,
+      "sha256": "43db710194b7dde131f6784afe7819d7bfd5fd4e972a7ae090fd7d19f66686db",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/66a0fd524bf7ec2b.json",
       "category": "versioned data/processed",
       "bytes": 26387,
@@ -15432,6 +15537,19 @@
       "blank_lines": 60
     },
     {
+      "path": "apps/web/src/app/api/user/evaluation-profile-assistant/route.ts",
+      "category": "web API handler",
+      "bytes": 15950,
+      "kind": "text",
+      "lines": 407,
+      "nonblank_lines": 375,
+      "sha256": "a71f8b25eb7ba4541d6fdf914f3b071a2ca88475bc634a3828a9712a4d363ed9",
+      "language": "TypeScript",
+      "code_lines": 375,
+      "comment_lines": 0,
+      "blank_lines": 32
+    },
+    {
       "path": "apps/web/src/lib/evaluation-agent/judge-selection.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 15914,
@@ -15679,19 +15797,6 @@
       "blank_lines": 26
     },
     {
-      "path": "apps/web/src/app/api/user/evaluation-profile-assistant/route.ts",
-      "category": "web API handler",
-      "bytes": 15439,
-      "kind": "text",
-      "lines": 393,
-      "nonblank_lines": 361,
-      "sha256": "82e35102270ea9012f7c1f50d2990fd3bc3c03f74d020ae9256c517d39ba19c6",
-      "language": "TypeScript",
-      "code_lines": 361,
-      "comment_lines": 0,
-      "blank_lines": 32
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/3f50bc5f5b175873.json",
       "category": "versioned data/processed",
       "bytes": 19058,
@@ -15833,6 +15938,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/scripts/submission-discovery.test.mjs",
+      "category": "web regression test",
+      "bytes": 30609,
+      "kind": "text",
+      "lines": 385,
+      "nonblank_lines": 372,
+      "sha256": "33a19631e459f173ac6eee76ab97bbe844342a8e1180c49e792e28da7dc8ae19",
+      "language": "JavaScript",
+      "code_lines": 372,
+      "comment_lines": 0,
+      "blank_lines": 13
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/44b1f593dcd399c1.json",
@@ -16615,6 +16733,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/production-boundary-closeout.md",
+      "category": "documentation/instructions",
+      "bytes": 22255,
+      "kind": "text",
+      "lines": 345,
+      "nonblank_lines": 297,
+      "sha256": "3f6bba4fd0688eb2e75c7ea0e7824ab350caffc90ee9e74c9e45bc09b3fdac28",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/components/admin/results/admin-results-screen.tsx",
       "category": "web feature presentation",
       "bytes": 14512,
@@ -16934,6 +17065,19 @@
       "lines": 334,
       "nonblank_lines": 309,
       "sha256": "2289572041bd0fee7d0b28504459b6273cf1aa46f873f37a8bda095acd73a01b",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "design.md",
+      "category": "documentation/instructions",
+      "bytes": 20391,
+      "kind": "text",
+      "lines": 332,
+      "nonblank_lines": 277,
+      "sha256": "4e923a370c83a23cc3f7d14c39609bf6b67c9855098ff4b535f4cf6fddb125ae",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -17369,6 +17513,19 @@
       "blank_lines": 5
     },
     {
+      "path": "apps/web/src/components/assistant/scout-panel.tsx",
+      "category": "web feature presentation",
+      "bytes": 11960,
+      "kind": "text",
+      "lines": 313,
+      "nonblank_lines": 303,
+      "sha256": "06d9d9716b78c42c24ab8407c2ea04d0c63ff026f5e2dab7f74ae34b847b8c94",
+      "language": "TypeScript",
+      "code_lines": 303,
+      "comment_lines": 0,
+      "blank_lines": 10
+    },
+    {
       "path": "docs/archive/legacy-vcdeck/SCORING_FIX_SUMMARY.md",
       "category": "documentation/instructions",
       "bytes": 8110,
@@ -17393,19 +17550,6 @@
       "code_lines": 283,
       "comment_lines": 1,
       "blank_lines": 26
-    },
-    {
-      "path": "apps/web/src/components/assistant/scout-panel.tsx",
-      "category": "web feature presentation",
-      "bytes": 11757,
-      "kind": "text",
-      "lines": 310,
-      "nonblank_lines": 300,
-      "sha256": "c22dc819c39658bcc6a95afa3db3c84e501ff710cade02cbcafef16c9ca83153",
-      "language": "TypeScript",
-      "code_lines": 300,
-      "comment_lines": 0,
-      "blank_lines": 10
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/36_the_lab_on_a_chip_before_d287bd8a-5903-480d-b9f1-43c612229442.txt",
@@ -17577,19 +17721,6 @@
       "blank_lines": 16
     },
     {
-      "path": "design.md",
-      "category": "documentation/instructions",
-      "bytes": 17897,
-      "kind": "text",
-      "lines": 292,
-      "nonblank_lines": 243,
-      "sha256": "a308ddacd7a78ce21d24534644d123c44b2d8a0cfe29c81b6403ad1a92ea9779",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "research/studies/a5-a8/pipelines/dataset-and-review/repair-single-pair-direct-gemini.mjs",
       "category": "research pipeline",
       "bytes": 16011,
@@ -17718,6 +17849,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/scripts/performance-readiness.test.mjs",
+      "category": "web regression test",
+      "bytes": 23552,
+      "kind": "text",
+      "lines": 285,
+      "nonblank_lines": 279,
+      "sha256": "848e8b58911508e68a3045231e8c51c4d035bef3fe331ff8d9e3232ba36b77af",
+      "language": "JavaScript",
+      "code_lines": 274,
+      "comment_lines": 5,
+      "blank_lines": 6
     },
     {
       "path": "apps/desktop/src-tauri/src/lib.rs",
@@ -17874,19 +18018,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/scripts/submission-discovery.test.mjs",
-      "category": "web regression test",
-      "bytes": 22286,
-      "kind": "text",
-      "lines": 277,
-      "nonblank_lines": 268,
-      "sha256": "1fd4b4076c3fd96b8a7c11ce2ebc102fe49f5712a8a546f5db2014616a1f2aa5",
-      "language": "JavaScript",
-      "code_lines": 268,
-      "comment_lines": 0,
-      "blank_lines": 9
     },
     {
       "path": "apps/web/src/lib/workspace/comparison/read.ts",
@@ -18370,6 +18501,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/scripts/intelligence.test.mjs",
+      "category": "web regression test",
+      "bytes": 21986,
+      "kind": "text",
+      "lines": 260,
+      "nonblank_lines": 253,
+      "sha256": "542072b38ae6042fb664b8348625ad997d09c6ebc7daf5fe1ee8670059b37263",
+      "language": "JavaScript",
+      "code_lines": 253,
+      "comment_lines": 0,
+      "blank_lines": 7
+    },
+    {
       "path": "research/studies/model-reliability/pipelines/pitch-panel/run_decimal_precision_experiment.py",
       "category": "research pipeline",
       "bytes": 11182,
@@ -18576,19 +18720,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/scripts/performance-readiness.test.mjs",
-      "category": "web regression test",
-      "bytes": 21886,
-      "kind": "text",
-      "lines": 257,
-      "nonblank_lines": 252,
-      "sha256": "e04a883853148a457b63d9b73717a1679ecd1c9f9b78c3d019868757c20edc7e",
-      "language": "JavaScript",
-      "code_lines": 249,
-      "comment_lines": 3,
-      "blank_lines": 5
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/gemini-pdf-sample-v2-codebook.md",
@@ -19308,11 +19439,11 @@
     {
       "path": "apps/web/scripts/submission-growth.test.mjs",
       "category": "web regression test",
-      "bytes": 20224,
+      "bytes": 20244,
       "kind": "text",
       "lines": 238,
       "nonblank_lines": 234,
-      "sha256": "2c968971da906c592ccad059f7d6506585e1464900df1cdf173d47c838cda654",
+      "sha256": "c033783108f5d26a15e0e7bf3040c444cffcef7c90b4c92b7cb9025a1ea8a380",
       "language": "JavaScript",
       "code_lines": 234,
       "comment_lines": 0,
@@ -19538,6 +19669,19 @@
       "code_lines": 206,
       "comment_lines": 0,
       "blank_lines": 24
+    },
+    {
+      "path": "apps/web/scripts/intelligence-routes.test.mjs",
+      "category": "web regression test",
+      "bytes": 19374,
+      "kind": "text",
+      "lines": 226,
+      "nonblank_lines": 224,
+      "sha256": "85acab24b556260894a2b37d48931897e2141e3670cf2b4baf981ca7d7a4fecd",
+      "language": "JavaScript",
+      "code_lines": 224,
+      "comment_lines": 0,
+      "blank_lines": 2
     },
     {
       "path": "apps/web/docs/architecture/platform-analytics-patterns.md",
@@ -19915,6 +20059,19 @@
       "code_lines": 173,
       "comment_lines": 15,
       "blank_lines": 25
+    },
+    {
+      "path": "apps/web/docs/architecture/dashboard-workspace-patterns.md",
+      "category": "documentation/instructions",
+      "bytes": 15697,
+      "kind": "text",
+      "lines": 212,
+      "nonblank_lines": 189,
+      "sha256": "014a1ea00edaf337cf1221849dec92ed47677dd571b4372b45f542fd78c60bd7",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/the_kpi_w5_before_e2b126b7-16b3-4500-bf31-76d944779aea.txt",
@@ -20359,19 +20516,6 @@
       "blank_lines": 1
     },
     {
-      "path": "apps/web/docs/architecture/dashboard-workspace-patterns.md",
-      "category": "documentation/instructions",
-      "bytes": 14938,
-      "kind": "text",
-      "lines": 200,
-      "nonblank_lines": 179,
-      "sha256": "9174a7c59805edf498682157bb81622a4a9bc537ecf684c4721f66c4b8ac894e",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "apps/web/src/lib/server-auth.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 5950,
@@ -20422,6 +20566,19 @@
       "code_lines": 192,
       "comment_lines": 0,
       "blank_lines": 7
+    },
+    {
+      "path": "apps/web/scripts/scout-storage.test.mjs",
+      "category": "web regression test",
+      "bytes": 12101,
+      "kind": "text",
+      "lines": 198,
+      "nonblank_lines": 180,
+      "sha256": "8048bff990113e39b9528fc559caaca9b1d0cf8a1266d006526f018d56bb38a0",
+      "language": "JavaScript",
+      "code_lines": 180,
+      "comment_lines": 0,
+      "blank_lines": 18
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/fika_w5_before_cc9d2b84-6d13-4f0e-8aaa-0386d57035e8.txt",
@@ -20487,6 +20644,19 @@
       "code_lines": 178,
       "comment_lines": 3,
       "blank_lines": 16
+    },
+    {
+      "path": "apps/web/docs/architecture/phase-4-reliability.md",
+      "category": "documentation/instructions",
+      "bytes": 15437,
+      "kind": "text",
+      "lines": 196,
+      "nonblank_lines": 166,
+      "sha256": "4351438ceebc13bb2d0dcdc8cb7bc1facc8bc481166fd2057b595ab1a07fefa0",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "apps/web/src/components/submissions/submission-detail.tsx",
@@ -20671,17 +20841,17 @@
       "blank_lines": 12
     },
     {
-      "path": "apps/web/docs/architecture/production-boundary-closeout.md",
-      "category": "documentation/instructions",
-      "bytes": 12281,
+      "path": "apps/web/scripts/scout-production-smoke.mjs",
+      "category": "web command/tool",
+      "bytes": 14902,
       "kind": "text",
       "lines": 191,
-      "nonblank_lines": 165,
-      "sha256": "da57a93b0005408cd953efbc42afe70e89d0b61828b37b3c80b3bb46dd5599ad",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
+      "nonblank_lines": 182,
+      "sha256": "5043441ddcf5bfc8b1c652cedb6da1799a972089dfc902612cc248f88d622796",
+      "language": "JavaScript",
+      "code_lines": 178,
+      "comment_lines": 4,
+      "blank_lines": 9
     },
     {
       "path": "apps/web/scripts/phase4-server.test.mjs",
@@ -20695,32 +20865,6 @@
       "code_lines": 183,
       "comment_lines": 2,
       "blank_lines": 4
-    },
-    {
-      "path": "apps/web/docs/architecture/phase-4-reliability.md",
-      "category": "documentation/instructions",
-      "bytes": 14960,
-      "kind": "text",
-      "lines": 189,
-      "nonblank_lines": 160,
-      "sha256": "6205e7b935dfe00a9ee395986405a9f9e2405fb1fec237c229a6ab10624698f5",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "apps/web/docs/architecture/submission-growth-workspaces.md",
-      "category": "documentation/instructions",
-      "bytes": 12067,
-      "kind": "text",
-      "lines": 189,
-      "nonblank_lines": 161,
-      "sha256": "1054806002cfdf8870928970bedc1d6cf33d83a7d4a282c219f5822328a1e3f8",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "docs/product/desktop-application.md",
@@ -20799,6 +20943,19 @@
       "code_lines": 162,
       "comment_lines": 3,
       "blank_lines": 23
+    },
+    {
+      "path": "apps/web/scripts/intelligence-web.test.mjs",
+      "category": "web regression test",
+      "bytes": 16246,
+      "kind": "text",
+      "lines": 187,
+      "nonblank_lines": 185,
+      "sha256": "c79244d4302cc80cdf9762b8ebb8e77a49db130d8d8cc0d7d24fef3bfd24db44",
+      "language": "JavaScript",
+      "code_lines": 185,
+      "comment_lines": 0,
+      "blank_lines": 2
     },
     {
       "path": "apps/web/src/app/api/settings/evaluation/route.ts",
@@ -22621,6 +22778,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/profile-editor-responsibilities.md",
+      "category": "documentation/instructions",
+      "bytes": 9834,
+      "kind": "text",
+      "lines": 158,
+      "nonblank_lines": 132,
+      "sha256": "cab6063a704b9e66e6c912137a6d7f5b7a287e959140db2661005704b1e057d2",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/app/admin/teams/new/page.tsx",
       "category": "web route/layout",
       "bytes": 8013,
@@ -23258,19 +23428,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/docs/architecture/profile-editor-responsibilities.md",
-      "category": "documentation/instructions",
-      "bytes": 8893,
-      "kind": "text",
-      "lines": 144,
-      "nonblank_lines": 120,
-      "sha256": "eb30f360c48dae8f75ed9ec1431a1e122037fa47941c5f0b5fbd25173a86876c",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "apps/web/src/app/api/rubric-groups/[id]/route.ts",
       "category": "web API handler",
       "bytes": 4818,
@@ -23700,6 +23857,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/package.json",
+      "category": "configuration/resource",
+      "bytes": 11614,
+      "kind": "text",
+      "lines": 131,
+      "nonblank_lines": 131,
+      "sha256": "b5cb4c4a2b3586822ab0f38aa6f334887b312025cfaed4ddab0a252c863a2b00",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/scripts/dev-preflight.mjs",
       "category": "web command/tool",
       "bytes": 4406,
@@ -23817,17 +23987,17 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/package.json",
-      "category": "configuration/resource",
-      "bytes": 11022,
+      "path": "apps/web/src/components/submissions/submission-intelligence-workspace.tsx",
+      "category": "web feature presentation",
+      "bytes": 17187,
       "kind": "text",
       "lines": 128,
-      "nonblank_lines": 128,
-      "sha256": "377e5d3852078496ff4c9fb147f37d4fc6153290570cb3b491ab19d918b194f2",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
+      "nonblank_lines": 124,
+      "sha256": "0733cf0f010db6b1d5d31812efd1a91e40dab5b8ac930888d39d29cb164d5347",
+      "language": "TypeScript",
+      "code_lines": 121,
+      "comment_lines": 3,
+      "blank_lines": 4
     },
     {
       "path": "research/studies/model-reliability/pipelines/pitch-panel/refine_opinion_responsibilities.py",
@@ -24140,6 +24310,19 @@
       "code_lines": 119,
       "comment_lines": 0,
       "blank_lines": 5
+    },
+    {
+      "path": "apps/web/src/lib/assistant/approvals/storage-persistence.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 7238,
+      "kind": "text",
+      "lines": 123,
+      "nonblank_lines": 114,
+      "sha256": "1871f796746cf3ae173e6d6cfdd040b9f66dad73e104fa0e0c7fb71af23513ab",
+      "language": "TypeScript",
+      "code_lines": 108,
+      "comment_lines": 6,
+      "blank_lines": 9
     },
     {
       "path": "apps/web/src/lib/research/client/use-research-detail.ts",
@@ -24857,6 +25040,19 @@
       "blank_lines": 4
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/crunchbase-oauth.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 8174,
+      "kind": "text",
+      "lines": 112,
+      "nonblank_lines": 110,
+      "sha256": "f46448726674661069716237d2758e60bf28ebc791ea002a43a9d5d5f9d2de59",
+      "language": "TypeScript",
+      "code_lines": 108,
+      "comment_lines": 2,
+      "blank_lines": 2
+    },
+    {
       "path": "apps/desktop/src-tauri/migrations/0001_initial.sql",
       "category": "desktop native/configuration",
       "bytes": 4183,
@@ -24894,6 +25090,19 @@
       "code_lines": 109,
       "comment_lines": 0,
       "blank_lines": 2
+    },
+    {
+      "path": "apps/web/src/lib/assistant/approvals/persistence.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 7510,
+      "kind": "text",
+      "lines": 111,
+      "nonblank_lines": 100,
+      "sha256": "e7afaf6a7c7c85c6c88ec5dd38c3a662a2e3519341c2bcb44199021c2bda200b",
+      "language": "TypeScript",
+      "code_lines": 96,
+      "comment_lines": 4,
+      "blank_lines": 11
     },
     {
       "path": "apps/web/src/components/layout/dashboard/dashboard-cards.tsx",
@@ -25182,6 +25391,32 @@
       "blank_lines": 4
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/crunchbase-mcp.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 7054,
+      "kind": "text",
+      "lines": 106,
+      "nonblank_lines": 103,
+      "sha256": "916781327bf31b4e296138718e7b2fa304a43d952b073362c40979df0cfe674f",
+      "language": "TypeScript",
+      "code_lines": 102,
+      "comment_lines": 1,
+      "blank_lines": 3
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/growth/contracts.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 7035,
+      "kind": "text",
+      "lines": 106,
+      "nonblank_lines": 105,
+      "sha256": "2c444cd5ef3cf061f629c2a31ea42cbf17840aee7d2f615844ecfc3977c3d752",
+      "language": "TypeScript",
+      "code_lines": 105,
+      "comment_lines": 0,
+      "blank_lines": 1
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/test_id_before_6c2af794-c901-4131-b81b-efa7136a94ef.txt",
       "category": "versioned data/processed",
       "bytes": 1316,
@@ -25455,19 +25690,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/src/lib/assistant/approvals/persistence.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 7034,
-      "kind": "text",
-      "lines": 101,
-      "nonblank_lines": 92,
-      "sha256": "585b417137c17b952f97c52d2b82aafc086dd988386f5f6e7037ad8177645e5e",
-      "language": "TypeScript",
-      "code_lines": 88,
-      "comment_lines": 4,
-      "blank_lines": 9
-    },
-    {
       "path": "research/studies/model-reliability/evidence/final-product-acceptance-2026-10-17.json",
       "category": "curated research evidence",
       "bytes": 6765,
@@ -25479,19 +25701,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/lib/workspace/submissions/growth/contracts.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 6520,
-      "kind": "text",
-      "lines": 101,
-      "nonblank_lines": 100,
-      "sha256": "68ea2d656423ce7ad260386949c07999cacf8abfed2577760061ef4035e1c780",
-      "language": "TypeScript",
-      "code_lines": 100,
-      "comment_lines": 0,
-      "blank_lines": 1
     },
     {
       "path": "apps/web/scripts/score-sample-decks.mjs",
@@ -26183,6 +26392,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/components/assistant/assistant-message-content.tsx",
+      "category": "web feature presentation",
+      "bytes": 4056,
+      "kind": "text",
+      "lines": 94,
+      "nonblank_lines": 88,
+      "sha256": "f2be9c0a07389b5a7ac6481c704fade271b61257e628bb4a35b53169295980af",
+      "language": "TypeScript",
+      "code_lines": 87,
+      "comment_lines": 1,
+      "blank_lines": 6
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/drive-pdf-downloads/recovery-attempts/attempts.json",
       "category": "versioned data/processed",
       "bytes": 3838,
@@ -26495,6 +26717,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/app/api/user/versions/[versionId]/intelligence/[kind]/route.ts",
+      "category": "web API handler",
+      "bytes": 6787,
+      "kind": "text",
+      "lines": 90,
+      "nonblank_lines": 89,
+      "sha256": "f87e234273468b15212039e43f58baed190e2cb64212bbdfd87c18df41bfe0a3",
+      "language": "TypeScript",
+      "code_lines": 86,
+      "comment_lines": 3,
+      "blank_lines": 1
+    },
+    {
       "path": "apps/web/src/lib/workspace/submissions/growth/material-context.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 6569,
@@ -26506,6 +26741,19 @@
       "code_lines": 82,
       "comment_lines": 4,
       "blank_lines": 4
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/growth/use-competitor-research.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 5673,
+      "kind": "text",
+      "lines": 90,
+      "nonblank_lines": 88,
+      "sha256": "2db20820ea55e793da603a2ab3c7f47accab02733cae735e941aeab00e17b1ed",
+      "language": "TypeScript",
+      "code_lines": 85,
+      "comment_lines": 3,
+      "blank_lines": 2
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/f8010cea82a4d11a.json",
@@ -26638,19 +26886,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/src/lib/workspace/submissions/growth/use-competitor-research.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 5491,
-      "kind": "text",
-      "lines": 88,
-      "nonblank_lines": 86,
-      "sha256": "2c7115454120e733859706f607eeff2f1838da7e11de15533609290a505cd120",
-      "language": "TypeScript",
-      "code_lines": 83,
-      "comment_lines": 3,
-      "blank_lines": 2
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/f5afc7e62ae5fce7.json",
       "category": "versioned data/processed",
       "bytes": 2953,
@@ -26731,11 +26966,11 @@
     {
       "path": "apps/web/src/lib/workspace/submissions/growth/use-growth-section.ts",
       "category": "web domain/infrastructure logic",
-      "bytes": 5006,
+      "bytes": 5237,
       "kind": "text",
       "lines": 87,
       "nonblank_lines": 82,
-      "sha256": "8cf94610a1f1ff8959950720ebbce7cbdfd56259c5e93f4469f77efdb737d193",
+      "sha256": "aaa40017442ec9f0e90c0279f2d96b77a8b3bbd9cf244737a13515672f04c02a",
       "language": "TypeScript",
       "code_lines": 80,
       "comment_lines": 2,
@@ -26846,17 +27081,17 @@
       "blank_lines": 9
     },
     {
-      "path": "apps/web/next.config.ts",
-      "category": "configuration/resource",
-      "bytes": 5196,
+      "path": "apps/web/scripts/assistant-message-content.test.mjs",
+      "category": "web regression test",
+      "bytes": 4497,
       "kind": "text",
       "lines": 85,
-      "nonblank_lines": 82,
-      "sha256": "8c180c44b9175b2a922019ebb400d1f57368ffad3a8b671a7d4ef85e7457cb93",
-      "language": "TypeScript",
-      "code_lines": 72,
-      "comment_lines": 10,
-      "blank_lines": 3
+      "nonblank_lines": 74,
+      "sha256": "2f1c9f6f227ef0891a1af15e385f8cb2bd66e20dffc2612f5156961f1b06dc47",
+      "language": "JavaScript",
+      "code_lines": 74,
+      "comment_lines": 0,
+      "blank_lines": 11
     },
     {
       "path": "apps/web/src/lib/evaluation/labs/client/use-quality-lab.ts",
@@ -26934,6 +27169,19 @@
       "language": "TypeScript",
       "code_lines": 80,
       "comment_lines": 0,
+      "blank_lines": 3
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "category": "configuration/resource",
+      "bytes": 5125,
+      "kind": "text",
+      "lines": 83,
+      "nonblank_lines": 80,
+      "sha256": "995db3cc8bd6fd9e8d24f4dde39147912b248d98e2a82b56d52ec8f46ec056a5",
+      "language": "TypeScript",
+      "code_lines": 70,
+      "comment_lines": 10,
       "blank_lines": 3
     },
     {
@@ -27301,6 +27549,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/components/submissions/intelligence-results.tsx",
+      "category": "web feature presentation",
+      "bytes": 8138,
+      "kind": "text",
+      "lines": 78,
+      "nonblank_lines": 74,
+      "sha256": "7ee3a1804f84f7316d5fa02c2d5f4516bb17df80489699f5abde726ebc54909b",
+      "language": "TypeScript",
+      "code_lines": 74,
+      "comment_lines": 0,
+      "blank_lines": 4
+    },
+    {
       "path": "apps/web/src/lib/workspace/submissions/growth/actions.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 5569,
@@ -27574,6 +27835,32 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/web-companies.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 7454,
+      "kind": "text",
+      "lines": 74,
+      "nonblank_lines": 71,
+      "sha256": "961f32aedda0aa846f58af78d8c55d5fe165ba522f62ea9336f0b8227a462fb2",
+      "language": "TypeScript",
+      "code_lines": 70,
+      "comment_lines": 1,
+      "blank_lines": 3
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/programs.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 6005,
+      "kind": "text",
+      "lines": 74,
+      "nonblank_lines": 71,
+      "sha256": "cc21af5282171f5449a057d7154b34c95a9c8fed87a0cf9e002f08139b9832fc",
+      "language": "TypeScript",
+      "code_lines": 69,
+      "comment_lines": 2,
+      "blank_lines": 3
+    },
+    {
       "path": "apps/web/src/components/layout/navigation/mobile-navigation.tsx",
       "category": "application layout/navigation",
       "bytes": 5179,
@@ -27611,19 +27898,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/app/api/user/evaluation-profile-assistant/approval/route.ts",
-      "category": "web API handler",
-      "bytes": 2733,
-      "kind": "text",
-      "lines": 74,
-      "nonblank_lines": 66,
-      "sha256": "a389cd6bd99de29515a944406338e816326e5658760cd3bec5311bb8ea85bafe",
-      "language": "TypeScript",
-      "code_lines": 66,
-      "comment_lines": 0,
-      "blank_lines": 8
     },
     {
       "path": "apps/web/src/app/api/rubric-groups/route.ts",
@@ -27689,19 +27963,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/components/submissions/submission-growth-workspace.tsx",
-      "category": "web feature presentation",
-      "bytes": 5570,
-      "kind": "text",
-      "lines": 73,
-      "nonblank_lines": 71,
-      "sha256": "677a6e5b2919849b9624bf01a7995b6fd3d7c2f144492c35358020e809285382",
-      "language": "TypeScript",
-      "code_lines": 69,
-      "comment_lines": 2,
-      "blank_lines": 2
     },
     {
       "path": "apps/web/src/components/settings/account-settings-screen.tsx",
@@ -28003,6 +28264,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/components/settings/profiles/profile-rubric-section.tsx",
+      "category": "web feature presentation",
+      "bytes": 6190,
+      "kind": "text",
+      "lines": 71,
+      "nonblank_lines": 63,
+      "sha256": "ae36e51cb2ee2a57381b135ff075e1daeecb352d1e98dca1690de3466cf67065",
+      "language": "TypeScript",
+      "code_lines": 62,
+      "comment_lines": 1,
+      "blank_lines": 8
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-codebook-gemini-2.5-flash-no-justifications/deck-cache/b1d15f9c1a2d923e.json",
       "category": "versioned data/processed",
       "bytes": 5204,
@@ -28196,6 +28470,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/app/api/user/versions/[versionId]/growth/competitors/research/route.ts",
+      "category": "web API handler",
+      "bytes": 4672,
+      "kind": "text",
+      "lines": 70,
+      "nonblank_lines": 69,
+      "sha256": "2d531192514f7e10b15f670cfb2121903397482056a1a32a42cb2433fca911b3",
+      "language": "TypeScript",
+      "code_lines": 67,
+      "comment_lines": 2,
+      "blank_lines": 1
     },
     {
       "path": "apps/web/src/lib/workspace/team-settings/draft.ts",
@@ -30512,6 +30799,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/use-discovery.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 4373,
+      "kind": "text",
+      "lines": 69,
+      "nonblank_lines": 67,
+      "sha256": "a14d8df214a02641a76d6d231c060cacc44745711a7ec1ba505b812125037c3c",
+      "language": "TypeScript",
+      "code_lines": 65,
+      "comment_lines": 2,
+      "blank_lines": 2
+    },
+    {
       "path": "research/studies/a5-a8/pipelines/team-page-coding/vision-layout.m",
       "category": "research pipeline",
       "bytes": 3354,
@@ -31511,19 +31811,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/app/api/user/versions/[versionId]/growth/competitors/research/route.ts",
-      "category": "web API handler",
-      "bytes": 4629,
-      "kind": "text",
-      "lines": 68,
-      "nonblank_lines": 67,
-      "sha256": "e7751141667544adb90e31ae1ea67562954e027df5555af63f8da225a8eca2c6",
-      "language": "TypeScript",
-      "code_lines": 65,
-      "comment_lines": 2,
-      "blank_lines": 1
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-codebook-gemini-2.5-flash-no-justifications/deck-cache/42edda5ab92e4dd6.json",
@@ -35205,6 +35492,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/web-search.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 4397,
+      "kind": "text",
+      "lines": 63,
+      "nonblank_lines": 60,
+      "sha256": "de8a40fb9e48e8fe33306cc80a14fa0af24993303f253c6cb82ed84745017b6b",
+      "language": "TypeScript",
+      "code_lines": 59,
+      "comment_lines": 1,
+      "blank_lines": 3
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-codebook-gemini-2.5-flash-no-justifications/pair-cache/0043ead7ef030dd7.json",
       "category": "versioned data/processed",
       "bytes": 4388,
@@ -35621,19 +35921,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/src/components/settings/profiles/profile-rubric-section.tsx",
-      "category": "web feature presentation",
-      "bytes": 5810,
-      "kind": "text",
-      "lines": 62,
-      "nonblank_lines": 54,
-      "sha256": "171988673c4c3ca3fb391c04abfa84419b0a4f6336d7439a1b6735d52f7a460e",
-      "language": "TypeScript",
-      "code_lines": 54,
-      "comment_lines": 0,
-      "blank_lines": 8
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/29_osteoguard_pitchdeck_before_5d308d41-9073-4568-9ab1-e8b1e369242a.txt",
       "category": "versioned data/processed",
       "bytes": 4710,
@@ -35710,6 +35997,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/app/api/user/evaluation-profile-assistant/approval/route.ts",
+      "category": "web API handler",
+      "bytes": 2500,
+      "kind": "text",
+      "lines": 61,
+      "nonblank_lines": 54,
+      "sha256": "b54b4587003291a39f034363c52500eae4f22cd7f8a1fd66f9270581c97ca61b",
+      "language": "TypeScript",
+      "code_lines": 54,
+      "comment_lines": 0,
+      "blank_lines": 7
     },
     {
       "path": "apps/web/src/lib/workspace/submissions/client/use-personal-directory-read.ts",
@@ -35918,6 +36218,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/scripts/intelligence-web-smoke.mjs",
+      "category": "web command/tool",
+      "bytes": 4001,
+      "kind": "text",
+      "lines": 60,
+      "nonblank_lines": 59,
+      "sha256": "0ab5cc82d0eb8a1be885fae7b3a2269fd56b78d88a3cef56591af87e8d4a5524",
+      "language": "JavaScript",
+      "code_lines": 57,
+      "comment_lines": 2,
+      "blank_lines": 1
     },
     {
       "path": "research/studies/a5-a8/evidence/legacy-calibration/judge_differentiation_proof_2026-06-28/judge_differentiation_report.md",
@@ -36271,6 +36584,19 @@
       "blank_lines": 4
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/contracts.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 3464,
+      "kind": "text",
+      "lines": 58,
+      "nonblank_lines": 57,
+      "sha256": "85fb3c74a821f34982ac8c71487542266a9b9c3d53e252730f17d2dce268d723",
+      "language": "TypeScript",
+      "code_lines": 56,
+      "comment_lines": 1,
+      "blank_lines": 1
+    },
+    {
       "path": "data/processed/a5-a8/team-page-coding-2026-08/summary.json",
       "category": "versioned data/processed",
       "bytes": 2063,
@@ -36373,6 +36699,19 @@
       "code_lines": 53,
       "comment_lines": 0,
       "blank_lines": 4
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/companies.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 4525,
+      "kind": "text",
+      "lines": 57,
+      "nonblank_lines": 56,
+      "sha256": "03158d7b15423c5607b56a30986fac9a9940feaf85e18ce902cd9d75e32aaea7",
+      "language": "TypeScript",
+      "code_lines": 56,
+      "comment_lines": 0,
+      "blank_lines": 1
     },
     {
       "path": "apps/web/src/lib/workspace/submissions/growth/program-research.ts",
@@ -37259,6 +37598,19 @@
       "blank_lines": 4
     },
     {
+      "path": "apps/web/src/app/api/user/integrations/crunchbase/callback/route.ts",
+      "category": "web API handler",
+      "bytes": 3198,
+      "kind": "text",
+      "lines": 50,
+      "nonblank_lines": 49,
+      "sha256": "cfc9461028dad637579f4a96494c00e0deb5bbaf170b905c2ae6adc8e2ed8abb",
+      "language": "TypeScript",
+      "code_lines": 49,
+      "comment_lines": 0,
+      "blank_lines": 1
+    },
+    {
       "path": "research/studies/blind-review/README.md",
       "category": "research catalog/protocol/documentation",
       "bytes": 2292,
@@ -37805,6 +38157,19 @@
       "blank_lines": 9
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/growth/research-errors.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 2886,
+      "kind": "text",
+      "lines": 44,
+      "nonblank_lines": 41,
+      "sha256": "dd1818745cf2b314300b46d742a10acf35ffb875fe1dd47970315a5cb3b1b6b4",
+      "language": "TypeScript",
+      "code_lines": 39,
+      "comment_lines": 2,
+      "blank_lines": 3
+    },
+    {
       "path": "apps/web/src/lib/workspace/team-management/read.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 2808,
@@ -37945,6 +38310,19 @@
       "language": "JavaScript",
       "code_lines": 42,
       "comment_lines": 0,
+      "blank_lines": 1
+    },
+    {
+      "path": "apps/web/src/app/api/user/versions/[versionId]/growth/[section]/route.ts",
+      "category": "web API handler",
+      "bytes": 3096,
+      "kind": "text",
+      "lines": 43,
+      "nonblank_lines": 42,
+      "sha256": "ebfac93221858c334947340aeeb5fdcd4ad7444cd7b11319b97d9e4725dcda4e",
+      "language": "TypeScript",
+      "code_lines": 40,
+      "comment_lines": 2,
       "blank_lines": 1
     },
     {
@@ -38531,6 +38909,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/components/submissions/submission-growth-workspace.tsx",
+      "category": "web feature presentation",
+      "bytes": 2523,
+      "kind": "text",
+      "lines": 38,
+      "nonblank_lines": 36,
+      "sha256": "e161125c78a4a87142602ada3ad48b5bcda92b32d7cfff82e0aa96c1da067cd3",
+      "language": "TypeScript",
+      "code_lines": 36,
+      "comment_lines": 0,
+      "blank_lines": 2
     },
     {
       "path": "research/studies/blind-review/evidence/two-pair-pilot/ai-blind-pilot-P001-P148-summary.md",
@@ -39508,19 +39899,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/src/app/api/user/versions/[versionId]/growth/[section]/route.ts",
-      "category": "web API handler",
-      "bytes": 2337,
-      "kind": "text",
-      "lines": 34,
-      "nonblank_lines": 33,
-      "sha256": "b4e1ff7a735c2ef66faa3a94bd45d58d93c6a6f88f903334c94db6ca5f653cb7",
-      "language": "TypeScript",
-      "code_lines": 33,
-      "comment_lines": 0,
-      "blank_lines": 1
-    },
-    {
       "path": "apps/web/src/components/analytics/platform/platform-analytics-filters.tsx",
       "category": "web feature presentation",
       "bytes": 2086,
@@ -40249,6 +40627,19 @@
       "blank_lines": 1
     },
     {
+      "path": "apps/web/scripts/verify-scout-traces.mjs",
+      "category": "web command/tool",
+      "bytes": 1823,
+      "kind": "text",
+      "lines": 33,
+      "nonblank_lines": 31,
+      "sha256": "82475a5fc6a044822b337ca1a1bce64feaff490f60b81541eebc132eff48f92e",
+      "language": "JavaScript",
+      "code_lines": 29,
+      "comment_lines": 2,
+      "blank_lines": 2
+    },
+    {
       "path": "infra/supabase/migrations/07_add_detailed_scoring.sql",
       "category": "ordered database migration",
       "bytes": 1584,
@@ -40728,6 +41119,19 @@
       "code_lines": 26,
       "comment_lines": 2,
       "blank_lines": 4
+    },
+    {
+      "path": "apps/web/src/app/api/user/integrations/crunchbase/route.ts",
+      "category": "web API handler",
+      "bytes": 1915,
+      "kind": "text",
+      "lines": 32,
+      "nonblank_lines": 31,
+      "sha256": "295d8a41d6994a9c85b941ae98e91691727748416148e1e0527b06ff4da676b1",
+      "language": "TypeScript",
+      "code_lines": 31,
+      "comment_lines": 0,
+      "blank_lines": 1
     },
     {
       "path": "apps/web/src/app/api/user/submissions/[id]/branches/route.ts",
@@ -41445,6 +41849,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/persistence.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 2644,
+      "kind": "text",
+      "lines": 31,
+      "nonblank_lines": 30,
+      "sha256": "4a7152be2429def18fea4898f7dfe6e09af6b019ea982632a16eab9a06de2520",
+      "language": "TypeScript",
+      "code_lines": 30,
+      "comment_lines": 0,
+      "blank_lines": 1
+    },
+    {
       "path": "apps/web/scripts/measure-client-bundles.mjs",
       "category": "web command/tool",
       "bytes": 1989,
@@ -41456,6 +41873,19 @@
       "code_lines": 28,
       "comment_lines": 0,
       "blank_lines": 3
+    },
+    {
+      "path": "apps/web/scripts/growth-discovery-smoke.mjs",
+      "category": "web command/tool",
+      "bytes": 1982,
+      "kind": "text",
+      "lines": 31,
+      "nonblank_lines": 30,
+      "sha256": "e6310094020e98fdd0a9a555a4cdeede15cb8844a52d0f70ea443b68fb7f642d",
+      "language": "JavaScript",
+      "code_lines": 26,
+      "comment_lines": 4,
+      "blank_lines": 1
     },
     {
       "path": "apps/web/src/app/api/user/team-submissions/[id]/versions/route.ts",
@@ -41677,6 +42107,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/components/submissions/growth-discovery-state.tsx",
+      "category": "web feature presentation",
+      "bytes": 4018,
+      "kind": "text",
+      "lines": 30,
+      "nonblank_lines": 27,
+      "sha256": "efb3651c428faacbeb3f2bc500c2ac501c3b31f7599435abea56391fc2657f4a",
+      "language": "TypeScript",
+      "code_lines": 27,
+      "comment_lines": 0,
+      "blank_lines": 3
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/pair-cache/09727e51a9781fc7.json",
@@ -42472,6 +42915,19 @@
       "blank_lines": 3
     },
     {
+      "path": "apps/web/scripts/scout-judge-normalization.test.mjs",
+      "category": "web regression test",
+      "bytes": 2555,
+      "kind": "text",
+      "lines": 29,
+      "nonblank_lines": 28,
+      "sha256": "6d56fcda2259895abe72c1b91962971f9ef0454421f22201fd68fc179cd641b9",
+      "language": "JavaScript",
+      "code_lines": 28,
+      "comment_lines": 0,
+      "blank_lines": 1
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/pair-cache/0c542f6b05dc8f55.json",
       "category": "versioned data/processed",
       "bytes": 2318,
@@ -42609,6 +43065,19 @@
       "lines": 28,
       "nonblank_lines": 21,
       "sha256": "0e36a425a70568bf22d25dda5009515911f8bc95ba89d9e1193d797725c53248",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "category": "configuration/resource",
+      "bytes": 696,
+      "kind": "text",
+      "lines": 28,
+      "nonblank_lines": 28,
+      "sha256": "1deb8323c462c965ef3c7bfe36860cf7b8c447aa0194732cdf5b5024a05ebf99",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -42797,6 +43266,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/assistant/approvals/persistence-store.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 1874,
+      "kind": "text",
+      "lines": 27,
+      "nonblank_lines": 26,
+      "sha256": "58210e930c8e5976b252e5c00a78d5d812b5b4f8f60c2fe09570f9dcadc3835f",
+      "language": "TypeScript",
+      "code_lines": 26,
+      "comment_lines": 0,
+      "blank_lines": 1
+    },
+    {
       "path": "apps/web/src/lib/exports/read-pages.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 1660,
@@ -42888,19 +43370,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/tsconfig.json",
-      "category": "configuration/resource",
-      "bytes": 652,
-      "kind": "text",
-      "lines": 27,
-      "nonblank_lines": 27,
-      "sha256": "6307aa7b1f5d3fec0ff9d4fb08a3bcd85ae5bd8c6891bf0108851a71c5b943bf",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "apps/desktop/vite.config.ts",
       "category": "configuration/resource",
       "bytes": 651,
@@ -42951,6 +43420,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/scripts/crunchbase-connection-check.mjs",
+      "category": "web command/tool",
+      "bytes": 2045,
+      "kind": "text",
+      "lines": 26,
+      "nonblank_lines": 25,
+      "sha256": "0df8a9ca63b22a1d1bbc0b9bc6153ffb6d3a3d2968125c2148d086ec90fa2a2f",
+      "language": "JavaScript",
+      "code_lines": 25,
+      "comment_lines": 0,
+      "blank_lines": 1
     },
     {
       "path": "apps/web/src/components/research/research-era-plot.tsx",
@@ -43094,19 +43576,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/components/submissions/growth-discovery-state.tsx",
-      "category": "web feature presentation",
-      "bytes": 3717,
-      "kind": "text",
-      "lines": 25,
-      "nonblank_lines": 22,
-      "sha256": "fee09ff310a5066c70c145a5f437eb7692051ec5ca8857632ef86bbf89804d2b",
-      "language": "TypeScript",
-      "code_lines": 22,
-      "comment_lines": 0,
-      "blank_lines": 3
     },
     {
       "path": "apps/web/src/lib/workspace/submissions/growth/opportunities.ts",
@@ -43434,6 +43903,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/client.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 1358,
+      "kind": "text",
+      "lines": 24,
+      "nonblank_lines": 22,
+      "sha256": "eab916b9c6b724b1eabd3e83d195ffeb874def920443d6dd1320d1ac06ab2d0e",
+      "language": "TypeScript",
+      "code_lines": 22,
+      "comment_lines": 0,
+      "blank_lines": 2
+    },
+    {
       "path": "data/exports/team-composition-codex-full-2026-08-11/final/README.md",
       "category": "versioned data/exports",
       "bytes": 1282,
@@ -43587,6 +44069,19 @@
       "language": "TypeScript",
       "code_lines": 21,
       "comment_lines": 0,
+      "blank_lines": 2
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/submission-query.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 1337,
+      "kind": "text",
+      "lines": 23,
+      "nonblank_lines": 21,
+      "sha256": "2127532db57d058cdfd1e4f6da29ada14d7eab6c2d98a00f3a360c8ca6699629",
+      "language": "TypeScript",
+      "code_lines": 20,
+      "comment_lines": 1,
       "blank_lines": 2
     },
     {
@@ -44095,6 +44590,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/crunchbase-status.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 1803,
+      "kind": "text",
+      "lines": 20,
+      "nonblank_lines": 20,
+      "sha256": "bb47f8538cad555fb4e16d031a00f394b35e16165d8b71dd26c90c1b99ff1a08",
+      "language": "TypeScript",
+      "code_lines": 19,
+      "comment_lines": 1,
+      "blank_lines": 0
     },
     {
       "path": "data/raw/a5-a8/source-workspace/ocr_text/tidtor_w8/page-02.txt",
@@ -44734,6 +45242,19 @@
       "blank_lines": 1
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/presentation.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 896,
+      "kind": "text",
+      "lines": 17,
+      "nonblank_lines": 17,
+      "sha256": "497685d3fcb0c641603dc86a75b2350b1ac4618af5d535c43b4c09ca1b4b9c02",
+      "language": "TypeScript",
+      "code_lines": 16,
+      "comment_lines": 1,
+      "blank_lines": 0
+    },
+    {
       "path": "apps/web/src/lib/workspace/reviews/admin-display.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 637,
@@ -45251,6 +45772,19 @@
       "language": "TypeScript",
       "code_lines": 12,
       "comment_lines": 1,
+      "blank_lines": 1
+    },
+    {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/crunchbase-errors.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 805,
+      "kind": "text",
+      "lines": 14,
+      "nonblank_lines": 13,
+      "sha256": "3b280e9b87b950eb88566ea328cdc2fa3d06730381aae04f25c87b58bda489c1",
+      "language": "TypeScript",
+      "code_lines": 13,
+      "comment_lines": 0,
       "blank_lines": 1
     },
     {
@@ -46996,6 +47530,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/intelligence/errors.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 772,
+      "kind": "text",
+      "lines": 10,
+      "nonblank_lines": 9,
+      "sha256": "8d6c4779a77f655a141f401c2b54b8a869f89bace0ab4d63e1f57c67bbec67be",
+      "language": "TypeScript",
+      "code_lines": 8,
+      "comment_lines": 1,
+      "blank_lines": 1
+    },
+    {
       "path": "data/raw/a5-a8/source-workspace/ocr_text/tidtor_w8/page-05.txt",
       "category": "versioned data/raw",
       "bytes": 459,
@@ -47592,6 +48139,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/app/api/integrations/crunchbase/client/route.ts",
+      "category": "web API handler",
+      "bytes": 406,
+      "kind": "text",
+      "lines": 7,
+      "nonblank_lines": 6,
+      "sha256": "2eb1ba96baa2d334de53b1a03f992db002d663a99ff0fe8aea409492e26e8444",
+      "language": "TypeScript",
+      "code_lines": 5,
+      "comment_lines": 1,
+      "blank_lines": 1
     },
     {
       "path": "data/raw/a5-a8/source-workspace/A5_A8_PILOT_SUBMISSION_CLEAN/01_Message.txt",
@@ -48645,6 +49205,19 @@
       "code_lines": 4,
       "comment_lines": 0,
       "blank_lines": 1
+    },
+    {
+      "path": "apps/web/.vercelignore",
+      "category": "configuration/resource",
+      "bytes": 54,
+      "kind": "text",
+      "lines": 5,
+      "nonblank_lines": 5,
+      "sha256": "c19f7335ccc59224539606fe5f9f28c25b756c49bc6aa2c8ecd53ff134e44135",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "research/studies/model-reliability/reports/trieval-experiment/pdf-representation/openai/one-deck-smoke/results.jsonl",

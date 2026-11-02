@@ -5,6 +5,7 @@ import { growthAccess, growthBody, growthCommand, growthFailure, GrowthError } f
 import { discoverCompetitors, researchConfiguration } from '@/lib/workspace/submissions/growth/research-provider'
 import { readSubmissionSource } from '@/lib/workspace/submissions/growth/submission-context'
 import { prepareResearchSource } from '@/lib/workspace/submissions/growth/material-context'
+import { researchFailure } from '@/lib/workspace/submissions/growth/research-errors'
 
 export const maxDuration = 180
 type Context = { params: Promise<{ versionId: string }> }
@@ -45,13 +46,14 @@ export async function POST(request: NextRequest, { params }: Context) {
     if (claim.claimed !== true) throw new GrowthError('Research acknowledgement unavailable. Reload saved research.', 503, 'unknown')
     requestId = body.requestId
     let result
+    let stage: 'material' | 'discovery' = 'material'
     try {
       const prepared = await prepareResearchSource(auth.supabase, source)
+      stage = 'discovery'
       result = researchResultSchema.parse(await discoverCompetitors(prepared.context, requestId, prepared.sourceText))
     }
     catch (error) {
-      if (error instanceof z.ZodError) throw new GrowthError('Discovery returned incomplete information. Earlier results are saved; try refreshing later.')
-      throw error
+      throw researchFailure(error, stage, requestId)
     }
     const saved = await growthCommand(auth.supabase, 'finish_submission_competitor_search', { p_request: requestId, p_result: result, p_error: null })
     const search = searchRecordSchema.parse(saved)
