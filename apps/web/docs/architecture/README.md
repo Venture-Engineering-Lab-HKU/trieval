@@ -30,7 +30,7 @@ or for an automatic rollback. Explicit owner-approved visual scope is required.
 | Dashboard and navigation | [Dashboard](dashboard-workspace-patterns.md) |
 | Submission detail and directories | [Detail](submission-detail-responsibilities.md), [directories](submission-directory-patterns.md), [personal directories](personal-directory-patterns.md) |
 | Team workspace and management | [Workspace](team-workspace-patterns.md), [management](team-management-patterns.md), [settings](team-settings-responsibilities.md) |
-| Evaluation reports and reviews | [Judge-owned default agent](judge-owned-pitch-agent.md), [report reads](report-read-responsibilities.md), [report detail](report-detail-patterns.md), [review workflows](review-workflow-patterns.md) |
+| Evaluation reports and reviews | [Judge-owned default agent](judge-owned-pitch-agent.md), [write your own judge](custom-judges.md), [report reads](report-read-responsibilities.md), [report detail](report-detail-patterns.md), [review workflows](review-workflow-patterns.md) |
 | Saved action plans, competitor discovery and applications | [Submission growth workspaces](submission-growth-workspaces.md) |
 | Comparison and admin results | [Comparison](comparison-workflow-responsibilities.md), [admin results](admin-results-responsibilities.md) |
 | Profile editor and manual saving | [Editor](profile-editor-responsibilities.md), [manual transactions](manual-profile-transactions.md) |

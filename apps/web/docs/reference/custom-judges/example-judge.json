@@ -1,0 +1,63 @@
+{
+  "version": "custom-judge-v1",
+  "id": "example_operator_angel",
+  "name": "Example operator angel",
+  "author": "Example only. Replace with the name of the person who writes the rubric",
+  "stance": "Backs teams that have already sold to real customers. Ignores market-size slides. Will not take a meeting without a named team.",
+  "backing_bar": 6.5,
+  "deal_breaker_score": 3,
+  "deal_breaker_cap": 5,
+  "criteria": [
+    {
+      "id": "team",
+      "name": "Team",
+      "question": "Could these specific people build and sell this, based on what the deck shows they have done?",
+      "weight": 3,
+      "deal_breaker": true,
+      "levels": [
+        { "level": 1, "label": "Unknown", "description": "No named founders, or names with no roles or history.", "min_score": 1, "max_score": 2 },
+        { "level": 2, "label": "Named", "description": "Founders and roles are named but nothing they did before is relevant to this product.", "min_score": 3, "max_score": 4 },
+        { "level": 3, "label": "Relevant", "description": "At least one founder has built or sold something close to this before.", "min_score": 5, "max_score": 6.5 },
+        { "level": 4, "label": "Proven together", "description": "Complementary builder and seller who have shipped and sold this product together, shown with dates or numbers.", "min_score": 7, "max_score": 8.5 },
+        { "level": 5, "label": "Exceptional", "description": "Prior exit or a rare unfair advantage in this exact market, plus the team has already hired key people.", "min_score": 9, "max_score": 10 }
+      ],
+      "anchors": [
+        { "source": "Front (2016)", "excerpt": "CEO, CTO, sales and customer-success leads named, with prior Dropbox/Box roles and YC; ARR chart elsewhere shows the team already selling.", "level": 4, "score": 8, "reason": "Builder plus seller with relevant history and current execution; no prior exit, so not level 5." },
+        { "source": "Kompyte", "excerpt": "No team slide; founders not named anywhere in the deck.", "level": 1, "score": 1.5, "reason": "Nothing to judge the people on, which is a deal-breaker for this judge." }
+      ]
+    },
+    {
+      "id": "traction",
+      "name": "Traction",
+      "question": "Are real customers paying or using it, with numbers and a time period?",
+      "weight": 2,
+      "levels": [
+        { "level": 1, "label": "None", "description": "No users or customers mentioned.", "min_score": 1, "max_score": 2 },
+        { "level": 2, "label": "Signals", "description": "Waitlist, pilots, or logos with no numbers.", "min_score": 3, "max_score": 4.5 },
+        { "level": 3, "label": "Early numbers", "description": "Usage or revenue numbers, but no period, trend or churn.", "min_score": 5, "max_score": 6.5 },
+        { "level": 4, "label": "Growing", "description": "Revenue or active usage with a period and a growth trend.", "min_score": 7, "max_score": 8.5 },
+        { "level": 5, "label": "Compounding", "description": "Growth plus retention or cohort evidence over at least a year.", "min_score": 9, "max_score": 10 }
+      ],
+      "anchors": [
+        { "source": "Front (2016)", "excerpt": "5.4x MRR growth over 12 months, churn trend chart, $1.4m ARR in 18 months.", "level": 5, "score": 9, "reason": "Growth, churn and a long enough period together." },
+        { "source": "ChangeJar", "excerpt": "Downloads and transactions mentioned with a single snapshot number.", "level": 3, "score": 5.5, "reason": "A real number, but no period or trend to show it is growing." }
+      ]
+    },
+    {
+      "id": "go_to_market",
+      "name": "Go-to-market",
+      "question": "Does the deck show how the next 100 customers will be reached, and what it costs?",
+      "weight": 1,
+      "levels": [
+        { "level": 1, "label": "Missing", "description": "No channel or plan.", "min_score": 1, "max_score": 2.5 },
+        { "level": 2, "label": "Listed", "description": "Channels listed with no evidence any of them work.", "min_score": 3, "max_score": 5 },
+        { "level": 3, "label": "Working channel", "description": "One channel shown to work, with a number.", "min_score": 5.5, "max_score": 7.5 },
+        { "level": 4, "label": "Economics", "description": "Working channel plus acquisition cost or payback.", "min_score": 8, "max_score": 10 }
+      ],
+      "anchors": [
+        { "source": "Front (2016)", "excerpt": "Acquisition channels slide: inbound, viral invites, sales-assisted; no cost per customer.", "level": 3, "score": 6.5, "reason": "Channels backed by the growth chart, but no acquisition cost." },
+        { "source": "Kompyte", "excerpt": "No go-to-market slide.", "level": 1, "score": 1, "reason": "Nothing on how customers are reached." }
+      ]
+    }
+  ]
+}
