@@ -1,0 +1,15 @@
+{
+  "rater": "Example only. Replace with your name",
+  "scale": { "min": 1, "max": 10 },
+  "decks": [
+    { "deck": "Front", "overall": 8, "scores": { "team": 8, "traction": 9, "go_to_market": 6.5 }, "would_back": true },
+    { "deck": "Buffer", "overall": 7, "scores": { "team": 7, "traction": 7.5, "go_to_market": 6 }, "would_back": true },
+    { "deck": "ChangeJar", "overall": 5, "scores": { "team": 5, "traction": 5.5, "go_to_market": 3 }, "would_back": false },
+    { "deck": "Kompyte", "overall": 3, "scores": { "team": 1.5, "traction": 6, "go_to_market": 1 }, "would_back": false },
+    { "deck": "TouristEye", "overall": 3.5, "scores": { "team": 2, "traction": 5, "go_to_market": 3 }, "would_back": false }
+  ],
+  "pairs": [
+    { "a": "Buffer", "b": "ChangeJar", "winner": "Buffer" },
+    { "a": "ChangeJar", "b": "Front", "winner": "Front" }
+  ]
+}
