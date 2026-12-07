@@ -38,6 +38,7 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
   const [showDeckPanel, setShowDeckPanel] = useState(false)
   const [showBranchesPanel, setShowBranchesPanel] = useState(false)
   const [showRawData, setShowRawData] = useState(false)
+  const [showExport, setShowExport] = useState(false)
   const [showEvaluationPanel, setShowEvaluationPanel] = useState(false)
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
   const [reviewerState, setReviewerState] = useState<ReviewerReadState>('loading')
@@ -243,12 +244,12 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
   return {
     submission, branches, selectedBranch, selectedReport, loading, summary, versionSummary,
     inputRef, branchName, branchNotes, branchFile, addingBranch,
-    showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showEvaluationPanel,
+    showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showExport, showEvaluationPanel,
     reviewers, reviewerState, retryReviewers: () => setReviewerReload(value => value + 1),
     reviewerSelection, selectedReviewerIds, useDifferentJudges, evaluationNotes,
     runningBranchId, removingBranchId, activeJob, jobEvents, retryingJob,
     setBranchName, setBranchNotes, setBranchFile, setSelectedBranchId, setSelectedReportId,
-    setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowEvaluationPanel,
+    setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowExport, setShowEvaluationPanel,
     setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
     handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, exportToCSV,
     closeProgress: () => { setActiveJob(null); setActiveJobId(null); setJobEvents([]) },

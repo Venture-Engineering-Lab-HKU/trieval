@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-11-02T17:25:08.407Z. Working-tree source fingerprint: `5f79c623cb1dde2c6f9067827928184b43fc10192efe5cdddf4c31d3fbff06f6`.
+Generated: 2026-12-07T14:07:30.799Z. Working-tree source fingerprint: `cc72231c42ed5e42f2f6d5206e9957aef30396a3ff67ef02bf9b968c6e209e29`.
 
-4,363 files; 672 folders; 232,769,051 bytes; 968 measured source files; 238,424 code lines (cloc 2.06).
+4,373 files; 674 folders; 244,073,387 bytes; 973 measured source files; 238,979 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -44,7 +44,7 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/app/user/new-submission/page.tsx` | 1009 | 56194 |
 | `apps/web/src/lib/evaluation-agent/job-runner.ts` | 988 | 38447 |
 | `apps/web/src/components/submissions/submission-report-workspace.tsx` | 958 | 47357 |
-| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 871 | 50862 |
+| `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 864 | 50489 |
 | `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 775 | 33444 |
 | `apps/web/src/app/admin/new-submission/page.tsx` | 742 | 36924 |
 | `apps/web/src/lib/evaluation-agent/gemini-production-reviewer.ts` | 729 | 30343 |
@@ -53,10 +53,10 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/lib/evaluation/prompt-generator.ts` | 587 | 26636 |
 | `apps/web/src/lib/evaluation-agent/calibrated-reviewer.ts` | 576 | 23845 |
 | `apps/web/src/lib/profiles/user-evaluation-config.ts` | 538 | 19805 |
+| `apps/web/src/app/user/submissions/[id]/page.tsx` | 529 | 21032 |
 | `apps/web/src/lib/evaluation-agent/openai-direct-pdf-lab.ts` | 528 | 19008 |
 | `apps/web/src/lib/evaluation-agent/manual-architecture-test.ts` | 527 | 21544 |
 | `apps/web/src/lib/profiles/settings-manager.ts` | 525 | 23599 |
-| `apps/web/src/app/user/submissions/[id]/page.tsx` | 520 | 20523 |
 | `apps/web/src/lib/media/gemini-video.ts` | 517 | 19465 |
 | `apps/web/src/components/admin/labs/gemini-lab-screen.tsx` | 486 | 25047 |
 | `apps/web/src/app/api/exports/evaluations/route.ts` | 471 | 16219 |
@@ -83,5 +83,5 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_openai_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9031 | 408444 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_deepseek_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9004 | 426650 |
 | `research/studies/blind-review/reports/output/pdf/ai-human-evaluation-report/AI-vs-Human-Evaluation-Detailed-Report.html` | 8122 | 932682 |
-| `apps/web/pnpm-lock.yaml` | 7163 | 242289 |
+| `apps/web/pnpm-lock.yaml` | 7529 | 254239 |
 | `research/studies/blind-review/reports/pilot-results/ten-pair-concurrency-6/ai-blind-10-pair-concurrency-6-pilot-results.json` | 6373 | 289395 |

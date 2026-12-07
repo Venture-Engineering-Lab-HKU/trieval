@@ -23,6 +23,7 @@ import type { ReviewerReadState } from '@/lib/workspace/submissions/team-submiss
 import { PageFrame } from '@/components/layout/page-frame'
 import { PageState } from '@/components/layout/page-state'
 import { ContentState } from '@/components/layout/content-state'
+import { ExportResultsDialog } from '@/components/submissions/export-results-dialog'
 import { SubmissionReadingHeader } from '@/components/submissions/submission-reading-header'
 import {
   SubmissionDetailDrawer,
@@ -110,6 +111,7 @@ export default function UserSubmissionDetailsPage({
   const [showDeckPanel, setShowDeckPanel] = useState(false)
   const [showBranchesPanel, setShowBranchesPanel] = useState(false)
   const [showRawData, setShowRawData] = useState(false)
+  const [showExport, setShowExport] = useState(false)
   const [showEvaluationPanel, setShowEvaluationPanel] = useState(false)
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
   const [reviewerState, setReviewerState] = useState<ReviewerReadState>('loading')
@@ -463,7 +465,7 @@ export default function UserSubmissionDetailsPage({
         onMaterial={() => setShowDeckPanel(true)}
         onVersions={() => setShowBranchesPanel(true)}
         onRawData={() => setShowRawData(true)}
-        onExport={exportToCSV}
+        onExport={() => setShowExport(true)}
         onEvaluation={() => setShowEvaluationPanel(true)}
       />
       <div className="space-y-5">
@@ -551,6 +553,14 @@ export default function UserSubmissionDetailsPage({
               }}
             />
           </SubmissionDetailDrawer>
+        ) : null}
+
+        {showExport && selectedBranch ? (
+          <ExportResultsDialog
+            report={{ title: submission.title, versionName: selectedBranch.branch_name, teamName: submission.team_context?.name, reports: selectedBranch.reports }}
+            onExportCsv={exportToCSV}
+            onClose={() => setShowExport(false)}
+          />
         ) : null}
 
         {showRawData && selectedBranch ? (

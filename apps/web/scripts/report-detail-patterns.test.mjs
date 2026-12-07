@@ -61,7 +61,7 @@ function teamController(patch = {}) {
     selectedBranch: branch(), selectedReport: report(), summary: { fileCount: 1, totalReportCount: 1, best: branch() },
     versionSummary: { averageScore: 8, passPercent: '100%', reportCount: 1 },
     runningBranchId: null, removingBranchId: null, setShowAddBranch: noop, setShowDeckPanel: noop,
-    setShowBranchesPanel: noop, setShowRawData: noop, setShowEvaluationPanel: noop, exportToCSV: noop, handleRemoveVersion: noop,
+    setShowBranchesPanel: noop, setShowRawData: noop, setShowEvaluationPanel: noop, setShowExport: noop, handleRemoveVersion: noop,
     ...patch,
   }
 }
@@ -69,7 +69,7 @@ const adminProps = (patch = {}) => ({
   deck: { status: 'completed' }, selectedBranch: branch(), evaluations: [report()], reEvaluating: false,
   deckTitle: 'Admin pitch', teamName: 'Team', selectedVersionName: 'Revision one', selectedReportModeLabel: 'Detailed',
   openAddVersionModal: noop, setShowDeckPanel: noop, setShowVersionsPanel: noop, setShowRawData: noop,
-  exportToCSV: noop, openReEvaluationModal: noop, ...patch,
+  setShowExport: noop, openReEvaluationModal: noop, ...patch,
 })
 
 test('reading heading owns one h1, semantic back link and no nested main/button links', () => {
@@ -141,9 +141,9 @@ test('video source label follows existing hosted-video detection', () => {
 for (const canManageSubmission of [false, true]) {
   test('scoped actions retain manager boundary with one responsive view: ' + canManageSubmission, () => {
     const html = render(teamHeaders.ScopedTeamSubmissionHeader, { controller: teamController(), backHref: '/user/teams/c/submissions', canManageSubmission })
-    for (const label of ['New version', 'Remove version', 'Re-evaluate']) assert.equal(html.includes(label), canManageSubmission, label)
+    for (const label of ['New version', 'Remove version', 'Re-evaluate', 'Export']) assert.equal(html.includes(label), canManageSubmission, label)
     assert.match(html, />Versions<\/button>/)
-    assert.doesNotMatch(html, /Raw data|>Export<|md:hidden|hidden md:flex/)
+    assert.doesNotMatch(html, /Raw data|md:hidden|hidden md:flex/)
     assert.equal((html.match(/<h1 /g) || []).length, 1)
   })
 }
@@ -158,12 +158,12 @@ test('standalone adapter keeps trimmed team fallback and exact flag/export callb
   const calls = []
   const controller = teamController({
     submission: { title: 'Standalone', team_context: { name: '   ' } },
-    setShowDeckPanel: value => calls.push(['material', value]), exportToCSV: () => calls.push(['export']),
+    setShowDeckPanel: value => calls.push(['material', value]), setShowExport: value => calls.push(['export', value]),
   })
   const value = teamHeaders.StandaloneTeamSubmissionHeader({ controller, backHref: '/user/team-submissions' })
   assert.equal(value.props.teamLabel, 'Team: Independent')
   value.props.onMaterial(); value.props.onExport()
-  assert.deepEqual(calls, [['material', true], ['export']])
+  assert.deepEqual(calls, [['material', true], ['export', true]])
 })
 for (const [status, count, expected] of [['completed', 1, true], ['evaluating', 1, false], ['uploaded', 0, false]]) {
   test('admin re-evaluation visibility retains count/status policy: ' + status, () => {
@@ -175,11 +175,11 @@ for (const [status, count, expected] of [['completed', 1, true], ['evaluating', 
 }
 test('admin export/open/re-evaluation commands remain at their owner with busy state', () => {
   const calls = []
-  const value = adminHeader.AdminResultsHeader(adminProps({ reEvaluating: true, exportToCSV: () => calls.push('csv'), setShowRawData: value => calls.push(value) }))
+  const value = adminHeader.AdminResultsHeader(adminProps({ reEvaluating: true, setShowExport: value => calls.push(['export', value]), setShowRawData: value => calls.push(value) }))
   click(value, 'Export'); click(value, 'Raw data')
   const rerun = nodes(value).find(node => text(node) === 'Re-evaluating' && node.props.onClick)
   assert.equal(rerun.props.disabled, true)
-  assert.deepEqual(calls, ['csv', true])
+  assert.deepEqual(calls, [['export', true], true])
 })
 
 test('report and rubric selectors expose ordinary pressed buttons, not incomplete ARIA tabs', () => {

@@ -1,5 +1,16 @@
 # TriEval web design: preservation and approval contract
 
+## Owner-approved PDF report export — 7 December 2026
+
+An instructor asked to send evaluation results to students as a PDF. The owner
+approved this composition: the existing **Export** toolbar button opens a small
+"Export results" dialog offering **PDF report** and **CSV data**. It applies to
+the pages that already had Export: personal submissions, standalone team
+submissions and admin results. The toolbar, its responsive behavior and the rest
+of each page are unchanged. The owner then approved adding the same Export button
+to the team-scoped submission page, which had none; it sits after Versions and is
+shown to team managers when the version has reports. Browser acceptance of the dialog has not been performed.
+
 ## Owner-requested research UI correction — 2 November 2026
 
 The owner rejected the editable research text, overflowing company table and

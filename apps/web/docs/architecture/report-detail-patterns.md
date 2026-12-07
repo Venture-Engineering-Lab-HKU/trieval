@@ -24,6 +24,36 @@ separate reader and is **not** included. Shared submission modal/drawer surfaces
 and close controls also reach existing creation/progress/comparison consumers;
 their content, callbacks and dismissal policies are retained.
 
+## PDF report export — 7 December 2026
+
+Export opens `components/submissions/export-results-dialog.tsx`. CSV commands and
+schemas stay with their existing callers. The PDF covers every judge report of the
+selected version and is built in the browser from the report already loaded, with
+no new API, database read, upload, hosted service or provider call. On the
+team-scoped page, Export is shown only with `can_manage`, matching the team
+submission list's CSV button, and only when the version has reports.
+
+| Concern | Owner |
+|---|---|
+| Pure projection and file name | `lib/evaluation/reports/report-pdf-model.ts` |
+| Page layout and fonts | `components/evaluation/evaluation-report-pdf.tsx` |
+| On-demand loading and download | `lib/evaluation/reports/report-pdf-download.ts` |
+| Offline render/read-back tests | `scripts/report-pdf-export.test.mjs` |
+
+- Judge-owned reports print category scores only. Like the CSV, the PDF withholds
+  compatibility overall scores, votes and decisions, even though the reading page
+  displays a judge average. Findings shared by judges print once per category.
+- Human and older reports keep their stored score and decision. No scale is inferred.
+- Raw payloads, model names, judge personality text and internal errors are excluded.
+- The "Report display" preference affects the screen only; the PDF is complete.
+- `@react-pdf/renderer` (about 300 KiB gzip) loads only after PDF report is chosen.
+  Fonts are served from `public/fonts/report` under the SIL Open Font License. The
+  10 MB Noto Sans SC file is fetched only when the report contains Chinese or
+  Japanese text. Other scripts outside Inter's coverage, such as Korean or Thai,
+  and emoji are not supported.
+- Keep the document a flat list of blocks. Nested section containers made
+  react-pdf overlap or drop rows at page breaks; tests check that text survives.
+
 ## Manual competitor comparisons
 
 **Superseded for active consumers on 27 October 2026:** the owner approved saved
@@ -168,8 +198,8 @@ storage, dependency, lockfile or cloud setup configuration changed.
 
 No client role list was widened or merged. Scoped header management remains
 `can_manage`-gated; human-only versions show disabled awaiting-review rather
-than AI run. Starting/evaluating/removing guards remain. Scoped raw/export and
-standalone removal stay absent. The **legacy scoped drawer removal callback is
+than AI run. Starting/evaluating/removing guards remain. Scoped raw data and
+standalone removal stay absent; scoped export was later approved for managers (above). The **legacy scoped drawer removal callback is
 still supplied for non-managers**, independently of its header gate: unchanged
 DELETE checks remain authoritative. Resolving that discrepancy needs a separate
 resource-policy decision, not an inferred permission change during styling.

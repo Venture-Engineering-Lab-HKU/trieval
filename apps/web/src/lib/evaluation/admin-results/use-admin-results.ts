@@ -47,6 +47,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
   const [showVersionsPanel, setShowVersionsPanel] = useState(false)
   const [showAddVersion, setShowAddVersion] = useState(false)
   const [showRawData, setShowRawData] = useState(false)
+  const [showExport, setShowExport] = useState(false)
   const [branchName, setBranchName] = useState('')
   const [branchNotes, setBranchNotes] = useState('')
   const [branchFile, setBranchFile] = useState<File | null>(null)
@@ -250,6 +251,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     showVersionsPanel,
     showAddVersion,
     showRawData,
+    showExport,
     branchName,
     branchNotes,
     branchFile,
@@ -274,6 +276,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
     setShowDeckPanel,
     setShowVersionsPanel,
     setShowRawData,
+    setShowExport,
     setShowReEvaluation,
     setSelectedReEvaluationProfileId: selectReEvaluationProfile,
     setReuseReEvaluationJudges,

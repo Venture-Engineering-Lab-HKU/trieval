@@ -75,7 +75,7 @@ Domain code belongs in owned folders:
 - `src/lib/media` for PDF/video/audio/visual processing.
 - `src/lib/ocr` for OCR integration.
 - `src/lib/versions` for version formatting utilities.
-- `src/lib/exports` for shared safe CSV serialization and bounded export reads.
+- `src/lib/exports` for shared safe CSV serialization and bounded export reads. The PDF report export belongs to `src/lib/evaluation/reports`.
 - `src/lib/research` for published research catalog/detail contracts and reads.
 - `src/lib/observability` for existing tracing configuration and redaction.
 

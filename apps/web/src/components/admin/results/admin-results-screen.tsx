@@ -12,6 +12,7 @@ import { PageFrame } from '@/components/layout/page-frame'
 import { PageState } from '@/components/layout/page-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
 import { SubmissionGrowthWorkspace } from '@/components/submissions/submission-growth-workspace'
+import { ExportResultsDialog } from '@/components/submissions/export-results-dialog'
 import { BranchRail, DeckModal } from '@/components/submissions/submission-report-workspace'
 import { SubmissionDetailDrawer } from '@/components/submissions/submission-detail'
 import { useAdminResults } from '@/lib/evaluation/admin-results/use-admin-results'
@@ -53,6 +54,7 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
     showVersionsPanel,
     showAddVersion,
     showRawData,
+    showExport,
     branchName,
     branchNotes,
     branchFile,
@@ -76,6 +78,7 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
     setShowDeckPanel,
     setShowVersionsPanel,
     setShowRawData,
+    setShowExport,
     setShowReEvaluation,
     setSelectedReEvaluationProfileId,
     setReuseReEvaluationJudges,
@@ -107,7 +110,7 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
         setShowDeckPanel={setShowDeckPanel}
         setShowVersionsPanel={setShowVersionsPanel}
         setShowRawData={setShowRawData}
-        exportToCSV={exportToCSV}
+        setShowExport={setShowExport}
         openReEvaluationModal={openReEvaluationModal}
         deckTitle={deckTitle}
         teamName={teamName}
@@ -324,6 +327,14 @@ export function AdminResultsScreen({ deckId, checking, authorized, autoGenerateR
           onReuseJudgesChange={setReuseReEvaluationJudges}
           onCancel={() => setShowReEvaluation(false)}
           onStart={handleReEvaluate}
+        />
+      ) : null}
+
+      {showExport ? (
+        <ExportResultsDialog
+          report={{ title: deckTitle, versionName: selectedVersionName, teamName: deck.cohorts?.name, reports: resultReports }}
+          onExportCsv={exportToCSV}
+          onClose={() => setShowExport(false)}
         />
       ) : null}
 

@@ -64,7 +64,7 @@ not been forced into this schema.
 | Reviewer scope | Selected material's cohort, otherwise existing unscoped endpoint | Route cohort, fetched only when `can_manage` |
 | Refresh selection | Keeps an existing selected ID even if missing; display retains original first-version fallback | Keeps selected ID only if present, otherwise last version |
 | Loading | Common wide skeleton (later reading-pattern slice) | Common wide skeleton |
-| Header actions | New version/evaluation, source/versions, report raw-data/export | Source/versions; management header actions gated by `can_manage` |
+| Header actions | New version/evaluation, source/versions, report raw-data/export | Source/versions; management header actions and report export gated by `can_manage` |
 | Version drawer removal | No removal callback | Existing removal callback, independently of header management gating |
 
 The last row is an existing UI inconsistency, not a new permission rule. The

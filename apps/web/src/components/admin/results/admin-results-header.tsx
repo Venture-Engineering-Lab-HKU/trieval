@@ -13,7 +13,7 @@ type Props = Pick<AdminResultsController,
   | 'setShowDeckPanel'
   | 'setShowVersionsPanel'
   | 'setShowRawData'
-  | 'exportToCSV'
+  | 'setShowExport'
   | 'openReEvaluationModal'
 > & ReturnType<typeof adminResultsHeading> & { deck: DeckWithTeam }
 
@@ -26,7 +26,7 @@ export function AdminResultsHeader({
   setShowDeckPanel,
   setShowVersionsPanel,
   setShowRawData,
-  exportToCSV,
+  setShowExport,
   openReEvaluationModal,
   deckTitle,
   teamName,
@@ -40,7 +40,7 @@ export function AdminResultsHeader({
         <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}><FileText className="size-4" />Material</Button>
         {evaluations.length > 0 && <>
           <Button type="button" variant="outline" onClick={() => setShowRawData(true)}><Braces className="size-4" />Raw data</Button>
-          <Button type="button" variant="outline" onClick={exportToCSV}><Download className="size-4" />Export</Button>
+          <Button type="button" variant="outline" onClick={() => setShowExport(true)}><Download className="size-4" />Export</Button>
         </>}
         {evaluations.length > 0 && deck.status !== 'evaluating' && (
           <Button type="button" onClick={openReEvaluationModal} disabled={reEvaluating}>

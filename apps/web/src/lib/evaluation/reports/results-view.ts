@@ -248,6 +248,16 @@ export function reviewerName(report: EvaluationResultsReport, index?: number) {
   return report.judge_name || (index !== undefined ? `Reviewer ${index + 1}` : 'Reviewer')
 }
 
+export function reviewerIdentity(report: EvaluationResultsReport, index: number) {
+  const fullName = reviewerName(report, index)
+  const match = fullName.match(/^(.+?)\s*\(([^)]+)\)\s*$/)
+
+  return {
+    name: match?.[1]?.trim() || fullName,
+    role: match?.[2]?.trim() || firstText(report.judge_title, report.panel_name, report.assignment_type === 'human' ? 'Human reviewer' : 'Reviewer'),
+  }
+}
+
 export function reportModeLabel(report?: EvaluationResultsReport | null) {
   return getEvaluationReportModeLabel(report?.evaluation_depth || getReportModeFromEvidence(report?.visual_evidence))
 }

@@ -230,12 +230,12 @@ function controllerFixture(overrides = {}) {
     branches: [branch()], selectedBranch: branch(), selectedReport: report, loading: false,
     summary: detail.teamSubmissionSummary([branch()]), versionSummary: detail.teamVersionSummary(branch()),
     inputRef: { current: null }, branchName: '', branchNotes: '', branchFile: null, addingBranch: false,
-    showAddBranch: false, showDeckPanel: false, showBranchesPanel: false, showRawData: false, showEvaluationPanel: false,
+    showAddBranch: false, showDeckPanel: false, showBranchesPanel: false, showRawData: false, showExport: false, showEvaluationPanel: false,
     reviewers: [], reviewerSelection: 'random', selectedReviewerIds: [], useDifferentJudges: false,
     evaluationNotes: '', runningBranchId: null, removingBranchId: null, activeJob: null, jobEvents: [], retryingJob: false,
   }
   for (const key of ['setBranchName', 'setBranchNotes', 'setBranchFile', 'setSelectedBranchId', 'setSelectedReportId',
-    'setShowAddBranch', 'setShowDeckPanel', 'setShowBranchesPanel', 'setShowRawData', 'setShowEvaluationPanel',
+    'setShowAddBranch', 'setShowDeckPanel', 'setShowBranchesPanel', 'setShowRawData', 'setShowExport', 'setShowEvaluationPanel',
     'setReviewerSelection', 'setSelectedReviewerIds', 'setUseDifferentJudges', 'setEvaluationNotes', 'handleAddBranch',
     'handleRunEvaluation', 'handleRetryEvaluation', 'handleRemoveVersion', 'exportToCSV', 'closeProgress']) controller[key] = () => {}
   return { ...controller, ...overrides }
@@ -261,11 +261,18 @@ test('scoped non-manager header retains source/version viewing without managemen
   assert.ok(html.includes('href="/user/teams/c/submissions"'))
 })
 
-test('scoped manager header retains removal and evaluation without acquiring standalone export tools', () => {
+test('scoped manager header offers export with removal and evaluation, without standalone raw data', () => {
   const html = render(headers.ScopedTeamSubmissionHeader, { controller: controllerFixture(), backHref: '/team', canManageSubmission: true })
-  for (const label of ['New version', 'Remove version', 'Re-evaluate']) assert.ok(html.includes(label), label)
+  for (const label of ['New version', 'Remove version', 'Re-evaluate', 'Export']) assert.ok(html.includes(label), label)
   assert.ok(!html.includes('Raw data'))
-  assert.ok(!html.includes('Export'))
+  const unevaluated = controllerFixture({ selectedBranch: branch({ reports: [], latest_report: null }) })
+  assert.ok(!render(headers.ScopedTeamSubmissionHeader, { controller: unevaluated, backHref: '/team', canManageSubmission: true }).includes('Export'))
+})
+
+test('export dialog opens for standalone and team managers, never for team viewers', () => {
+  const controller = controllerFixture({ showExport: true })
+  for (const context of [standalone, team]) assert.ok(render(TeamSubmissionWorkspace, { controller, context }).includes('PDF report'))
+  assert.ok(!render(TeamSubmissionWorkspace, { controller, context: viewer }).includes('PDF report'))
 })
 
 test('human-only material exposes awaiting-human-review, not an AI run action', () => {

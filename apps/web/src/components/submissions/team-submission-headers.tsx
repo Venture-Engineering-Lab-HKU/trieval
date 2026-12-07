@@ -1,6 +1,6 @@
 'use client'
 
-import { FileText, Layers3, Plus, Trash2 } from 'lucide-react'
+import { Download, FileText, Layers3, Plus, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SubmissionsStatsGrid } from './submissions-overview'
@@ -16,17 +16,17 @@ type HeaderProps = { controller: TeamSubmissionDetailController; backHref: strin
 
 export function StandaloneTeamSubmissionHeader({ controller, backHref }: HeaderProps) {
   const { submission, selectedBranch, selectedReport, runningBranchId, setShowAddBranch, setShowDeckPanel,
-    setShowBranchesPanel, setShowRawData, setShowEvaluationPanel, exportToCSV } = controller
+    setShowBranchesPanel, setShowRawData, setShowEvaluationPanel, setShowExport } = controller
   if (!submission) return null
   const modeLabel = getEvaluationReportModeLabel(selectedReport?.evaluation_depth || getReportModeFromEvidence(selectedReport?.visual_evidence))
   const teamLabel = submission.team_context?.name?.trim() || 'Independent'
   return <SubmissionReadingHeader title={submission.title} backHref={backHref} backLabel="Current results" branch={selectedBranch} reportModeLabel={modeLabel} teamLabel={`Team: ${teamLabel}`} runningBranchId={runningBranchId}
-    onNewVersion={() => setShowAddBranch(true)} onMaterial={() => setShowDeckPanel(true)} onVersions={() => setShowBranchesPanel(true)} onRawData={() => setShowRawData(true)} onExport={exportToCSV} onEvaluation={() => setShowEvaluationPanel(true)} />
+    onNewVersion={() => setShowAddBranch(true)} onMaterial={() => setShowDeckPanel(true)} onVersions={() => setShowBranchesPanel(true)} onRawData={() => setShowRawData(true)} onExport={() => setShowExport(true)} onEvaluation={() => setShowEvaluationPanel(true)} />
 }
 
 export function ScopedTeamSubmissionHeader({ controller, backHref, canManageSubmission }: HeaderProps & { canManageSubmission: boolean }) {
   const { submission, selectedBranch, summary, versionSummary, runningBranchId, removingBranchId,
-    setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowEvaluationPanel, handleRemoveVersion } = controller
+    setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowEvaluationPanel, setShowExport, handleRemoveVersion } = controller
   if (!submission) return null
   return (
     <ReportPageHeader title={submission.title} backHref={backHref} backLabel="Submissions"
@@ -35,6 +35,7 @@ export function ScopedTeamSubmissionHeader({ controller, backHref, canManageSubm
       actions={<>
         <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}><FileText className="size-4" />{isVideoUrl(selectedBranch) ? 'Video' : 'Material'}</Button>
         <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)}><Layers3 className="size-4" />Versions</Button>
+        {canManageSubmission && selectedBranch?.reports.length ? <Button type="button" variant="outline" onClick={() => setShowExport(true)}><Download className="size-4" />Export</Button> : null}
         {canManageSubmission ? <Button type="button" variant="outline" onClick={() => setShowAddBranch(true)}><Plus className="size-4" />New version</Button> : null}
         {canManageSubmission && selectedBranch ? <Button type="button" variant="destructive" onClick={() => handleRemoveVersion(selectedBranch)} disabled={removingBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}><Trash2 className="size-4" />{removingBranchId === selectedBranch.branch_id ? 'Removing...' : 'Remove version'}</Button> : null}
         {canManageSubmission && selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? <Button type="button" onClick={() => setShowEvaluationPanel(true)} disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}>{runningBranchId === selectedBranch.branch_id ? 'Starting...' : selectedBranch.latest_report ? 'Re-evaluate' : 'Run evaluation'}</Button> : canManageSubmission && selectedBranch?.requested_evaluation_mode === 'human' ? <Button type="button" variant="outline" disabled>Awaiting human review</Button> : null}

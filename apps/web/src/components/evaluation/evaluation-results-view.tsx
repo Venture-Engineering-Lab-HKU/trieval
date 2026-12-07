@@ -23,6 +23,7 @@ import {
   scoreLabel,
   formatVote,
   humanizeKey,
+  reviewerIdentity,
   reviewerName,
   reportModeLabel,
   recommendationLabel,
@@ -40,16 +41,6 @@ import {
 } from '@/lib/evaluation/reports/results-view'
 
 export type { EvaluationResultsReport, EvaluationResultsRubric } from '@/lib/evaluation/reports/contracts'
-
-function reviewerIdentity(report: EvaluationResultsReport, index: number) {
-  const fullName = reviewerName(report, index)
-  const match = fullName.match(/^(.+?)\s*\(([^)]+)\)\s*$/)
-
-  return {
-    name: match?.[1]?.trim() || fullName,
-    role: match?.[2]?.trim() || firstText(report.judge_title, report.panel_name, report.assignment_type === 'human' ? 'Human reviewer' : 'Reviewer'),
-  }
-}
 
 function ScoreRing({
   score,

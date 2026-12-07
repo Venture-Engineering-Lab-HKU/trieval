@@ -1,6 +1,7 @@
 'use client'
 
 import { ContentState } from '@/components/layout/content-state'
+import { ExportResultsDialog } from './export-results-dialog'
 import { SubmissionDetailDrawer } from './submission-detail'
 import { BranchRail, DeckModal, ReportWorkspace, SubmissionRawDataModal } from './submission-report-workspace'
 import { AddVersionPanel, EvaluationSetupPanel, EvaluationProgressPanel } from './team-submission-panels'
@@ -14,12 +15,12 @@ export function TeamSubmissionWorkspace({ controller, context, actorId }: {
 }) {
   const {
     submission, branches, selectedBranch, selectedReport, inputRef, branchName, branchNotes, branchFile, addingBranch,
-    showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showEvaluationPanel, reviewers, reviewerState, retryReviewers,
+    showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showExport, showEvaluationPanel, reviewers, reviewerState, retryReviewers,
     reviewerSelection, selectedReviewerIds, useDifferentJudges, evaluationNotes, runningBranchId, removingBranchId,
     activeJob, jobEvents, retryingJob, setBranchName, setBranchNotes, setBranchFile, setSelectedBranchId,
-    setSelectedReportId, setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowEvaluationPanel,
+    setSelectedReportId, setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowExport, setShowEvaluationPanel,
     setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
-    handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, closeProgress,
+    handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, exportToCSV, closeProgress,
   } = controller
   if (!submission) return null
   return (
@@ -100,6 +101,14 @@ export function TeamSubmissionWorkspace({ controller, context, actorId }: {
             removingBranchId={context.kind === 'team' ? removingBranchId : undefined}
           />
         </SubmissionDetailDrawer>
+      ) : null}
+
+      {(context.kind === 'standalone' || context.canManage) && showExport && selectedBranch ? (
+        <ExportResultsDialog
+          report={{ title: submission.title, versionName: selectedBranch.branch_name, teamName: submission.team_context?.name, reports: selectedBranch.reports }}
+          onExportCsv={exportToCSV}
+          onClose={() => setShowExport(false)}
+        />
       ) : null}
 
       {context.kind === 'standalone' && showRawData && selectedBranch ? (
