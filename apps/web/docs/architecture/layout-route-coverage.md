@@ -142,7 +142,7 @@ Interior patterns:
 | `/admin/judges` | admin | Judges | No | Admin form; library/detail and native persona editor, draft-preserving recovery |
 | `/admin/new-submission` | admin | Submissions | No | Wizard; labeled creation/setup, shared judge/progress and explicit reviewer read states |
 | `/admin/quality-lab` | admin | Quality lab | No | Lab; separate model/command/view; manual/live diagnostic policies unchanged |
-| `/admin/quality-lab/fact-judges` | admin | Quality lab | No | Lab; separate model/command/view; fact-sheet judges behind the dev API gate, not in navigation |
+| `/admin/quality-lab/fact-judges` | admin | Quality lab | No | Lab; separate model/command/view; fact-sheet judges behind a super-admin API switched on in its config file, not in navigation |
 | `/admin/settings/evaluation` | admin | Evaluation settings | No | Settings; shared rubric/judge/prompt/guidance forms and independent group recovery |
 | `/admin/shortlist` | admin | Shortlist | No | Directory; labeled automatic controls, keyed recovery, semantic ranking table; server rules retained |
 | `/admin/submissions` | admin | Submissions | No | Directory; shared cards/filter/pagination/read states; original unfiltered evaluation export |

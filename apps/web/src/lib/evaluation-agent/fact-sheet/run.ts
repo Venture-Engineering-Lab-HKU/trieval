@@ -1,5 +1,5 @@
-import { EVALUATION_TEXT_LIMIT } from '../constants'
 import { detectPromptInjectionSignals } from '../prompt-security'
+import { FACT_SHEET_LAB_CONFIG } from './config'
 import { buildFactSheet } from './consensus'
 import { FACT_JUDGES } from './judges'
 import {
@@ -22,20 +22,12 @@ import type {
 
 // One lab run: every reader answers every section, several times, in
 // parallel. A failed call is recorded and left out of the vote rather than
-// failing the whole run, and the run stops starting retries well before the
-// route's 300 second limit.
+// failing the whole run, and the run stops starting calls when its time budget
+// is spent. Run counts, input limits and call timings are in config.ts.
 
-export const FACT_SHEET_RUN_OPTIONS = [1, 3] as const
-export const DEFAULT_FACT_SHEET_RUNS = 3
-export const FACT_SHEET_TEXT_LIMIT = EVALUATION_TEXT_LIMIT
-export const MIN_FACT_SHEET_TEXT = 200
-
-const READER_CONCURRENCY = 6
-const MAX_ATTEMPTS = 3
-const REQUEST_TIMEOUT_MS = 90_000
-const RUN_BUDGET_MS = 240_000
-const MIN_ATTEMPT_WINDOW_MS = 20_000
-const RETRY_DELAY_MS = 2_000
+const RUN_OPTIONS: readonly number[] = FACT_SHEET_LAB_CONFIG.runs.options
+const LIMITS = FACT_SHEET_LAB_CONFIG.input
+const CALLS = FACT_SHEET_LAB_CONFIG.calls
 
 export class FactSheetInputError extends Error {
   constructor(message: string) {
@@ -53,13 +45,13 @@ export function prepareDeckText(raw: string): PreparedDeckText {
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
-  const truncated = cleaned.length > FACT_SHEET_TEXT_LIMIT
-  return { text: truncated ? cleaned.slice(0, FACT_SHEET_TEXT_LIMIT) : cleaned, characters: cleaned.length, truncated }
+  const truncated = cleaned.length > LIMITS.maxDeckCharacters
+  return { text: truncated ? cleaned.slice(0, LIMITS.maxDeckCharacters) : cleaned, characters: cleaned.length, truncated }
 }
 
 export function normalizeRunCount(value: unknown): number {
   const count = Number(value)
-  return (FACT_SHEET_RUN_OPTIONS as readonly number[]).includes(count) ? count : DEFAULT_FACT_SHEET_RUNS
+  return RUN_OPTIONS.includes(count) ? count : FACT_SHEET_LAB_CONFIG.runs.default
 }
 
 export function checkQuotes(parsed: Record<string, ParsedAnswer>, normalizedDeckText: string): Record<string, FactRunAnswer> {
@@ -110,12 +102,12 @@ async function runJob(job: Job, context: RunContext): Promise<FactSectionRun> {
   let attempts = 0
   let lastError = 'The time budget for this run was used up before the call started'
 
-  while (attempts < MAX_ATTEMPTS) {
+  while (attempts < CALLS.maxAttempts) {
     const remaining = context.deadline - context.now()
-    if (remaining < MIN_ATTEMPT_WINDOW_MS) break
+    if (remaining < CALLS.minAttemptWindowMs) break
     attempts += 1
     try {
-      const response = await job.reader.read({ prompt, schema, timeoutMs: Math.min(REQUEST_TIMEOUT_MS, remaining) })
+      const response = await job.reader.read({ prompt, schema, timeoutMs: Math.min(CALLS.requestTimeoutMs, remaining) })
       return {
         reader: job.reader.id,
         model: job.reader.model,
@@ -132,7 +124,7 @@ async function runJob(job: Job, context: RunContext): Promise<FactSectionRun> {
       const failure = readerFailure(error)
       lastError = failure.message
       if (!failure.retryable) break
-      if (attempts < MAX_ATTEMPTS) await context.wait(failure.retryAfterMs ?? RETRY_DELAY_MS * attempts)
+      if (attempts < CALLS.maxAttempts) await context.wait(failure.retryAfterMs ?? CALLS.retryDelayMs * attempts)
     }
   }
 
@@ -198,9 +190,9 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
   const readers = input.readers ?? FACT_SHEET_READERS
   const runsPerReader = normalizeRunCount(input.runsPerReader)
   const prepared = prepareDeckText(input.text)
-  if (prepared.text.length < MIN_FACT_SHEET_TEXT) {
+  if (prepared.text.length < LIMITS.minDeckCharacters) {
     throw new FactSheetInputError(
-      `The deck needs at least ${MIN_FACT_SHEET_TEXT} characters of text; found ${prepared.text.length}. A scanned PDF has no text to read, so paste the text instead.`,
+      `The deck needs at least ${LIMITS.minDeckCharacters} characters of text; found ${prepared.text.length}. A scanned PDF has no text to read, so paste the text instead.`,
     )
   }
   const missing = missingReaderKeys(readers)
@@ -210,18 +202,18 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
   const context: RunContext = {
     deckText: prepared.text,
     normalizedDeckText: normalizeForQuote(prepared.text),
-    deadline: started + RUN_BUDGET_MS,
+    deadline: started + CALLS.runBudgetMs,
     now,
     wait,
   }
   const jobsByReader = readers.map((reader) => Array.from({ length: runsPerReader }, (_, index) => index + 1)
     .flatMap((run) => FACT_SECTION_IDS.map((section): Job => ({ reader, run, section }))))
-  const runs = (await Promise.all(jobsByReader.map((jobs) => runPool(jobs, READER_CONCURRENCY, (job) => runJob(job, context))))).flat()
+  const runs = (await Promise.all(jobsByReader.map((jobs) => runPool(jobs, CALLS.concurrencyPerReader, (job) => runJob(job, context))))).flat()
 
   const sheet = buildFactSheet(runs, readers.map((reader) => reader.id), runsPerReader)
   const warnings: string[] = []
   if (prepared.truncated) {
-    warnings.push(`Only the first ${FACT_SHEET_TEXT_LIMIT.toLocaleString('en-US')} of ${prepared.characters.toLocaleString('en-US')} characters were read.`)
+    warnings.push(`Only the first ${LIMITS.maxDeckCharacters.toLocaleString('en-US')} of ${prepared.characters.toLocaleString('en-US')} characters were read.`)
   }
   for (const finding of detectPromptInjectionSignals(prepared.text)) {
     warnings.push(`The deck text contains a possible instruction to the AI (${finding.pattern}). Readers were told to ignore it.`)

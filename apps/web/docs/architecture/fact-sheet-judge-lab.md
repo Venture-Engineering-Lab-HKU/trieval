@@ -47,17 +47,23 @@ judges) while staying stable across models (0.85).
 | Readers (Anthropic SDK, OpenAI SDK for DeepSeek) | `src/lib/evaluation-agent/fact-sheet/readers.ts` |
 | Vote and fact sheet | `src/lib/evaluation-agent/fact-sheet/consensus.ts` |
 | Judge settings and scoring | `src/lib/evaluation-agent/fact-sheet/judges.ts`, `scoring.ts` |
+| On/off switch and every lab setting | `src/lib/evaluation-agent/fact-sheet/config.ts` |
 | Run orchestration, retries, time budget | `src/lib/evaluation-agent/fact-sheet/run.ts` |
-| Dev API | `src/app/api/dev/fact-sheet-judges/route.ts` |
+| Admin API | `src/app/api/admin/fact-sheet-judges/route.ts` |
 | Page, controller, view model, view | `src/app/admin/quality-lab/fact-judges/page.tsx`, `src/lib/evaluation/labs/client/use-fact-judge-lab.ts`, `src/lib/evaluation/labs/fact-judge-lab-model.ts`, `src/components/admin/labs/fact-judge-lab-screen.tsx` |
 
 ## Access and limits
 
-- The route answers only when `NODE_ENV` is not production or
-  `EVALUATION_LAB_ENABLED=1`, and only to `super_admin`. GET reports which
-  server keys are present (booleans, never values); POST runs a deck.
-- Server keys: `ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`. A run is refused
-  until both are set; there is no single-reader mode.
+- Settings are in `config.ts`, not the environment: the on/off switch
+  (`enabled`), reader models, run counts, input limits and call timings.
+  Nothing in it is secret.
+- The environment holds only the two provider keys, `ANTHROPIC_API_KEY` and
+  `DEEPSEEK_API_KEY` (the second is the reviewer panel's existing key). A run
+  is refused until both are set; there is no single-reader mode.
+- The route is an admin API, not a dev-only one: while `enabled` is true it
+  answers `super_admin` in every environment, the deployment included, and
+  returns 404 to everyone when it is false. GET reports which server keys are
+  present (booleans, never values); POST runs a deck.
 - The page is reached by URL (`/admin/quality-lab/fact-judges`) and is not
   added to navigation. It never runs on load.
 - Calls run six at a time per reader, with up to three attempts for rate

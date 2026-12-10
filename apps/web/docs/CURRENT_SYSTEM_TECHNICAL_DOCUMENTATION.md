@@ -457,7 +457,8 @@ Evaluator APIs:
 | `GEMINI_API_KEY` | PDF evidence and video analysis |
 | `EVALUATION_AGENT_VISION_MODEL` | Optional PDF evidence model override |
 | `GEMINI_VIDEO_MODEL` | Optional video model override |
-| `DEEPSEEK_API_KEY` | AI reviewer panel |
+| `DEEPSEEK_API_KEY` | AI reviewer panel; DeepSeek reader in the fact-sheet judge lab |
+| `ANTHROPIC_API_KEY` | Claude reader in the fact-sheet judge lab (`/admin/quality-lab/fact-judges`) |
 | `TAVILY_API_KEY` | Optional research mode |
 | `WHISPER_PROVIDER` | Optional uploaded-video STT provider selection |
 | `GROQ_API_KEY` | Groq Whisper |

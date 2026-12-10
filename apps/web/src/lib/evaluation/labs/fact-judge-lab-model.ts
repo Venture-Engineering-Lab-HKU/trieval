@@ -1,3 +1,4 @@
+import { FACT_SHEET_LAB_CONFIG } from '@/lib/evaluation-agent/fact-sheet/config'
 import { FACT_JUDGES } from '@/lib/evaluation-agent/fact-sheet/judges'
 import { FACT_QUESTIONS, FACT_SECTIONS, OPTION_LETTERS, type FactSectionId } from '@/lib/evaluation-agent/fact-sheet/questions'
 import type {
@@ -11,11 +12,12 @@ import type {
 
 export type { FactJudgeLabConfig, FactJudgeLabResult } from '@/lib/evaluation-agent/fact-sheet/types'
 
-export const FACT_JUDGE_LAB_ENDPOINT = '/api/dev/fact-sheet-judges'
+export const FACT_JUDGE_LAB_ENDPOINT = '/api/admin/fact-sheet-judges'
 export const FACT_JUDGE_LAB_SECTIONS_PER_RUN = FACT_SECTIONS.length
-export const FACT_JUDGE_LAB_DEFAULT_RUNS = 3
-export const FACT_JUDGE_LAB_DEFAULT_PDF_BYTES = 4 * 1024 * 1024
-export const FACT_JUDGE_LAB_DEFAULT_MIN_TEXT = 200
+// Shown until the server's own settings arrive.
+export const FACT_JUDGE_LAB_DEFAULT_RUNS: number = FACT_SHEET_LAB_CONFIG.runs.default
+export const FACT_JUDGE_LAB_DEFAULT_PDF_BYTES: number = FACT_SHEET_LAB_CONFIG.input.maxPdfBytes
+export const FACT_JUDGE_LAB_DEFAULT_MIN_TEXT: number = FACT_SHEET_LAB_CONFIG.input.minDeckCharacters
 
 export type FactJudgeLabTone = 'success' | 'warning' | 'danger' | 'muted'
 
@@ -26,10 +28,8 @@ export const FACT_JUDGE_LAB_TONES: Record<FactJudgeLabTone, string> = {
   muted: 'border-border bg-muted/40 text-muted-foreground',
 }
 
-const READER_NAMES: Record<FactReaderId, string> = { claude: 'Claude', deepseek: 'DeepSeek' }
-
 export function readerName(reader: FactReaderId): string {
-  return READER_NAMES[reader] ?? reader
+  return FACT_SHEET_LAB_CONFIG.readers[reader]?.name ?? reader
 }
 
 export function formatScore(value: number | null | undefined): string {

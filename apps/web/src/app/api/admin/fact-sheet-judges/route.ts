@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
+import { FACT_SHEET_LAB_CONFIG } from '@/lib/evaluation-agent/fact-sheet/config'
 import { FACT_SHEET_VERSION } from '@/lib/evaluation-agent/fact-sheet/questions'
 import { FACT_SHEET_READERS } from '@/lib/evaluation-agent/fact-sheet/readers'
 import {
-  DEFAULT_FACT_SHEET_RUNS,
-  FACT_SHEET_RUN_OPTIONS,
-  FACT_SHEET_TEXT_LIMIT,
   FactSheetInputError,
-  MIN_FACT_SHEET_TEXT,
   missingReaderKeys,
   normalizeRunCount,
   runFactSheetJudges,
@@ -16,19 +13,19 @@ import type { FactJudgeLabConfig } from '@/lib/evaluation-agent/fact-sheet/types
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+// Next.js needs a literal here; the run budget in config.ts stays below it.
 export const maxDuration = 300
 
-// Vercel refuses request bodies over 4.5 MB before this route runs.
-const MAX_PDF_BYTES = 4 * 1024 * 1024
-const MAX_PASTED_CHARACTERS = 200_000
-const DISABLED_MESSAGE = 'The fact-sheet judge lab is disabled. Set EVALUATION_LAB_ENABLED=1 to enable it.'
-
-function labIsEnabled(): boolean {
-  return process.env.NODE_ENV !== 'production' || process.env.EVALUATION_LAB_ENABLED === '1'
-}
+// An admin lab, not a dev-only API: it serves super_admin on the deployment,
+// and its on/off switch and limits are in config.ts, not the environment.
+const LIMITS = FACT_SHEET_LAB_CONFIG.input
 
 function failure(message: string, status: number) {
   return NextResponse.json({ error: message }, { status })
+}
+
+function labIsOff() {
+  return failure('The fact-sheet judge lab is turned off.', 404)
 }
 
 async function readPdfText(file: File): Promise<{ text: string; pages: number | null }> {
@@ -41,7 +38,7 @@ async function readPdfText(file: File): Promise<{ text: string; pages: number | 
 }
 
 export async function GET(request: NextRequest) {
-  if (!labIsEnabled()) return failure(DISABLED_MESSAGE, 404)
+  if (!FACT_SHEET_LAB_CONFIG.enabled) return labIsOff()
   const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) return auth.response
 
@@ -55,17 +52,17 @@ export async function GET(request: NextRequest) {
       envKey: reader.envKey,
       configured: reader.configured(),
     })),
-    runOptions: [...FACT_SHEET_RUN_OPTIONS],
-    defaultRuns: DEFAULT_FACT_SHEET_RUNS,
-    maxPdfBytes: MAX_PDF_BYTES,
-    textLimit: FACT_SHEET_TEXT_LIMIT,
-    minTextCharacters: MIN_FACT_SHEET_TEXT,
+    runOptions: [...FACT_SHEET_LAB_CONFIG.runs.options],
+    defaultRuns: FACT_SHEET_LAB_CONFIG.runs.default,
+    maxPdfBytes: LIMITS.maxPdfBytes,
+    textLimit: LIMITS.maxDeckCharacters,
+    minTextCharacters: LIMITS.minDeckCharacters,
   }
   return NextResponse.json(config)
 }
 
 export async function POST(request: NextRequest) {
-  if (!labIsEnabled()) return failure(DISABLED_MESSAGE, 404)
+  if (!FACT_SHEET_LAB_CONFIG.enabled) return labIsOff()
   const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) return auth.response
 
@@ -88,8 +85,8 @@ export async function POST(request: NextRequest) {
   let pages: number | null = null
 
   if (file instanceof File && file.size > 0) {
-    if (file.size > MAX_PDF_BYTES) {
-      return failure('The lab accepts PDFs up to 4 MB. For a bigger deck, paste its text instead.', 413)
+    if (file.size > LIMITS.maxPdfBytes) {
+      return failure(`The lab accepts PDFs up to ${LIMITS.maxPdfBytes / 1024 / 1024} MB. For a bigger deck, paste its text instead.`, 413)
     }
     if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
       return failure('Upload a PDF file.', 400)
@@ -105,7 +102,7 @@ export async function POST(request: NextRequest) {
     source = 'pdf'
     name = file.name || 'deck.pdf'
   } else if (typeof pasted === 'string' && pasted.trim()) {
-    if (pasted.length > MAX_PASTED_CHARACTERS) return failure('The pasted text is too long for the lab.', 413)
+    if (pasted.length > LIMITS.maxPastedCharacters) return failure('The pasted text is too long for the lab.', 413)
     text = pasted
     source = 'text'
     name = typeof label === 'string' ? label.trim().slice(0, 120) || null : null

@@ -1,18 +1,14 @@
 import type Anthropic from '@anthropic-ai/sdk'
 import type OpenAI from 'openai'
 
+import { FACT_SHEET_LAB_CONFIG } from './config'
 import { parseJsonObject, withSchemaInstruction } from './prompt'
 import type { FactReaderId, TokenUsage } from './types'
 
-// The two reading models. Both are pinned so a lab run can be compared with
-// the research bench (2026-12-10: Claude Haiku 5.5 and DeepSeek Flash, three
-// runs each, low reasoning effort).
-export const FACT_SHEET_CLAUDE_MODEL = 'claude-haiku-5-5'
-export const FACT_SHEET_DEEPSEEK_MODEL = 'deepseek-flash'
-
-const ANTHROPIC_BASE_URL = 'https://api.anthropic.com'
-const DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
-const CLAUDE_MAX_TOKENS = 16000
+// The two reading models. Their settings are in config.ts; only their API
+// keys come from the environment.
+const CLAUDE = FACT_SHEET_LAB_CONFIG.readers.claude
+const DEEPSEEK = FACT_SHEET_LAB_CONFIG.readers.deepseek
 
 export type FactReadRequest = {
   prompt: string
@@ -33,8 +29,6 @@ export type FactReader = {
   configured: () => boolean
   read: (request: FactReadRequest) => Promise<FactReadResponse>
 }
-
-const MAX_RETRY_AFTER_MS = 30_000
 
 export class FactReaderError extends Error {
   readonly retryable: boolean
@@ -58,7 +52,7 @@ function retryAfterMs(error: unknown): number | null {
   const headers = (error as { headers?: { get?: (name: string) => string | null } })?.headers
   const value = typeof headers?.get === 'function' ? headers.get('retry-after') : null
   const seconds = value ? Number(value) : Number.NaN
-  return Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds * 1000, MAX_RETRY_AFTER_MS) : null
+  return Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds * 1000, FACT_SHEET_LAB_CONFIG.calls.maxRetryAfterMs) : null
 }
 
 /** Rate limits, timeouts and server errors are worth another attempt; bad requests and auth errors are not. */
@@ -72,8 +66,9 @@ export function toReaderError(provider: string, error: unknown): FactReaderError
   return new FactReaderError(`${provider} request failed: ${shortMessage(error)}`, true)
 }
 
-function hasKey(name: string): boolean {
-  return Boolean(process.env[name]?.trim())
+/** The lab's only read of the environment: the provider API keys named in config.ts. */
+function apiKey(name: string): string | undefined {
+  return process.env[name]?.trim() || undefined
 }
 
 let anthropicClient: Promise<Anthropic> | null = null
@@ -81,9 +76,8 @@ let anthropicClient: Promise<Anthropic> | null = null
 function getAnthropic(): Promise<Anthropic> {
   if (!anthropicClient) {
     anthropicClient = import('@anthropic-ai/sdk').then(({ default: AnthropicClient }) => new AnthropicClient({
-      apiKey: process.env.ANTHROPIC_API_KEY,
-      // Always the public API, whatever ANTHROPIC_BASE_URL a machine may carry.
-      baseURL: ANTHROPIC_BASE_URL,
+      apiKey: apiKey(CLAUDE.apiKeyEnv),
+      baseURL: CLAUDE.baseUrl,
       // The lab owns its retry budget (see run.ts) so attempts are not multiplied.
       maxRetries: 0,
     }))
@@ -96,8 +90,8 @@ let deepSeekClient: Promise<OpenAI> | null = null
 function getDeepSeek(): Promise<OpenAI> {
   if (!deepSeekClient) {
     deepSeekClient = import('openai').then(({ default: OpenAIClient }) => new OpenAIClient({
-      apiKey: process.env.DEEPSEEK_API_KEY,
-      baseURL: DEEPSEEK_BASE_URL,
+      apiKey: apiKey(DEEPSEEK.apiKeyEnv),
+      baseURL: DEEPSEEK.baseUrl,
       maxRetries: 0,
     }))
   }
@@ -106,18 +100,18 @@ function getDeepSeek(): Promise<OpenAI> {
 
 export const claudeReader: FactReader = {
   id: 'claude',
-  name: 'Claude',
-  model: FACT_SHEET_CLAUDE_MODEL,
-  envKey: 'ANTHROPIC_API_KEY',
-  configured: () => hasKey('ANTHROPIC_API_KEY'),
+  name: CLAUDE.name,
+  model: CLAUDE.model,
+  envKey: CLAUDE.apiKeyEnv,
+  configured: () => Boolean(apiKey(CLAUDE.apiKeyEnv)),
   async read({ prompt, schema, timeoutMs }) {
     const client = await getAnthropic()
     let response: Anthropic.Message
     try {
       response = await client.messages.create({
-        model: FACT_SHEET_CLAUDE_MODEL,
-        max_tokens: CLAUDE_MAX_TOKENS,
-        output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+        model: CLAUDE.model,
+        max_tokens: CLAUDE.maxOutputTokens,
+        output_config: { effort: CLAUDE.effort, format: { type: 'json_schema', schema } },
         messages: [{ role: 'user', content: prompt }],
       }, { timeout: timeoutMs })
     } catch (error) {
@@ -135,20 +129,20 @@ export const claudeReader: FactReader = {
 
 export const deepSeekReader: FactReader = {
   id: 'deepseek',
-  name: 'DeepSeek',
-  model: FACT_SHEET_DEEPSEEK_MODEL,
-  envKey: 'DEEPSEEK_API_KEY',
-  configured: () => hasKey('DEEPSEEK_API_KEY'),
+  name: DEEPSEEK.name,
+  model: DEEPSEEK.model,
+  envKey: DEEPSEEK.apiKeyEnv,
+  configured: () => Boolean(apiKey(DEEPSEEK.apiKeyEnv)),
   async read({ prompt, schema, timeoutMs }) {
     const client = await getDeepSeek()
     let response: OpenAI.Chat.Completions.ChatCompletion
     try {
       // DeepSeek has JSON mode but no schema enforcement, so the schema goes in the prompt.
       response = await client.chat.completions.create({
-        model: FACT_SHEET_DEEPSEEK_MODEL,
+        model: DEEPSEEK.model,
         messages: [{ role: 'user', content: withSchemaInstruction(prompt, schema) }],
         response_format: { type: 'json_object' },
-        reasoning_effort: 'low',
+        reasoning_effort: DEEPSEEK.reasoningEffort,
       }, { timeout: timeoutMs })
     } catch (error) {
       throw toReaderError('DeepSeek', error)
