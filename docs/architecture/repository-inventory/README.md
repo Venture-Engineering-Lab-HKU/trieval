@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-12-07T14:07:30.799Z. Working-tree source fingerprint: `cc72231c42ed5e42f2f6d5206e9957aef30396a3ff67ef02bf9b968c6e209e29`.
+Generated: 2026-12-10T06:04:53.326Z. Working-tree source fingerprint: `11a8dae133f3b11d21e544ef2aabe1b413e1db94853606acc50a55b320e70ed6`.
 
-4,373 files; 674 folders; 244,073,387 bytes; 973 measured source files; 238,979 code lines (cloc 2.06).
+4,389 files; 674 folders; 244,198,663 bytes; 988 measured source files; 241,510 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -83,5 +83,5 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_openai_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9031 | 408444 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_deepseek_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9004 | 426650 |
 | `research/studies/blind-review/reports/output/pdf/ai-human-evaluation-report/AI-vs-Human-Evaluation-Detailed-Report.html` | 8122 | 932682 |
-| `apps/web/pnpm-lock.yaml` | 7529 | 254239 |
+| `apps/web/pnpm-lock.yaml` | 7581 | 255878 |
 | `research/studies/blind-review/reports/pilot-results/ten-pair-concurrency-6/ai-blind-10-pair-concurrency-6-pilot-results.json` | 6373 | 289395 |

@@ -45,6 +45,7 @@
     "test:opportunities": "node --test scripts/startup-opportunities.test.mjs",
     "test:rankings": "node --test scripts/submission-ranking.test.mjs",
     "test:judge-owned-agent": "node --experimental-strip-types --experimental-loader ./scripts/ts-path-loader.mjs --test scripts/judge-owned-agent.test.mjs",
+    "test:fact-sheet-judges": "node --test scripts/fact-sheet-judges.test.mjs",
     "smoke:judge-owned-provider": "node --env-file-if-exists=.env.local --experimental-strip-types --experimental-loader ./scripts/ts-path-loader.mjs scripts/judge-owned-provider-smoke.mjs",
     "test:comparison": "node --test scripts/comparison-workflow.test.mjs",
     "test:admin-results": "node --test scripts/admin-results.test.mjs",
@@ -73,7 +74,7 @@
     "verify:release": "node scripts/verify-release.mjs",
     "measure:client-bundles": "node scripts/measure-client-bundles.mjs",
     "verify:phase3-source": "node scripts/verify-phase3-source.mjs",
-    "test:phase3": "node --test scripts/intelligence.test.mjs scripts/intelligence-routes.test.mjs scripts/intelligence-web.test.mjs scripts/submission-discovery.test.mjs scripts/submission-growth.test.mjs scripts/submission-ranking.test.mjs scripts/startup-opportunities.test.mjs scripts/competitor-comparisons.test.mjs scripts/team-management-patterns.test.mjs scripts/admin-form-patterns.test.mjs scripts/reviewer-admin-patterns.test.mjs scripts/settings-form-patterns.test.mjs scripts/version-workflow-patterns.test.mjs scripts/creation-workflow-patterns.test.mjs scripts/report-detail-patterns.test.mjs scripts/review-workflow-patterns.test.mjs scripts/team-workspace-patterns.test.mjs scripts/layout-foundation.test.mjs scripts/admin-results.test.mjs scripts/comparison-workflow.test.mjs scripts/report-read-adapters.test.mjs scripts/report-pdf-export.test.mjs scripts/team-settings.test.mjs scripts/profile-editor.test.mjs scripts/team-submission-detail.test.mjs scripts/submission-directory-patterns.test.mjs scripts/personal-directory-patterns.test.mjs scripts/dashboard-workspace-patterns.test.mjs scripts/assistant-message-content.test.mjs scripts/platform-analytics-patterns.test.mjs scripts/phase3-closeout.test.mjs && node --experimental-strip-types --experimental-loader ./scripts/ts-path-loader.mjs --test scripts/judge-owned-agent.test.mjs && node --experimental-strip-types --test scripts/profile-assistant-guardrails.test.mjs",
+    "test:phase3": "node --test scripts/intelligence.test.mjs scripts/intelligence-routes.test.mjs scripts/intelligence-web.test.mjs scripts/submission-discovery.test.mjs scripts/submission-growth.test.mjs scripts/submission-ranking.test.mjs scripts/startup-opportunities.test.mjs scripts/competitor-comparisons.test.mjs scripts/team-management-patterns.test.mjs scripts/admin-form-patterns.test.mjs scripts/reviewer-admin-patterns.test.mjs scripts/settings-form-patterns.test.mjs scripts/version-workflow-patterns.test.mjs scripts/creation-workflow-patterns.test.mjs scripts/report-detail-patterns.test.mjs scripts/review-workflow-patterns.test.mjs scripts/team-workspace-patterns.test.mjs scripts/layout-foundation.test.mjs scripts/admin-results.test.mjs scripts/comparison-workflow.test.mjs scripts/report-read-adapters.test.mjs scripts/report-pdf-export.test.mjs scripts/team-settings.test.mjs scripts/profile-editor.test.mjs scripts/team-submission-detail.test.mjs scripts/submission-directory-patterns.test.mjs scripts/personal-directory-patterns.test.mjs scripts/dashboard-workspace-patterns.test.mjs scripts/assistant-message-content.test.mjs scripts/platform-analytics-patterns.test.mjs scripts/phase3-closeout.test.mjs scripts/fact-sheet-judges.test.mjs && node --experimental-strip-types --experimental-loader ./scripts/ts-path-loader.mjs --test scripts/judge-owned-agent.test.mjs && node --experimental-strip-types --test scripts/profile-assistant-guardrails.test.mjs",
     "opik:scout:playground": "node scripts/run-opik-scout-playground.mjs",
     "validate:evaluation-architecture": "node --experimental-loader ./scripts/ts-path-loader.mjs ../../research/studies/model-reliability/pipelines/architecture-validation/validate-evaluation-architecture.mjs",
     "test:growth": "node --test scripts/intelligence.test.mjs scripts/intelligence-routes.test.mjs scripts/intelligence-web.test.mjs scripts/submission-discovery.test.mjs scripts/submission-growth.test.mjs",
@@ -81,6 +82,7 @@
     "postbuild": "node scripts/verify-scout-traces.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@google/genai": "^1.50.0",

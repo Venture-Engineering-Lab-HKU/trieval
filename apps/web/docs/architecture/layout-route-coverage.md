@@ -1,6 +1,6 @@
 # Layout foundation: all-route coverage
 
-The table accounts for all **44 `src/app/**/page.tsx` entries** after the shared
+The table accounts for all **45 `src/app/**/page.tsx` entries** after the shared
 foundation, team-workspace, report/detail, review/comparison, creation/setup,
 existing-version, settings-form, administration-form, reviewer-administration,
 admin team-management, admin-directory, personal-directory, dashboard-workspace
@@ -142,6 +142,7 @@ Interior patterns:
 | `/admin/judges` | admin | Judges | No | Admin form; library/detail and native persona editor, draft-preserving recovery |
 | `/admin/new-submission` | admin | Submissions | No | Wizard; labeled creation/setup, shared judge/progress and explicit reviewer read states |
 | `/admin/quality-lab` | admin | Quality lab | No | Lab; separate model/command/view; manual/live diagnostic policies unchanged |
+| `/admin/quality-lab/fact-judges` | admin | Quality lab | No | Lab; separate model/command/view; fact-sheet judges behind the dev API gate, not in navigation |
 | `/admin/settings/evaluation` | admin | Evaluation settings | No | Settings; shared rubric/judge/prompt/guidance forms and independent group recovery |
 | `/admin/shortlist` | admin | Shortlist | No | Directory; labeled automatic controls, keyed recovery, semantic ranking table; server rules retained |
 | `/admin/submissions` | admin | Submissions | No | Directory; shared cards/filter/pagination/read states; original unfiltered evaluation export |
