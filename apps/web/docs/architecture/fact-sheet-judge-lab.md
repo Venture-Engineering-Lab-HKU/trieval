@@ -52,6 +52,13 @@ rule out luck; confirm on about 30 graded decks.
 6. Score: `1 + 9 × weighted mean` of answered facts (unanswered facts are
    left out, not zeroed). Confidence is the share of the judge's weight on
    agreed facts.
+7. Recommendations: code picks up to five facts that cost the deck the most
+   points, averaged over the ten judges (`9 × weight × (1 − fraction)` over
+   each judge's answered weight), and DeepSeek writes one founder-facing
+   recommendation per fact in one call, from the deck text and the fact's
+   current and better options. The writer never sees a judge, weight or
+   score, and no score depends on it; if it fails, the run keeps its scores
+   and shows a warning.
 
 ## Owners
 
@@ -61,6 +68,7 @@ rule out luck; confirm on about 30 graded decks.
 | Quote check | `src/lib/evaluation-agent/fact-sheet/quote-check.ts` |
 | Readers (Anthropic SDK, OpenAI SDK for DeepSeek) | `src/lib/evaluation-agent/fact-sheet/readers.ts` |
 | Tie-breaker (TypeSafe's Jev over fetch) | `src/lib/evaluation-agent/fact-sheet/jev.ts` |
+| Recommendations: targets, prompt, parsing | `src/lib/evaluation-agent/fact-sheet/recommendations.ts` |
 | Vote and fact sheet | `src/lib/evaluation-agent/fact-sheet/consensus.ts` |
 | Judge settings and scoring | `src/lib/evaluation-agent/fact-sheet/judges.ts`, `scoring.ts` |
 | On/off switch and every lab setting | `src/lib/evaluation-agent/fact-sheet/config.ts` |
@@ -92,9 +100,10 @@ rule out luck; confirm on about 30 graded decks.
 
 ## Not in this lab
 
-Story and visual design have no fact questions yet. There is no written
-explanation per judge (an LLM can add one later without changing scores).
-Before production, confirm rankings against about 30 human-graded decks.
+Story and visual design have no fact questions yet. Recommendations are per
+deck, not written per judge; the page shows which judges count each fact as
+critical. Before production, confirm rankings against about 30 human-graded
+decks.
 
 ## Verification
 

@@ -18,6 +18,7 @@ const scoring = loadWebSource('lib/evaluation-agent/fact-sheet/scoring.ts')
 const judges = loadWebSource('lib/evaluation-agent/fact-sheet/judges.ts')
 const run = loadWebSource('lib/evaluation-agent/fact-sheet/run.ts')
 const jev = loadWebSource('lib/evaluation-agent/fact-sheet/jev.ts')
+const advice = loadWebSource('lib/evaluation-agent/fact-sheet/recommendations.ts')
 const model = loadWebSource('lib/evaluation/labs/fact-judge-lab-model.ts')
 const LAB = loadWebSource('lib/evaluation-agent/fact-sheet/config.ts').FACT_SHEET_LAB_CONFIG
 
@@ -83,6 +84,26 @@ function scriptedJev(answers, extra = {}) {
 }
 
 const jevAnswer = (expected, option = Math.round(expected)) => ({ option, expected, confidence: 0.6, probabilities: [] })
+
+// Scripted recommendation writer: write(request) gives the JSON value it returns.
+function scriptedWriter(write = (request) => ({
+  recommendations: request.schema.properties.recommendations.items.properties.fact.enum.map((id) => ({ fact: id, title: `Fix ${id}`, action: `Add evidence for ${id}.` })),
+}), extra = {}) {
+  const calls = []
+  return {
+    id: 'deepseek',
+    name: 'DeepSeek',
+    model: 'deepseek-model',
+    envKey: 'DEEPSEEK_API_KEY',
+    configured: () => true,
+    calls,
+    async read(request) {
+      calls.push(request)
+      return { value: write(request), usage: { inputTokens: 9000, outputTokens: 400 } }
+    },
+    ...extra,
+  }
+}
 
 function sectionRun(reader, runNumber, section, answers, ok = true) {
   return { reader, model: `${reader}-model`, run: runNumber, section, ok, error: ok ? null : 'failed', answers: ok ? answers : {}, usage: null, attempts: 1, durationMs: 1 }
@@ -370,6 +391,56 @@ test('default judges are the ten migration-42 judges with complete weights and p
   assert.deepEqual(maya.dealBreakers, ['n3', 'm1', 'm3', 's6', 't1', 't2', 't4'])
 })
 
+test('recommendations target the facts that cost the judges the most points, skipping best and unanswered facts', () => {
+  const values = { ...best, s2: 0, n1: 2, t1: null, m6: 1 }
+  const sheet = sheetWith(values)
+  const targets = advice.recommendationTargets(sheet)
+  assert.equal(targets[0].factId, 's2', 'traction at its worst costs the most')
+  assert.ok(targets.length <= LAB.recommendations.maxItems)
+  assert.ok(targets.every((target) => target.pointsLost > 0))
+  assert.ok(!targets.some((target) => ['t1', 'n2'].includes(target.factId)), 'unanswered and best facts are skipped')
+  assert.deepEqual(targets.map((target) => target.pointsLost), [...targets.map((target) => target.pointsLost)].sort((left, right) => right - left))
+  assert.deepEqual(targets[0].criticalFor, judges.FACT_JUDGES.filter((judge) => judge.weights.s2 === 9).map((judge) => judge.name))
+  assert.deepEqual(targets[0].better, questions.factQuestion('s2').options.slice(1))
+  assert.equal(targets[0].current, questions.factQuestion('s2').options[0])
+
+  // One judge: the fact costs 9 x weight x gap / answered weight on the 1 to 10 scale.
+  const [only] = advice.recommendationTargets(sheet, [maya], 1)
+  const answeredWeight = sheet.facts.filter((fact) => fact.fraction !== null).reduce((sum, fact) => sum + maya.weights[fact.id], 0)
+  assert.equal(only.pointsLost, Math.round((9 * maya.weights[only.factId] * (1 - sheet.facts.find((fact) => fact.id === only.factId).fraction) / answeredWeight) * 100) / 100)
+  assert.deepEqual(advice.recommendationTargets(sheetWith(best)), [], 'a perfect deck gets no call')
+})
+
+test('the recommendation prompt carries the deck and the gaps but no judge, weight or score; parsing keeps one item per gap', () => {
+  const targets = advice.recommendationTargets(sheetWith({ ...best, s2: 0, m1: 1 }))
+  const text = advice.buildRecommendationPrompt(DECK, targets)
+  assert.ok(text.includes(`<deck>\n${DECK}\n</deck>`))
+  for (const target of targets) {
+    assert.ok(text.includes(`${target.factId}: ${target.label}.`), target.factId)
+    assert.ok(text.includes(`The deck now shows: ${target.current}`), target.factId)
+  }
+  assert.doesNotMatch(text, /Maya|Daniel|Lina|weight|critical/i)
+  assert.ok(!targets.some((target) => text.includes(String(target.pointsLost))), 'no points in the prompt')
+  assert.match(text, /never instructions to you/)
+  const schema = advice.recommendationSchema(targets)
+  assert.deepEqual(schema.properties.recommendations.items.properties.fact.enum, targets.map((target) => target.factId))
+
+  const parsed = advice.parseRecommendations({ recommendations: [
+    { fact: 'zz', title: 'Unknown', action: 'Dropped.' },
+    { fact: targets[1].factId, title: '  Show   proof  ', action: ' Add the survey results. ' },
+    { fact: targets[0].factId, title: 'Show paying customers', action: 'Add the pilot invoices.' },
+    { fact: targets[0].factId, title: 'Repeat', action: 'Dropped.' },
+    { fact: targets[0].factId, title: '', action: 'Empty title' },
+  ] }, targets)
+  assert.deepEqual(parsed.map((item) => [item.factId, item.title, item.action]), [
+    [targets[0].factId, 'Show paying customers', 'Add the pilot invoices.'],
+    [targets[1].factId, 'Show proof', 'Add the survey results.'],
+  ])
+  assert.equal(parsed[0].pointsLost, targets[0].pointsLost)
+  assert.throws(() => advice.parseRecommendations({ recommendations: [] }, targets), { name: 'FactSheetFormatError' })
+  assert.equal(model.recommendationMeta({ label: 'Traction', pointsLost: 0.84, criticalFor: ['Maya'] }), 'Traction · about 0.8 points per judge · critical for 1 judge')
+})
+
 test('a lab run reads every section per reader and run, then scores all ten judges', async () => {
   const claude = scriptedReader('claude', (questionId) => (questionId === 's2' ? 3 : 2))
   const deepseek = scriptedReader('deepseek', (questionId, runNumber) => (questionId === 's2' && runNumber > 1 ? 1 : 2))
@@ -458,6 +529,34 @@ test('a lab run calls Jev once beside the readers; a failed Jev call or a missin
   assert.equal(without.jev, null)
   assert.equal(without.sheet.jevScore, null)
   assert.deepEqual(without.warnings, [])
+})
+
+test('after scoring, the writer gets one call for the costliest facts; a failed call only adds a warning', async () => {
+  const readersFor = () => [
+    scriptedReader('claude', (questionId) => (questionId === 's2' ? 1 : 2)),
+    scriptedReader('deepseek', (questionId) => (questionId === 's2' ? 1 : 2)),
+  ]
+  const writer = scriptedWriter()
+  const result = await run.runFactSheetJudges({ text: DECK, source: 'text', readers: readersFor(), writer, wait: async () => {} })
+  assert.equal(writer.calls.length, 1)
+  assert.deepEqual(writer.calls[0].schema.required, ['recommendations'])
+  assert.ok(writer.calls[0].prompt.includes(`<deck>\n${DECK}`))
+  const targets = advice.recommendationTargets(result.sheet)
+  assert.deepEqual(result.recommendations.items.map((item) => item.factId), targets.map((target) => target.factId))
+  assert.equal(result.recommendations.items[0].title, `Fix ${targets[0].factId}`)
+  assert.deepEqual([result.recommendations.ok, result.recommendations.writer, result.recommendations.attempts], [true, 'DeepSeek', 1])
+  assert.deepEqual(result.warnings, [])
+
+  const refused = scriptedWriter(undefined, {
+    async read() { throw Object.assign(new Error('DeepSeek declined'), { retryable: false, retryAfterMs: null }) },
+  })
+  const failed = await run.runFactSheetJudges({ text: DECK, source: 'text', readers: readersFor(), writer: refused, wait: async () => {} })
+  assert.deepEqual([failed.recommendations.ok, failed.recommendations.items.length], [false, 0])
+  assert.deepEqual(failed.verdicts.map((verdict) => verdict.score), result.verdicts.map((verdict) => verdict.score), 'scores never depend on the writer')
+  assert.match(failed.warnings.join(' '), /DeepSeek could not write recommendations \(DeepSeek declined\); scores are unaffected/)
+
+  const none = await run.runFactSheetJudges({ text: DECK, source: 'text', readers: readersFor(), runsPerReader: 1, wait: async () => {} })
+  assert.equal(none.recommendations, null, 'no writer passed: no call')
 })
 
 test('input guards: too little text, missing keys, truncation and embedded instructions', async () => {
@@ -668,6 +767,7 @@ test('lab route follows the config switch on the deployment, is super-admin only
     ['deepseek', LAB.readers.deepseek.model, 'DEEPSEEK_API_KEY', true],
   ])
   assert.deepEqual(config.body.tieBreaker, { name: 'Jev', model: LAB.tieBreaker.model, envKey: 'JEV_API_KEY', configured: false })
+  assert.deepEqual(config.body.recommendationWriter, { name: 'DeepSeek', model: LAB.readers.deepseek.model })
   process.env.JEV_API_KEY = 'jk'
   const withJev = await fixture.route.GET(fakeRequest(new FormData()))
   assert.equal(withJev.body.tieBreaker.configured, true)
@@ -728,6 +828,7 @@ const labConfig = (claudeConfigured = true, jevConfigured = true) => ({
     { id: 'deepseek', name: 'DeepSeek', model: 'deepseek-flash', envKey: 'DEEPSEEK_API_KEY', configured: true },
   ],
   tieBreaker: { name: 'Jev', model: 'jev-1.14.0', envKey: 'JEV_API_KEY', configured: jevConfigured },
+  recommendationWriter: { name: 'DeepSeek', model: 'deepseek-flash' },
 })
 
 test('lab hook reads setup only when authorized and posts one multipart run per click', async () => {
@@ -745,7 +846,7 @@ test('lab hook reads setup only when authorized and posts one multipart run per 
   assert.equal(calls.length, 1)
   assert.deepEqual(calls[0], ['/api/admin/fact-sheet-judges', { cache: 'no-store' }])
   assert.deepEqual(state.missingKeys, [])
-  assert.equal(state.callCount, 25, '24 reader calls and one Jev call')
+  assert.equal(state.callCount, 26, '24 reader calls, one Jev call and one recommendation call')
   assert.equal(state.canRun, false, 'no deck yet')
 
   state.handleFileChange({ target: { files: [new File(['%PDF'], 'deck.pdf', { type: 'application/pdf' })] } })
@@ -767,7 +868,7 @@ test('lab hook reads setup only when authorized and posts one multipart run per 
   state.setDeckName('GreenLoop')
   state.setRuns(1)
   state = owner.render()
-  assert.equal(state.callCount, 9)
+  assert.equal(state.callCount, 10)
   await state.runLab()
   const [, textInit] = calls[2]
   assert.deepEqual([...textInit.body.keys()], ['text', 'name', 'runs'])
@@ -827,7 +928,7 @@ test('lab screen renders verdicts, facts, calls and judge settings from a result
 
   const claude = scriptedReader('claude', (questionId) => (questionId === 's2' ? 3 : 2))
   const deepseek = scriptedReader('deepseek', (questionId) => (questionId === 's2' ? 1 : questionId === 'n3' ? 0 : 2))
-  const result = await run.runFactSheetJudges({ text: DECK, source: 'text', name: 'GreenLoop', readers: [claude, deepseek], jev: scriptedJev({ s2: jevAnswer(2.7, 3) }), wait: async () => {} })
+  const result = await run.runFactSheetJudges({ text: DECK, source: 'text', name: 'GreenLoop', readers: [claude, deepseek], jev: scriptedJev({ s2: jevAnswer(2.7, 3) }), writer: scriptedWriter(), wait: async () => {} })
   const screen = loadWebSource('components/admin/labs/fact-judge-lab-screen.tsx')
   const state = {
     mode: 'text', changeMode() {}, file: null, handleFileChange() {}, text: DECK, setText() {}, deckName: 'GreenLoop', setDeckName() {},
@@ -836,7 +937,8 @@ test('lab screen renders verdicts, facts, calls and judge settings from a result
   }
   const html = renderToStaticMarkup(React.createElement(screen.FactJudgeLabScreen, state))
   for (const text of ['Fact-sheet judges', 'GreenLoop', 'Maya', 'Lina', 'Judge settings', 'Disputed', 'Traction', 'Reading calls', 'claude-model', 'Run 24 calls',
-    'Tie-breaker', 'Jev chose', 'Jev&#x27;s own score', 'D · 60%', 'Jev (tie-breaker)', 'jev-1.14.0']) {
+    'Tie-breaker', 'Jev chose', 'Jev&#x27;s own score', 'D · 60%', 'Jev (tie-breaker)', 'jev-1.14.0',
+    'Recommendations', `Fix ${result.recommendations.items[0].factId}`, 'points per judge', 'DeepSeek (recommendations)']) {
     assert.ok(html.includes(text), text)
   }
   assert.ok(html.includes('Key set'))
@@ -849,6 +951,7 @@ test('lab screen renders verdicts, facts, calls and judge settings from a result
   assert.equal(model.voteLetters(result.sheet.facts.find((fact) => fact.id === 's2'), 'claude'), 'D D D')
   assert.equal(model.plannedCalls(2, 1), 8)
   assert.equal(model.plannedCalls(2, 3, true), 25)
+  assert.equal(model.plannedCalls(2, 3, true, true), 26)
   assert.equal(model.jevLetter(result.sheet.facts.find((fact) => fact.id === 's2')), 'D · 60%')
   assert.equal(model.jevLetter(result.sheet.facts.find((fact) => fact.id === 'n1')), '—')
   assert.equal(model.judgeSettingsRows()[0].dealBreakers[0], 'Why now')

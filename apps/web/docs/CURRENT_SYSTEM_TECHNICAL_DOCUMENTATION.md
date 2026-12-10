@@ -457,7 +457,7 @@ Evaluator APIs:
 | `GEMINI_API_KEY` | PDF evidence and video analysis |
 | `EVALUATION_AGENT_VISION_MODEL` | Optional PDF evidence model override |
 | `GEMINI_VIDEO_MODEL` | Optional video model override |
-| `DEEPSEEK_API_KEY` | AI reviewer panel; DeepSeek reader in the fact-sheet judge lab |
+| `DEEPSEEK_API_KEY` | AI reviewer panel; DeepSeek reader and recommendation writer in the fact-sheet judge lab |
 | `ANTHROPIC_API_KEY` | Claude reader in the fact-sheet judge lab (`/admin/quality-lab/fact-judges`) |
 | `JEV_API_KEY` | Optional: TypeSafe's Jev settles disputed facts in the fact-sheet judge lab |
 | `TAVILY_API_KEY` | Optional research mode |

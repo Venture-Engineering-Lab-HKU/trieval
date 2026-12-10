@@ -13,10 +13,18 @@ import type { JevTieBreaker } from './jev'
 import { FACT_SHEET_VERSION, type FactSectionId } from './questions'
 import { normalizeForQuote, quoteFound } from './quote-check'
 import { FACT_SHEET_READERS, type FactReader, type FactReaderError } from './readers'
+import {
+  buildRecommendationPrompt,
+  parseRecommendations,
+  recommendationSchema,
+  recommendationTargets,
+  type RecommendationTarget,
+} from './recommendations'
 import { judgeVerdict } from './scoring'
 import type {
   FactJudgeLabResult,
   FactReaderSummary,
+  FactRecommendations,
   FactRunAnswer,
   FactSectionRun,
   JevReading,
@@ -25,10 +33,12 @@ import type {
 } from './types'
 
 // One lab run: every reader answers every section, several times, and Jev, when
-// it is set up, reads the deck once, all in parallel. A failed call is recorded
-// and left out of the vote rather than failing the whole run, and the run stops
-// starting calls when its time budget is spent. Run counts, input limits and
-// call timings are in config.ts.
+// it is set up, reads the deck once, all in parallel. Code then scores every
+// judge, and the recommendation writer, when one is passed, words what to fix
+// on the facts that cost the most. A failed call is recorded and left out
+// rather than failing the whole run, and the run stops starting calls when its
+// time budget is spent. Run counts, input limits and call timings are in
+// config.ts.
 
 const RUN_OPTIONS: readonly number[] = FACT_SHEET_LAB_CONFIG.runs.options
 const LIMITS = FACT_SHEET_LAB_CONFIG.input
@@ -176,6 +186,26 @@ async function runPool<T, R>(items: T[], limit: number, worker: (item: T) => Pro
   return results
 }
 
+async function runRecommendations(writer: FactReader, targets: RecommendationTarget[], context: RunContext): Promise<FactRecommendations> {
+  const started = context.now()
+  const prompt = buildRecommendationPrompt(context.deckText, targets)
+  const schema = recommendationSchema(targets)
+  const attempt = await withAttempts(context, CALLS.requestTimeoutMs, async (timeoutMs) => {
+    const response = await writer.read({ prompt, schema, timeoutMs })
+    return { items: parseRecommendations(response.value, targets), usage: response.usage }
+  })
+  return {
+    writer: writer.name,
+    model: writer.model,
+    ok: attempt.ok,
+    error: attempt.ok ? null : attempt.error,
+    items: attempt.ok ? attempt.value.items : [],
+    usage: attempt.ok ? attempt.value.usage : null,
+    attempts: attempt.attempts,
+    durationMs: context.now() - started,
+  }
+}
+
 function summarizeJev(jev: JevTieBreaker, reading: JevReading): JevSummary {
   const usage: TokenUsage = reading.usage ?? { inputTokens: 0, outputTokens: 0 }
   return {
@@ -216,6 +246,8 @@ export type FactSheetRunInput = {
   readers?: FactReader[]
   /** Settles disputed facts when its key is set. Left out, none runs: the route passes Jev. */
   jev?: JevTieBreaker | null
+  /** Writes recommendations after scoring. Left out, none are written: the route passes DeepSeek. */
+  writer?: FactReader | null
   now?: () => number
   wait?: (milliseconds: number) => Promise<void>
 }
@@ -251,6 +283,9 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
   ])
 
   const sheet = buildFactSheet(runs, readers.map((reader) => reader.id), runsPerReader, jevReading)
+  const verdicts = FACT_JUDGES.map((judge) => judgeVerdict(sheet, judge))
+  const targets = input.writer ? recommendationTargets(sheet) : []
+  const recommendations = input.writer && targets.length ? await runRecommendations(input.writer, targets, context) : null
   const warnings: string[] = []
   if (prepared.truncated) {
     warnings.push(`Only the first ${LIMITS.maxDeckCharacters.toLocaleString('en-US')} of ${prepared.characters.toLocaleString('en-US')} characters were read.`)
@@ -263,6 +298,9 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
   }
   if (jevReading && !jevReading.ok) {
     warnings.push(`Jev could not read the deck (${jevReading.error}); disputed facts keep the lower answer.`)
+  }
+  if (recommendations && !recommendations.ok) {
+    warnings.push(`${recommendations.writer} could not write recommendations (${recommendations.error}); scores are unaffected.`)
   }
 
   return {
@@ -280,7 +318,8 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
     jev: jev && jevReading ? summarizeJev(jev, jevReading) : null,
     runsPerReader,
     sheet,
-    verdicts: FACT_JUDGES.map((judge) => judgeVerdict(sheet, judge)),
+    verdicts,
+    recommendations,
     runs,
     durationMs: now() - started,
     warnings,

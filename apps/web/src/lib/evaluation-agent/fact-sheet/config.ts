@@ -38,6 +38,14 @@ export const FACT_SHEET_LAB_CONFIG = {
     requestTimeoutMs: 60_000,
     apiKeyEnv: 'JEV_API_KEY',
   },
+  // Founder-facing recommendations, written after scoring by the reader named
+  // here, in one call. Code picks the facts that cost the deck the most points
+  // across the judges; the writer only words what to change. No score depends
+  // on it.
+  recommendations: {
+    writer: 'deepseek',
+    maxItems: 5,
+  },
   runs: {
     options: [1, 3],
     default: 3,

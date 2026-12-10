@@ -20,6 +20,7 @@ export const maxDuration = 300
 // An admin lab, not a dev-only API: it serves super_admin on the deployment,
 // and its on/off switch and limits are in config.ts, not the environment.
 const LIMITS = FACT_SHEET_LAB_CONFIG.input
+const RECOMMENDATION_WRITER = FACT_SHEET_READERS.find((reader) => reader.id === FACT_SHEET_LAB_CONFIG.recommendations.writer) ?? null
 
 function failure(message: string, status: number) {
   return NextResponse.json({ error: message }, { status })
@@ -59,6 +60,7 @@ export async function GET(request: NextRequest) {
       envKey: jevTieBreaker.envKey,
       configured: jevTieBreaker.configured(),
     },
+    recommendationWriter: RECOMMENDATION_WRITER ? { name: RECOMMENDATION_WRITER.name, model: RECOMMENDATION_WRITER.model } : null,
     runOptions: [...FACT_SHEET_LAB_CONFIG.runs.options],
     defaultRuns: FACT_SHEET_LAB_CONFIG.runs.default,
     maxPdfBytes: LIMITS.maxPdfBytes,
@@ -126,6 +128,7 @@ export async function POST(request: NextRequest) {
       runsPerReader: normalizeRunCount(formData.get('runs')),
       // Optional: without its key, disputed facts keep the lower answer.
       jev: jevTieBreaker,
+      writer: RECOMMENDATION_WRITER,
     })
     return NextResponse.json(result)
   } catch (error) {

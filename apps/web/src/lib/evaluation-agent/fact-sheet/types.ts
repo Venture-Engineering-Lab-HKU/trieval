@@ -175,6 +175,29 @@ export type JevSummary = {
   durationMs: number
 }
 
+export type FactRecommendation = {
+  factId: string
+  label: string
+  title: string
+  action: string
+  /** Score points the fact costs the average judge, on the 1 to 10 scale. */
+  pointsLost: number
+  /** Judges for whom the fact is critical (weight 9). */
+  criticalFor: string[]
+}
+
+/** The writer's one call after scoring. */
+export type FactRecommendations = {
+  writer: string
+  model: string
+  ok: boolean
+  error: string | null
+  items: FactRecommendation[]
+  usage: TokenUsage | null
+  attempts: number
+  durationMs: number
+}
+
 export type FactJudgeLabInput = {
   source: 'pdf' | 'text'
   name: string | null
@@ -194,6 +217,8 @@ export type FactJudgeLabResult = {
   runsPerReader: number
   sheet: FactSheet
   verdicts: JudgeVerdict[]
+  /** Null when no writer ran: none was passed, or no fact lost points. */
+  recommendations: FactRecommendations | null
   runs: FactSectionRun[]
   durationMs: number
   warnings: string[]
@@ -205,6 +230,8 @@ export type FactJudgeLabConfig = {
   readers: Array<{ id: FactReaderId; name: string; model: string; envKey: string; configured: boolean }>
   /** Optional: runs need only the readers' keys. */
   tieBreaker: { name: string; model: string; envKey: string; configured: boolean }
+  /** The reader that writes recommendations after scoring. */
+  recommendationWriter: { name: string; model: string } | null
   runOptions: number[]
   defaultRuns: number
   maxPdfBytes: number

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T17:17:42.459Z",
-  "source_fingerprint": "c161c3255537319204a107e911cbe4c32b0f3e9c92df3aa9e72f8c50a7df25ed",
+  "generated_at": "2026-12-10T18:19:02.218Z",
+  "source_fingerprint": "a444b82d844e58563e0b8883a9b7e1177ae4d475bab802da92bb83707b975ffe",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,13 +17,13 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4391,
+    "files": 4392,
     "folders": 674,
-    "bytes": 244228830,
-    "text_files": 4228,
-    "text_lines": 1499660,
-    "source_files": 990,
-    "code_lines": 241956
+    "bytes": 244248269,
+    "text_files": 4229,
+    "text_lines": 1500044,
+    "source_files": 991,
+    "code_lines": 242279
   },
   "excluded_listed_paths": [
     {
@@ -34,11 +34,11 @@
   "folders": [
     {
       "path": ".",
-      "files": 4391,
+      "files": 4392,
       "direct_files": 10,
-      "bytes": 244228830,
-      "text_lines": 1499660,
-      "code_lines": 241956
+      "bytes": 244248269,
+      "text_lines": 1500044,
+      "code_lines": 242279
     },
     {
       "path": ".github",
@@ -58,11 +58,11 @@
     },
     {
       "path": "apps",
-      "files": 897,
+      "files": 898,
       "direct_files": 0,
-      "bytes": 41415116,
-      "text_lines": 159979,
-      "code_lines": 114200
+      "bytes": 41434555,
+      "text_lines": 160363,
+      "code_lines": 114523
     },
     {
       "path": "apps/desktop",
@@ -250,11 +250,11 @@
     },
     {
       "path": "apps/web",
-      "files": 791,
+      "files": 792,
       "direct_files": 15,
-      "bytes": 39979736,
-      "text_lines": 124977,
-      "code_lines": 90133
+      "bytes": 39999175,
+      "text_lines": 125361,
+      "code_lines": 90456
     },
     {
       "path": "apps/web/data",
@@ -284,16 +284,16 @@
       "path": "apps/web/docs",
       "files": 65,
       "direct_files": 24,
-      "bytes": 898012,
-      "text_lines": 14743,
+      "bytes": 898634,
+      "text_lines": 14752,
       "code_lines": 0
     },
     {
       "path": "apps/web/docs/architecture",
       "files": 33,
       "direct_files": 33,
-      "bytes": 437713,
-      "text_lines": 6309,
+      "bytes": 438309,
+      "text_lines": 6318,
       "code_lines": 0
     },
     {
@@ -444,9 +444,9 @@
       "path": "apps/web/scripts",
       "files": 76,
       "direct_files": 73,
-      "bytes": 1465112,
-      "text_lines": 20068,
-      "code_lines": 18968
+      "bytes": 1471855,
+      "text_lines": 20171,
+      "code_lines": 19061
     },
     {
       "path": "apps/web/scripts/test-support",
@@ -458,19 +458,19 @@
     },
     {
       "path": "apps/web/src",
-      "files": 599,
+      "files": 600,
       "direct_files": 1,
-      "bytes": 3253849,
-      "text_lines": 76715,
-      "code_lines": 68680
+      "bytes": 3265923,
+      "text_lines": 76987,
+      "code_lines": 68910
     },
     {
       "path": "apps/web/src/app",
       "files": 140,
       "direct_files": 5,
-      "bytes": 824781,
-      "text_lines": 20653,
-      "code_lines": 18246
+      "bytes": 825083,
+      "text_lines": 20656,
+      "code_lines": 18249
     },
     {
       "path": "apps/web/src/app/admin",
@@ -684,17 +684,17 @@
       "path": "apps/web/src/app/api",
       "files": 88,
       "direct_files": 0,
-      "bytes": 436588,
-      "text_lines": 12228,
-      "code_lines": 10570
+      "bytes": 436890,
+      "text_lines": 12231,
+      "code_lines": 10573
     },
     {
       "path": "apps/web/src/app/api/admin",
       "files": 9,
       "direct_files": 0,
-      "bytes": 54069,
-      "text_lines": 1523,
-      "code_lines": 1308
+      "bytes": 54371,
+      "text_lines": 1526,
+      "code_lines": 1311
     },
     {
       "path": "apps/web/src/app/api/admin/analytics",
@@ -748,9 +748,9 @@
       "path": "apps/web/src/app/api/admin/fact-sheet-judges",
       "files": 1,
       "direct_files": 1,
-      "bytes": 4925,
-      "text_lines": 136,
-      "code_lines": 119
+      "bytes": 5227,
+      "text_lines": 139,
+      "code_lines": 122
     },
     {
       "path": "apps/web/src/app/api/admin/human-assignments",
@@ -1812,17 +1812,17 @@
       "path": "apps/web/src/components",
       "files": 187,
       "direct_files": 0,
-      "bytes": 1039002,
-      "text_lines": 20997,
-      "code_lines": 19530
+      "bytes": 1041273,
+      "text_lines": 21040,
+      "code_lines": 19572
     },
     {
       "path": "apps/web/src/components/admin",
       "files": 33,
       "direct_files": 1,
-      "bytes": 239239,
-      "text_lines": 4736,
-      "code_lines": 4462
+      "bytes": 241510,
+      "text_lines": 4779,
+      "code_lines": 4504
     },
     {
       "path": "apps/web/src/components/admin/assignment",
@@ -1860,9 +1860,9 @@
       "path": "apps/web/src/components/admin/labs",
       "files": 3,
       "direct_files": 3,
-      "bytes": 66215,
-      "text_lines": 1480,
-      "code_lines": 1384
+      "bytes": 68486,
+      "text_lines": 1523,
+      "code_lines": 1426
     },
     {
       "path": "apps/web/src/components/admin/results",
@@ -2090,11 +2090,11 @@
     },
     {
       "path": "apps/web/src/lib",
-      "files": 268,
+      "files": 269,
       "direct_files": 7,
-      "bytes": 1387011,
-      "text_lines": 34939,
-      "code_lines": 30848
+      "bytes": 1396512,
+      "text_lines": 35165,
+      "code_lines": 31033
     },
     {
       "path": "apps/web/src/lib/assistant",
@@ -2164,25 +2164,25 @@
       "path": "apps/web/src/lib/evaluation",
       "files": 42,
       "direct_files": 11,
-      "bytes": 217176,
-      "text_lines": 5734,
-      "code_lines": 4977
+      "bytes": 217730,
+      "text_lines": 5745,
+      "code_lines": 4986
     },
     {
       "path": "apps/web/src/lib/evaluation-agent",
-      "files": 39,
+      "files": 40,
       "direct_files": 28,
-      "bytes": 410918,
-      "text_lines": 10747,
-      "code_lines": 9599
+      "bytes": 419865,
+      "text_lines": 10962,
+      "code_lines": 9775
     },
     {
       "path": "apps/web/src/lib/evaluation-agent/fact-sheet",
-      "files": 11,
-      "direct_files": 11,
-      "bytes": 60179,
-      "text_lines": 1612,
-      "code_lines": 1343
+      "files": 12,
+      "direct_files": 12,
+      "bytes": 69126,
+      "text_lines": 1827,
+      "code_lines": 1519
     },
     {
       "path": "apps/web/src/lib/evaluation/admin-results",
@@ -2196,15 +2196,15 @@
       "path": "apps/web/src/lib/evaluation/labs",
       "files": 6,
       "direct_files": 3,
-      "bytes": 29498,
-      "text_lines": 896,
-      "code_lines": 784
+      "bytes": 30052,
+      "text_lines": 907,
+      "code_lines": 793
     },
     {
       "path": "apps/web/src/lib/evaluation/labs/client",
       "files": 3,
       "direct_files": 3,
-      "bytes": 12220,
+      "bytes": 12259,
       "text_lines": 362,
       "code_lines": 316
     },
@@ -8595,6 +8595,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/scripts/fact-sheet-judges.test.mjs",
+      "category": "web regression test",
+      "bytes": 55881,
+      "kind": "text",
+      "lines": 958,
+      "nonblank_lines": 879,
+      "sha256": "eec5d359af86a01c4efbc6c5aa496cc0f063f1f5bb336c1a734c5bd238fff8be",
+      "language": "JavaScript",
+      "code_lines": 871,
+      "comment_lines": 8,
+      "blank_lines": 79
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/4ed398524ba45c1f.json",
       "category": "versioned data/processed",
       "bytes": 40055,
@@ -8996,19 +9009,6 @@
       "code_lines": 796,
       "comment_lines": 0,
       "blank_lines": 62
-    },
-    {
-      "path": "apps/web/scripts/fact-sheet-judges.test.mjs",
-      "category": "web regression test",
-      "bytes": 49138,
-      "kind": "text",
-      "lines": 855,
-      "nonblank_lines": 784,
-      "sha256": "52ffc7c3fc254a50c4eb43d87f59cb32e3427ddee4ab4c8d8d002b69d7f4a1b7",
-      "language": "JavaScript",
-      "code_lines": 778,
-      "comment_lines": 6,
-      "blank_lines": 71
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/253b1ef76296c8bf.json",
@@ -13353,6 +13353,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/components/admin/labs/fact-judge-lab-screen.tsx",
+      "category": "web feature presentation",
+      "bytes": 23522,
+      "kind": "text",
+      "lines": 515,
+      "nonblank_lines": 491,
+      "sha256": "3ef4b586d889e60ef2c35035ab0433e0e0489b7912266cba5624e466d4cfe339",
+      "language": "TypeScript",
+      "code_lines": 491,
+      "comment_lines": 0,
+      "blank_lines": 24
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/bb620728c8885f8c.json",
       "category": "versioned data/processed",
       "bytes": 23385,
@@ -13433,11 +13446,11 @@
     {
       "path": "apps/web/docs/CURRENT_SYSTEM_TECHNICAL_DOCUMENTATION.md",
       "category": "documentation/instructions",
-      "bytes": 20585,
+      "bytes": 20611,
       "kind": "text",
       "lines": 505,
       "nonblank_lines": 396,
-      "sha256": "765b0caaa799e4fd5bd14ac0a54a1cab98da391c03b198f08f4f36a6eb0775d5",
+      "sha256": "068e4f8840de4a5026d7ad5bc698cec256117de3c97510bcf1c44014b7eb834a",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -14079,19 +14092,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/components/admin/labs/fact-judge-lab-screen.tsx",
-      "category": "web feature presentation",
-      "bytes": 21251,
-      "kind": "text",
-      "lines": 472,
-      "nonblank_lines": 449,
-      "sha256": "9a3aafe6b54405584c373a507cc797621aeb816b39a8b41d47df50b5b5f0448e",
-      "language": "TypeScript",
-      "code_lines": 449,
-      "comment_lines": 0,
-      "blank_lines": 23
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/advisable_w8_before_d196d02c-9948-4d1a-a356-2a7245398318.txt",
@@ -17240,6 +17240,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/run.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 13219,
+      "kind": "text",
+      "lines": 327,
+      "nonblank_lines": 302,
+      "sha256": "a22dcc36a430adbc774a7267f58319796ed69688122b64895d60e4cd0e97ff6c",
+      "language": "TypeScript",
+      "code_lines": 288,
+      "comment_lines": 14,
+      "blank_lines": 25
+    },
+    {
       "path": "docs/archive/legacy-vcdeck/IMPLEMENTATION_SUMMARY.md",
       "category": "documentation/instructions",
       "bytes": 10906,
@@ -17849,19 +17862,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/run.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 11504,
-      "kind": "text",
-      "lines": 288,
-      "nonblank_lines": 264,
-      "sha256": "fc6a4e91e99ad7ee823a018a3fcfd5eed4b7173309e2bdbd95ab437a94b8327b",
-      "language": "TypeScript",
-      "code_lines": 253,
-      "comment_lines": 11,
-      "blank_lines": 24
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/drive-pdf-downloads/recovery-attempts/a8_049_swagon_102322.pdf_1qrw0edubgq5tbh3nwjmuu3hzshx78sbd_3.head.txt",
@@ -19502,6 +19502,19 @@
       "blank_lines": 15
     },
     {
+      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/types.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 6906,
+      "kind": "text",
+      "lines": 240,
+      "nonblank_lines": 219,
+      "sha256": "ff1c3fc5bc61b56f8b385ec143ccec39636d30143d8a3493703825594d561691",
+      "language": "TypeScript",
+      "code_lines": 178,
+      "comment_lines": 41,
+      "blank_lines": 21
+    },
+    {
       "path": "infra/supabase/migrations/50_atomic_manual_profile_writes.sql",
       "category": "ordered database migration",
       "bytes": 13384,
@@ -20150,19 +20163,6 @@
       "code_lines": 173,
       "comment_lines": 15,
       "blank_lines": 25
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/types.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 6124,
-      "kind": "text",
-      "lines": 213,
-      "nonblank_lines": 194,
-      "sha256": "6fb3d451bda8bdaa75b6990988c7a9662b5949891c35d07f29d24dc00fb8a55e",
-      "language": "TypeScript",
-      "code_lines": 158,
-      "comment_lines": 36,
-      "blank_lines": 19
     },
     {
       "path": "apps/web/docs/architecture/dashboard-workspace-patterns.md",
@@ -21374,6 +21374,19 @@
       "blank_lines": 16
     },
     {
+      "path": "apps/web/src/lib/evaluation/labs/fact-judge-lab-model.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 6641,
+      "kind": "text",
+      "lines": 178,
+      "nonblank_lines": 147,
+      "sha256": "04de1434c8bcc88c9e1d8c20c117e0ae8e053542d7596e454de84328ab62e793",
+      "language": "TypeScript",
+      "code_lines": 140,
+      "comment_lines": 7,
+      "blank_lines": 31
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/a8_006_bio_ink_co___ltd__103123_before_3e58e2db-03cb-43f4-b811-a561c6ef2879.txt",
       "category": "versioned data/processed",
       "bytes": 3425,
@@ -22050,19 +22063,6 @@
       "blank_lines": 21
     },
     {
-      "path": "apps/web/src/lib/evaluation/labs/fact-judge-lab-model.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 6126,
-      "kind": "text",
-      "lines": 167,
-      "nonblank_lines": 137,
-      "sha256": "6dbf43c9071e6bcd3cc1730d00ce5c6daad02e35f70371b73a8a7aba3a30f89b",
-      "language": "TypeScript",
-      "code_lines": 131,
-      "comment_lines": 6,
-      "blank_lines": 30
-    },
-    {
       "path": "research/studies/model-reliability/evidence/full-persona/gemini-7deck-persona-screen/summary.json",
       "category": "curated research evidence",
       "bytes": 4565,
@@ -22416,11 +22416,11 @@
     {
       "path": "apps/web/src/lib/evaluation/labs/client/use-fact-judge-lab.ts",
       "category": "web domain/infrastructure logic",
-      "bytes": 4908,
+      "bytes": 4947,
       "kind": "text",
       "lines": 163,
       "nonblank_lines": 146,
-      "sha256": "81ad2e9c6174f625d705c91bca9144567fc6e5fe87aed695ecd15e840e49c966",
+      "sha256": "dab9768bd2cacafbd760e9a33eeece4a6754525062e1588b8c5f5e44347592a7",
       "language": "TypeScript",
       "code_lines": 145,
       "comment_lines": 1,
@@ -23649,6 +23649,19 @@
       "blank_lines": 20
     },
     {
+      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/recommendations.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 6133,
+      "kind": "text",
+      "lines": 141,
+      "nonblank_lines": 132,
+      "sha256": "b0a7e159be530cb55ac2db39a8fa918c7a39b7b2a63afbe2ab23da042896a64a",
+      "language": "TypeScript",
+      "code_lines": 117,
+      "comment_lines": 15,
+      "blank_lines": 9
+    },
+    {
       "path": "infra/supabase/manual/phase1_apply_new_scoring_config.sql",
       "category": "manual database operation/reference",
       "bytes": 5843,
@@ -23725,6 +23738,19 @@
       "code_lines": 137,
       "comment_lines": 0,
       "blank_lines": 2
+    },
+    {
+      "path": "apps/web/src/app/api/admin/fact-sheet-judges/route.ts",
+      "category": "web API handler",
+      "bytes": 5227,
+      "kind": "text",
+      "lines": 139,
+      "nonblank_lines": 126,
+      "sha256": "16162b87b0eaceab22a46a653e02eae22636ad54065ab3f4ed4351a30634fc27",
+      "language": "TypeScript",
+      "code_lines": 122,
+      "comment_lines": 4,
+      "blank_lines": 13
     },
     {
       "path": "apps/web/src/app/user/teams/[id]/analysis/page.tsx",
@@ -23829,19 +23855,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/app/api/admin/fact-sheet-judges/route.ts",
-      "category": "web API handler",
-      "bytes": 4925,
-      "kind": "text",
-      "lines": 136,
-      "nonblank_lines": 123,
-      "sha256": "9900072331c171cd0f7e0130df18b4f704729e2b4024f61c0315ced757fcef06",
-      "language": "TypeScript",
-      "code_lines": 119,
-      "comment_lines": 4,
-      "blank_lines": 13
     },
     {
       "path": "research/studies/model-reliability/pipelines/pitch-panel/test_criterion_requirements.py",
@@ -25261,6 +25274,19 @@
       "blank_lines": 2
     },
     {
+      "path": "apps/web/docs/architecture/fact-sheet-judge-lab.md",
+      "category": "documentation/instructions",
+      "bytes": 6520,
+      "kind": "text",
+      "lines": 112,
+      "nonblank_lines": 98,
+      "sha256": "26f34b424f060e2a138d3bb2c5ece231305b0a0331912e8c3bdbc6736c6b84d5",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/desktop/src-tauri/migrations/0001_initial.sql",
       "category": "desktop native/configuration",
       "bytes": 4183,
@@ -25779,19 +25805,6 @@
       "code_lines": 91,
       "comment_lines": 4,
       "blank_lines": 9
-    },
-    {
-      "path": "apps/web/docs/architecture/fact-sheet-judge-lab.md",
-      "category": "documentation/instructions",
-      "bytes": 5924,
-      "kind": "text",
-      "lines": 103,
-      "nonblank_lines": 89,
-      "sha256": "4ed7f2526c3bed69c7ae62fc1ee7d62f7e6179e6cf5b3ee4668f170975bd44ec",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "apps/web/src/app/api/user/submissions/video/route.ts",
@@ -28782,6 +28795,19 @@
       "code_lines": 64,
       "comment_lines": 0,
       "blank_lines": 6
+    },
+    {
+      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/config.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 2447,
+      "kind": "text",
+      "lines": 70,
+      "nonblank_lines": 69,
+      "sha256": "9557a77d8991230faaa55d13fc6ebd9b28aeb0f2ffb0cc20a5ea573dd19485a2",
+      "language": "TypeScript",
+      "code_lines": 51,
+      "comment_lines": 18,
+      "blank_lines": 1
     },
     {
       "path": "apps/web/src/app/api/user/branches/[id]/run/route.ts",
@@ -36231,19 +36257,6 @@
       "code_lines": 58,
       "comment_lines": 1,
       "blank_lines": 3
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/fact-sheet/config.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 2130,
-      "kind": "text",
-      "lines": 62,
-      "nonblank_lines": 61,
-      "sha256": "990f862c5ed4ffeac61a790af4f2cccce2430be76a6c5896228e51f2151f3cd7",
-      "language": "TypeScript",
-      "code_lines": 47,
-      "comment_lines": 14,
-      "blank_lines": 1
     },
     {
       "path": "research/studies/blind-review/evidence/full-study/report-source-notes.md",

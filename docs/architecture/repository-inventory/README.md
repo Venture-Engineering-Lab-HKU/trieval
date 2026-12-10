@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-12-10T17:17:42.459Z. Working-tree source fingerprint: `c161c3255537319204a107e911cbe4c32b0f3e9c92df3aa9e72f8c50a7df25ed`.
+Generated: 2026-12-10T18:19:02.218Z. Working-tree source fingerprint: `a444b82d844e58563e0b8883a9b7e1177ae4d475bab802da92bb83707b975ffe`.
 
-4,391 files; 674 folders; 244,228,830 bytes; 990 measured source files; 241,956 code lines (cloc 2.06).
+4,392 files; 674 folders; 244,248,269 bytes; 991 measured source files; 242,279 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -58,8 +58,8 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/lib/evaluation-agent/manual-architecture-test.ts` | 527 | 21544 |
 | `apps/web/src/lib/profiles/settings-manager.ts` | 525 | 23599 |
 | `apps/web/src/lib/media/gemini-video.ts` | 517 | 19465 |
+| `apps/web/src/components/admin/labs/fact-judge-lab-screen.tsx` | 491 | 23522 |
 | `apps/web/src/components/admin/labs/gemini-lab-screen.tsx` | 486 | 25047 |
-| `apps/web/src/app/api/exports/evaluations/route.ts` | 471 | 16219 |
 
 ## Largest text files across the whole repository
 

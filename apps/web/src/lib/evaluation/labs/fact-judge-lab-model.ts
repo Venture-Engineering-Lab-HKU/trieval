@@ -5,6 +5,7 @@ import type {
   FactAgreement,
   FactJudgeLabResult,
   FactReaderId,
+  FactRecommendation,
   FactResult,
   FactSectionRun,
   JudgeVerdict,
@@ -161,7 +162,17 @@ export function judgeSettingsRows(): FactJudgeSettingsRow[] {
   }))
 }
 
-/** Reader calls, plus Jev's single call when it is set up. */
-export function plannedCalls(readerCount: number, runs: number, tieBreaker = false): number {
-  return readerCount * runs * FACT_JUDGE_LAB_SECTIONS_PER_RUN + (tieBreaker ? 1 : 0)
+/** Reader calls, plus Jev's single call when it is set up and the recommendation call. */
+export function plannedCalls(readerCount: number, runs: number, tieBreaker = false, recommendations = false): number {
+  return readerCount * runs * FACT_JUDGE_LAB_SECTIONS_PER_RUN + (tieBreaker ? 1 : 0) + (recommendations ? 1 : 0)
+}
+
+/** For example "Traction · about 0.8 points per judge · critical for 8 judges". */
+export function recommendationMeta(item: FactRecommendation): string {
+  const critical = item.criticalFor.length
+  return [
+    item.label,
+    `about ${item.pointsLost.toFixed(1)} points per judge`,
+    critical ? `critical for ${critical} ${critical === 1 ? 'judge' : 'judges'}` : null,
+  ].filter(Boolean).join(' · ')
 }

@@ -39,6 +39,7 @@ import {
   quotesVerifiedShare,
   rankedVerdicts,
   readerName,
+  recommendationMeta,
   sectionName,
   verdictLabel,
   verdictTone,
@@ -148,6 +149,7 @@ function MethodPanel() {
     'Every answer needs a quote from the deck. Quote not found: one step down.',
     'Readers disagree: the fact is marked Disputed and Jev picks the answer nearest its own reading. Without Jev, the lower answer counts.',
     'Judges are settings, not prompts: fact weights, deal-breakers and a back-it bar.',
+    'DeepSeek writes recommendations for the facts that cost the most points. No score depends on them.',
   ]
   return (
     <AdminOperationsPanel className="space-y-3">
@@ -244,6 +246,36 @@ function JudgesSection({ result }: { result: FactJudgeLabResult }) {
   )
 }
 
+function RecommendationsSection({ result }: { result: FactJudgeLabResult }) {
+  const { recommendations } = result
+  if (!recommendations) return null
+  return (
+    <AdminOperationsSection
+      title="Recommendations"
+      description={`Written by ${recommendations.writer} for the facts that cost this deck the most points across the judges. No score depends on them.`}
+    >
+      {recommendations.ok ? (
+        <ol className="space-y-3">
+          {recommendations.items.map((item, index) => (
+            <li key={item.factId} className="flex gap-3 rounded-[var(--radius-control)] bg-muted/40 p-3">
+              <span className="text-lg font-semibold tabular-nums">{index + 1}</span>
+              <div className="min-w-0 space-y-1">
+                <p className="break-words font-semibold">{item.title}</p>
+                <p className="break-words text-sm">{item.action}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{recommendationMeta(item)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className={cn('break-words rounded-[var(--radius-control)] border p-3 text-sm font-semibold', FACT_JUDGE_LAB_TONES.danger)}>
+          {recommendations.error}
+        </p>
+      )}
+    </AdminOperationsSection>
+  )
+}
+
 function FactsSection({ result }: { result: FactJudgeLabResult }) {
   return (
     <AdminOperationsSection
@@ -325,6 +357,16 @@ function CallsSection({ result }: { result: FactJudgeLabResult }) {
                 <TableCell className="tabular-nums">{reader.outputTokens.toLocaleString('en-US')}</TableCell>
               </TableRow>
             ))}
+            {result.recommendations ? (
+              <TableRow>
+                <TableCell className="font-semibold">{result.recommendations.writer} (recommendations)</TableCell>
+                <TableCell>{result.recommendations.model}</TableCell>
+                <TableCell className="tabular-nums">1</TableCell>
+                <TableCell className="tabular-nums">{result.recommendations.ok ? 0 : 1}</TableCell>
+                <TableCell className="tabular-nums">{(result.recommendations.usage?.inputTokens ?? 0).toLocaleString('en-US')}</TableCell>
+                <TableCell className="tabular-nums">{(result.recommendations.usage?.outputTokens ?? 0).toLocaleString('en-US')}</TableCell>
+              </TableRow>
+            ) : null}
             {result.jev ? (
               <TableRow>
                 <TableCell className="font-semibold">{result.jev.name} (tie-breaker)</TableCell>
@@ -401,7 +443,7 @@ export function FactJudgeLabScreen(state: LabState) {
       <AdminOperationsHero
         eyebrow="Quality lab"
         title="Fact-sheet judges"
-        description="Two AI readers check the same facts and Jev settles the facts they dispute. Code turns the facts into each judge's score."
+        description="Two AI readers check the same facts and Jev settles the facts they dispute. Code turns the facts into each judge's score, and DeepSeek writes the recommendations."
         actions={
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" onClick={copyJson} disabled={!result}>
@@ -459,6 +501,7 @@ export function FactJudgeLabScreen(state: LabState) {
               <>
                 <SummaryPanel result={result} />
                 <JudgesSection result={result} />
+                <RecommendationsSection result={result} />
                 <FactsSection result={result} />
                 <CallsSection result={result} />
               </>
