@@ -59,7 +59,7 @@ export function useFactJudgeLab({ enabled }: { enabled: boolean }) {
   const maxPdfBytes = config?.maxPdfBytes ?? FACT_JUDGE_LAB_DEFAULT_PDF_BYTES
   const minTextCharacters = config?.minTextCharacters ?? FACT_JUDGE_LAB_DEFAULT_MIN_TEXT
   const missingKeys = config ? config.readers.filter((reader) => !reader.configured).map((reader) => reader.envKey) : []
-  const callCount = plannedCalls(config?.readers.length ?? 2, runs)
+  const callCount = plannedCalls(config?.readers.length ?? 2, runs, Boolean(config?.tieBreaker?.configured))
   const inputReady = mode === 'pdf' ? Boolean(file) : text.trim().length >= minTextCharacters
   const canRun = Boolean(config) && missingKeys.length === 0 && inputReady && !running
 

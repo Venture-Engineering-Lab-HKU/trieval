@@ -17,6 +17,7 @@ const consensus = loadWebSource('lib/evaluation-agent/fact-sheet/consensus.ts')
 const scoring = loadWebSource('lib/evaluation-agent/fact-sheet/scoring.ts')
 const judges = loadWebSource('lib/evaluation-agent/fact-sheet/judges.ts')
 const run = loadWebSource('lib/evaluation-agent/fact-sheet/run.ts')
+const jev = loadWebSource('lib/evaluation-agent/fact-sheet/jev.ts')
 const model = loadWebSource('lib/evaluation/labs/fact-judge-lab-model.ts')
 const LAB = loadWebSource('lib/evaluation-agent/fact-sheet/config.ts').FACT_SHEET_LAB_CONFIG
 
@@ -63,6 +64,25 @@ function scriptedReader(id, answer, extra = {}) {
     ...extra,
   }
 }
+
+// Scripted tie-breaker: answers maps question id -> Jev answer.
+function scriptedJev(answers, extra = {}) {
+  const calls = []
+  return {
+    name: 'Jev',
+    model: 'jev-1.14.0',
+    envKey: 'JEV_API_KEY',
+    configured: () => true,
+    calls,
+    async read(request) {
+      calls.push(request)
+      return { answers, model: 'jev-1.14.0', usage: { inputTokens: 6000, outputTokens: 300 } }
+    },
+    ...extra,
+  }
+}
+
+const jevAnswer = (expected, option = Math.round(expected)) => ({ option, expected, confidence: 0.6, probabilities: [] })
 
 function sectionRun(reader, runNumber, section, answers, ok = true) {
   return { reader, model: `${reader}-model`, run: runNumber, section, ok, error: ok ? null : 'failed', answers: ok ? answers : {}, usage: null, attempts: 1, durationMs: 1 }
@@ -217,6 +237,41 @@ test('fact vote: agreed, disputed keeps the lower answer, one reader, missing, s
   assert.equal(sheet.version, questions.FACT_SHEET_VERSION)
 })
 
+test('Jev settles a disputed fact by picking the reader answer nearest its own reading; without Jev the lower answer stays', () => {
+  const runs = allRuns((reader, runNumber, questionId) => {
+    if (['n1', 'n2'].includes(questionId)) return reader === 'claude' ? answer(3) : answer(1)
+    if (questionId === 's2') return reader === 'claude' ? answer(2) : answer(1)
+    return answer(2)
+  })
+  const reading = (answers, ok = true) => ({ ok, model: 'jev-1.14.0', error: ok ? null : 'HTTP 529', answers, usage: null, attempts: 1, durationMs: 1 })
+  const sheet = consensus.buildFactSheet(runs, ['claude', 'deepseek'], 3, reading({ n1: jevAnswer(2), n2: jevAnswer(2.6), t1: jevAnswer(0.4) }))
+  const fact = (id) => sheet.facts.find((item) => item.id === id)
+
+  assert.equal(fact('n2').agreement, 'disputed')
+  assert.equal(fact('n2').settledBy, 'jev')
+  assert.equal(fact('n2').value, 3, "Jev's 2.6 sits nearer Claude's D than DeepSeek's B")
+  assert.equal(fact('n2').quote, QUOTE, 'the kept answer is a reader answer with its checked quote')
+  assert.equal(fact('n1').value, 1, 'halfway between the readers: the lower answer')
+  assert.equal(fact('s2').settledBy, 'lower', 'Jev gave no answer for this fact')
+  assert.equal(fact('s2').value, 1)
+  assert.equal(fact('t1').settledBy, null, 'agreed facts are left alone')
+  assert.equal(fact('t1').value, 2)
+  assert.equal(fact('t1').jev.expected, 0.4, "Jev's reading is kept for display even where readers agree")
+  assert.equal(sheet.stats.settledByJev, 2)
+  assert.equal(typeof sheet.jevScore, 'number')
+  assert.equal(consensus.nearestToJev([1, 3], 2), 1)
+  assert.equal(consensus.nearestToJev([3, 1], 2.01), 3)
+
+  const without = consensus.buildFactSheet(runs, ['claude', 'deepseek'], 3)
+  assert.equal(without.facts.find((item) => item.id === 'n2').value, 1)
+  assert.equal(without.facts.find((item) => item.id === 'n2').settledBy, 'lower')
+  assert.equal(without.jevScore, null)
+  assert.equal(without.stats.settledByJev, 0)
+  const failed = consensus.buildFactSheet(runs, ['claude', 'deepseek'], 3, reading({ n2: jevAnswer(2.6) }, false))
+  assert.equal(failed.facts.find((item) => item.id === 'n2').value, 1, 'a failed Jev call changes nothing')
+  assert.equal(failed.facts.find((item) => item.id === 'n2').jev, null)
+})
+
 function sheetWith(values, agreement = 'agreed', surelyAbsent = []) {
   const facts = questions.FACT_QUESTIONS.map((question) => {
     const value = values[question.id] ?? null
@@ -229,6 +284,8 @@ function sheetWith(values, agreement = 'agreed', surelyAbsent = []) {
       answer: value === null ? null : question.options[value],
       fraction: value === null ? null : value / (question.options.length - 1),
       agreement: value === null ? 'missing' : (typeof agreement === 'function' ? agreement(question.id) : agreement),
+      settledBy: null,
+      jev: null,
       surelyAbsent: surelyAbsent.includes(question.id),
       quote: null,
       votes: [],
@@ -370,6 +427,39 @@ test('runs stop starting calls when the time budget is spent', async () => {
   assert.ok(skipped.every((item) => item.attempts === 0 && /time budget/.test(item.error)))
 })
 
+test('a lab run calls Jev once beside the readers; a failed Jev call or a missing key falls back to the lower answer', async () => {
+  const readersFor = () => [
+    scriptedReader('claude', (questionId) => (questionId === 's2' ? 3 : 2)),
+    scriptedReader('deepseek', (questionId) => (questionId === 's2' ? 1 : 2)),
+  ]
+  const tieBreaker = scriptedJev({ s2: { option: 3, expected: 2.7, confidence: 0.8, probabilities: [0, 0.1, 0.1, 0.8] } })
+  const result = await run.runFactSheetJudges({ text: DECK, source: 'text', readers: readersFor(), jev: tieBreaker, wait: async () => {} })
+  assert.equal(tieBreaker.calls.length, 1, 'one Jev call per deck, whatever the run count')
+  assert.ok(tieBreaker.calls[0].deckText.startsWith('GreenLoop'))
+  assert.ok(tieBreaker.calls[0].timeoutMs <= LAB.tieBreaker.requestTimeoutMs)
+  const s2 = result.sheet.facts.find((fact) => fact.id === 's2')
+  assert.deepEqual([s2.agreement, s2.settledBy, s2.value], ['disputed', 'jev', 3])
+  assert.deepEqual({ ...result.jev, durationMs: 0 }, { name: 'Jev', model: 'jev-1.14.0', ok: true, error: null, attempts: 1, inputTokens: 6000, outputTokens: 300, durationMs: 0 })
+  assert.equal(result.sheet.stats.calls, 24, 'reader calls only; Jev is reported on its own')
+  assert.deepEqual(result.warnings, [])
+
+  const waits = []
+  const down = scriptedJev({}, {
+    async read() { throw Object.assign(new Error('Jev request failed (HTTP 529): overloaded'), { retryable: true, retryAfterMs: null }) },
+  })
+  const fallback = await run.runFactSheetJudges({ text: DECK, source: 'text', readers: readersFor(), runsPerReader: 1, jev: down, wait: async (ms) => { waits.push(ms) } })
+  assert.deepEqual([fallback.jev.ok, fallback.jev.attempts], [false, 3])
+  assert.deepEqual(waits, [LAB.calls.retryDelayMs, LAB.calls.retryDelayMs * 2])
+  assert.deepEqual(fallback.sheet.facts.filter((fact) => fact.id === 's2').map((fact) => [fact.settledBy, fact.value]), [['lower', 1]])
+  assert.match(fallback.warnings.join(' '), /Jev could not read the deck \(Jev request failed \(HTTP 529\): overloaded\); disputed facts keep the lower answer/)
+
+  const unset = scriptedJev({}, { configured: () => false, async read() { throw new Error('must not be called') } })
+  const without = await run.runFactSheetJudges({ text: DECK, source: 'text', readers: readersFor(), runsPerReader: 1, jev: unset, wait: async () => {} })
+  assert.equal(without.jev, null)
+  assert.equal(without.sheet.jevScore, null)
+  assert.deepEqual(without.warnings, [])
+})
+
 test('input guards: too little text, missing keys, truncation and embedded instructions', async () => {
   const ready = [scriptedReader('claude', () => 1), scriptedReader('deepseek', () => 1)]
   await assert.rejects(run.runFactSheetJudges({ text: 'Too short', source: 'text', readers: ready }), { name: 'FactSheetInputError', message: /at least 200 characters/ })
@@ -460,6 +550,81 @@ test('DeepSeek reader uses JSON mode with the schema in the prompt and the confi
   assert.equal(readers.deepSeekReader.configured(), false)
 })
 
+test('Jev gets every fact as a score question with the options as criteria, worst first, at the pinned version', () => {
+  const body = jev.jevRequestBody(DECK)
+  assert.equal(body.model, LAB.tieBreaker.model)
+  assert.deepEqual(body.state, { pitch_deck_text: DECK })
+  assert.deepEqual(Object.keys(body.questions), ids)
+  for (const question of questions.FACT_QUESTIONS) {
+    const asked = body.questions[question.id]
+    assert.equal(asked.type, 'score')
+    assert.deepEqual(asked.criteria, question.options)
+    assert.ok(asked.instructions.startsWith(question.question), question.id)
+  }
+  assert.doesNotMatch(JSON.stringify(body), /Maya|Daniel|deal-breaker/)
+})
+
+test('Jev answers become the most likely option, ties going lower, and a probability-weighted option; malformed answers are left out', () => {
+  const parsed = jev.parseJevAnswers({ answers: {
+    n1: { type: 'score', score: 2.22, confidence: 0.21, probabilities: { 0: 0.07, 1: 0.16, 2: 0.26, 3: 0.51 } },
+    n2: { type: 'score', probabilities: { 0: 0.4, 1: 0.4, 2: 0.2, 3: 0 } },
+    n3: { type: 'noul', probabilities: { 0: 1 } },
+    m1: { type: 'score', probabilities: { 0: 0, 1: 0 } },
+    m2: { type: 'score', confidence: 7, probabilities: { 0: 1, 1: 1, 2: 1, 3: 1 } },
+    zz: { type: 'score', probabilities: { 0: 1 } },
+  } })
+  assert.deepEqual(Object.keys(parsed), ['n1', 'n2', 'm2'])
+  assert.deepEqual([parsed.n1.option, parsed.n1.expected, parsed.n1.confidence], [3, 2.21, 0.21])
+  assert.deepEqual([parsed.n2.option, parsed.n2.expected, parsed.n2.confidence], [0, 0.8, null], 'a tie goes to the lower option')
+  assert.deepEqual([parsed.m2.option, parsed.m2.expected, parsed.m2.confidence], [0, 1.5, 1], 'probabilities are normalised and confidence clamped')
+  assert.deepEqual(parsed.m2.probabilities, [0.25, 0.25, 0.25, 0.25])
+  assert.deepEqual(jev.parseJevAnswers(null), {})
+  assert.deepEqual(jev.parseJevAnswers({ error: 'nope' }), {})
+})
+
+test('Jev client posts to TypeSafe with the key from JEV_API_KEY, keeps the served version and sorts errors for retries', async (t) => {
+  const previous = process.env.JEV_API_KEY
+  t.after(() => { if (previous === undefined) delete process.env.JEV_API_KEY; else process.env.JEV_API_KEY = previous })
+  process.env.JEV_API_KEY = ' jev-test-key '
+  const sent = []
+  let next
+  const client = jev.createJevTieBreaker(async (url, init) => { sent.push({ url, init }); return next() })
+  assert.deepEqual([client.name, client.model, client.envKey, client.configured()], ['Jev', LAB.tieBreaker.model, 'JEV_API_KEY', true])
+
+  next = async () => new Response(JSON.stringify({
+    model: 'jev-1.14.0',
+    answers: { n1: { type: 'score', confidence: 0.9, probabilities: { 0: 0, 1: 0, 2: 0.1, 3: 0.9 } } },
+    usage: { input_tokens: 5000, output_tokens: 20 },
+  }), { status: 200 })
+  const response = await client.read({ deckText: DECK, timeoutMs: 1234 })
+  assert.equal(sent[0].url, LAB.tieBreaker.url)
+  assert.equal(sent[0].init.method, 'POST')
+  assert.equal(sent[0].init.headers.Authorization, 'Bearer jev-test-key')
+  assert.equal(JSON.parse(sent[0].init.body).model, LAB.tieBreaker.model)
+  assert.ok(sent[0].init.signal, 'every call has a timeout')
+  assert.deepEqual([response.model, response.answers.n1.option], ['jev-1.14.0', 3])
+  assert.deepEqual(response.usage, { inputTokens: 5000, outputTokens: 20 })
+
+  const failure = async (status, body, headers) => {
+    next = async () => new Response(body, { status, headers })
+    return client.read({ deckText: DECK, timeoutMs: 1 }).then(() => assert.fail('should throw'), (error) => error)
+  }
+  const limited = await failure(429, 'slow down', { 'retry-after': '3' })
+  assert.deepEqual([limited.retryable, limited.retryAfterMs], [true, 3000])
+  assert.match(limited.message, /HTTP 429/)
+  assert.equal((await failure(529, 'overloaded')).retryable, true)
+  const denied = await failure(401, 'invalid key')
+  assert.equal(denied.retryable, false)
+  assert.doesNotMatch(denied.message, /jev-test-key/)
+  const empty = await failure(200, JSON.stringify({ answers: {} }))
+  assert.deepEqual([empty.retryable, /none of the fact questions/.test(empty.message)], [true, true])
+  next = async () => { throw new Error('socket hang up') }
+  await assert.rejects(client.read({ deckText: DECK, timeoutMs: 1 }), (error) => error.retryable === true && /socket hang up/.test(error.message))
+
+  delete process.env.JEV_API_KEY
+  assert.equal(client.configured(), false)
+})
+
 function fakeRequest(form) {
   return { formData: async () => form }
 }
@@ -478,7 +643,7 @@ function routeFixture({ authorized = true, enabled = true } = {}) {
 }
 
 test('lab route follows the config switch on the deployment, is super-admin only, and validates input before any reading', async (t) => {
-  const saved = { NODE_ENV: process.env.NODE_ENV, ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY }
+  const saved = { NODE_ENV: process.env.NODE_ENV, ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY, JEV_API_KEY: process.env.JEV_API_KEY }
   t.after(() => { for (const [key, value] of Object.entries(saved)) { if (value === undefined) delete process.env[key]; else process.env[key] = value } })
   process.env.NODE_ENV = 'production'
 
@@ -494,6 +659,7 @@ test('lab route follows the config switch on the deployment, is super-admin only
 
   fixture = routeFixture()
   delete process.env.ANTHROPIC_API_KEY
+  delete process.env.JEV_API_KEY
   process.env.DEEPSEEK_API_KEY = 'ds'
   const config = await fixture.route.GET(fakeRequest(new FormData()))
   assert.equal(config.status, 200)
@@ -501,12 +667,19 @@ test('lab route follows the config switch on the deployment, is super-admin only
     ['claude', LAB.readers.claude.model, 'ANTHROPIC_API_KEY', false],
     ['deepseek', LAB.readers.deepseek.model, 'DEEPSEEK_API_KEY', true],
   ])
+  assert.deepEqual(config.body.tieBreaker, { name: 'Jev', model: LAB.tieBreaker.model, envKey: 'JEV_API_KEY', configured: false })
+  process.env.JEV_API_KEY = 'jk'
+  const withJev = await fixture.route.GET(fakeRequest(new FormData()))
+  assert.equal(withJev.body.tieBreaker.configured, true)
+  assert.equal(JSON.stringify(withJev.body).includes('"jk"'), false, 'the Jev key is never returned')
   assert.deepEqual(config.body.runOptions, [...LAB.runs.options])
   assert.equal(config.body.maxPdfBytes, LAB.input.maxPdfBytes)
   assert.equal(JSON.stringify(config.body).includes('"ds"'), false, 'key values are never returned')
+  delete process.env.JEV_API_KEY
   const missing = await fixture.route.POST(fakeRequest(new FormData()))
   assert.equal(missing.status, 503)
   assert.match(missing.body.error, /ANTHROPIC_API_KEY/)
+  assert.doesNotMatch(missing.body.error, /JEV_API_KEY/, 'Jev is optional')
 
   process.env.ANTHROPIC_API_KEY = 'a'
   assert.equal((await fixture.route.POST(fakeRequest(new FormData()))).status, 400)
@@ -525,7 +698,7 @@ test('lab route follows the config switch on the deployment, is super-admin only
   assert.match(shortReply.body.error, /at least 200 characters/)
 })
 
-test('the lab reads only its two provider keys from the environment; its switch and settings are in config.ts', () => {
+test('the lab reads only its provider keys from the environment; its switch and settings are in config.ts', () => {
   const labFolder = 'src/lib/evaluation-agent/fact-sheet'
   const files = [
     ...readdirSync(path.resolve(labFolder)).map((name) => `${labFolder}/${name}`),
@@ -537,7 +710,7 @@ test('the lab reads only its two provider keys from the environment; its switch 
   ]
   const environmentReads = files.flatMap((file) => [...readFileSync(path.resolve(file), 'utf8').matchAll(/process\.env\b.*/g)].map(([line]) => `${file}: ${line.trim()}`))
   assert.deepEqual(environmentReads, [`${labFolder}/readers.ts: process.env[name]?.trim() || undefined`])
-  assert.deepEqual(Object.values(LAB.readers).map((reader) => reader.apiKeyEnv), ['ANTHROPIC_API_KEY', 'DEEPSEEK_API_KEY'])
+  assert.deepEqual([...Object.values(LAB.readers), LAB.tieBreaker].map((provider) => provider.apiKeyEnv), ['ANTHROPIC_API_KEY', 'DEEPSEEK_API_KEY', 'JEV_API_KEY'])
   assert.equal(typeof LAB.enabled, 'boolean')
 })
 
@@ -548,12 +721,13 @@ function labFixture(fetch, messages = [], enabled = true) {
   })
 }
 
-const labConfig = (claudeConfigured = true) => ({
+const labConfig = (claudeConfigured = true, jevConfigured = true) => ({
   ok: true, version: 'fact-sheet-v1', runOptions: [1, 3], defaultRuns: 3, maxPdfBytes: 4 * 1024 * 1024, textLimit: 60000, minTextCharacters: 200,
   readers: [
     { id: 'claude', name: 'Claude', model: 'claude-haiku-5-5', envKey: 'ANTHROPIC_API_KEY', configured: claudeConfigured },
     { id: 'deepseek', name: 'DeepSeek', model: 'deepseek-flash', envKey: 'DEEPSEEK_API_KEY', configured: true },
   ],
+  tieBreaker: { name: 'Jev', model: 'jev-1.14.0', envKey: 'JEV_API_KEY', configured: jevConfigured },
 })
 
 test('lab hook reads setup only when authorized and posts one multipart run per click', async () => {
@@ -571,7 +745,7 @@ test('lab hook reads setup only when authorized and posts one multipart run per 
   assert.equal(calls.length, 1)
   assert.deepEqual(calls[0], ['/api/admin/fact-sheet-judges', { cache: 'no-store' }])
   assert.deepEqual(state.missingKeys, [])
-  assert.equal(state.callCount, 24)
+  assert.equal(state.callCount, 25, '24 reader calls and one Jev call')
   assert.equal(state.canRun, false, 'no deck yet')
 
   state.handleFileChange({ target: { files: [new File(['%PDF'], 'deck.pdf', { type: 'application/pdf' })] } })
@@ -593,7 +767,7 @@ test('lab hook reads setup only when authorized and posts one multipart run per 
   state.setDeckName('GreenLoop')
   state.setRuns(1)
   state = owner.render()
-  assert.equal(state.callCount, 8)
+  assert.equal(state.callCount, 9)
   await state.runLab()
   const [, textInit] = calls[2]
   assert.deepEqual([...textInit.body.keys()], ['text', 'name', 'runs'])
@@ -605,7 +779,7 @@ test('lab hook blocks runs without keys or text and keeps HTTP failures without 
   const calls = []
   const messages = []
   let configured = false
-  const fetch = async (...args) => { calls.push(args); return args[1]?.method === 'POST' ? reply({ error: 'Provider unavailable' }, 502) : reply(labConfig(configured)) }
+  const fetch = async (...args) => { calls.push(args); return args[1]?.method === 'POST' ? reply({ error: 'Provider unavailable' }, 502) : reply(labConfig(configured, false)) }
   const owner = labFixture(fetch, messages)
   await owner.settle()
   await tick()
@@ -653,7 +827,7 @@ test('lab screen renders verdicts, facts, calls and judge settings from a result
 
   const claude = scriptedReader('claude', (questionId) => (questionId === 's2' ? 3 : 2))
   const deepseek = scriptedReader('deepseek', (questionId) => (questionId === 's2' ? 1 : questionId === 'n3' ? 0 : 2))
-  const result = await run.runFactSheetJudges({ text: DECK, source: 'text', name: 'GreenLoop', readers: [claude, deepseek], wait: async () => {} })
+  const result = await run.runFactSheetJudges({ text: DECK, source: 'text', name: 'GreenLoop', readers: [claude, deepseek], jev: scriptedJev({ s2: jevAnswer(2.7, 3) }), wait: async () => {} })
   const screen = loadWebSource('components/admin/labs/fact-judge-lab-screen.tsx')
   const state = {
     mode: 'text', changeMode() {}, file: null, handleFileChange() {}, text: DECK, setText() {}, deckName: 'GreenLoop', setDeckName() {},
@@ -661,15 +835,21 @@ test('lab screen renders verdicts, facts, calls and judge settings from a result
     callCount: 24, canRun: true, running: false, result, error: null, runLab() {}, clear() {}, copyJson() {},
   }
   const html = renderToStaticMarkup(React.createElement(screen.FactJudgeLabScreen, state))
-  for (const text of ['Fact-sheet judges', 'GreenLoop', 'Maya', 'Lina', 'Judge settings', 'Disputed', 'Traction', 'Reading calls', 'claude-model', 'Run 24 calls']) {
+  for (const text of ['Fact-sheet judges', 'GreenLoop', 'Maya', 'Lina', 'Judge settings', 'Disputed', 'Traction', 'Reading calls', 'claude-model', 'Run 24 calls',
+    'Tie-breaker', 'Jev chose', 'Jev&#x27;s own score', 'D · 60%', 'Jev (tie-breaker)', 'jev-1.14.0']) {
     assert.ok(html.includes(text), text)
   }
   assert.ok(html.includes('Key set'))
+  const unsetJev = renderToStaticMarkup(React.createElement(screen.FactJudgeLabScreen, { ...state, config: labConfig(true, false), result: null }))
+  assert.ok(unsetJev.includes('Optional: set JEV_API_KEY'))
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id)
   for (const [, id] of html.matchAll(/<label[^>]*for="([^"]+)"/g)) assert.ok(ids.includes(id), id)
   assert.equal(model.backingCount(result), result.verdicts.filter((verdict) => verdict.backs).length)
   assert.equal(model.rankedVerdicts(result)[0].score, Math.max(...result.verdicts.map((verdict) => verdict.score)))
   assert.equal(model.voteLetters(result.sheet.facts.find((fact) => fact.id === 's2'), 'claude'), 'D D D')
   assert.equal(model.plannedCalls(2, 1), 8)
+  assert.equal(model.plannedCalls(2, 3, true), 25)
+  assert.equal(model.jevLetter(result.sheet.facts.find((fact) => fact.id === 's2')), 'D · 60%')
+  assert.equal(model.jevLetter(result.sheet.facts.find((fact) => fact.id === 'n1')), '—')
   assert.equal(model.judgeSettingsRows()[0].dealBreakers[0], 'Why now')
 })

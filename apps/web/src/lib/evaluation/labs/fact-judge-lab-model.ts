@@ -93,6 +93,12 @@ export function confidenceTone(confidence: number): FactJudgeLabTone {
   return 'danger'
 }
 
+/** Jev's most likely letter and its own confidence, for example "C · 62%". */
+export function jevLetter(fact: FactResult): string {
+  if (!fact.jev) return '—'
+  return fact.jev.confidence === null ? optionLetter(fact.jev.option) : `${optionLetter(fact.jev.option)} · ${formatPercent(fact.jev.confidence)}`
+}
+
 /** Final letter of each run for one reader, for example "C C B". */
 export function voteLetters(fact: FactResult, reader: FactReaderId): string {
   const vote = fact.votes.find((item) => item.reader === reader)
@@ -155,6 +161,7 @@ export function judgeSettingsRows(): FactJudgeSettingsRow[] {
   }))
 }
 
-export function plannedCalls(readerCount: number, runs: number): number {
-  return readerCount * runs * FACT_JUDGE_LAB_SECTIONS_PER_RUN
+/** Reader calls, plus Jev's single call when it is set up. */
+export function plannedCalls(readerCount: number, runs: number, tieBreaker = false): number {
+  return readerCount * runs * FACT_JUDGE_LAB_SECTIONS_PER_RUN + (tieBreaker ? 1 : 0)
 }

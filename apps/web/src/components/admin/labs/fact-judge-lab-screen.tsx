@@ -34,6 +34,7 @@ import {
   formatMegabytes,
   formatPercent,
   formatScore,
+  jevLetter,
   judgeSettingsRows,
   quotesVerifiedShare,
   rankedVerdicts,
@@ -125,6 +126,18 @@ function DeckPanel(state: LabState) {
           </div>
         ))}
       </div>
+
+      {config?.tieBreaker ? (
+        <div className="space-y-2">
+          <span className={FIELD_LABEL}>Tie-breaker</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] bg-muted/40 px-3 py-2 text-sm font-semibold">
+            <span>{config.tieBreaker.name} · {config.tieBreaker.model}</span>
+            <ToneBadge tone={config.tieBreaker.configured ? 'success' : 'warning'}>
+              {config.tieBreaker.configured ? 'Key set' : `Optional: set ${config.tieBreaker.envKey}`}
+            </ToneBadge>
+          </div>
+        </div>
+      ) : null}
     </AdminOperationsPanel>
   )
 }
@@ -133,7 +146,7 @@ function MethodPanel() {
   const steps = [
     'Claude and DeepSeek answer the same 20 fact questions, 3 times each.',
     'Every answer needs a quote from the deck. Quote not found: one step down.',
-    'Readers disagree: the lower answer counts and the fact is marked Disputed.',
+    'Readers disagree: the fact is marked Disputed and Jev picks the answer nearest its own reading. Without Jev, the lower answer counts.',
     'Judges are settings, not prompts: fact weights, deal-breakers and a back-it bar.',
   ]
   return (
@@ -172,13 +185,14 @@ function SummaryPanel({ result }: { result: FactJudgeLabResult }) {
         </ul>
       ) : null}
       <AdminOperationsStats
-        columnsClassName="sm:grid-cols-2 xl:grid-cols-5"
+        columnsClassName="sm:grid-cols-3 xl:grid-cols-6"
         items={[
           { label: 'Facts agreed', value: `${stats.agreed}/${stats.facts}`, tone: stats.agreed >= stats.facts * 0.75 ? 'success' : 'warning' },
-          { label: 'Disputed', value: stats.disputed, tone: stats.disputed > 0 ? 'warning' : 'default' },
+          { label: 'Disputed', value: stats.settledByJev ? `${stats.disputed} (Jev chose ${stats.settledByJev})` : stats.disputed, tone: stats.disputed > 0 ? 'warning' : 'default' },
           { label: 'Quotes verified', value: verified === null ? '—' : formatPercent(verified) },
           { label: 'Judges backing', value: `${backingCount(result)}/${result.verdicts.length}` },
           { label: 'Neutral score', value: formatScore(result.sheet.score) },
+          { label: "Jev's own score", value: formatScore(result.sheet.jevScore) },
         ]}
       />
     </AdminOperationsPanel>
@@ -234,7 +248,7 @@ function FactsSection({ result }: { result: FactJudgeLabResult }) {
   return (
     <AdminOperationsSection
       title="Fact sheet"
-      description="Letters are each run's answer after the quote check, A worst. The kept answer is what every judge scores."
+      description="Letters are each run's answer after the quote check, A worst. Jev shows its most likely letter and its confidence. The kept answer is what every judge scores."
     >
       <div className="space-y-6">
         {factsBySection(result).map((section) => (
@@ -250,6 +264,7 @@ function FactsSection({ result }: { result: FactJudgeLabResult }) {
                   <TableHead>Kept answer</TableHead>
                   <TableHead>Readers</TableHead>
                   {result.sheet.readers.map((reader) => <TableHead key={reader}>{readerName(reader)}</TableHead>)}
+                  {result.jev ? <TableHead>{result.jev.name}</TableHead> : null}
                   <TableHead>Quote</TableHead>
                 </TableRow>
               </TableHeader>
@@ -261,12 +276,14 @@ function FactsSection({ result }: { result: FactJudgeLabResult }) {
                     <TableCell>
                       <div className="flex flex-wrap gap-1">
                         <ToneBadge tone={agreementTone(fact.agreement)}>{AGREEMENT_LABELS[fact.agreement]}</ToneBadge>
+                        {fact.settledBy === 'jev' ? <ToneBadge tone="muted">Jev chose</ToneBadge> : null}
                         {fact.surelyAbsent ? <ToneBadge tone="danger">Surely absent</ToneBadge> : null}
                       </div>
                     </TableCell>
                     {result.sheet.readers.map((reader) => (
                       <TableCell key={reader} className="font-mono tabular-nums">{voteLetters(fact, reader)}</TableCell>
                     ))}
+                    {result.jev ? <TableCell className="whitespace-nowrap font-mono tabular-nums">{jevLetter(fact)}</TableCell> : null}
                     <TableCell className="min-w-[16rem] whitespace-normal text-muted-foreground">
                       {fact.quote ? <q>{fact.quote}</q> : '—'}
                     </TableCell>
@@ -308,6 +325,16 @@ function CallsSection({ result }: { result: FactJudgeLabResult }) {
                 <TableCell className="tabular-nums">{reader.outputTokens.toLocaleString('en-US')}</TableCell>
               </TableRow>
             ))}
+            {result.jev ? (
+              <TableRow>
+                <TableCell className="font-semibold">{result.jev.name} (tie-breaker)</TableCell>
+                <TableCell>{result.jev.model}</TableCell>
+                <TableCell className="tabular-nums">1</TableCell>
+                <TableCell className="tabular-nums">{result.jev.ok ? 0 : 1}</TableCell>
+                <TableCell className="tabular-nums">{result.jev.inputTokens.toLocaleString('en-US')}</TableCell>
+                <TableCell className="tabular-nums">{result.jev.outputTokens.toLocaleString('en-US')}</TableCell>
+              </TableRow>
+            ) : null}
           </TableBody>
         </Table>
         {failures.length ? (
@@ -374,7 +401,7 @@ export function FactJudgeLabScreen(state: LabState) {
       <AdminOperationsHero
         eyebrow="Quality lab"
         title="Fact-sheet judges"
-        description="Two AI readers check the same facts. Code turns the agreed facts into each judge's score."
+        description="Two AI readers check the same facts and Jev settles the facts they dispute. Code turns the facts into each judge's score."
         actions={
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" onClick={copyJson} disabled={!result}>
@@ -394,7 +421,7 @@ export function FactJudgeLabScreen(state: LabState) {
       >
         <AdminOperationsStats
           items={[
-            { label: 'Readers', value: 'Claude + DeepSeek' },
+            { label: 'Readers', value: config?.tieBreaker?.configured ? 'Claude + DeepSeek, Jev' : 'Claude + DeepSeek' },
             { label: 'Runs per reader', value: runs },
             { label: 'Reading calls', value: callCount },
             { label: 'Server keys', value: keysValue, tone: config && !missingKeys.length ? 'success' : config || configError ? 'warning' : 'default' },

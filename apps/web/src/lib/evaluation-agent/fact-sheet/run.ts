@@ -9,6 +9,7 @@ import {
   sectionSchema,
   type ParsedAnswer,
 } from './prompt'
+import type { JevTieBreaker } from './jev'
 import { FACT_SHEET_VERSION, type FactSectionId } from './questions'
 import { normalizeForQuote, quoteFound } from './quote-check'
 import { FACT_SHEET_READERS, type FactReader, type FactReaderError } from './readers'
@@ -18,12 +19,16 @@ import type {
   FactReaderSummary,
   FactRunAnswer,
   FactSectionRun,
+  JevReading,
+  JevSummary,
+  TokenUsage,
 } from './types'
 
-// One lab run: every reader answers every section, several times, in
-// parallel. A failed call is recorded and left out of the vote rather than
-// failing the whole run, and the run stops starting calls when its time budget
-// is spent. Run counts, input limits and call timings are in config.ts.
+// One lab run: every reader answers every section, several times, and Jev, when
+// it is set up, reads the deck once, all in parallel. A failed call is recorded
+// and left out of the vote rather than failing the whole run, and the run stops
+// starting calls when its time budget is spent. Run counts, input limits and
+// call timings are in config.ts.
 
 const RUN_OPTIONS: readonly number[] = FACT_SHEET_LAB_CONFIG.runs.options
 const LIMITS = FACT_SHEET_LAB_CONFIG.input
@@ -95,31 +100,18 @@ function readerFailure(error: unknown): ReaderFailure {
   return { message: message.slice(0, 200) || 'Unknown error', retryable: true, retryAfterMs: null }
 }
 
-async function runJob(job: Job, context: RunContext): Promise<FactSectionRun> {
-  const started = context.now()
-  const prompt = buildSectionPrompt(context.deckText, job.section)
-  const schema = sectionSchema(job.section)
+type Attempted<T> = { ok: true; value: T; attempts: number } | { ok: false; error: string; attempts: number }
+
+/** Calls until it succeeds, fails in a way not worth retrying, runs out of attempts or the run's time budget is spent. */
+async function withAttempts<T>(context: RunContext, timeoutMs: number, call: (timeoutMs: number) => Promise<T>): Promise<Attempted<T>> {
   let attempts = 0
   let lastError = 'The time budget for this run was used up before the call started'
-
   while (attempts < CALLS.maxAttempts) {
     const remaining = context.deadline - context.now()
     if (remaining < CALLS.minAttemptWindowMs) break
     attempts += 1
     try {
-      const response = await job.reader.read({ prompt, schema, timeoutMs: Math.min(CALLS.requestTimeoutMs, remaining) })
-      return {
-        reader: job.reader.id,
-        model: job.reader.model,
-        run: job.run,
-        section: job.section,
-        ok: true,
-        error: null,
-        answers: checkQuotes(parseSectionAnswers(response.value, job.section), context.normalizedDeckText),
-        usage: response.usage,
-        attempts,
-        durationMs: context.now() - started,
-      }
+      return { ok: true, value: await call(Math.min(timeoutMs, remaining)), attempts }
     } catch (error) {
       const failure = readerFailure(error)
       lastError = failure.message
@@ -127,17 +119,45 @@ async function runJob(job: Job, context: RunContext): Promise<FactSectionRun> {
       if (attempts < CALLS.maxAttempts) await context.wait(failure.retryAfterMs ?? CALLS.retryDelayMs * attempts)
     }
   }
+  return { ok: false, error: lastError, attempts }
+}
 
+async function runJob(job: Job, context: RunContext): Promise<FactSectionRun> {
+  const started = context.now()
+  const prompt = buildSectionPrompt(context.deckText, job.section)
+  const schema = sectionSchema(job.section)
+  // Parsing sits inside the attempt, so unreadable output is retried like a failed call.
+  const attempt = await withAttempts(context, CALLS.requestTimeoutMs, async (timeoutMs) => {
+    const response = await job.reader.read({ prompt, schema, timeoutMs })
+    return {
+      answers: checkQuotes(parseSectionAnswers(response.value, job.section), context.normalizedDeckText),
+      usage: response.usage,
+    }
+  })
   return {
     reader: job.reader.id,
     model: job.reader.model,
     run: job.run,
     section: job.section,
-    ok: false,
-    error: lastError,
-    answers: {},
-    usage: null,
-    attempts,
+    ok: attempt.ok,
+    error: attempt.ok ? null : attempt.error,
+    answers: attempt.ok ? attempt.value.answers : {},
+    usage: attempt.ok ? attempt.value.usage : null,
+    attempts: attempt.attempts,
+    durationMs: context.now() - started,
+  }
+}
+
+async function runJev(jev: JevTieBreaker, context: RunContext): Promise<JevReading> {
+  const started = context.now()
+  const attempt = await withAttempts(context, FACT_SHEET_LAB_CONFIG.tieBreaker.requestTimeoutMs, (timeoutMs) => jev.read({ deckText: context.deckText, timeoutMs }))
+  return {
+    ok: attempt.ok,
+    model: attempt.ok ? attempt.value.model : jev.model,
+    error: attempt.ok ? null : attempt.error,
+    answers: attempt.ok ? attempt.value.answers : {},
+    usage: attempt.ok ? attempt.value.usage : null,
+    attempts: attempt.attempts,
     durationMs: context.now() - started,
   }
 }
@@ -154,6 +174,20 @@ async function runPool<T, R>(items: T[], limit: number, worker: (item: T) => Pro
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, lane))
   return results
+}
+
+function summarizeJev(jev: JevTieBreaker, reading: JevReading): JevSummary {
+  const usage: TokenUsage = reading.usage ?? { inputTokens: 0, outputTokens: 0 }
+  return {
+    name: jev.name,
+    model: reading.model,
+    ok: reading.ok,
+    error: reading.error,
+    attempts: reading.attempts,
+    inputTokens: usage.inputTokens,
+    outputTokens: usage.outputTokens,
+    durationMs: reading.durationMs,
+  }
 }
 
 function summarizeReader(reader: FactReader, runs: FactSectionRun[]): FactReaderSummary {
@@ -180,6 +214,8 @@ export type FactSheetRunInput = {
   pages?: number | null
   runsPerReader?: number
   readers?: FactReader[]
+  /** Settles disputed facts when its key is set. Left out, none runs: the route passes Jev. */
+  jev?: JevTieBreaker | null
   now?: () => number
   wait?: (milliseconds: number) => Promise<void>
 }
@@ -208,9 +244,13 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
   }
   const jobsByReader = readers.map((reader) => Array.from({ length: runsPerReader }, (_, index) => index + 1)
     .flatMap((run) => FACT_SECTION_IDS.map((section): Job => ({ reader, run, section }))))
-  const runs = (await Promise.all(jobsByReader.map((jobs) => runPool(jobs, CALLS.concurrencyPerReader, (job) => runJob(job, context))))).flat()
+  const jev = input.jev?.configured() ? input.jev : null
+  const [runs, jevReading] = await Promise.all([
+    Promise.all(jobsByReader.map((jobs) => runPool(jobs, CALLS.concurrencyPerReader, (job) => runJob(job, context)))).then((lists) => lists.flat()),
+    jev ? runJev(jev, context) : Promise.resolve(null),
+  ])
 
-  const sheet = buildFactSheet(runs, readers.map((reader) => reader.id), runsPerReader)
+  const sheet = buildFactSheet(runs, readers.map((reader) => reader.id), runsPerReader, jevReading)
   const warnings: string[] = []
   if (prepared.truncated) {
     warnings.push(`Only the first ${LIMITS.maxDeckCharacters.toLocaleString('en-US')} of ${prepared.characters.toLocaleString('en-US')} characters were read.`)
@@ -220,6 +260,9 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
   }
   if (sheet.stats.failedCalls > 0) {
     warnings.push(`${sheet.stats.failedCalls} of ${sheet.stats.calls} reading calls failed; their answers are left out of the vote.`)
+  }
+  if (jevReading && !jevReading.ok) {
+    warnings.push(`Jev could not read the deck (${jevReading.error}); disputed facts keep the lower answer.`)
   }
 
   return {
@@ -234,6 +277,7 @@ export async function runFactSheetJudges(input: FactSheetRunInput): Promise<Fact
       truncated: prepared.truncated,
     },
     readers: readers.map((reader) => summarizeReader(reader, runs)),
+    jev: jev && jevReading ? summarizeJev(jev, jevReading) : null,
     runsPerReader,
     sheet,
     verdicts: FACT_JUDGES.map((judge) => judgeVerdict(sheet, judge)),

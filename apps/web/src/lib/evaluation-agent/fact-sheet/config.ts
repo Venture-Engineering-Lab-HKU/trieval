@@ -1,8 +1,8 @@
 import { EVALUATION_TEXT_LIMIT } from '../constants'
 
 // Every setting of the fact-sheet judge lab lives here. Nothing in this file is
-// secret: the two provider keys are the only values read from the environment,
-// and this file only names them.
+// secret: the provider keys are the only values read from the environment, and
+// this file only names them.
 export const FACT_SHEET_LAB_CONFIG = {
   // Serves the lab's admin API to super_admin in every environment, the
   // deployment included. Set to false to turn the lab off everywhere.
@@ -25,6 +25,18 @@ export const FACT_SHEET_LAB_CONFIG = {
       reasoningEffort: 'low',
       apiKeyEnv: 'DEEPSEEK_API_KEY',
     },
+  },
+  // TypeSafe's Jev, a typed decision model, settles disputed facts. One call
+  // answers all 20 questions with a probability per option and no quote, so
+  // Jev never adds an answer of its own: it picks the reader answer nearest
+  // its expected option. Optional: without its key a disputed fact keeps the
+  // lower answer. Pinned to the version tested on 2026-12-10.
+  tieBreaker: {
+    name: 'Jev',
+    model: 'jev-1.14.0',
+    url: 'https://api.typesafe.ai/v1/systemone',
+    requestTimeoutMs: 60_000,
+    apiKeyEnv: 'JEV_API_KEY',
   },
   runs: {
     options: [1, 3],

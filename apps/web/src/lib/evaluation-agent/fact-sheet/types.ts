@@ -29,9 +29,32 @@ export type FactSectionRun = {
   durationMs: number
 }
 
+/** Jev's reading of one question. Options count from 0 (worst). */
+export type JevAnswer = {
+  /** Most likely option; a tie goes to the lower one. */
+  option: number
+  /** Probability-weighted option, from 0 to optionCount - 1. */
+  expected: number
+  /** Jev's own confidence, 0 to 1, when it sent one. */
+  confidence: number | null
+  /** Probability of each option, worst first. */
+  probabilities: number[]
+}
+
+/** The tie-breaker's one call for the whole deck. */
+export type JevReading = {
+  ok: boolean
+  model: string
+  error: string | null
+  answers: Record<string, JevAnswer>
+  usage: TokenUsage | null
+  attempts: number
+  durationMs: number
+}
+
 /**
  * agreed: every reader gave the same answer.
- * disputed: readers differ; the lower answer is kept.
+ * disputed: readers differ; Jev picks between their answers, or the lower one is kept.
  * single: only one reader answered (the other failed).
  * missing: nobody answered; the fact is left out of scores.
  */
@@ -55,6 +78,10 @@ export type FactResult = {
   /** value / (optionCount - 1), so 0 is the worst option and 1 the best. */
   fraction: number | null
   agreement: FactAgreement
+  /** How a disputed fact was settled: Jev picked a reader's answer, or the lower answer was kept. */
+  settledBy: 'jev' | 'lower' | null
+  /** Jev's own reading of the fact; null when Jev did not run or skipped it. */
+  jev: JevAnswer | null
   /** Every run of every reader picked option 0, across at least two runs. */
   surelyAbsent: boolean
   /** A verified deck quote that supports the kept answer. */
@@ -70,6 +97,7 @@ export type FactSheetStats = {
   disputed: number
   single: number
   missing: number
+  settledByJev: number
   surelyAbsent: number
   quotesChecked: number
   quotesMissed: number
@@ -86,6 +114,8 @@ export type FactSheet = {
   sections: Array<{ id: FactSectionId; name: string; score: number | null }>
   /** Neutral overall score (base question weights), 1 to 10. */
   score: number | null
+  /** Jev's own neutral score from its probability-weighted options, 1 to 10; null without Jev. */
+  jevScore: number | null
   stats: FactSheetStats
 }
 
@@ -134,6 +164,17 @@ export type FactReaderSummary = {
   outputTokens: number
 }
 
+export type JevSummary = {
+  name: string
+  model: string
+  ok: boolean
+  error: string | null
+  attempts: number
+  inputTokens: number
+  outputTokens: number
+  durationMs: number
+}
+
 export type FactJudgeLabInput = {
   source: 'pdf' | 'text'
   name: string | null
@@ -148,6 +189,8 @@ export type FactJudgeLabResult = {
   createdAt: string
   input: FactJudgeLabInput
   readers: FactReaderSummary[]
+  /** The tie-breaker's call; null when Jev was not set up. */
+  jev: JevSummary | null
   runsPerReader: number
   sheet: FactSheet
   verdicts: JudgeVerdict[]
@@ -160,6 +203,8 @@ export type FactJudgeLabConfig = {
   ok: true
   version: string
   readers: Array<{ id: FactReaderId; name: string; model: string; envKey: string; configured: boolean }>
+  /** Optional: runs need only the readers' keys. */
+  tieBreaker: { name: string; model: string; envKey: string; configured: boolean }
   runOptions: number[]
   defaultRuns: number
   maxPdfBytes: number

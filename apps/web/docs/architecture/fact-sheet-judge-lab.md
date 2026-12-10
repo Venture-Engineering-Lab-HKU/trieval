@@ -1,8 +1,9 @@
 # Fact-sheet judge lab
 
 A diagnostic for the proposed judging engine: two AI readers check the same
-fixed facts about a deck, and code turns the agreed facts into each judge's
-score. It is a lab, not production scoring. The default judge-owned agent
+fixed facts about a deck, TypeSafe's Jev settles the facts they dispute, and
+code turns the facts into each judge's score. It is a lab, not production
+scoring. The default judge-owned agent
 ([judge-owned-pitch-agent.md](judge-owned-pitch-agent.md)) is unchanged.
 
 ## Why
@@ -13,6 +14,14 @@ With typed fact questions, quote checks and a median of three runs, Claude
 and DeepSeek ranked decks alike (0.89 Spearman, the same as one model run
 twice, 0.88), and judges written as settings stayed distinct (0.77 between
 judges) while staying stable across models (0.85).
+
+Jev is a typed decision model: it answers each question with a probability
+per option and writes no text. On the same 10 decks (real-Jev test,
+2026-12-10), ranking agreement with the human graders was 0.77 for the
+Claude + DeepSeek vote that keeps the lower answer and 0.83 when Jev picks
+between the two answers on disputed facts. Jev as a third vote that keeps
+the lowest answer fell to 0.71, so it only breaks ties. Ten decks cannot
+rule out luck; confirm on about 30 graded decks.
 
 ## Flow
 
@@ -26,9 +35,15 @@ judges) while staying stable across models (0.85).
 3. Quote check: every answer above A needs a verbatim deck quote. A quote
    not found in the deck drops the answer one step.
 4. Vote: per reader, the lower median of its runs; across readers, the same
-   answer is `agreed`, different answers keep the lower one as `disputed`.
-   `single` and `missing` mark failed calls. A fact is `surelyAbsent` only
-   when every run of every reader picked A.
+   answer is `agreed` and different answers are `disputed`. On a disputed
+   fact Jev (`jev-1.14.0`, one call per deck for all 20 questions) picks the
+   reader answer nearest its probability-weighted option, a tie going to the
+   lower one; without Jev the lower answer is kept. Jev never adds an answer
+   of its own, so every kept answer passed a reader's quote check. `single`
+   and `missing` mark failed calls. A fact is `surelyAbsent` only when every
+   run of every reader picked A; Jev does not change it. Jev's own neutral
+   score, from its probability-weighted options, is shown beside the
+   sheet's.
 5. Judges: settings, not prompts. Fact weights (9 critical, 3 important,
    1 minor, 0 ignored) from the 2026-10-23 compiled priorities; critical
    facts are deal-breakers that cap the score at 5.5 only when surely
@@ -45,6 +60,7 @@ judges) while staying stable across models (0.85).
 | Questions, prompt, schema, parsing | `src/lib/evaluation-agent/fact-sheet/questions.ts`, `prompt.ts` |
 | Quote check | `src/lib/evaluation-agent/fact-sheet/quote-check.ts` |
 | Readers (Anthropic SDK, OpenAI SDK for DeepSeek) | `src/lib/evaluation-agent/fact-sheet/readers.ts` |
+| Tie-breaker (TypeSafe's Jev over fetch) | `src/lib/evaluation-agent/fact-sheet/jev.ts` |
 | Vote and fact sheet | `src/lib/evaluation-agent/fact-sheet/consensus.ts` |
 | Judge settings and scoring | `src/lib/evaluation-agent/fact-sheet/judges.ts`, `scoring.ts` |
 | On/off switch and every lab setting | `src/lib/evaluation-agent/fact-sheet/config.ts` |
@@ -57,18 +73,20 @@ judges) while staying stable across models (0.85).
 - Settings are in `config.ts`, not the environment: the on/off switch
   (`enabled`), reader models, run counts, input limits and call timings.
   Nothing in it is secret.
-- The environment holds only the two provider keys, `ANTHROPIC_API_KEY` and
-  `DEEPSEEK_API_KEY` (the second is the reviewer panel's existing key). A run
-  is refused until both are set; there is no single-reader mode.
+- The environment holds only the provider keys: `ANTHROPIC_API_KEY`,
+  `DEEPSEEK_API_KEY` (the reviewer panel's existing key) and the optional
+  `JEV_API_KEY`. A run is refused until both reader keys are set; there is
+  no single-reader mode. Without `JEV_API_KEY`, or when Jev's call fails,
+  disputed facts keep the lower answer.
 - The route is an admin API, not a dev-only one: while `enabled` is true it
   answers `super_admin` in every environment, the deployment included, and
   returns 404 to everyone when it is false. GET reports which server keys are
   present (booleans, never values); POST runs a deck.
 - The page is reached by URL (`/admin/quality-lab/fact-judges`) and is not
   added to navigation. It never runs on load.
-- Calls run six at a time per reader, with up to three attempts for rate
-  limits, timeouts, server errors and unreadable output (refusals and auth
-  errors are not retried). No new attempt starts after 220 seconds, inside
+- Calls run six at a time per reader, beside Jev's single call, with up to
+  three attempts for rate limits, overload, timeouts, server errors and
+  unreadable output (refusals and auth errors are not retried). No new attempt starts after 220 seconds, inside
   the route's 300 second limit. A failed call is shown and left out of the
   vote. Nothing is stored.
 

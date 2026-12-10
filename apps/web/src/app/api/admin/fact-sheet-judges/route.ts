@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 import { FACT_SHEET_LAB_CONFIG } from '@/lib/evaluation-agent/fact-sheet/config'
+import { jevTieBreaker } from '@/lib/evaluation-agent/fact-sheet/jev'
 import { FACT_SHEET_VERSION } from '@/lib/evaluation-agent/fact-sheet/questions'
 import { FACT_SHEET_READERS } from '@/lib/evaluation-agent/fact-sheet/readers'
 import {
@@ -52,6 +53,12 @@ export async function GET(request: NextRequest) {
       envKey: reader.envKey,
       configured: reader.configured(),
     })),
+    tieBreaker: {
+      name: jevTieBreaker.name,
+      model: jevTieBreaker.model,
+      envKey: jevTieBreaker.envKey,
+      configured: jevTieBreaker.configured(),
+    },
     runOptions: [...FACT_SHEET_LAB_CONFIG.runs.options],
     defaultRuns: FACT_SHEET_LAB_CONFIG.runs.default,
     maxPdfBytes: LIMITS.maxPdfBytes,
@@ -117,6 +124,8 @@ export async function POST(request: NextRequest) {
       name,
       pages,
       runsPerReader: normalizeRunCount(formData.get('runs')),
+      // Optional: without its key, disputed facts keep the lower answer.
+      jev: jevTieBreaker,
     })
     return NextResponse.json(result)
   } catch (error) {

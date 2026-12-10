@@ -43,12 +43,13 @@ export class FactReaderError extends Error {
   }
 }
 
-function shortMessage(error: unknown): string {
+export function shortMessage(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error)
   return message.replace(/\s+/g, ' ').trim().slice(0, 200) || 'Unknown error'
 }
 
-function retryAfterMs(error: unknown): number | null {
+/** The provider's retry-after header, from an SDK error or a fetch Response, capped by config.ts. */
+export function retryAfterMs(error: unknown): number | null {
   const headers = (error as { headers?: { get?: (name: string) => string | null } })?.headers
   const value = typeof headers?.get === 'function' ? headers.get('retry-after') : null
   const seconds = value ? Number(value) : Number.NaN
@@ -67,7 +68,7 @@ export function toReaderError(provider: string, error: unknown): FactReaderError
 }
 
 /** The lab's only read of the environment: the provider API keys named in config.ts. */
-function apiKey(name: string): string | undefined {
+export function apiKey(name: string): string | undefined {
   return process.env[name]?.trim() || undefined
 }
 
