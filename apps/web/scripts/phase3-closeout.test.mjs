@@ -268,15 +268,15 @@ test('Drive picker adopts native modality and preserves browse/resolve selection
 function files(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(dir, entry.name)) : [path.join(dir, entry.name)]) }
 test('whole source inventory has no feature-native buttons, fake dialogs or duplicated six-digit UI palettes', () => {
   const source = path.resolve('src'), all = files(source)
-  assert.equal(all.filter(file => /\/app\/.*\/page\.tsx$/.test(file) || file === path.join(source, 'app/page.tsx')).length, 44)
+  assert.equal(all.filter(file => /\/app\/.*\/page\.tsx$/.test(file) || file === path.join(source, 'app/page.tsx')).length, 45)
   for (const file of all.filter(file => file.endsWith('.tsx') && !file.includes('/components/ui/'))) {
     const text = readFileSync(file, 'utf8')
     assert.doesNotMatch(text, /<button\b|role="dialog"|(?:bg|text|border)-\[#[a-fA-F0-9]{6}\]/, file)
   }
 })
 test('new research/lab/playground screens have type-only controller dependencies and no IO ownership', () => {
-  for (const file of ['components/research/research-catalog-screen.tsx', 'components/research/research-detail-screen.tsx', 'components/admin/labs/gemini-lab-screen.tsx', 'components/admin/labs/quality-lab-screen.tsx', 'components/assistant/surfaces/profile-editor/profile-playground-screen.tsx']) {
-    const source = readFileSync(path.join('src', file), 'utf8'); assert.doesNotMatch(source, /authFetch|\bfetch\(|supabase|from ['"]@\/lib\/.+\/client\/read-/); assert.match(source, /import type.*use(?:Research|Gemini|Quality|Profile)/, file)
+  for (const file of ['components/research/research-catalog-screen.tsx', 'components/research/research-detail-screen.tsx', 'components/admin/labs/gemini-lab-screen.tsx', 'components/admin/labs/quality-lab-screen.tsx', 'components/admin/labs/fact-judge-lab-screen.tsx', 'components/assistant/surfaces/profile-editor/profile-playground-screen.tsx']) {
+    const source = readFileSync(path.join('src', file), 'utf8'); assert.doesNotMatch(source, /authFetch|\bfetch\(|supabase|from ['"]@\/lib\/.+\/client\/read-/); assert.match(source, /import type.*use(?:Research|Gemini|Quality|Profile|FactJudge)/, file)
   }
 })
 
