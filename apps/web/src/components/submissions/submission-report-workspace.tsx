@@ -682,12 +682,13 @@ export function ReportWorkspace({
       ) : !actorId ? (
         <EvaluationResultsView
           reports={branch.reports}
+          panelSummary={branch.panel_summary}
           selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
           onReportSelect={onReportSelect}
         />
       ) : null}
       {actorId ? <SubmissionGrowthWorkspace key={`${actorId}:${branch.branch_id}`} actorId={actorId} versionId={branch.branch_id}
-        reports={branch.reports} selectedReportId={selectedReportId || selectedReport?.evaluation_id || null} onReportSelect={onReportSelect}
+        reports={branch.reports} panelSummary={branch.panel_summary} selectedReportId={selectedReportId || selectedReport?.evaluation_id || null} onReportSelect={onReportSelect}
         materialUrl={branch.file_url} /> : null}
     </>
   )

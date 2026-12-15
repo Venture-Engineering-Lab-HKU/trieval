@@ -527,6 +527,12 @@ test('a written point becomes one line, with its slide; a missing fix falls back
   assert.equal(built.deck.backers, built.summary.pass_count)
   assert.equal(built.deck.strengths[0].written, true)
   assert.equal(built.deck.strengths[1]?.written ?? false, false)
+  // The summary shows the first concerns; the rest add only their fixes.
+  assert.equal(built.deck.concerns.length, config.jevQuestions.report.deckConcerns)
+  assert.deepEqual([...built.deck.concerns, ...built.deck.moreFixes].map((item) => item.questionId), picks.deck.concerns.map((item) => item.questionId))
+  assert.equal(built.summary.concerns.length, built.deck.concerns.length)
+  assert.deepEqual(built.summary.recommendations, [...built.deck.concerns, ...built.deck.moreFixes].map((item) => item.fix))
+  assert.equal(built.reviewerEvaluations[0].raw_response.lens, bank.PANEL_JUDGES[0].lens)
 })
 
 test('new jobs record the method, so reports and retries keep the method they started with', () => {

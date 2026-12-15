@@ -67,3 +67,38 @@ export type RubricView = {
   criterionReasoning: Record<string, string>
   slideReferences: Array<{ slide_number?: number | string; reason?: string }>
 }
+
+/** One strength or concern of a Jev question-panel report. */
+export type PanelPoint = {
+  title: string
+  detail: string
+  /** The deck's own words behind the point, found in its text. */
+  quote: string | null
+  slide: number | null
+  /** Concerns: what to change in the deck. */
+  fix: string | null
+  /** The rubric part the point belongs to. */
+  part: string | null
+}
+
+/**
+ * The deck summary of a Jev question-panel report: the panel's verdict, one
+ * headline sentence, the deck's top strengths and concerns, and further fixes.
+ */
+export type PanelSummary = {
+  verdict: string
+  panelScore: number
+  backers: number
+  judges: number
+  headline: string | null
+  strengths: PanelPoint[]
+  concerns: PanelPoint[]
+  moreFixes: PanelPoint[]
+}
+
+/** One judge's own notes in a Jev question-panel report. */
+export type JudgePanelNotes = {
+  lens: string | null
+  strengths: PanelPoint[]
+  concerns: PanelPoint[]
+}

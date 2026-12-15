@@ -124,8 +124,10 @@ export type DeckReport = {
   /** One sentence from the writer: what is strongest and what most holds the deck back. */
   headline: string | null
   strengths: ReportPoint[]
-  /** The first `deckConcerns` are the summary's concerns; every one carries a recommendation. */
+  /** The summary's concerns, most costly first, each with its fix. */
   concerns: ReportPoint[]
+  /** The next most costly answers: the report shows only their fixes. */
+  moreFixes: ReportPoint[]
 }
 
 export type JudgeReport = { comment: string; strengths: ReportPoint[]; concerns: ReportPoint[] }
@@ -163,6 +165,7 @@ export function buildQuestionPanelReport(input: {
   const points = (picks: PointPick[], written: Array<WrittenPoint | null> | undefined) =>
     picks.map((pick, index) => reportPoint(pick, written?.[index], input.answers))
   const backers = input.score.judges.filter((judge) => oneDecimal(judge.overall) >= SCORING.backItScore).length
+  const deckConcerns = points(input.picks.deck.concerns, input.words?.concerns)
   const deck: DeckReport = {
     verdict: verdictLabel(input.score.panel),
     panelScore: twoDecimals(input.score.panel),
@@ -170,7 +173,8 @@ export function buildQuestionPanelReport(input: {
     judges: input.score.judges.length,
     headline: input.words?.headline || null,
     strengths: points(input.picks.deck.strengths, input.words?.strengths),
-    concerns: points(input.picks.deck.concerns, input.words?.concerns),
+    concerns: deckConcerns.slice(0, REPORT.deckConcerns),
+    moreFixes: deckConcerns.slice(REPORT.deckConcerns),
   }
   const judgeReports: Record<string, JudgeReport> = {}
 
@@ -257,6 +261,7 @@ export function buildQuestionPanelReport(input: {
         aggregation: 'none',
         scoring_method: 'jev-questions',
         judge_key: panelJudge.key,
+        lens: panelJudge.lens,
         overall: scored.overall,
         part_weights: Object.fromEntries(scored.parts.map((part) => [part.part, part.weight])),
         panel_score: input.score.panel,
@@ -290,8 +295,8 @@ export function buildQuestionPanelReport(input: {
       decision: 'partial',
       criteria_averages: criteriaAverages,
       strengths: deck.strengths.map(pointText),
-      concerns: deck.concerns.slice(0, REPORT.deckConcerns).map(pointText),
-      recommendations: deck.concerns.map((point) => point.fix || ''),
+      concerns: deck.concerns.map(pointText),
+      recommendations: [...deck.concerns, ...deck.moreFixes].map((point) => point.fix || ''),
     },
   }
 }

@@ -1,15 +1,15 @@
 'use client'
 
 import { useState } from 'react'
-import type { EvaluationResultsReport } from '@/lib/evaluation/reports/contracts'
+import type { EvaluationResultsReport, PanelSummary } from '@/lib/evaluation/reports/contracts'
 import type { GrowthAction } from '@/lib/workspace/submissions/growth/contracts'
 import { useGrowthSection } from '@/lib/workspace/submissions/growth/use-growth-section'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
 import { SubmissionActionPlan } from './submission-action-plan'
 import { SubmissionIntelligenceWorkspace } from './submission-intelligence-workspace'
 
-export function SubmissionGrowthWorkspace({ actorId, versionId, reports, selectedReportId, onReportSelect, materialUrl }: {
-  actorId: string; versionId: string; reports: EvaluationResultsReport[]; selectedReportId?: string | null; onReportSelect: (id: string) => void
+export function SubmissionGrowthWorkspace({ actorId, versionId, reports, panelSummary, selectedReportId, onReportSelect, materialUrl }: {
+  actorId: string; versionId: string; reports: EvaluationResultsReport[]; panelSummary?: PanelSummary | null; selectedReportId?: string | null; onReportSelect: (id: string) => void
   materialUrl?: string | null
 }) {
   const actions = useGrowthSection({ actorId, versionId, section: 'actions' })
@@ -24,9 +24,9 @@ export function SubmissionGrowthWorkspace({ actorId, versionId, reports, selecte
     return saved
   }
   if (actions.forbidden) return reports.length
-    ? <EvaluationResultsView reports={reports} selectedReportId={selectedReportId} onReportSelect={onReportSelect} /> : null
+    ? <EvaluationResultsView reports={reports} panelSummary={panelSummary} selectedReportId={selectedReportId} onReportSelect={onReportSelect} /> : null
   return <>
-    {reports.length ? <EvaluationResultsView reports={reports} selectedReportId={selectedReportId} onReportSelect={onReportSelect} actionPlan={<></>} /> : null}
+    {reports.length ? <EvaluationResultsView reports={reports} panelSummary={panelSummary} selectedReportId={selectedReportId} onReportSelect={onReportSelect} actionPlan={<></>} /> : null}
     <section aria-label="Submission next steps" className="mt-7 min-w-0 space-y-5">
       {taskError ? <p role="alert" className="text-sm text-destructive">{taskError}</p> : null}
       <div role="region" aria-label="Action plan">

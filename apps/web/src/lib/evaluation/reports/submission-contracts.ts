@@ -90,14 +90,14 @@ export type AgentReportRow = {
   recommendations?: string[] | null
   reviewer_count: number
   created_at: string
-  evaluation_jobs?: {
-    rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
-    evaluation_depth?: 'fast' | 'detailed' | null
-    model_snapshot?: Record<string, unknown> | null
-  } | Array<{
-    rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
-    evaluation_depth?: 'fast' | 'detailed' | null
-    model_snapshot?: Record<string, unknown> | null
-  }> | null
+  evaluation_jobs?: AgentReportJob | AgentReportJob[] | null
   reviewer_evaluations?: ReviewerEvaluationRow[] | null
+}
+
+type AgentReportJob = {
+  rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
+  evaluation_depth?: 'fast' | 'detailed' | null
+  model_snapshot?: Record<string, unknown> | null
+  /** Only the deck summary a Jev question-panel job saved in its ledger. */
+  evaluation_evidence?: { panel_summary?: unknown } | Array<{ panel_summary?: unknown }> | null
 }
