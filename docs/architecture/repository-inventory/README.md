@@ -1,8 +1,8 @@
 # Repository inventory
 
-Generated: 2026-12-10T18:19:02.218Z. Working-tree source fingerprint: `a444b82d844e58563e0b8883a9b7e1177ae4d475bab802da92bb83707b975ffe`.
+Generated: 2026-12-15T08:09:38.800Z. Working-tree source fingerprint: `9d989fdeaa8d936f9cee1bd8e3890c05e25502fbbb0a3142306f80cd19bfa45c`.
 
-4,392 files; 674 folders; 244,248,269 bytes; 991 measured source files; 242,279 code lines (cloc 2.06).
+4,406 files; 675 folders; 244,422,505 bytes; 1003 measured source files; 244,824 code lines (cloc 2.06).
 
 ## Complete reports
 
@@ -41,8 +41,9 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | File | Code lines | Bytes |
 |---|---:|---:|
 | `apps/web/src/lib/evaluation-agent/gemini-direct-pdf-lab.ts` | 1459 | 56269 |
+| `apps/web/src/lib/evaluation-agent/question-panel/questions.ts` | 1139 | 40431 |
+| `apps/web/src/lib/evaluation-agent/job-runner.ts` | 1021 | 40431 |
 | `apps/web/src/app/user/new-submission/page.tsx` | 1009 | 56194 |
-| `apps/web/src/lib/evaluation-agent/job-runner.ts` | 988 | 38447 |
 | `apps/web/src/components/submissions/submission-report-workspace.tsx` | 958 | 47357 |
 | `apps/web/src/components/evaluation/evaluation-results-view.tsx` | 864 | 50489 |
 | `apps/web/src/components/submissions/pitch-input-shelf.tsx` | 775 | 33444 |
@@ -59,7 +60,6 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `apps/web/src/lib/profiles/settings-manager.ts` | 525 | 23599 |
 | `apps/web/src/lib/media/gemini-video.ts` | 517 | 19465 |
 | `apps/web/src/components/admin/labs/fact-judge-lab-screen.tsx` | 491 | 23522 |
-| `apps/web/src/components/admin/labs/gemini-lab-screen.tsx` | 486 | 25047 |
 
 ## Largest text files across the whole repository
 
@@ -83,5 +83,5 @@ The current optional cloc tool was downloaded over verified HTTPS from `https://
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_openai_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9031 | 408444 |
 | `research/studies/a5-a8/reports/legacy-pitch-workspace/calibrated_pipeline_deepseek_benchmark_2026-06-29/calibrated_pipeline_benchmark_results.json` | 9004 | 426650 |
 | `research/studies/blind-review/reports/output/pdf/ai-human-evaluation-report/AI-vs-Human-Evaluation-Detailed-Report.html` | 8122 | 932682 |
-| `apps/web/pnpm-lock.yaml` | 7581 | 255878 |
+| `apps/web/pnpm-lock.yaml` | 7584 | 255953 |
 | `research/studies/blind-review/reports/pilot-results/ten-pair-concurrency-6/ai-blind-10-pair-concurrency-6-pilot-results.json` | 6373 | 289395 |

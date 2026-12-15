@@ -8,6 +8,11 @@ export const RUBRIC_ORDER = [
   'narrative_emotion',
   'risk_execution',
   'visual_deck_quality',
+  // Rubric parts of the Jev question panel (scoring-config.ts, 'jev-questions').
+  'novelty',
+  'market',
+  'solution',
+  'team',
 ]
 
 export type PitchImprovementPriority = 'High' | 'Medium' | 'Low'

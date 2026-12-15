@@ -1,5 +1,11 @@
 # Judge-owned Pitch Deck evaluation agent
 
+> Since 2026-12-15 new default Pitch Deck evaluations are scored by the
+> [Jev question panel](jev-question-panel.md). The shared-evidence method below
+> is unchanged and still selectable: set `method: 'shared-evidence'` in
+> `src/lib/evaluation-agent/scoring-config.ts`. Jobs keep the method they started
+> with. The product output rules below apply to both methods.
+
 This document defines the owner-approved default Pitch Deck evaluation contract
 implemented on 2026-10-18. It replaces the previous default production scoring
 path when, and only when, the active rubric is the built-in Pitch Deck rubric and

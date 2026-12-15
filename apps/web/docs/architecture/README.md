@@ -17,7 +17,9 @@ or for an automatic rollback. Explicit owner-approved visual scope is required.
    the full production build, deployment and live acceptance remain unverified.
 4. [Judge-owned Pitch Deck agent](judge-owned-pitch-agent.md): the explicitly
    approved default ten-judge output, shared-evidence/scoring contract, aggregate
-   suppression and release boundary.
+   suppression and release boundary. Since 2026-12-15 the default panel is scored
+   by the [Jev question panel](jev-question-panel.md); shared evidence is kept
+   and selectable in `scoring-config.ts`.
 5. [Whole repository inventory](../../../../docs/architecture/repository-inventory/README.md):
    complete folder tree, every in-scope file's lines/bytes, ranked source files,
    web routes and reproducible counting rules.
@@ -30,7 +32,7 @@ or for an automatic rollback. Explicit owner-approved visual scope is required.
 | Dashboard and navigation | [Dashboard](dashboard-workspace-patterns.md) |
 | Submission detail and directories | [Detail](submission-detail-responsibilities.md), [directories](submission-directory-patterns.md), [personal directories](personal-directory-patterns.md) |
 | Team workspace and management | [Workspace](team-workspace-patterns.md), [management](team-management-patterns.md), [settings](team-settings-responsibilities.md) |
-| Evaluation reports and reviews | [Judge-owned default agent](judge-owned-pitch-agent.md), [report reads](report-read-responsibilities.md), [report detail](report-detail-patterns.md), [review workflows](review-workflow-patterns.md) |
+| Evaluation reports and reviews | [Jev question panel (default scoring)](jev-question-panel.md), [judge-owned default agent](judge-owned-pitch-agent.md), [report reads](report-read-responsibilities.md), [report detail](report-detail-patterns.md), [review workflows](review-workflow-patterns.md) |
 | Fact-sheet judges (diagnostic lab) | [Fact-sheet judge lab](fact-sheet-judge-lab.md) |
 | Saved action plans, competitor discovery and applications | [Submission growth workspaces](submission-growth-workspaces.md) |
 | Comparison and admin results | [Comparison](comparison-workflow-responsibilities.md), [admin results](admin-results-responsibilities.md) |

@@ -22,6 +22,8 @@ import type {
   StartEvaluationInput,
 } from './types'
 import { DEFAULT_PITCH_DECK_TEMPLATE, JUDGE_OWNED_REPORT_VERSION } from './judge-owned-scoring'
+import { questionPanelModelSnapshot } from './question-panel/job'
+import type { PitchDeckScoringMethod } from './scoring-config'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
@@ -43,6 +45,8 @@ export async function createEvaluationJob(input: {
   settings: EffectiveEvaluationSettings
   selectedJudgeIds: string[]
   usesJudgeOwnedTemplate: boolean
+  /** How the default Pitch Deck panel is scored; set only with the judge-owned template. */
+  scoringMethod?: PitchDeckScoringMethod
   profileSnapshot?: Record<string, unknown>
   materialContentType?: string | null
 }): Promise<string> {
@@ -71,7 +75,11 @@ export async function createEvaluationJob(input: {
         rejection_reasons: input.settings.rejection_reasons,
       },
       prompt_snapshot: input.settings.evaluation_prompt_template,
-      model_snapshot: {
+      // The 'shared-evidence' snapshot below is unchanged, so its reports keep
+      // ranking with the ones made before the 'jev-questions' method existed.
+      model_snapshot: input.usesJudgeOwnedTemplate && input.scoringMethod === 'jev-questions'
+        ? questionPanelModelSnapshot({ evaluationDepth, configuredReviewerProvider: input.settings.default_llm_provider })
+        : {
         report_contract_version: input.usesJudgeOwnedTemplate ? JUDGE_OWNED_REPORT_VERSION : 'legacy-panel-report',
         aggregation: input.usesJudgeOwnedTemplate ? 'none' : 'panel-summary',
         evaluation_template: input.usesJudgeOwnedTemplate ? DEFAULT_PITCH_DECK_TEMPLATE : null,

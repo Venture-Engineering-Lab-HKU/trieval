@@ -7,7 +7,7 @@ import {
 import { getUserEffectiveEvaluationSettings } from '@/lib/profiles/user-evaluation-config'
 import { resolveEvaluationProfileRuntime } from '@/lib/profiles/evaluation-profiles'
 import type { EvaluationMetric, Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
-import { normalizeDeckEvidence } from './deck-evidence'
+import { formatDeckEvidence, normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
 import { incrementReviewerWorkloads, selectReviewers } from './judge-selection'
 import {
@@ -44,6 +44,9 @@ import {
   isDefaultPitchDeckRubric,
 } from './judge-owned-scoring'
 import { readSharedEvidence } from './shared-evidence-reader'
+import { PITCH_DECK_SCORING_CONFIG } from './scoring-config'
+import { isQuestionPanelSnapshot, QUESTION_PANEL_TEMPLATE, questionPanelMaterial } from './question-panel/job'
+import { runQuestionPanel } from './question-panel/run'
 import { isJudgeOwnedModelSnapshot } from '@/lib/evaluation/reports/report-contract'
 
 type DeckRow = {
@@ -613,6 +616,8 @@ export async function startEvaluationJob(input: {
       ? [...selectedJudges].sort((left, right) =>
           (defaultJudgeOrder.get(left.judge_id) ?? 999) - (defaultJudgeOrder.get(right.judge_id) ?? 999))
       : selectedJudges
+    // Read once, so the job and its profile snapshot always name the same method.
+    const scoringMethod = usesJudgeOwnedTemplate ? PITCH_DECK_SCORING_CONFIG.method : undefined
     const jobId = await createEvaluationJob({
       db: input.db,
       payload: {
@@ -627,9 +632,12 @@ export async function startEvaluationJob(input: {
       settings,
       selectedJudgeIds: judges.map((judge) => judge.judge_id),
       usesJudgeOwnedTemplate,
+      scoringMethod,
       profileSnapshot: {
         ...(profileRuntime?.snapshot || {}),
-        ...(usesJudgeOwnedTemplate ? { evaluation_template: DEFAULT_PITCH_DECK_TEMPLATE } : {}),
+        ...(usesJudgeOwnedTemplate
+          ? { evaluation_template: scoringMethod === 'jev-questions' ? QUESTION_PANEL_TEMPLATE : DEFAULT_PITCH_DECK_TEMPLATE }
+          : {}),
       },
       materialContentType: deck.content_type ?? 'pdf',
     })
@@ -864,10 +872,38 @@ async function runEvaluationJobInner(input: {
 
     let directLabResult: GeminiDirectLabResult | null = null
     let sharedEvidenceLedger: Awaited<ReturnType<typeof readSharedEvidence>> | null = null
+    let questionPanelLedger: Record<string, unknown> | null = null
     let reviewerEvaluations: ReviewerEvaluationResult[]
     let summary: EvaluationReportSummary
 
-    if (isJudgeOwnedModelSnapshot(job.model_snapshot)) {
+    if (isJudgeOwnedModelSnapshot(job.model_snapshot) && isQuestionPanelSnapshot(job.model_snapshot)) {
+      // 'jev-questions' (scoring-config.ts): Jev answers each judge's questions
+      // from the deck's text and slide images; code scores; DeepSeek writes.
+      const panelRun = await withOpikSpan({
+        name: 'evaluation.jev_question_panel',
+        type: 'tool',
+        input: {
+          content_type: deck.content_type || 'pdf',
+          judge_count: judges.length,
+        },
+        output: (run) => ({
+          reviewer_count: run.reviewerEvaluations.length,
+          panel_score: run.summary.average_score,
+        }),
+      }, async () => runQuestionPanel({
+        judges,
+        evaluationDepth: job.evaluation_depth,
+        material: await questionPanelMaterial({
+          mimeType: directReviewMaterial?.mimeType ?? null,
+          bytes: directReviewMaterial ? await fetchOriginalMaterialBytes(directReviewMaterial.fileUrl) : undefined,
+          // A video pitch has no file Jev can read: it gets the video analysis as text.
+          text: directReviewMaterial ? null : formatDeckEvidence(deckRead.evidence),
+        }),
+      }))
+      questionPanelLedger = panelRun.ledger
+      reviewerEvaluations = panelRun.reviewerEvaluations
+      summary = panelRun.summary
+    } else if (isJudgeOwnedModelSnapshot(job.model_snapshot)) {
       const rubrics = directRubricsFromEvaluationMetrics(settings.evaluation_metrics)
       const pdfBytes = directReviewMaterial?.mimeType === 'application/pdf'
         ? await fetchOriginalMaterialBytes(directReviewMaterial.fileUrl)
@@ -977,6 +1013,7 @@ async function runEvaluationJobInner(input: {
         deck_reader_raw: deckRead.rawOutput,
         direct_pdf_lab_result: directLabResult,
         shared_evidence_ledger: sharedEvidenceLedger,
+        ...(questionPanelLedger ? { question_panel: questionPanelLedger } : {}),
       },
     }))
 
