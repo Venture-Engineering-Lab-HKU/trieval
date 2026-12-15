@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T11:30:07.343Z",
-  "source_fingerprint": "0c544fab771c76903d1ebb75445a5aec5f571a488f7f016cd1316aff6005d2c6",
+  "generated_at": "2026-12-15T11:30:24.010Z",
+  "source_fingerprint": "b62788d9799d3a14fe1160f79a03ae1e4f83117d22b687c99a9678fee86cc3e0",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,13 +17,13 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4414,
-    "folders": 678,
-    "bytes": 244448148,
-    "text_files": 4251,
-    "text_lines": 1503484,
-    "source_files": 1007,
-    "code_lines": 245065
+    "files": 4412,
+    "folders": 677,
+    "bytes": 244437513,
+    "text_files": 4249,
+    "text_lines": 1503383,
+    "source_files": 1006,
+    "code_lines": 244975
   },
   "excluded_listed_paths": [
     {
@@ -34,11 +34,11 @@
   "folders": [
     {
       "path": ".",
-      "files": 4414,
+      "files": 4412,
       "direct_files": 10,
-      "bytes": 244448148,
-      "text_lines": 1503484,
-      "code_lines": 245065
+      "bytes": 244437513,
+      "text_lines": 1503383,
+      "code_lines": 244975
     },
     {
       "path": ".github",
@@ -3314,27 +3314,19 @@
     },
     {
       "path": "infra",
-      "files": 81,
+      "files": 79,
       "direct_files": 0,
-      "bytes": 359960,
-      "text_lines": 7533,
-      "code_lines": 6058
+      "bytes": 349325,
+      "text_lines": 7432,
+      "code_lines": 5968
     },
     {
       "path": "infra/cloudflare",
-      "files": 8,
+      "files": 6,
       "direct_files": 5,
-      "bytes": 24580,
-      "text_lines": 422,
-      "code_lines": 233
-    },
-    {
-      "path": "infra/cloudflare/out",
-      "files": 2,
-      "direct_files": 2,
-      "bytes": 10635,
-      "text_lines": 101,
-      "code_lines": 90
+      "bytes": 13945,
+      "text_lines": 321,
+      "code_lines": 143
     },
     {
       "path": "infra/cloudflare/src",
@@ -26892,19 +26884,6 @@
       "blank_lines": null
     },
     {
-      "path": "infra/cloudflare/out/worker.js",
-      "category": "configuration/resource",
-      "bytes": 3375,
-      "kind": "text",
-      "lines": 93,
-      "nonblank_lines": 92,
-      "sha256": "db5a1b422113b933d47c4bf65344d4e33bf1a7ee0248147ecbf9bef332d13485",
-      "language": "JavaScript",
-      "code_lines": 90,
-      "comment_lines": 2,
-      "blank_lines": 1
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/official-162-drive-downloads/manual_recovery_queue.csv",
       "category": "versioned data/processed",
       "bytes": 43005,
@@ -48544,19 +48523,6 @@
       "lines": 8,
       "nonblank_lines": 8,
       "sha256": "c55fcb98ffb135362487988db08f499fab5ad73361e43ee904bfb698af374f9c",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "infra/cloudflare/out/worker.js.map",
-      "category": "configuration/resource",
-      "bytes": 7260,
-      "kind": "text",
-      "lines": 8,
-      "nonblank_lines": 8,
-      "sha256": "bb139718f72c9f740bb7d135796412c689dec47bd1594f3250cf2dbe800eaf50",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
