@@ -63,16 +63,37 @@ export const PITCH_DECK_SCORING_CONFIG = {
       // The answers that cost the deck the most points get a recommendation.
       recommendations: 5,
     },
+    report: {
+      // What a report holds besides the scores. The code picks each point
+      // from one of Jev's answers; DeepSeek only words it, from the deck.
+      // The deck summary draws on the shared questions every judge asks: this
+      // many strengths, and this many of the recommendations shown as concerns.
+      deckStrengths: 3,
+      deckConcerns: 3,
+      // Each judge adds points from their own questions (then from shared ones
+      // the summary did not use), so judges do not repeat each other.
+      judgeStrengths: 2,
+      judgeConcerns: 2,
+      // An answer counts as a strength at or above this value and as a concern
+      // below the second one (0 is the worst answer level, 1 the best).
+      strengthFrom: 0.75,
+      concernBelow: 0.5,
+    },
     writer: {
-      // DeepSeek writes each judge's comment and the recommendations from the
-      // deck text, the scores and Jev's answers. Optional: without it (or its
-      // key) the report keeps the scores and shows plain-text answers instead.
+      // DeepSeek writes the report's words from the deck text, the scores and
+      // Jev's answers: the verdict line, each strength and concern with the
+      // deck's own words as evidence, each fix, and each judge's comment.
+      // Optional: without it (or its key) the report keeps the scores and shows
+      // plain-text answers instead.
       enabled: true,
       name: 'DeepSeek',
       model: 'deepseek-flash',
       baseUrl: 'https://api.deepseek.com',
       apiKeyEnv: 'DEEPSEEK_API_KEY',
-      maxOutputTokens: 3_000,
+      // One request writes the deck summary; the judges are written this many
+      // to a request, all at the same time.
+      judgesPerCall: 5,
+      maxOutputTokens: 4_000,
       maxDeckCharacters: 20_000,
       requestTimeoutMs: 120_000,
       maxAttempts: 2,

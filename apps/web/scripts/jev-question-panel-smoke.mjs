@@ -1,7 +1,7 @@
 // Scores one PDF with the production 'jev-questions' method, end to end, with
 // the real providers and no database: Jev reads the text and slide images,
 // code scores the 10 default judges, DeepSeek writes the words.
-// Costs about $0.005 per deck (Jev about $0.002, DeepSeek about $0.002).
+// Costs about $0.01 per deck (Jev about $0.002, DeepSeek about $0.008 at peak price).
 //
 //   pnpm run smoke:jev-question-panel [path/to/deck.pdf]
 //
@@ -34,13 +34,23 @@ const writerCost = writer.usage ? writer.usage.inputTokens * DEEPSEEK_PRICE.inpu
 console.log(`Deck: ${filePath}`)
 console.log(`Read: ${reader.text_characters} characters of text, ${reader.slide_images} slide images (${((prepared - started) / 1000).toFixed(1)} s)`)
 console.log(`Jev: ${reader.served_model}, ${reader.questions} questions, ${reader.refused.length} unanswered, ${reader.usage?.inputTokens ?? '?'} input tokens, $${jevCost.toFixed(4)}`)
-console.log(`DeepSeek: ${writer.error ? `failed (${writer.error})` : writer.skipped ? `skipped (${writer.skipped})` : `${writer.comments_written} comments, ${writer.recommendations_written} recommendations, $${writerCost.toFixed(4)} at peak price`}`)
-console.log(`Panel score: ${result.summary.average_score}/10  (${((Date.now() - started) / 1000).toFixed(1)} s in all)`)
+console.log(`DeepSeek: ${writer.error ? `failed (${writer.error})` : writer.skipped ? `skipped (${writer.skipped})` : `${writer.requests} requests, ${writer.points_written} points (${writer.quotes_found} with a quote found in the deck), ${writer.comments_written} comments, $${writerCost.toFixed(4)} at peak price`}`)
+const deck = result.ledger.report.deck
+const point = (item) => `${item.title}: ${item.detail}${item.slide ? ` [slide ${item.slide}]` : ''}${item.quote ? ` "${item.quote}"` : ''}`
+console.log(`\nPanel score: ${result.summary.average_score}/10, ${deck.verdict}, ${deck.backers} of ${deck.judges} judges would back it  (${((Date.now() - started) / 1000).toFixed(1)} s in all)`)
+if (deck.headline) console.log(deck.headline)
+console.log('\nStrengths:')
+for (const item of deck.strengths) console.log(`  + ${point(item)}`)
+console.log('Concerns:')
+for (const item of deck.concerns.slice(0, 3)) console.log(`  - ${point(item)}\n    Fix: ${item.fix}`)
+console.log('Other recommendations:')
+for (const item of deck.concerns.slice(3)) console.log(`  * ${item.fix}`)
 for (const evaluation of result.reviewerEvaluations) {
   const parts = evaluation.rubric_evaluations.map((rubric) => `${rubric.rubric_name} ${rubric.overall_score?.toFixed(1)}`).join(', ')
+  const own = result.ledger.report.judges[evaluation.raw_response.judge_key]
   console.log(`\n${evaluation.judge.name}: ${evaluation.overall_score.toFixed(1)}/10 (${parts})${evaluation.pass_fail ? ', would back it' : ''}`)
-  console.log(`  "${evaluation.comments}"`)
+  console.log(`  "${own.comment}"`)
+  for (const item of own.strengths) console.log(`  + ${point(item)}`)
+  for (const item of own.concerns) console.log(`  - ${point(item)}\n    Fix: ${item.fix}`)
 }
-console.log('\nRecommendations:')
-for (const [index, text] of result.summary.recommendations.entries()) console.log(`  ${index + 1}. ${text}`)
 for (const note of reader.notes) console.log(`Note: ${note}`)
