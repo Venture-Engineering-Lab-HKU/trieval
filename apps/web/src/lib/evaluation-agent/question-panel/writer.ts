@@ -132,8 +132,8 @@ The pitch deck's text follows. Each slide ends with a line like "-- 3 of 18 --".
 const POINT_RULES = `Each point:
 - "title": at most 6 words, naming the point in plain words (not the question).
 - "detail": one short sentence, at most 20 words, with the specific fact, number or name from the deck behind the answer. \
-For a concern, say what the deck shows, what it lacks compared with the stronger deck, and why that matters. Write \
-only about that gap: do not call anything else missing, and never contradict the deck.
+For a concern, say what the deck shows and what it lacks compared with the stronger deck. Write only about that gap: \
+do not call anything else missing, and never contradict the deck.
 - "quote": an exact phrase of 3 to 12 words copied from the deck text that the point is about, or null when the point \
 is about something the deck leaves out.
 - "fix" (concerns only, always given): one concrete change to the deck, at most 20 words, building on what the deck \
@@ -237,10 +237,11 @@ deck: S answers are behind the judge's strengths, C answers behind the judge's c
 ${blocks.join('\n')}
 
 For each judge, write:
-- "comment": two short sentences, at most 40 words, in the judge's own voice ("I ..."), saying why they scored the deck as \
-they did. Let each judge sound like their profile.
+- "comment": one sentence, at most 16 words, in the judge's own voice ("I ..."), giving the main reason for their score: \
+what they like most and what holds them back most, from their S and C answers. It is the only line most readers see \
+from this judge, so make it specific to the deck and let it sound like their profile.
 - "strengths": one point per S answer, in the same order.
-- "concerns": one point per C answer, in the same order, each with a "fix". Say why it matters from this judge's angle.
+- "concerns": one point per C answer, in the same order, each with a "fix", seen from this judge's angle.
 
 ${POINT_RULES}
 
