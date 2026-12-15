@@ -152,6 +152,7 @@ Source paths are relative to `apps/web/src`.
 | `components/submissions/team-submission-workspace.tsx` | Existing forms/tasks and selected report/source/version/raw-data composition |
 | `components/admin/results/{admin-results-header,admin-results-screen,raw-data-modal}.tsx` | Admin actions/recovery and unchanged raw-data contract |
 | `components/evaluation/evaluation-results-view.tsx` | Report/rubric selection, scores, evidence/text and comparison disclosure/matrix |
+| `components/evaluation/panel-report.tsx` | Jev question-panel summary first: verdict band, deck strengths and concerns with fixes, one disclosure per judge (2026-12-15) |
 | `components/evaluation/judge-profile-dialog.tsx` | Controlled native Dialog, profile-display fallbacks and description list |
 | `components/submissions/submission-detail.tsx` | Compatible workspace/modal/drawer/pill/footer exports using shared primitives |
 | `components/submissions/submission-report-workspace.tsx` | Compatible report/evidence exports, version rail, source preview and personal/standalone raw-data view |

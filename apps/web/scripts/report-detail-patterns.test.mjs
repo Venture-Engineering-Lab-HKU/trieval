@@ -309,6 +309,27 @@ test('profile open/close is local and does not select or rerun a report', async 
   assert.deepEqual(calls, [])
   fixture.unmount()
 })
+test('Jev panel judge lines open a judge profile and the comparison without selecting a report', async () => {
+  const calls = []
+  const raw = { report_contract_version: 'judge-owned-pitch-report-jev-questions-v1', aggregation: 'none', lens: 'Vision', points: { strengths: [], concerns: [] } }
+  const reports = [report({ raw_response: raw }), report({ evaluation_id: 'r2', judge_name: 'Second judge', raw_response: raw })]
+  const panelSummary = { verdict: 'Promising', panelScore: 6.8, backers: 1, judges: 2, headline: 'A clear deck.', strengths: [], concerns: [], moreFixes: [] }
+  const fixture = hookCommandFixture('components/evaluation/evaluation-results-view.tsx', 'EvaluationResultsView', { reports, panelSummary, onReportSelect: id => calls.push(id) })
+  let value = await fixture.settle()
+  const view = nodes(value).find(node => node.type.name === 'PanelReport')
+  assert.equal(view.props.summary, panelSummary)
+  view.props.onOpenProfile('r2')
+  value = await fixture.settle()
+  assert.equal(nodes(value).find(node => node.type.name === 'JudgeProfileDialog').props.report.evaluation_id, 'r2')
+  nodes(value).find(node => node.type.name === 'JudgeProfileDialog').props.onClose()
+  value = await fixture.settle()
+  assert.ok(!nodes(value).some(node => node.type.name === 'JudgeProfileDialog'))
+  nodes(value).find(node => node.type.name === 'PanelReport').props.onCompare()
+  value = await fixture.settle()
+  assert.match(nodes(value).find(node => node.type.name === 'JudgeComparisonDialog').props.note, /panel score is the mean/)
+  assert.deepEqual(calls, [])
+  fixture.unmount()
+})
 test('version rail selects identities with independent removal controls and busy guards', () => {
   const calls = [], versions = [branch(), branch({ branch_id: 'v2', status: 'evaluating', latest_report: null, reports: [] })]
   const value = shared.BranchRail({ branches: versions, selectedBranchId: 'v1', onSelect: id => calls.push(['select', id]), onRemove: value => calls.push(['remove', value.branch_id]), removingBranchId: 'v1' })

@@ -654,3 +654,111 @@ test('report domain owns no UI, request, SDK or provider dependency; admin consu
   assert.match(adminController, /reports\/admin-read/)
   assert.match(adminRead, /reports\/admin-read/)
 })
+
+// Jev question panel: the deck summary saved in the job's evidence ledger and
+// the summary-first report view that reads it.
+const panel = loadWebSource('lib/evaluation/reports/panel-summary.ts')
+const jevRaw = (patch = {}) => ({ pipeline: 'jev_question_panel', report_contract_version: 'judge-owned-pitch-report-jev-questions-v1', aggregation: 'none', ...patch })
+const savedPoint = (title, patch = {}) => ({ questionId: 'm1', part: 'market', kind: 'strength', points: 0.2, title, detail: `${title} detail.`, quote: null, slide: null, fix: null, answer: 'Answer', written: true, ...patch })
+const savedDeck = deepFreeze({
+  verdict: 'Promising', panelScore: 6.84, backers: 6, judges: 10, headline: 'Strong customer access, thin traction.',
+  strengths: [savedPoint('Named first customers', { quote: 'HK Manufacturers Association', slide: 12 }), savedPoint('Clear buyer'), { title: ' ', detail: 'No title' }],
+  concerns: [savedPoint('Weak traction', { kind: 'concern', fix: 'Add a dated traction chart.', slide: 7 }), savedPoint('Secondary-only research', { kind: 'concern', fix: 'Add your own interviews.' })],
+  moreFixes: [savedPoint('No risk plan', { kind: 'concern', fix: 'Add a risk table.' }), savedPoint('Unfixed', { kind: 'concern' })],
+})
+const jevJudge = (id, name, score, comment) => result({
+  evaluation_id: id, judge_name: name, overall_score: score, pass_fail: score >= 7, comments: comment,
+  raw_response: jevRaw({ lens: `${name} lens`, points: { strengths: [savedPoint(`${name} strength`)], concerns: [savedPoint(`${name} concern`, { kind: 'concern', fix: `${name} fix.` })] } }),
+  visual_evidence: [{ rubric_id: 'novelty', rubric_name: 'Novelty', score: 7.2 }],
+})
+
+test('Jev panel summary reads the saved deck summary field by field and nothing else', () => {
+  const summary = panel.readPanelSummary(savedDeck)
+  assert.deepEqual([summary.verdict, summary.panelScore, summary.backers, summary.judges], ['Promising', 6.84, 6, 10])
+  assert.deepEqual(summary.strengths.map(point => point.title), ['Named first customers', 'Clear buyer'])
+  assert.deepEqual(summary.strengths[0], { title: 'Named first customers', detail: 'Named first customers detail.', quote: 'HK Manufacturers Association', slide: 12, fix: null, part: 'market' })
+  assert.deepEqual(summary.concerns.map(point => point.fix), ['Add a dated traction chart.', 'Add your own interviews.'])
+  // A further concern shows only its fix, so one without a fix shows nothing.
+  assert.deepEqual(summary.moreFixes.map(point => point.title), ['No risk plan'])
+  for (const bad of [null, [], {}, { ...savedDeck, panelScore: '6.8' }, { ...savedDeck, judges: 0 }, { ...savedDeck, backers: 11 }, { ...savedDeck, verdict: ' ' }]) {
+    assert.equal(panel.readPanelSummary(bad), null)
+  }
+  for (const slide of [0, 2.5, '3', -1]) assert.equal(panel.readPanelPoint({ title: 'T', detail: 'D', slide }).slide, null)
+
+  const row = agentReport({ evaluation_jobs: { ...judgeOwnedJob, evaluation_evidence: { panel_summary: savedDeck } } })
+  assert.equal(panel.submissionPanelSummary(row).headline, 'Strong customer access, thin traction.')
+  assert.equal(panel.submissionPanelSummary({ ...row, evaluation_jobs: [{ ...judgeOwnedJob, evaluation_evidence: [{ panel_summary: savedDeck }] }] }).verdict, 'Promising')
+  // No judge rows means the page shows other reviews, so no summary either; older reports saved none.
+  assert.equal(panel.submissionPanelSummary({ ...row, reviewer_evaluations: [] }), null)
+  assert.equal(panel.submissionPanelSummary(agentReport({ evaluation_jobs: { ...judgeOwnedJob, evaluation_evidence: { panel_summary: null } } })), null)
+  assert.equal(panel.submissionPanelSummary(agentReport()), null)
+  assert.equal(panel.submissionPanelSummary(null), null)
+
+  const notes = panel.judgePanelNotes(jevJudge('maya', 'Maya', 7.4, 'I like it.'))
+  assert.equal(notes.lens, 'Maya lens')
+  assert.deepEqual(notes.concerns.map(point => point.fix), ['Maya fix.'])
+  assert.deepEqual(panel.judgePanelNotes(result()), { lens: null, strengths: [], concerns: [] })
+})
+
+for (const kind of ['personal', 'team']) test(`${kind} report route returns the Jev deck summary, reading only that part of the evidence ledger`, async () => {
+  const jev = agentReport({ evaluation_jobs: { ...judgeOwnedJob, evaluation_evidence: { panel_summary: savedDeck } }, reviewer_evaluations: [reviewer({ raw_response: jevRaw() })] })
+  const responses = [ok('teams', team), ok('decks', [branch]), ok('evaluations', []), ok('evaluation_reports', [jev])]
+  if (kind === 'team') responses.unshift(ok('decks', { deck_id: 'deck-1', team_id: 'team-1', cohort_id: 'cohort-1' }))
+  const fixture = routeFixture(kind, responses)
+  const payload = await (await fixture.get()).json()
+  assert.equal(payload.branches[0].panel_summary.verdict, 'Promising')
+  assert.deepEqual(payload.branches[0].panel_summary.strengths.map(point => point.title), ['Named first customers', 'Clear buyer'])
+  const select = fixture.queries.find(q => q.table === 'evaluation_reports').steps.find(s => s[0] === 'select')[1].replace(/\s+/g, '')
+  assert.match(select, /evaluation_jobs\(rubric_snapshot,evaluation_depth,model_snapshot,evaluation_evidence\(panel_summary:raw_model_output->question_panel->report->deck\)\)/)
+  assert.doesNotMatch(select, /sanitized_evidence_text|structured_evidence|raw_model_output[,)]/)
+})
+
+test('Jev panel report opens with the verdict and deck summary, then one line per judge', () => {
+  const { EvaluationResultsView } = loadWebSource('components/evaluation/evaluation-results-view.tsx')
+  const render = props => renderToStaticMarkup(React.createElement(EvaluationResultsView, props))
+  const reports = [jevJudge('maya', 'Maya', 7.4, 'I like the vision.'), jevJudge('daniel', 'Daniel', 6, 'I see clear pricing.')]
+  const html = render({ reports, panelSummary: panel.readPanelSummary(savedDeck) })
+  let at = 0
+  for (const part of ['Panel verdict', 'Strong customer access, thin traction.', 'Promising · 6 of 10 judges would back it', 'What&#x27;s working',
+    'Named first customers', 'Slide 12', 'HK Manufacturers Association', 'What holds it back', 'Weak traction', 'Fix: ', 'Add a dated traction chart.',
+    '1 more fix', 'No risk plan', 'The judges, one line each', 'Compare all judges', 'Maya', 'Maya lens', '7.4', 'would back it', 'I like the vision.',
+    'Maya strength', 'Maya concern', 'Maya fix.', 'Novelty', 'Judge profile', 'Daniel', '6.0', 'I see clear pricing.']) {
+    const next = html.indexOf(part, at)
+    assert.ok(next >= 0, `missing or out of order: ${part}`)
+    at = next + part.length
+  }
+  assert.match(html, /role="img" aria-label="Panel score 6\.8 out of 10"/)
+  assert.equal((html.match(/would back it<\/span>/g) || []).length, 1)
+  // Judge lines and further fixes are closed native disclosures; every action is the shared Button.
+  assert.equal((html.match(/<details/g) || []).length, 4)
+  assert.doesNotMatch(html, /<details[^>]* open/)
+  assert.equal((html.match(/<button/g) || []).length, (html.match(/data-slot="button"/g) || []).length)
+  assert.doesNotMatch(html, /aria-label="Judge reports"|Average of|No overall judge score|<h1|<main/)
+  // Reports without a saved summary keep the existing judge-owned view.
+  const existing = render({ reports })
+  assert.match(existing, /aria-label="Judge reports"/)
+  assert.doesNotMatch(existing, /Panel verdict|The judges, one line each/)
+  // A legacy panel ignores a summary it could not have.
+  assert.doesNotMatch(render({ reports: [result()], panelSummary: panel.readPanelSummary(savedDeck) }), /Panel verdict/)
+})
+
+test('Jev panel report keeps the report display preferences', () => {
+  const { PanelReport } = loadWebSource('components/evaluation/panel-report.tsx')
+  const reports = [jevJudge('maya', 'Maya', 7.4, 'I like the vision.')]
+  const only = visibleOutputFields => renderToStaticMarkup(React.createElement(PanelReport, {
+    summary: panel.readPanelSummary(savedDeck), reports, visibleOutputFields, onOpenProfile: () => {}, onCompare: () => {},
+  }))
+  const reasoning = only(['reasoning'])
+  assert.match(reasoning, /Strong customer access, thin traction\./)
+  assert.match(reasoning, /I like the vision\./)
+  assert.doesNotMatch(reasoning, /What&#x27;s working|What holds it back|Fix: |Slide 12|Maya strength|Maya concern/)
+  const noReasoning = only(['evidence', 'risks', 'recommendations'])
+  assert.doesNotMatch(noReasoning, /Strong customer access|I like the vision/)
+  for (const part of ['Promising · 6 of 10 judges would back it', 'Named first customers', 'Weak traction detail.', 'Add a dated traction chart.', 'Maya strength']) assert.ok(noReasoning.includes(part), part)
+  const fixes = only(['recommendations'])
+  for (const part of ['What holds it back', 'Weak traction', 'Add a dated traction chart.', '1 more fix', 'Maya fix.']) assert.ok(fixes.includes(part), part)
+  assert.doesNotMatch(fixes, /Weak traction detail\.|Slide 7|What&#x27;s working|Maya strength/)
+  const risks = only(['risks'])
+  assert.match(risks, /Weak traction detail\./)
+  assert.doesNotMatch(risks, /Fix: |more fix/)
+})

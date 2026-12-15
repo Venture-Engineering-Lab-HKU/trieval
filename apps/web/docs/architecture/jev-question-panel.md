@@ -33,11 +33,20 @@ $0.057. The lead over the previous method rests mostly on one deck, so it is
    the weighted mean of the part scores. The panel score is the mean of the judges'
    overall scores. `scripts/jev-question-panel.test.mjs` checks these numbers
    against the test's results for all ten graded decks.
-4. **Write the words.** DeepSeek (`deepseek-flash`, thinking off) gets the deck
-   text, the scores and Jev's answers, and writes one comment per judge in that
-   judge's voice and one recommendation for each of the five answers that cost the
-   deck the most points. It never sets or changes a score. If it fails or has no
-   key, the report keeps the scores and shows plain answers instead.
+4. **Pick the points.** Code picks every strength and concern from one of Jev's
+   answers (`question-panel/points.ts`). The deck summary takes the shared
+   questions: three strong answers from different parts, and the five answers
+   that cost the panel the most points (the first three are shown as concerns, all
+   five get a fix). Each judge adds up to two strengths and two concerns from
+   their own questions, then from weighty shared ones the summary did not use.
+5. **Write the words.** DeepSeek (`deepseek-flash`, thinking off) gets the deck
+   text and the picked answers, and words them: one headline sentence, a title,
+   one sentence and a fix for each point, an exact quote from the deck, and one
+   sentence per judge in that judge's voice. Concerns name the gap to the best
+   answer level. Code keeps a quote, with its slide, only if it finds it in the
+   deck's text. One request writes the summary and one each five judges, in
+   parallel. DeepSeek never sets or changes a score. If a request fails or there
+   is no key, that part of the report keeps plain answers instead.
 
 Unanswered questions count for nothing; the rest of their half is reweighted.
 
@@ -50,8 +59,10 @@ Unanswered questions count for nothing; the rest of their half is reweighted.
 | `question-panel/material.ts` | PDF text and slide images (pdf-parse, @napi-rs/canvas). |
 | `question-panel/jev.ts` | Jev request, answer parsing, retries. |
 | `question-panel/scoring.ts` | Judge, part and panel scores; most costly answers. |
-| `question-panel/writer.ts` | DeepSeek prompt and parsing. |
-| `question-panel/report.ts` | Saved report rows in the judge-owned shape. |
+| `question-panel/points.ts` | Which answers become the report's strengths and concerns. |
+| `question-panel/writer.ts` | DeepSeek prompts, parsing and the quote check. |
+| `question-panel/report.ts` | Saved report rows in the judge-owned shape, and the deck summary. |
+| `src/components/evaluation/panel-report.tsx` | The report page's summary-first view. |
 | `question-panel/run.ts`, `job.ts` | One deck end to end; job snapshot and material. |
 
 `job-runner.ts` picks the method recorded on the job: a job made under
@@ -65,12 +76,25 @@ Reports use the existing judge-owned contract
 (`report_contract_version: judge-owned-pitch-report-jev-questions-v1`), so the
 report pages, exports, analytics filters and the review-group category ranking
 read them without change. Per judge there is one row per rubric part with its
-score, the answers behind it as sub-scores, strengths, concerns and
-recommendations, and the judge's DeepSeek comment. As with the previous method,
-report pages do not show a judge overall or a panel score; both are saved
-(`overall_score` per judge, `average_score` = panel score, and in `raw_response`).
-The evidence row's `raw_model_output.question_panel` keeps Jev's answers, token
-use, the scores and the writer's status for audit.
+score, the answers behind it as sub-scores, and that judge's strengths, concerns
+and fixes in that part; the judge row keeps the one-line comment, the judge's
+lens and all their points (`raw_response.points`). The report's strengths,
+concerns and recommendations hold the deck summary as text, and the panel score
+is saved as `average_score`. The evidence row's `raw_model_output.question_panel`
+keeps Jev's answers, token use, the scores and the writer's status for audit,
+and the whole summary under `report.deck`.
+
+### The report page (owner-approved 2026-12-15)
+
+The submission pages read `report.deck` from the evidence ledger (only that part,
+through the report's job) and open the report with it, summary first: the panel
+score and verdict, the headline, three strengths and three concerns with fixes,
+then one line per judge that opens to the judge's own notes
+(`components/evaluation/panel-report.tsx`, read by
+`lib/evaluation/reports/panel-summary.ts`). This is the only judge-owned view
+that shows the panel score. Reports without a saved summary, from the previous
+method or from before this change, keep the existing judge view. See
+[design.md](../../../../design.md) for the approved layout.
 
 Review-group rankings rank each judge × rubric part, as before, and keep reports
 of the two methods apart.

@@ -1,5 +1,28 @@
 # TriEval web design: preservation and approval contract
 
+## Owner-approved Jev report summary — 15 December 2026
+
+The owner found the submission page's report too long to read: a panel summary
+followed by every judge's own strengths and concerns. After reviewing a sample
+built on a real deck, the owner approved this composition for reports scored by
+the Jev question panel, in this order:
+
+- a dark green verdict band: the panel score ring, one headline sentence and a
+  lime pill with the verdict and how many judges would back the deck;
+- "What's working" and "What holds it back" side by side: each point a card with
+  the deck's own words and slide, each concern with a fix, and the remaining
+  fixes in one closed disclosure;
+- "The judges, one line each": a closed native disclosure per judge with name,
+  lens, score (lime at 7 and above) and one sentence, opening to that judge's own
+  strengths and concerns, part scores and the judge profile. Compare all judges
+  stays a dialog.
+
+This shows the panel score, which judge-owned reports previously withheld.
+Reports of the shared-evidence method, and Jev reports saved before this change,
+keep the existing view. The report display preferences still hide sections. The
+view was checked as a static render at 1280 and 390 pixels, not in a browser
+session of the running app.
+
 ## Owner-approved PDF report export — 7 December 2026
 
 An instructor asked to send evaluation results to students as a PDF. The owner
