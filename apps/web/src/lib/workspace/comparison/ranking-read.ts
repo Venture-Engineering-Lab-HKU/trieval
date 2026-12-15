@@ -1,13 +1,26 @@
 import { createHash } from 'node:crypto'
 import { asOne } from '@/lib/evaluation/reports/relations'
+import { QUESTION_PANEL_PART_IDS, QUESTION_PANEL_REPORT_VERSION } from '@/lib/evaluation-agent/question-panel/contract'
 import type { DeckRow } from './summary-contracts'
 import type { GroupCategoryRanking } from './ranking-contracts'
 
 // Only these persisted contracts define category scores on a 1.0–10.0 scale.
 // Direct-provider metadata describes other legacy outputs and is not this scale.
-// v5, v6 and v7 use different score math; the contract version is part of the
-// model snapshot in every pool signature, so they never share a ranking.
-const RANKABLE_CONTRACTS = new Set(['judge-owned-pitch-report-v5', 'judge-owned-pitch-report-v6', 'judge-owned-pitch-report-v7'])
+// v5, v6, v7 and the Jev question panel use different score math; the contract
+// version is part of the model snapshot in every pool signature, so they never
+// share a ranking.
+const RANKABLE_CONTRACTS = new Set([
+  'judge-owned-pitch-report-v5', 'judge-owned-pitch-report-v6', 'judge-owned-pitch-report-v7', QUESTION_PANEL_REPORT_VERSION,
+])
+
+/** The Jev question panel scores fixed rubric parts; other contracts score the saved rubric's categories. */
+function savedCategory(job: RankingJob, rubricId: string): boolean {
+  if (!record(job.rubric_snapshot) || !Array.isArray(job.rubric_snapshot.metrics)) return false
+  if (record(job.model_snapshot) && job.model_snapshot.report_contract_version === QUESTION_PANEL_REPORT_VERSION) {
+    return QUESTION_PANEL_PART_IDS.includes(rubricId)
+  }
+  return job.rubric_snapshot.metrics.some(metric => record(metric) && metric.id === rubricId)
+}
 
 export type RankingReportRow = {
   report_id: string
@@ -82,8 +95,7 @@ export function groupCategoryRankings(
     if (!report || !deck || !job || !hasRankableContract(report) || row.job_id !== report.job_id ||
       !['completed', 'partial'].includes(job.status || '') || !Number.isFinite(Date.parse(report.created_at)) ||
       !record(model) || typeof model.reviewer !== 'string' || !model.reviewer.trim() ||
-      !record(job.rubric_snapshot) || !Array.isArray(job.rubric_snapshot.metrics) ||
-      !job.rubric_snapshot.metrics.some(metric => record(metric) && metric.id === row.rubric_id) ||
+      !savedCategory(job, row.rubric_id) ||
       typeof job.prompt_snapshot !== 'string' || !job.prompt_snapshot.trim() ||
       !record(job.evaluation_profile_snapshot) || !['fast', 'detailed'].includes(String(job.evaluation_depth)) ||
       (job.user_notes != null && typeof job.user_notes !== 'string') ||

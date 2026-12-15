@@ -1,0 +1,81 @@
+import { EVALUATION_TEXT_LIMIT } from './constants'
+
+/**
+ * How the default Pitch Deck panel (the 10 default judges) is scored.
+ *
+ * - 'jev-questions': Jev (TypeSafe) reads the deck's text and slide images once
+ *   and answers the 20 shared questions plus each judge's own questions. Code
+ *   turns the answers into each judge's scores on four rubric parts (Novelty,
+ *   Market, Solution, Team). DeepSeek then writes each judge's comment and the
+ *   recommendations; it never sets a score. Production method since 15 Dec 2026.
+ * - 'shared-evidence': GPT-6 Luna reads the PDF three times per rubric category
+ *   and code scores the 10 judges from that one shared reading. The production
+ *   method until 15 Dec 2026, kept intact so it can be switched back on.
+ *
+ * Custom profiles and custom judges are not affected: they keep the direct
+ * material reviewer either way.
+ */
+export type PitchDeckScoringMethod = 'jev-questions' | 'shared-evidence'
+
+// Every setting of pitch deck scoring lives here. Nothing in this file is
+// secret: API keys are the only values read from the environment, and this
+// file only names them.
+export const PITCH_DECK_SCORING_CONFIG = {
+  // THE SWITCH. To go back to the previous production scoring, change this to
+  // 'shared-evidence'. New evaluations use the method named here; a finished
+  // report, and a retry of an existing job, keep the method the job started with.
+  method: 'jev-questions' as PitchDeckScoringMethod,
+
+  // Settings of the 'jev-questions' method, as tested on 2026-12-14
+  // (judge-experiment/2026-12-14-final-result).
+  jevQuestions: {
+    reader: {
+      name: 'Jev',
+      // Pinned to the version that was tested.
+      model: 'jev-1.14.0',
+      url: 'https://api.typesafe.ai/v1/systemone',
+      apiKeyEnv: 'JEV_API_KEY',
+      requestTimeoutMs: 180_000,
+      maxAttempts: 3,
+      retryDelayMs: 3_000,
+      maxRetryAfterMs: 30_000,
+    },
+    material: {
+      // Jev reads each slide as an image as well as the PDF's text. Set to
+      // false to send the text only (also tested: rankings agreed 0.98).
+      slideImages: true,
+      slideWidthPx: 1024,
+      jpegQuality: 80,
+      // Slides after this many are not sent as images; the text still is.
+      maxSlides: 40,
+      maxTextCharacters: EVALUATION_TEXT_LIMIT,
+      // A PDF with less text than this and no slide images cannot be scored.
+      minTextCharactersWithoutSlides: 200,
+    },
+    scoring: {
+      // A judge's score is half the shared questions (with that judge's
+      // weights) and half the judge's own questions (design C).
+      sharedQuestionShare: 0.5,
+      // Scores run from 1 to 10. A judge "would back it" at or above this score.
+      backItScore: 7,
+      // Rubric parts below the back-it score and at or above this one are borderline.
+      borderlineScore: 5,
+      // The answers that cost the deck the most points get a recommendation.
+      recommendations: 5,
+    },
+    writer: {
+      // DeepSeek writes each judge's comment and the recommendations from the
+      // deck text, the scores and Jev's answers. Optional: without it (or its
+      // key) the report keeps the scores and shows plain-text answers instead.
+      enabled: true,
+      name: 'DeepSeek',
+      model: 'deepseek-flash',
+      baseUrl: 'https://api.deepseek.com',
+      apiKeyEnv: 'DEEPSEEK_API_KEY',
+      maxOutputTokens: 3_000,
+      maxDeckCharacters: 20_000,
+      requestTimeoutMs: 120_000,
+      maxAttempts: 2,
+    },
+  },
+} as const

@@ -31,7 +31,11 @@ ranking, an investment prediction or a new panel aggregate.
   legacy direct-provider 100-point metadata does not redefine its categories.
   Unknown contracts/settings, errors, missing/out-of-range scores, duplicate
   cells and mismatched report/job references are excluded. A newer incompatible
-  or incomplete report blocks fallback to an older score.
+  or incomplete report blocks fallback to an older score. Reports of the
+  [Jev question panel](jev-question-panel.md) (default scoring since 2026-12-15)
+  also qualify; their categories are the method's fixed rubric parts (Novelty,
+  Market, Solution, Team) rather than the saved rubric's, and their contract
+  version keeps them in rankings separate from earlier reports.
 - Each set needs at least two submissions. Scores sort descending, ties share
   competition ranks (1, 1, 3), and the table discloses its eligible/group counts.
   No cross-judge/category average, pass vote or compatibility overall score is

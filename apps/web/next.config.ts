@@ -17,16 +17,11 @@ const nextConfig: NextConfig = {
     appDocumentPreloading: false,
   },
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
-  serverExternalPackages: ['@google/genai', 'groq-sdk', 'openai', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
-  // Exclude heavy packages that are not needed by deployed server functions.
-  // Runtime imports, including Scout's groq-sdk and pdf-parse-fork, must remain
-  // traceable so Next/Vercel includes them with their serverless routes.
-  outputFileTracingExcludes: {
-    '*': [
-      'node_modules/pdf-parse/**',
-      'node_modules/pdfjs-dist/**',
-    ],
-  },
+  serverExternalPackages: ['@google/genai', '@napi-rs/canvas', 'groq-sdk', 'openai', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
+  // Runtime imports, including Scout's groq-sdk, pdf-parse-fork, and pdf-parse
+  // with pdfjs-dist and @napi-rs/canvas (the Jev question panel renders slide
+  // images with them), must remain traceable so Next/Vercel includes them with
+  // their serverless routes.
   // COOP/COEP headers required for ffmpeg.wasm (SharedArrayBuffer)
   // NOTE: Do not use `next dev --turbopack` — it breaks ffmpeg.wasm WASM loading.
   async headers() {
