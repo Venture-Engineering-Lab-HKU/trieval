@@ -61,6 +61,14 @@ Provider and OCR variables are feature-dependent. The authoritative full list is
 in `apps/web/docs/CURRENT_SYSTEM_TECHNICAL_DOCUMENTATION.md` and examples are in
 `apps/web/.env.example`. Never commit `.env.local` or `.vercel`.
 
+## Temporary Cloudflare hosting
+
+Since the repository moved to the `Venture-Engineering-Lab-HKU` organization,
+Vercel's Hobby plan cannot deploy it. Until that is resolved, `make
+deploy-cloudflare` runs the same `apps/web` server on Cloudflare Containers
+(Workers Paid plan). The setup, secrets handling and costs are in
+`infra/cloudflare/README.md`. It does not change the Vercel project.
+
 ## Make targets
 
 Run `make help` for the current command list. The important gates are:
@@ -71,3 +79,4 @@ Run `make help` for the current command list. The important gates are:
 - `make desktop-installer` creates a local macOS app and DMG.
 - `make release-desktop` creates the release tag that publishes GitHub assets.
 - `make deploy-web` performs an explicit Vercel production deployment.
+- `make deploy-cloudflare` deploys the temporary Cloudflare copy of the web app.

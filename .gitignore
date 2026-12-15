@@ -50,3 +50,9 @@ data/interim/**
 tmp/
 temp/
 .pnpm-store/
+
+# Cloudflare deploy tool state and local secrets
+.wrangler/
+**/.wrangler/
+.dev.vars
+**/.dev.vars

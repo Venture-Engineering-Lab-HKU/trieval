@@ -1,0 +1,24 @@
+// Temporary Cloudflare hosting for Trieval's web app while Vercel cannot
+// deploy the organization repository. Deploy with `make deploy-cloudflare`
+// from the repository root; README.md has the steps.
+{
+  "name": "trieval",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-15",
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "TrievalApp",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": { "dockerfile": "./Dockerfile", "build_context": "../../apps/web" }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "TRIEVAL_APP", "class_name": "TrievalApp" }]
+  },
+  "exports": {
+    "TrievalApp": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

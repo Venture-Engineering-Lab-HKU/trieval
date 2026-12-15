@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T08:09:38.800Z",
-  "source_fingerprint": "9d989fdeaa8d936f9cee1bd8e3890c05e25502fbbb0a3142306f80cd19bfa45c",
+  "generated_at": "2026-12-15T11:30:07.343Z",
+  "source_fingerprint": "0c544fab771c76903d1ebb75445a5aec5f571a488f7f016cd1316aff6005d2c6",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,13 +17,13 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4406,
-    "folders": 675,
-    "bytes": 244422505,
-    "text_files": 4243,
-    "text_lines": 1503035,
-    "source_files": 1003,
-    "code_lines": 244824
+    "files": 4414,
+    "folders": 678,
+    "bytes": 244448148,
+    "text_files": 4251,
+    "text_lines": 1503484,
+    "source_files": 1007,
+    "code_lines": 245065
   },
   "excluded_listed_paths": [
     {
@@ -34,11 +34,11 @@
   "folders": [
     {
       "path": ".",
-      "files": 4406,
+      "files": 4414,
       "direct_files": 10,
-      "bytes": 244422505,
-      "text_lines": 1503035,
-      "code_lines": 244824
+      "bytes": 244448148,
+      "text_lines": 1503484,
+      "code_lines": 245065
     },
     {
       "path": ".github",
@@ -3244,8 +3244,8 @@
       "path": "docs",
       "files": 18,
       "direct_files": 1,
-      "bytes": 380561,
-      "text_lines": 2715,
+      "bytes": 381033,
+      "text_lines": 2724,
       "code_lines": 0
     },
     {
@@ -3292,8 +3292,8 @@
       "path": "docs/operations",
       "files": 1,
       "direct_files": 1,
-      "bytes": 2590,
-      "text_lines": 73,
+      "bytes": 3062,
+      "text_lines": 82,
       "code_lines": 0
     },
     {
@@ -3314,11 +3314,35 @@
     },
     {
       "path": "infra",
-      "files": 73,
+      "files": 81,
       "direct_files": 0,
-      "bytes": 335380,
-      "text_lines": 7111,
-      "code_lines": 5825
+      "bytes": 359960,
+      "text_lines": 7533,
+      "code_lines": 6058
+    },
+    {
+      "path": "infra/cloudflare",
+      "files": 8,
+      "direct_files": 5,
+      "bytes": 24580,
+      "text_lines": 422,
+      "code_lines": 233
+    },
+    {
+      "path": "infra/cloudflare/out",
+      "files": 2,
+      "direct_files": 2,
+      "bytes": 10635,
+      "text_lines": 101,
+      "code_lines": 90
+    },
+    {
+      "path": "infra/cloudflare/src",
+      "files": 1,
+      "direct_files": 1,
+      "bytes": 4736,
+      "text_lines": 116,
+      "code_lines": 83
     },
     {
       "path": "infra/supabase",
@@ -25074,6 +25098,19 @@
       "blank_lines": 7
     },
     {
+      "path": "infra/cloudflare/src/worker.ts",
+      "category": "configuration/resource",
+      "bytes": 4736,
+      "kind": "text",
+      "lines": 116,
+      "nonblank_lines": 103,
+      "sha256": "1892a5efa9e935b0916d0488ca2eb082209edae5351facd6fd43ae6c2efab754",
+      "language": "TypeScript",
+      "code_lines": 83,
+      "comment_lines": 20,
+      "blank_lines": 13
+    },
+    {
       "path": "apps/web/docs/PHASE_EXECUTION_PLAN.md",
       "category": "documentation/instructions",
       "bytes": 3737,
@@ -26855,6 +26892,19 @@
       "blank_lines": null
     },
     {
+      "path": "infra/cloudflare/out/worker.js",
+      "category": "configuration/resource",
+      "bytes": 3375,
+      "kind": "text",
+      "lines": 93,
+      "nonblank_lines": 92,
+      "sha256": "db5a1b422113b933d47c4bf65344d4e33bf1a7ee0248147ecbf9bef332d13485",
+      "language": "JavaScript",
+      "code_lines": 90,
+      "comment_lines": 2,
+      "blank_lines": 1
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/official-162-drive-downloads/manual_recovery_queue.csv",
       "category": "versioned data/processed",
       "bytes": 43005,
@@ -27700,6 +27750,19 @@
       "blank_lines": 12
     },
     {
+      "path": "docs/operations/releases-and-deployment.md",
+      "category": "documentation/instructions",
+      "bytes": 3062,
+      "kind": "text",
+      "lines": 82,
+      "nonblank_lines": 60,
+      "sha256": "a7f528e3d520c4fe2edb153dc221ce0fe85ec053786e8e962924e3f5416f7371",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "research/studies/blind-review/pipelines/build-report-sqlite.mjs",
       "category": "research pipeline",
       "bytes": 2841,
@@ -28259,6 +28322,19 @@
       "blank_lines": 13
     },
     {
+      "path": "infra/cloudflare/README.md",
+      "category": "documentation/instructions",
+      "bytes": 3596,
+      "kind": "text",
+      "lines": 75,
+      "nonblank_lines": 60,
+      "sha256": "07db4fbf3b0f6c8c4750252290236c34f1e606bed5ba696553ea21e642adf30d",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/gemini-pdf-sample/page_results.csv",
       "category": "versioned data/processed",
       "bytes": 22638,
@@ -28439,19 +28515,6 @@
       "code_lines": 62,
       "comment_lines": 0,
       "blank_lines": 11
-    },
-    {
-      "path": "docs/operations/releases-and-deployment.md",
-      "category": "documentation/instructions",
-      "bytes": 2590,
-      "kind": "text",
-      "lines": 73,
-      "nonblank_lines": 53,
-      "sha256": "332628051786644a0b2c05ec5a2d73c8c42ea9c400a106a4f6ecc6938325fd39",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "apps/web/src/app/api/human-assignment-requests/route.ts",
@@ -33420,6 +33483,19 @@
       "blank_lines": 6
     },
     {
+      "path": "Makefile",
+      "category": "configuration/resource",
+      "bytes": 2661,
+      "kind": "text",
+      "lines": 67,
+      "nonblank_lines": 47,
+      "sha256": "f7e669d84c3f993fb8fd04afe6cfcbf78ee6ef0178e33d2963fe487bd6eb35e5",
+      "language": "make",
+      "code_lines": 47,
+      "comment_lines": 0,
+      "blank_lines": 20
+    },
+    {
       "path": "apps/web/src/components/research/research-presentation.tsx",
       "category": "web feature presentation",
       "bytes": 2427,
@@ -37138,6 +37214,19 @@
       "blank_lines": null
     },
     {
+      "path": ".gitignore",
+      "category": "configuration/resource",
+      "bytes": 1053,
+      "kind": "text",
+      "lines": 58,
+      "nonblank_lines": 52,
+      "sha256": "b6d111db89f07a565deabd2021f49846367a88fc718b04a65f38621c2e3dfc85",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "research/studies/a5-a8/reports/legacy-pitch-workspace/cohort4_a8_scores_provenance_2026-08-04/evidence/sheet_1_Fanny.csv",
       "category": "published research report/artifact",
       "bytes": 36417,
@@ -37201,6 +37290,19 @@
       "code_lines": 51,
       "comment_lines": 3,
       "blank_lines": 3
+    },
+    {
+      "path": "infra/cloudflare/deploy.mjs",
+      "category": "configuration/resource",
+      "bytes": 2822,
+      "kind": "text",
+      "lines": 57,
+      "nonblank_lines": 50,
+      "sha256": "2a0ca020283b55be3c62011df8eb962ff19d769997cef0a3503ccb3f2056bc3d",
+      "language": "JavaScript",
+      "code_lines": 37,
+      "comment_lines": 13,
+      "blank_lines": 7
     },
     {
       "path": "apps/web/src/app/user/submissions/page.tsx",
@@ -37422,19 +37524,6 @@
       "code_lines": 54,
       "comment_lines": 0,
       "blank_lines": 1
-    },
-    {
-      "path": "Makefile",
-      "category": "configuration/resource",
-      "bytes": 2168,
-      "kind": "text",
-      "lines": 55,
-      "nonblank_lines": 39,
-      "sha256": "dafd103689445f02529de7e2f962dce9557c627ba3d9df22f8dc9480669de0ba",
-      "language": "make",
-      "code_lines": 39,
-      "comment_lines": 0,
-      "blank_lines": 16
     },
     {
       "path": "apps/web/src/app/api/cohorts/[id]/rubric-groups/[gid]/activate/route.ts",
@@ -37890,19 +37979,6 @@
       "code_lines": 43,
       "comment_lines": 0,
       "blank_lines": 9
-    },
-    {
-      "path": ".gitignore",
-      "category": "configuration/resource",
-      "bytes": 955,
-      "kind": "text",
-      "lines": 52,
-      "nonblank_lines": 47,
-      "sha256": "e244ddee64fcc17b810606a96a52110ae4c7ae1b44ff2f16f362faab84efbc39",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "data/raw/a5-a8/source-workspace/startup_pitch_deck_results/csv/a5_vs_a8_judgments.csv",
@@ -40139,6 +40215,19 @@
       "code_lines": 26,
       "comment_lines": 2,
       "blank_lines": 7
+    },
+    {
+      "path": "infra/cloudflare/Dockerfile",
+      "category": "configuration/resource",
+      "bytes": 1775,
+      "kind": "text",
+      "lines": 35,
+      "nonblank_lines": 33,
+      "sha256": "d02985bbbe62fa644b45d5bbd13935d03768b82d105d8247a7c0acdb5a71c463",
+      "language": "Dockerfile",
+      "code_lines": 23,
+      "comment_lines": 10,
+      "blank_lines": 2
     },
     {
       "path": "apps/web/src/components/layout/content-state.tsx",
@@ -44470,6 +44559,19 @@
       "blank_lines": 2
     },
     {
+      "path": "infra/cloudflare/wrangler.jsonc",
+      "category": "configuration/resource",
+      "bytes": 745,
+      "kind": "text",
+      "lines": 24,
+      "nonblank_lines": 24,
+      "sha256": "fb0d06e80b61de37e140335849c94f142b066f6d6c646d55422ad862794f79bf",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "research/studies/model-reliability/evidence/memory/gemini-5deck-sequences/summary.json",
       "category": "curated research evidence",
       "bytes": 543,
@@ -46431,6 +46533,19 @@
       "code_lines": 12,
       "comment_lines": 0,
       "blank_lines": 2
+    },
+    {
+      "path": "infra/cloudflare/Dockerfile.dockerignore",
+      "category": "configuration/resource",
+      "bytes": 271,
+      "kind": "text",
+      "lines": 14,
+      "nonblank_lines": 14,
+      "sha256": "06e05f0a3da12fc477697ade8b46fd2b8eac6d586d830edf37a5000ce36ece99",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "apps/web/src/lib/workspace/comparison/ranking-contracts.ts",
@@ -48429,6 +48544,19 @@
       "lines": 8,
       "nonblank_lines": 8,
       "sha256": "c55fcb98ffb135362487988db08f499fab5ad73361e43ee904bfb698af374f9c",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "infra/cloudflare/out/worker.js.map",
+      "category": "configuration/resource",
+      "bytes": 7260,
+      "kind": "text",
+      "lines": 8,
+      "nonblank_lines": 8,
+      "sha256": "bb139718f72c9f740bb7d135796412c689dec47bd1594f3250cf2dbe800eaf50",
       "language": null,
       "code_lines": null,
       "comment_lines": null,

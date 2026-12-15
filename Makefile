@@ -6,7 +6,8 @@ DESKTOP_VERSION := $(shell node -p "require('./apps/desktop/package.json').versi
 DESKTOP_TAG ?= desktop-v$(DESKTOP_VERSION)
 
 .PHONY: help install dev-web check check-code check-research build build-web build-desktop \
-	desktop-installer release-desktop vercel-link vercel-env deploy-web
+	desktop-installer release-desktop vercel-link vercel-env deploy-web \
+	cloudflare-login deploy-cloudflare cloudflare-logs
 
 help: ## List the repository automation commands.
 	@awk 'BEGIN {FS = ":.*## "; printf "Trieval commands:\n\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -53,3 +54,14 @@ vercel-env: ## Pull Vercel development variables into the ignored local environm
 
 deploy-web: ## Build and deploy apps/web to the Vercel production environment.
 	$(PNPM) exec vercel deploy --prod --cwd apps/web
+
+WRANGLER ?= npx --yes wrangler@4
+
+cloudflare-login: ## Sign in to Cloudflare for the temporary web hosting (one-time per machine).
+	cd infra/cloudflare && $(WRANGLER) login
+
+deploy-cloudflare: ## Build and deploy apps/web to Cloudflare Containers (needs Docker running; see infra/cloudflare).
+	node infra/cloudflare/deploy.mjs
+
+cloudflare-logs: ## Stream live logs from the Cloudflare deployment.
+	cd infra/cloudflare && $(WRANGLER) tail
