@@ -4,6 +4,7 @@ import { getCohortUserAccess } from '@/lib/workspace/cohort-utils'
 import { formatVersionName } from '@/lib/versions/version-format'
 import type { EvaluationRow, AgentReportRow } from '@/lib/evaluation/reports/submission-contracts'
 import { submissionReportSet } from '@/lib/evaluation/reports/submission-read'
+import { submissionPanelSummary } from '@/lib/evaluation/reports/panel-summary'
 import { asOne } from '@/lib/evaluation/reports/relations'
 
 export async function GET(
@@ -144,7 +145,10 @@ export async function GET(
           evaluation_jobs (
             rubric_snapshot,
             evaluation_depth,
-            model_snapshot
+            model_snapshot,
+            evaluation_evidence (
+              panel_summary:raw_model_output->question_panel->report->deck
+            )
           ),
           reviewer_evaluations (
             reviewer_evaluation_id,
@@ -249,6 +253,7 @@ export async function GET(
           source_type: branch.source_type,
           latest_report: latestReport,
           reports: evaluations,
+          panel_summary: submissionPanelSummary(latestAgentReport),
         }
       }),
     })

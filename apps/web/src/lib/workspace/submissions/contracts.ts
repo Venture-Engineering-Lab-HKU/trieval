@@ -1,5 +1,5 @@
 import type { CustomerEvaluationMode } from '../branches'
-import type { EvaluationReport } from '@/lib/evaluation/reports/contracts'
+import type { EvaluationReport, PanelSummary } from '@/lib/evaluation/reports/contracts'
 export type { EvaluationReport } from '@/lib/evaluation/reports/contracts'
 
 export type BranchPayload = {
@@ -18,4 +18,6 @@ export type BranchPayload = {
   created_at: string
   latest_report: EvaluationReport | null
   reports: EvaluationReport[]
+  /** The deck summary of a Jev question-panel report; absent for every other report. */
+  panel_summary?: PanelSummary | null
 }

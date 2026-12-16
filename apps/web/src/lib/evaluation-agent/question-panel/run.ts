@@ -3,17 +3,20 @@ import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import type { EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult } from '../types'
 import { jevReader, shortMessage, type DeckMaterial, type JevReader } from './jev'
 import { QUESTION_PANEL_BANK_VERSION } from './questions'
+import { pickReportPoints } from './points'
 import { buildQuestionPanelReport, QUESTION_PANEL_REPORT_VERSION } from './report'
 import { panelJudgesFor, questionIdsFor, scorePanel } from './scoring'
-import { buildWriterPrompt, deepSeekWriter, type PanelWriter, type WrittenWords } from './writer'
+import { deepSeekWriter, writeReport, type PanelWriter, type WrittenReport } from './writer'
 
 // The 'jev-questions' scoring method, end to end, for one deck:
 //   1. Jev reads the deck once (text + slide images) and answers the shared
 //      questions and every selected judge's own questions.
 //   2. Code scores each judge per rubric part and overall (scoring.ts).
-//   3. DeepSeek writes each judge's comment and the recommendations. Optional:
-//      when it fails or has no key, the report keeps the scores and shows
-//      plain answers instead.
+//   3. Code picks the report's points from the answers (points.ts): the deck's
+//      top strengths and concerns, and each judge's own.
+//   4. DeepSeek words each point from the deck, with a fix for each concern,
+//      plus the verdict line and each judge's comment. Optional: when it fails
+//      or has no key, the report keeps the scores and shows plain answers.
 // Nothing here touches the database; the job runner saves the result.
 
 export type QuestionPanelRun = {
@@ -38,23 +41,19 @@ export async function runQuestionPanel(input: {
   const reading = await reader.read(input.material, questionIds)
   const score = scorePanel(panelJudges, reading.answers)
 
-  let words: WrittenWords | null = null
+  const picks = pickReportPoints({ judges: panelJudges, score, answers: reading.answers })
+
+  let words: WrittenReport | null = null
   let writerLedger: Record<string, unknown>
   if (!writer) {
     writerLedger = { skipped: 'No writer configured.' }
   } else if (!writer.configured()) {
     writerLedger = { skipped: PITCH_DECK_SCORING_CONFIG.jevQuestions.writer.enabled ? `${writer.envKey} is not set.` : 'Turned off in scoring-config.ts.' }
   } else {
-    const prompt = buildWriterPrompt({ deckText: input.material.text, judges: panelJudges, score, answers: reading.answers })
     try {
-      const written = await writer.write(prompt, panelJudges.map((judge) => judge.key), score.weakest.length)
-      words = { comments: written.comments, recommendations: written.recommendations }
-      writerLedger = {
-        model: written.model,
-        usage: written.usage,
-        comments_written: Object.keys(written.comments).length,
-        recommendations_written: written.recommendations.filter(Boolean).length,
-      }
+      const written = await writeReport(writer, { deckText: input.material.text, judges: panelJudges, score, answers: reading.answers, picks })
+      words = written.words
+      writerLedger = written.ledger
     } catch (error) {
       // The words are optional: scores never depend on them.
       writerLedger = { model: writer.model, error: shortMessage(error) }
@@ -67,6 +66,7 @@ export async function runQuestionPanel(input: {
     panelJudges,
     score,
     answers: reading.answers,
+    picks,
     words,
     evaluationDepth: input.evaluationDepth,
   })
@@ -103,7 +103,8 @@ export async function runQuestionPanel(input: {
         weakest: score.weakest,
         unanswered: score.unanswered,
       },
-      recommendations: report.recommendations,
+      // The report's words in full, for pages that show the deck summary.
+      report: { deck: report.deck, judges: report.judgeReports },
       writer: writerLedger,
     },
   }

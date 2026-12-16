@@ -30,6 +30,11 @@ or checkpointer work.
 - Every opinion retains category reasoning, evidence references, concerns and
   requested next evidence.
 
+On 2026-12-15 the owner approved a summary-first page for reports scored by the
+[Jev question panel](jev-question-panel.md#the-report-page-owner-approved-2026-12-15):
+it shows the panel score, a verdict and how many judges would back the deck.
+Reports of this shared-evidence method keep the rules above.
+
 The owner's subsequent ranking request (2026-10-22) adds a separate
 [review-group category ranking](comparison-workflow-responsibilities.md#simple-category-ranking--2026-10-22).
 It orders existing scores from one judge/category under matching saved settings

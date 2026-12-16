@@ -7,10 +7,11 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ContentState } from '@/components/layout/content-state'
 import { JudgeProfileDialog } from './judge-profile-dialog'
+import { PanelReport } from './panel-report'
 import { ReportDisplayFieldPicker } from './report-display-field-picker'
 import { useReportDisplayPreferences } from './use-report-display-preferences'
 import { Dialog } from '@/components/ui/dialog'
-import type { EvaluationResultsReport, RubricView } from '@/lib/evaluation/reports/contracts'
+import type { EvaluationResultsReport, PanelSummary, RubricView } from '@/lib/evaluation/reports/contracts'
 import { isJudgeOwnedReportPayload } from '@/lib/evaluation/reports/report-contract'
 import type { ReportOutputField } from '@/lib/evaluation/reports/display-preferences'
 import {
@@ -587,12 +588,12 @@ function scoreTone(score?: number | null) {
   return 'text-foreground'
 }
 
-function JudgeComparisonDialog({ reports, onClose }: { reports: EvaluationResultsReport[]; onClose: () => void }) {
+function JudgeComparisonDialog({ reports, onClose, note = 'Judges score separately, so there is no combined panel score.' }: { reports: EvaluationResultsReport[]; onClose: () => void; note?: string }) {
   const rubrics = sortRubrics([...new Map(reports.flatMap(report => reportRubrics(report)).map(rubric => [rubric.id, rubric])).values()])
   return <Dialog label="Compare all judges" onClose={onClose} closeOnBackdrop size="large" className="overflow-hidden p-0">
     <div className="flex max-h-[min(44rem,calc(100dvh-2rem))] flex-col">
       <header className="flex items-start justify-between gap-5 border-b border-border px-6 py-5">
-        <div><h2 className="text-xl font-bold">Compare all judges</h2><p className="mt-1 text-sm font-medium text-muted-foreground">Each judge&apos;s score in every rubric. Judges score separately, so there is no combined panel score.</p></div>
+        <div><h2 className="text-xl font-bold">Compare all judges</h2><p className="mt-1 text-sm font-medium text-muted-foreground">Each judge&apos;s score in every rubric. {note}</p></div>
         <Button type="button" variant="ghost" size="icon" onClick={onClose} aria-label="Close comparison"><X className="size-4" /></Button>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
@@ -708,12 +709,15 @@ function JudgeOwnedResults({ reports, selectedReport, selectedIndex, selectedRub
 
 export function EvaluationResultsView({
   reports,
+  panelSummary,
   selectedReportId,
   onReportSelect,
   header,
   actionPlan,
 }: {
   reports: EvaluationResultsReport[]
+  /** A Jev question-panel report's deck summary: shows the summary-first view. */
+  panelSummary?: PanelSummary | null
   selectedReportId?: string | null
   onReportSelect?: (reportId: string) => void
   header?: ReactNode
@@ -726,6 +730,8 @@ export function EvaluationResultsView({
   const selectedRubrics = useMemo(() => selectedReport ? reportRubrics(selectedReport) : [], [selectedReport])
   const [selectedRubricId, setSelectedRubricId] = useState<string | null>(selectedRubrics[0]?.id || null)
   const [profileOpen, setProfileOpen] = useState(false)
+  const [panelProfileId, setPanelProfileId] = useState<string | null>(null)
+  const [panelComparisonOpen, setPanelComparisonOpen] = useState(false)
   const { visibleOutputFields, toggleOutputField } = useReportDisplayPreferences()
 
   useEffect(() => {
@@ -756,6 +762,26 @@ export function EvaluationResultsView({
     return (
       <ContentState kind="empty" level={2} title="Evaluation report" description="No evaluations have been generated yet." />
     )
+  }
+
+  if (judgeOwned && panelSummary) {
+    const profileIndex = reports.findIndex((report) => report.evaluation_id === panelProfileId)
+    return <>
+      {header}
+      <div className="space-y-5">
+        <ReportDisplayControls visibleFields={visibleOutputFields} onToggle={toggleOutputField} />
+        <PanelReport
+          summary={panelSummary}
+          reports={reports}
+          visibleOutputFields={visibleOutputFields}
+          onOpenProfile={setPanelProfileId}
+          onCompare={() => setPanelComparisonOpen(true)}
+          footer={actionPlan}
+        />
+      </div>
+      {profileIndex >= 0 ? <JudgeProfileDialog report={reports[profileIndex]} index={profileIndex} onClose={() => setPanelProfileId(null)} /> : null}
+      {panelComparisonOpen ? <JudgeComparisonDialog reports={reports} note="The panel score is the mean of the judges' averages." onClose={() => setPanelComparisonOpen(false)} /> : null}
+    </>
   }
 
   if (judgeOwned && selectedReport) {
