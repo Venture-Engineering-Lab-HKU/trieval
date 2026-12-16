@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T09:01:08.250Z",
-  "source_fingerprint": "121599ea86482c204980bb6b16df0b576442e116c7d489f752a34adf659cbcb5",
+  "generated_at": "2026-12-16T13:49:31.714Z",
+  "source_fingerprint": "7f94b0b2b766058d68cf08a7c65248726a15d719523326c5728cffc12c11a799",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,13 +17,13 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4412,
-    "folders": 677,
-    "bytes": 244439661,
-    "text_files": 4249,
-    "text_lines": 1503420,
+    "files": 4409,
+    "folders": 675,
+    "bytes": 244490016,
+    "text_files": 4246,
+    "text_lines": 1504276,
     "source_files": 1006,
-    "code_lines": 244977
+    "code_lines": 245776
   },
   "excluded_listed_paths": [
     {
@@ -34,11 +34,11 @@
   "folders": [
     {
       "path": ".",
-      "files": 4412,
+      "files": 4409,
       "direct_files": 10,
-      "bytes": 244439661,
-      "text_lines": 1503420,
-      "code_lines": 244977
+      "bytes": 244490016,
+      "text_lines": 1504276,
+      "code_lines": 245776
     },
     {
       "path": ".github",
@@ -58,11 +58,11 @@
     },
     {
       "path": "apps",
-      "files": 912,
+      "files": 915,
       "direct_files": 0,
-      "bytes": 41608791,
-      "text_lines": 163354,
-      "code_lines": 117068
+      "bytes": 41675022,
+      "text_lines": 164572,
+      "code_lines": 118020
     },
     {
       "path": "apps/desktop",
@@ -250,11 +250,11 @@
     },
     {
       "path": "apps/web",
-      "files": 806,
+      "files": 809,
       "direct_files": 15,
-      "bytes": 40173411,
-      "text_lines": 128352,
-      "code_lines": 93001
+      "bytes": 40239642,
+      "text_lines": 129570,
+      "code_lines": 93953
     },
     {
       "path": "apps/web/data",
@@ -284,16 +284,16 @@
       "path": "apps/web/docs",
       "files": 66,
       "direct_files": 24,
-      "bytes": 905171,
-      "text_lines": 14868,
+      "bytes": 907343,
+      "text_lines": 14898,
       "code_lines": 0
     },
     {
       "path": "apps/web/docs/architecture",
       "files": 34,
       "direct_files": 34,
-      "bytes": 444642,
-      "text_lines": 6434,
+      "bytes": 446814,
+      "text_lines": 6464,
       "code_lines": 0
     },
     {
@@ -444,9 +444,9 @@
       "path": "apps/web/scripts",
       "files": 79,
       "direct_files": 75,
-      "bytes": 1542975,
-      "text_lines": 20627,
-      "code_lines": 19467
+      "bytes": 1566691,
+      "text_lines": 20950,
+      "code_lines": 19748
     },
     {
       "path": "apps/web/scripts/test-support",
@@ -458,19 +458,19 @@
     },
     {
       "path": "apps/web/src",
-      "files": 610,
+      "files": 613,
       "direct_files": 1,
-      "bytes": 3362120,
-      "text_lines": 79404,
-      "code_lines": 71055
+      "bytes": 3402463,
+      "text_lines": 80269,
+      "code_lines": 71726
     },
     {
       "path": "apps/web/src/app",
       "files": 140,
       "direct_files": 5,
-      "bytes": 825083,
-      "text_lines": 20656,
-      "code_lines": 18249
+      "bytes": 826114,
+      "text_lines": 20676,
+      "code_lines": 18264
     },
     {
       "path": "apps/web/src/app/admin",
@@ -684,9 +684,9 @@
       "path": "apps/web/src/app/api",
       "files": 88,
       "direct_files": 0,
-      "bytes": 436890,
-      "text_lines": 12231,
-      "code_lines": 10573
+      "bytes": 437921,
+      "text_lines": 12251,
+      "code_lines": 10588
     },
     {
       "path": "apps/web/src/app/api/admin",
@@ -972,17 +972,17 @@
       "path": "apps/web/src/app/api/dev",
       "files": 4,
       "direct_files": 0,
-      "bytes": 17006,
-      "text_lines": 484,
-      "code_lines": 429
+      "bytes": 17487,
+      "text_lines": 494,
+      "code_lines": 434
     },
     {
       "path": "apps/web/src/app/api/dev/calibrated-evaluation",
       "files": 1,
       "direct_files": 1,
-      "bytes": 5322,
-      "text_lines": 158,
-      "code_lines": 141
+      "bytes": 5803,
+      "text_lines": 168,
+      "code_lines": 146
     },
     {
       "path": "apps/web/src/app/api/dev/evaluation-lab",
@@ -1236,9 +1236,9 @@
       "path": "apps/web/src/app/api/user",
       "files": 36,
       "direct_files": 0,
-      "bytes": 174171,
-      "text_lines": 4645,
-      "code_lines": 4146
+      "bytes": 174721,
+      "text_lines": 4655,
+      "code_lines": 4156
     },
     {
       "path": "apps/web/src/app/api/user/analytics",
@@ -1436,17 +1436,17 @@
       "path": "apps/web/src/app/api/user/submissions",
       "files": 5,
       "direct_files": 1,
-      "bytes": 25661,
-      "text_lines": 678,
-      "code_lines": 615
+      "bytes": 25939,
+      "text_lines": 683,
+      "code_lines": 620
     },
     {
       "path": "apps/web/src/app/api/user/submissions/[id]",
       "files": 3,
       "direct_files": 1,
-      "bytes": 13092,
-      "text_lines": 362,
-      "code_lines": 336
+      "bytes": 13370,
+      "text_lines": 367,
+      "code_lines": 341
     },
     {
       "path": "apps/web/src/app/api/user/submissions/[id]/branches",
@@ -1484,17 +1484,17 @@
       "path": "apps/web/src/app/api/user/team-submissions",
       "files": 2,
       "direct_files": 0,
-      "bytes": 9978,
-      "text_lines": 289,
-      "code_lines": 268
+      "bytes": 10250,
+      "text_lines": 294,
+      "code_lines": 273
     },
     {
       "path": "apps/web/src/app/api/user/team-submissions/[id]",
       "files": 2,
       "direct_files": 1,
-      "bytes": 9978,
-      "text_lines": 289,
-      "code_lines": 268
+      "bytes": 10250,
+      "text_lines": 294,
+      "code_lines": 273
     },
     {
       "path": "apps/web/src/app/api/user/team-submissions/[id]/versions",
@@ -1810,11 +1810,11 @@
     },
     {
       "path": "apps/web/src/components",
-      "files": 187,
+      "files": 188,
       "direct_files": 0,
-      "bytes": 1041273,
-      "text_lines": 21040,
-      "code_lines": 19572
+      "bytes": 1054493,
+      "text_lines": 21282,
+      "code_lines": 19794
     },
     {
       "path": "apps/web/src/components/admin",
@@ -1946,11 +1946,11 @@
     },
     {
       "path": "apps/web/src/components/evaluation",
-      "files": 10,
-      "direct_files": 10,
-      "bytes": 93151,
-      "text_lines": 1709,
-      "code_lines": 1592
+      "files": 11,
+      "direct_files": 11,
+      "bytes": 106169,
+      "text_lines": 1950,
+      "code_lines": 1813
     },
     {
       "path": "apps/web/src/components/layout",
@@ -2012,9 +2012,9 @@
       "path": "apps/web/src/components/submissions",
       "files": 35,
       "direct_files": 31,
-      "bytes": 270974,
-      "text_lines": 5048,
-      "code_lines": 4693
+      "bytes": 271176,
+      "text_lines": 5049,
+      "code_lines": 4694
     },
     {
       "path": "apps/web/src/components/submissions/directory",
@@ -2090,11 +2090,11 @@
     },
     {
       "path": "apps/web/src/lib",
-      "files": 279,
+      "files": 281,
       "direct_files": 7,
-      "bytes": 1492709,
-      "text_lines": 37582,
-      "code_lines": 33178
+      "bytes": 1518801,
+      "text_lines": 38185,
+      "code_lines": 33612
     },
     {
       "path": "apps/web/src/lib/assistant",
@@ -2162,19 +2162,19 @@
     },
     {
       "path": "apps/web/src/lib/evaluation",
-      "files": 42,
+      "files": 43,
       "direct_files": 11,
-      "bytes": 217861,
-      "text_lines": 5750,
-      "code_lines": 4990
+      "bytes": 221807,
+      "text_lines": 5862,
+      "code_lines": 5073
     },
     {
       "path": "apps/web/src/lib/evaluation-agent",
-      "files": 50,
+      "files": 51,
       "direct_files": 29,
-      "bytes": 515343,
-      "text_lines": 13362,
-      "code_lines": 11907
+      "bytes": 537348,
+      "text_lines": 13851,
+      "code_lines": 12257
     },
     {
       "path": "apps/web/src/lib/evaluation-agent/fact-sheet",
@@ -2186,11 +2186,11 @@
     },
     {
       "path": "apps/web/src/lib/evaluation-agent/question-panel",
-      "files": 9,
-      "direct_files": 9,
-      "bytes": 89376,
-      "text_lines": 2274,
-      "code_lines": 2052
+      "files": 10,
+      "direct_files": 10,
+      "bytes": 110340,
+      "text_lines": 2742,
+      "code_lines": 2393
     },
     {
       "path": "apps/web/src/lib/evaluation/admin-results",
@@ -2218,11 +2218,11 @@
     },
     {
       "path": "apps/web/src/lib/evaluation/reports",
-      "files": 17,
-      "direct_files": 17,
-      "bytes": 69877,
-      "text_lines": 1743,
-      "code_lines": 1544
+      "files": 18,
+      "direct_files": 18,
+      "bytes": 73823,
+      "text_lines": 1855,
+      "code_lines": 1627
     },
     {
       "path": "apps/web/src/lib/exports",
@@ -2316,9 +2316,9 @@
       "path": "apps/web/src/lib/workspace",
       "files": 101,
       "direct_files": 10,
-      "bytes": 385523,
-      "text_lines": 8320,
-      "code_lines": 7400
+      "bytes": 385664,
+      "text_lines": 8322,
+      "code_lines": 7401
     },
     {
       "path": "apps/web/src/lib/workspace/analytics",
@@ -2380,9 +2380,9 @@
       "path": "apps/web/src/lib/workspace/submissions",
       "files": 43,
       "direct_files": 12,
-      "bytes": 176407,
-      "text_lines": 2952,
-      "code_lines": 2709
+      "bytes": 176548,
+      "text_lines": 2954,
+      "code_lines": 2710
     },
     {
       "path": "apps/web/src/lib/workspace/submissions/client",
@@ -3244,8 +3244,8 @@
       "path": "docs",
       "files": 18,
       "direct_files": 1,
-      "bytes": 381097,
-      "text_lines": 2725,
+      "bytes": 380561,
+      "text_lines": 2715,
       "code_lines": 0
     },
     {
@@ -3292,8 +3292,8 @@
       "path": "docs/operations",
       "files": 1,
       "direct_files": 1,
-      "bytes": 3126,
-      "text_lines": 83,
+      "bytes": 2590,
+      "text_lines": 73,
       "code_lines": 0
     },
     {
@@ -3314,27 +3314,11 @@
     },
     {
       "path": "infra",
-      "files": 79,
+      "files": 73,
       "direct_files": 0,
-      "bytes": 351218,
-      "text_lines": 7465,
-      "code_lines": 5968
-    },
-    {
-      "path": "infra/cloudflare",
-      "files": 6,
-      "direct_files": 5,
-      "bytes": 15838,
-      "text_lines": 354,
-      "code_lines": 143
-    },
-    {
-      "path": "infra/cloudflare/src",
-      "files": 1,
-      "direct_files": 1,
-      "bytes": 4736,
-      "text_lines": 116,
-      "code_lines": 83
+      "bytes": 335380,
+      "text_lines": 7111,
+      "code_lines": 5825
     },
     {
       "path": "infra/supabase",
@@ -8309,13 +8293,13 @@
     {
       "path": "apps/web/src/components/submissions/submission-report-workspace.tsx",
       "category": "web feature presentation",
-      "bytes": 47357,
+      "bytes": 47439,
       "kind": "text",
-      "lines": 1042,
-      "nonblank_lines": 966,
-      "sha256": "e7a4cb7fa32bf5eedb0ec68ac0e452c0bc89cf1aa9762eb323f7bbc896135cd2",
+      "lines": 1043,
+      "nonblank_lines": 967,
+      "sha256": "dc2df9e68056e5b1c00daf96888d232ca7e0ac22cf82d68ec4e94656cd53d1d5",
       "language": "TypeScript",
-      "code_lines": 958,
+      "code_lines": 959,
       "comment_lines": 8,
       "blank_lines": 76
     },
@@ -8697,6 +8681,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/components/evaluation/evaluation-results-view.tsx",
+      "category": "web feature presentation",
+      "bytes": 51797,
+      "kind": "text",
+      "lines": 940,
+      "nonblank_lines": 889,
+      "sha256": "00ce170a1ddf2bd467c461d7f26af4ed5b05fd3f0523a15b3a69df7f61976edd",
+      "language": "TypeScript",
+      "code_lines": 888,
+      "comment_lines": 1,
+      "blank_lines": 51
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/c64d1490f847fc10.json",
       "category": "versioned data/processed",
       "bytes": 51847,
@@ -8773,19 +8770,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/components/evaluation/evaluation-results-view.tsx",
-      "category": "web feature presentation",
-      "bytes": 50489,
-      "kind": "text",
-      "lines": 914,
-      "nonblank_lines": 864,
-      "sha256": "924a0c42fec338b07d2e45c62b12b5688aa5b3462ff71055828e019fe7116690",
-      "language": "TypeScript",
-      "code_lines": 864,
-      "comment_lines": 0,
-      "blank_lines": 50
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/126bf98f5a8e4a46.json",
@@ -9683,6 +9667,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/scripts/report-read-adapters.test.mjs",
+      "category": "web regression test",
+      "bytes": 53006,
+      "kind": "text",
+      "lines": 764,
+      "nonblank_lines": 700,
+      "sha256": "3fca6e06c7203be6d632cfdd7e3974bc5a9f44243d7d386d1454ad1473f6ef69",
+      "language": "JavaScript",
+      "code_lines": 690,
+      "comment_lines": 10,
+      "blank_lines": 64
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/23638bda5a97e676.json",
@@ -10855,19 +10852,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/scripts/report-read-adapters.test.mjs",
-      "category": "web regression test",
-      "bytes": 43933,
-      "kind": "text",
-      "lines": 656,
-      "nonblank_lines": 599,
-      "sha256": "4af00e2ff077935e6cdbd0e19a6bfc5240ce3e07580b43e915460c5f3854cc61",
-      "language": "JavaScript",
-      "code_lines": 596,
-      "comment_lines": 3,
-      "blank_lines": 57
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/d9d21ad08077a530.json",
       "category": "versioned data/processed",
       "bytes": 27250,
@@ -11958,6 +11942,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/scripts/jev-question-panel.test.mjs",
+      "category": "web regression test",
+      "bytes": 37129,
+      "kind": "text",
+      "lines": 593,
+      "nonblank_lines": 557,
+      "sha256": "12a78628516028c42fc51bd99e2f2c48f06b74526251079df7834c422c904c9d",
+      "language": "JavaScript",
+      "code_lines": 528,
+      "comment_lines": 29,
+      "blank_lines": 36
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/fdc74d79239b46e6.json",
@@ -13455,6 +13452,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/scripts/report-detail-patterns.test.mjs",
+      "category": "web regression test",
+      "bytes": 34100,
+      "kind": "text",
+      "lines": 508,
+      "nonblank_lines": 502,
+      "sha256": "a31d3b47e0abda8d8320257b7701bbbe693070bb79880928a2a7fdce12367120",
+      "language": "JavaScript",
+      "code_lines": 500,
+      "comment_lines": 2,
+      "blank_lines": 6
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck-cache/600bb5d24d84dca5.json",
       "category": "versioned data/processed",
       "bytes": 28432,
@@ -13882,19 +13892,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/scripts/report-detail-patterns.test.mjs",
-      "category": "web regression test",
-      "bytes": 32504,
-      "kind": "text",
-      "lines": 487,
-      "nonblank_lines": 481,
-      "sha256": "9f30f8b5b1183adf68ae307b5a44638d03f3badacb7bc9ce941f3b9d28007a54",
-      "language": "JavaScript",
-      "code_lines": 479,
-      "comment_lines": 2,
-      "blank_lines": 6
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/4c1e435e1959939d.json",
@@ -14545,6 +14542,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/lib/evaluation-agent/question-panel/writer.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 20460,
+      "kind": "text",
+      "lines": 459,
+      "nonblank_lines": 400,
+      "sha256": "78029aa0f89dd357cd8e18905e8706434f5ed1517d8af5b7cb08c7d5d0f96d37",
+      "language": "TypeScript",
+      "code_lines": 367,
+      "comment_lines": 33,
+      "blank_lines": 59
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/330646a8c7b78b07.json",
@@ -15600,19 +15610,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/scripts/jev-question-panel.test.mjs",
-      "category": "web regression test",
-      "bytes": 24903,
-      "kind": "text",
-      "lines": 409,
-      "nonblank_lines": 381,
-      "sha256": "13e5ef235ba7cc3e9d72bfbe3d9b6e5ec2477beb6e576cc659045ca8a9962b88",
-      "language": "JavaScript",
-      "code_lines": 372,
-      "comment_lines": 9,
-      "blank_lines": 28
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/c0e5efdbc3fe3856.json",
       "category": "versioned data/processed",
       "bytes": 17029,
@@ -16341,6 +16338,19 @@
       "blank_lines": 43
     },
     {
+      "path": "design.md",
+      "category": "documentation/instructions",
+      "bytes": 22396,
+      "kind": "text",
+      "lines": 366,
+      "nonblank_lines": 305,
+      "sha256": "56e58e1dd6af5b2636b77c4eff89ce234e8782341e85a98732092f34c934dfa4",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/scripts/platform-analytics-patterns.test.mjs",
       "category": "web regression test",
       "bytes": 42360,
@@ -16881,19 +16891,6 @@
       "lines": 344,
       "nonblank_lines": 344,
       "sha256": "dc870ce53d425e732c20fe66be82d47e34b498c67479b65e05c9f5c2952a021a",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "design.md",
-      "category": "documentation/instructions",
-      "bytes": 21116,
-      "kind": "text",
-      "lines": 343,
-      "nonblank_lines": 286,
-      "sha256": "85b0ed1f18e7b7c0320ea507c6f1e4a0584edc723b475e7acd086c0db6de5f9f",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -17745,6 +17742,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/evaluation-agent/question-panel/report.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 14319,
+      "kind": "text",
+      "lines": 302,
+      "nonblank_lines": 280,
+      "sha256": "9b22fcaeed3ebd932c72125b7c248913220256456421fa4786c2ab2404d3b4c2",
+      "language": "TypeScript",
+      "code_lines": 244,
+      "comment_lines": 36,
+      "blank_lines": 22
+    },
+    {
       "path": "apps/web/scripts/phase3-closeout.test.mjs",
       "category": "web regression test",
       "bytes": 41199,
@@ -18564,6 +18574,19 @@
       "blank_lines": 42
     },
     {
+      "path": "apps/web/docs/architecture/report-detail-patterns.md",
+      "category": "documentation/instructions",
+      "bytes": 17807,
+      "kind": "text",
+      "lines": 263,
+      "nonblank_lines": 224,
+      "sha256": "85f2d7b11d22fe6cf8f52806761fa2a7164ca7797d3790820c4233979f19b463",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/components/settings/profiles/profile-editor-screen.tsx",
       "category": "web feature presentation",
       "bytes": 10965,
@@ -18577,6 +18600,19 @@
       "blank_lines": 10
     },
     {
+      "path": "apps/web/src/app/api/user/team-submissions/[id]/route.ts",
+      "category": "web API handler",
+      "bytes": 8503,
+      "kind": "text",
+      "lines": 263,
+      "nonblank_lines": 245,
+      "sha256": "f7b377ee9ccfd960e0020453bce0aaad4af2c526d5e0d09ea1c37ac7b035492b",
+      "language": "TypeScript",
+      "code_lines": 245,
+      "comment_lines": 0,
+      "blank_lines": 18
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/yhudee_w5_before_c29643fc-4c92-4da3-abc0-6c4d55b7d532.txt",
       "category": "versioned data/processed",
       "bytes": 5224,
@@ -18584,19 +18620,6 @@
       "lines": 263,
       "nonblank_lines": 241,
       "sha256": "f446fe33ce029de0116e79915d2c8494b13159eb1303b0781d4d672dfc57d9ca",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "apps/web/docs/architecture/report-detail-patterns.md",
-      "category": "documentation/instructions",
-      "bytes": 17634,
-      "kind": "text",
-      "lines": 262,
-      "nonblank_lines": 223,
-      "sha256": "bfd2e8f4cacae7ebfe83851c9e2fa6dfc9c83298e52887c0a2bbf4eab08ed922",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -18757,19 +18780,6 @@
       "code_lines": 242,
       "comment_lines": 0,
       "blank_lines": 16
-    },
-    {
-      "path": "apps/web/src/app/api/user/team-submissions/[id]/route.ts",
-      "category": "web API handler",
-      "bytes": 8231,
-      "kind": "text",
-      "lines": 258,
-      "nonblank_lines": 240,
-      "sha256": "b007dc7dcfdb15d25b0f666b6c5c7bd5a13357fe3735b58f76f73e741eb4531d",
-      "language": "TypeScript",
-      "code_lines": 240,
-      "comment_lines": 0,
-      "blank_lines": 18
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/03_abraham_grace_agency_seed_x_ideation_before_07d5a5b3-861b-4671-91c3-71784839232f.txt",
@@ -19004,6 +19014,19 @@
       "code_lines": 222,
       "comment_lines": 2,
       "blank_lines": 27
+    },
+    {
+      "path": "apps/web/src/app/api/user/submissions/[id]/route.ts",
+      "category": "web API handler",
+      "bytes": 8088,
+      "kind": "text",
+      "lines": 251,
+      "nonblank_lines": 237,
+      "sha256": "ee4a97bb06c7fbdfbff79580550c0d9d9aa1bea372ebc33a7c63871d833ea760",
+      "language": "TypeScript",
+      "code_lines": 237,
+      "comment_lines": 0,
+      "blank_lines": 14
     },
     {
       "path": "apps/web/src/lib/opik-agent-playground/scout-entrypoint.ts",
@@ -19305,19 +19328,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/src/app/api/user/submissions/[id]/route.ts",
-      "category": "web API handler",
-      "bytes": 7810,
-      "kind": "text",
-      "lines": 246,
-      "nonblank_lines": 232,
-      "sha256": "042600ee15ef32b8c40f05ac9ab2f32552be207f8eb90d783cf8ff2578a8d539",
-      "language": "TypeScript",
-      "code_lines": 232,
-      "comment_lines": 0,
-      "blank_lines": 14
-    },
-    {
       "path": "apps/desktop/src/lib/bridge.ts",
       "category": "desktop frontend",
       "bytes": 7754,
@@ -19602,19 +19612,6 @@
       "code_lines": 234,
       "comment_lines": 0,
       "blank_lines": 4
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/question-panel/report.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 11296,
-      "kind": "text",
-      "lines": 238,
-      "nonblank_lines": 217,
-      "sha256": "a1f47e0d0829cdee13008a77c7579e06b018cabadd8f47e1c43974225a5fb93a",
-      "language": "TypeScript",
-      "code_lines": 205,
-      "comment_lines": 12,
-      "blank_lines": 21
     },
     {
       "path": "research/studies/a5-a8/pipelines/dataset-and-review/recover-drive-pdf.mjs",
@@ -20082,6 +20079,19 @@
       "language": "JavaScript",
       "code_lines": 204,
       "comment_lines": 0,
+      "blank_lines": 12
+    },
+    {
+      "path": "apps/web/src/components/evaluation/panel-report.tsx",
+      "category": "web feature presentation",
+      "bytes": 11710,
+      "kind": "text",
+      "lines": 215,
+      "nonblank_lines": 203,
+      "sha256": "142d5a1fa856ae4a7b792365b8a06221ec33d2cee492d541a3a53717e36394b2",
+      "language": "TypeScript",
+      "code_lines": 197,
+      "comment_lines": 6,
       "blank_lines": 12
     },
     {
@@ -20605,19 +20615,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/src/lib/evaluation-agent/question-panel/writer.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 9212,
-      "kind": "text",
-      "lines": 203,
-      "nonblank_lines": 183,
-      "sha256": "dd19ff99ea47686a9a005beb14e92987968cc3728c9fe25c69b65169769c8fe6",
-      "language": "TypeScript",
-      "code_lines": 171,
-      "comment_lines": 12,
-      "blank_lines": 20
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/giftiny_w8_before_e86b9647-7f14-40fc-9a60-5a26b941ff1d.txt",
       "category": "versioned data/processed",
       "bytes": 6669,
@@ -21112,6 +21109,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/judge-owned-pitch-agent.md",
+      "category": "documentation/instructions",
+      "bytes": 10601,
+      "kind": "text",
+      "lines": 188,
+      "nonblank_lines": 154,
+      "sha256": "1146143c70646781ef45a7ff4533585d8df211ca88f3f9e5e4af462ad39b97d2",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "research/studies/model-reliability/pipelines/pitch-panel/run_profile_causality.py",
       "category": "research pipeline",
       "bytes": 10166,
@@ -21275,19 +21285,6 @@
       "lines": 183,
       "nonblank_lines": 164,
       "sha256": "ed1d3549466b7abbe65d3aae9f99bfd189887a53aa2bbd5da1df4a2ab6aac156",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "apps/web/docs/architecture/judge-owned-pitch-agent.md",
-      "category": "documentation/instructions",
-      "bytes": 10295,
-      "kind": "text",
-      "lines": 183,
-      "nonblank_lines": 150,
-      "sha256": "183168f002fa5d0c59a4e2fb28d2aea11ae8b3f674c396481d19c4605db0fc00",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -21981,6 +21978,19 @@
       "code_lines": 152,
       "comment_lines": 0,
       "blank_lines": 16
+    },
+    {
+      "path": "apps/web/src/app/api/dev/calibrated-evaluation/route.ts",
+      "category": "web API handler",
+      "bytes": 5803,
+      "kind": "text",
+      "lines": 168,
+      "nonblank_lines": 150,
+      "sha256": "aee1a01b78a5c5bbe93ec8f7bb99bc81d224e1da7e897fee93393afbd440d1d5",
+      "language": "TypeScript",
+      "code_lines": 146,
+      "comment_lines": 4,
+      "blank_lines": 18
     },
     {
       "path": "research/studies/model-reliability/evidence/provider-pilot/claude-inkling-compatibility-smoke-v2/plan.json",
@@ -23062,19 +23072,6 @@
       "blank_lines": 17
     },
     {
-      "path": "apps/web/src/app/api/dev/calibrated-evaluation/route.ts",
-      "category": "web API handler",
-      "bytes": 5322,
-      "kind": "text",
-      "lines": 158,
-      "nonblank_lines": 141,
-      "sha256": "65088033301b62a8014afd4b68bf49f684d40523495c43c8e910488875d85a0f",
-      "language": "TypeScript",
-      "code_lines": 141,
-      "comment_lines": 0,
-      "blank_lines": 17
-    },
-    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/assignment-list-pair-audit/ready_pairs.csv",
       "category": "versioned data/processed",
       "bytes": 118864,
@@ -23593,6 +23590,19 @@
       "code_lines": 125,
       "comment_lines": 10,
       "blank_lines": 12
+    },
+    {
+      "path": "apps/web/src/lib/evaluation-agent/question-panel/points.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 6621,
+      "kind": "text",
+      "lines": 147,
+      "nonblank_lines": 132,
+      "sha256": "4ee30ce94d0d51251f21c7e7f10a64138bef2043f2877730a96b9d6440d11b7e",
+      "language": "TypeScript",
+      "code_lines": 109,
+      "comment_lines": 23,
+      "blank_lines": 15
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/roller_w5_before_ce40755d-9aad-4e26-9f96-3897a063bf40.txt",
@@ -24321,6 +24331,19 @@
       "code_lines": 102,
       "comment_lines": 16,
       "blank_lines": 10
+    },
+    {
+      "path": "apps/web/docs/architecture/jev-question-panel.md",
+      "category": "documentation/instructions",
+      "bytes": 7112,
+      "kind": "text",
+      "lines": 128,
+      "nonblank_lines": 105,
+      "sha256": "0d790bcf1c810aeed55edabd6bec2e2f4e6fed9a8b84986e2515f79a8ef96573",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report/deck-cache/352e2a9a7a3f703d.json",
@@ -25090,19 +25113,6 @@
       "blank_lines": 7
     },
     {
-      "path": "infra/cloudflare/src/worker.ts",
-      "category": "configuration/resource",
-      "bytes": 4736,
-      "kind": "text",
-      "lines": 116,
-      "nonblank_lines": 103,
-      "sha256": "1892a5efa9e935b0916d0488ca2eb082209edae5351facd6fd43ae6c2efab754",
-      "language": "TypeScript",
-      "code_lines": 83,
-      "comment_lines": 20,
-      "blank_lines": 13
-    },
-    {
       "path": "apps/web/docs/PHASE_EXECUTION_PLAN.md",
       "category": "documentation/instructions",
       "bytes": 3737,
@@ -25467,6 +25477,19 @@
       "blank_lines": 7
     },
     {
+      "path": "apps/web/src/lib/evaluation-agent/question-panel/run.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 4659,
+      "kind": "text",
+      "lines": 111,
+      "nonblank_lines": 103,
+      "sha256": "b6c5a75d812feade9f2bec0f047697dd200238e3800e3d0d73e3c87bdd039e63",
+      "language": "TypeScript",
+      "code_lines": 90,
+      "comment_lines": 13,
+      "blank_lines": 8
+    },
+    {
       "path": "research/catalog/experiments.csv",
       "category": "research catalog/protocol/documentation",
       "bytes": 80414,
@@ -25491,19 +25514,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/question-panel/run.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 4587,
-      "kind": "text",
-      "lines": 110,
-      "nonblank_lines": 103,
-      "sha256": "71eeb65c82479e83533f70098e81fbf7e036fbd7c3c293040f5925f49cc5a8d8",
-      "language": "TypeScript",
-      "code_lines": 93,
-      "comment_lines": 10,
-      "blank_lines": 7
     },
     {
       "path": "apps/web/src/app/api/comparison-groups/[id]/export/route.ts",
@@ -25896,19 +25906,6 @@
       "blank_lines": null
     },
     {
-      "path": "apps/web/docs/architecture/jev-question-panel.md",
-      "category": "documentation/instructions",
-      "bytes": 5419,
-      "kind": "text",
-      "lines": 104,
-      "nonblank_lines": 83,
-      "sha256": "9f942055c20ed199407e8f80ff0701b13fc027030711e4a88ab1a3c34b5b487c",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "apps/web/src/app/admin/users/page.tsx",
       "category": "web route/layout",
       "bytes": 4282,
@@ -25933,6 +25930,19 @@
       "code_lines": 77,
       "comment_lines": 11,
       "blank_lines": 16
+    },
+    {
+      "path": "apps/web/src/lib/evaluation/reports/contracts.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 3102,
+      "kind": "text",
+      "lines": 104,
+      "nonblank_lines": 97,
+      "sha256": "df2d50f5d27184e7229d269a3e1a4d3a5646ae0617e2ab9c0d9da080d2b8f537",
+      "language": "TypeScript",
+      "code_lines": 87,
+      "comment_lines": 10,
+      "blank_lines": 7
     },
     {
       "path": "apps/web/src/app/api/user/decks/[id]/results/route.ts",
@@ -26002,15 +26012,15 @@
     {
       "path": "apps/web/src/lib/evaluation/reports/submission-contracts.ts",
       "category": "web domain/infrastructure logic",
-      "bytes": 3126,
+      "bytes": 3169,
       "kind": "text",
       "lines": 103,
-      "nonblank_lines": 98,
-      "sha256": "2645b5a7b4e93f9684e910a2b2a4eb7cb6c58ecc3d65dcd40f610f49aab4d75d",
+      "nonblank_lines": 97,
+      "sha256": "209a817b39ab90f70740a319dc28f790e0a8f5d8799ac6a6320ef8a98d95c108",
       "language": "TypeScript",
-      "code_lines": 98,
-      "comment_lines": 0,
-      "blank_lines": 5
+      "code_lines": 96,
+      "comment_lines": 1,
+      "blank_lines": 6
     },
     {
       "path": "research/studies/model-reliability/evidence/provider-pilot/claude-inkling-compatibility-smoke-v2/summary.json",
@@ -26076,6 +26086,19 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
+    },
+    {
+      "path": "apps/web/src/lib/evaluation-agent/scoring-config.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 4532,
+      "kind": "text",
+      "lines": 102,
+      "nonblank_lines": 99,
+      "sha256": "6149335e99df395c593b0ffd355495c26d56a8d429fafd15c6d13efae1e0552a",
+      "language": "TypeScript",
+      "code_lines": 51,
+      "comment_lines": 48,
+      "blank_lines": 3
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/meya_5_before_656b28fc-9c27-4353-ad38-067b040d4399.txt",
@@ -26449,19 +26472,6 @@
       "lines": 97,
       "nonblank_lines": 97,
       "sha256": "f5fe87628b843dc415995a4bfcb526ad1f20f26b4e456bc9f134d8df7803e227",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "infra/cloudflare/README.md",
-      "category": "documentation/instructions",
-      "bytes": 4846,
-      "kind": "text",
-      "lines": 97,
-      "nonblank_lines": 80,
-      "sha256": "bcd5581dc21909c5df5cc7caf4aacbba7804b1d36e68ca8057ea718c7f116522",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -27664,19 +27674,6 @@
       "blank_lines": 5
     },
     {
-      "path": "docs/operations/releases-and-deployment.md",
-      "category": "documentation/instructions",
-      "bytes": 3126,
-      "kind": "text",
-      "lines": 83,
-      "nonblank_lines": 61,
-      "sha256": "a9947fec0791de381dbd32eb0ffccc55c91a73686bfc22844b2c3371cab0f492",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "infra/supabase/migrations/15_realign_judge_ids.sql",
       "category": "ordered database migration",
       "bytes": 2571,
@@ -27831,19 +27828,6 @@
       "code_lines": 74,
       "comment_lines": 3,
       "blank_lines": 4
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/scoring-config.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 3491,
-      "kind": "text",
-      "lines": 81,
-      "nonblank_lines": 78,
-      "sha256": "720ce6705fecd16977e07376e3696c41e82d3c0877b73874e1d8616a848162af",
-      "language": "TypeScript",
-      "code_lines": 42,
-      "comment_lines": 36,
-      "blank_lines": 3
     },
     {
       "path": "apps/web/scripts/test-support/hook-command-fixture.mjs",
@@ -28171,6 +28155,19 @@
       "blank_lines": 4
     },
     {
+      "path": "apps/web/src/lib/evaluation/reports/panel-summary.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 2984,
+      "kind": "text",
+      "lines": 77,
+      "nonblank_lines": 68,
+      "sha256": "9307bd48feac7bfb166eb549b7fc669cd87f420c2c92a566d7aff2df888ae32e",
+      "language": "TypeScript",
+      "code_lines": 62,
+      "comment_lines": 6,
+      "blank_lines": 9
+    },
+    {
       "path": "apps/web/src/lib/evaluation/reports/submission-view.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 2675,
@@ -28494,6 +28491,19 @@
       "code_lines": 62,
       "comment_lines": 0,
       "blank_lines": 11
+    },
+    {
+      "path": "docs/operations/releases-and-deployment.md",
+      "category": "documentation/instructions",
+      "bytes": 2590,
+      "kind": "text",
+      "lines": 73,
+      "nonblank_lines": 53,
+      "sha256": "332628051786644a0b2c05ec5a2d73c8c42ea9c400a106a4f6ecc6938325fd39",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "apps/web/src/app/api/human-assignment-requests/route.ts",
@@ -28962,19 +28972,6 @@
       "code_lines": 67,
       "comment_lines": 2,
       "blank_lines": 1
-    },
-    {
-      "path": "Makefile",
-      "category": "configuration/resource",
-      "bytes": 2852,
-      "kind": "text",
-      "lines": 70,
-      "nonblank_lines": 49,
-      "sha256": "0c66c8fc914ea926132ece2004a239ae7e12a18b8fcc3e8b02d6dc12f90f6193",
-      "language": "make",
-      "code_lines": 49,
-      "comment_lines": 0,
-      "blank_lines": 21
     },
     {
       "path": "apps/web/src/lib/workspace/team-settings/draft.ts",
@@ -31354,19 +31351,6 @@
       "code_lines": 66,
       "comment_lines": 0,
       "blank_lines": 3
-    },
-    {
-      "path": "apps/web/src/lib/evaluation/reports/contracts.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 2183,
-      "kind": "text",
-      "lines": 69,
-      "nonblank_lines": 65,
-      "sha256": "1b7d26d5c95d2125d2605534aee63100f1fc38e901124c48f7df54520cae506d",
-      "language": "TypeScript",
-      "code_lines": 64,
-      "comment_lines": 1,
-      "blank_lines": 4
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/rollbox_team_w5_before_20bcfd58-f679-49a4-886e-2490ae631f7a.txt",
@@ -37193,19 +37177,6 @@
       "blank_lines": null
     },
     {
-      "path": ".gitignore",
-      "category": "configuration/resource",
-      "bytes": 1053,
-      "kind": "text",
-      "lines": 58,
-      "nonblank_lines": 52,
-      "sha256": "b6d111db89f07a565deabd2021f49846367a88fc718b04a65f38621c2e3dfc85",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "research/studies/a5-a8/reports/legacy-pitch-workspace/cohort4_a8_scores_provenance_2026-08-04/evidence/sheet_1_Fanny.csv",
       "category": "published research report/artifact",
       "bytes": 36417,
@@ -37362,6 +37333,19 @@
       "blank_lines": 2
     },
     {
+      "path": "apps/web/scripts/jev-question-panel-smoke.mjs",
+      "category": "web command/tool",
+      "bytes": 4100,
+      "kind": "text",
+      "lines": 56,
+      "nonblank_lines": 53,
+      "sha256": "bd3b998a2f8e899a22ce68debc793012a525d3201a1f5f094a4b1f35968f74cd",
+      "language": "JavaScript",
+      "code_lines": 44,
+      "comment_lines": 9,
+      "blank_lines": 3
+    },
+    {
       "path": "infra/supabase/migrations/28_create_cohorts.sql",
       "category": "ordered database migration",
       "bytes": 3283,
@@ -37492,17 +37476,17 @@
       "blank_lines": 1
     },
     {
-      "path": "infra/cloudflare/deploy.mjs",
+      "path": "Makefile",
       "category": "configuration/resource",
-      "bytes": 2612,
+      "bytes": 2168,
       "kind": "text",
       "lines": 55,
-      "nonblank_lines": 50,
-      "sha256": "d3e46d0f126e9b767ac49ee2ffd1d96d5714520447a9f12100bc83154d58e171",
-      "language": "JavaScript",
-      "code_lines": 33,
-      "comment_lines": 17,
-      "blank_lines": 5
+      "nonblank_lines": 39,
+      "sha256": "dafd103689445f02529de7e2f962dce9557c627ba3d9df22f8dc9480669de0ba",
+      "language": "make",
+      "code_lines": 39,
+      "comment_lines": 0,
+      "blank_lines": 16
     },
     {
       "path": "apps/web/src/app/api/cohorts/[id]/rubric-groups/[gid]/activate/route.ts",
@@ -37958,6 +37942,19 @@
       "code_lines": 43,
       "comment_lines": 0,
       "blank_lines": 9
+    },
+    {
+      "path": ".gitignore",
+      "category": "configuration/resource",
+      "bytes": 955,
+      "kind": "text",
+      "lines": 52,
+      "nonblank_lines": 47,
+      "sha256": "e244ddee64fcc17b810606a96a52110ae4c7ae1b44ff2f16f362faab84efbc39",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "data/raw/a5-a8/source-workspace/startup_pitch_deck_results/csv/a5_vs_a8_judgments.csv",
@@ -38504,19 +38501,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/scripts/jev-question-panel-smoke.mjs",
-      "category": "web command/tool",
-      "bytes": 3279,
-      "kind": "text",
-      "lines": 46,
-      "nonblank_lines": 43,
-      "sha256": "a8c800fda513d24aee855a159c642ca9f1a5f2a5ca81328795d187228bd1ffe5",
-      "language": "JavaScript",
-      "code_lines": 34,
-      "comment_lines": 9,
-      "blank_lines": 3
     },
     {
       "path": "apps/web/src/lib/profiles/profile-write-preflight.ts",
@@ -39442,6 +39426,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/components/submissions/submission-growth-workspace.tsx",
+      "category": "web feature presentation",
+      "bytes": 2643,
+      "kind": "text",
+      "lines": 38,
+      "nonblank_lines": 36,
+      "sha256": "ec711d4abbb8f9007f8c0b962f5927eb154a90ed1d5c0f2385ecb8d5b658f0fa",
+      "language": "TypeScript",
+      "code_lines": 36,
+      "comment_lines": 0,
+      "blank_lines": 2
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/pair-cache/29c82c120f29c3a3.json",
       "category": "versioned data/processed",
       "bytes": 2599,
@@ -39453,19 +39450,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/components/submissions/submission-growth-workspace.tsx",
-      "category": "web feature presentation",
-      "bytes": 2523,
-      "kind": "text",
-      "lines": 38,
-      "nonblank_lines": 36,
-      "sha256": "e161125c78a4a87142602ada3ad48b5bcda92b32d7cfff82e0aa96c1da067cd3",
-      "language": "TypeScript",
-      "code_lines": 36,
-      "comment_lines": 0,
-      "blank_lines": 2
     },
     {
       "path": "research/studies/blind-review/evidence/two-pair-pilot/ai-blind-pilot-P001-P148-summary.md",
@@ -39492,19 +39476,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "infra/cloudflare/Dockerfile",
-      "category": "configuration/resource",
-      "bytes": 1962,
-      "kind": "text",
-      "lines": 38,
-      "nonblank_lines": 36,
-      "sha256": "346c86ae2f23a2bf7b34c18cfea2ec46c87372cf56dbfcc937413df7cce5ac4a",
-      "language": "Dockerfile",
-      "code_lines": 27,
-      "comment_lines": 9,
-      "blank_lines": 2
     },
     {
       "path": "apps/web/src/components/admin/results/raw-data-modal.tsx",
@@ -40220,19 +40191,6 @@
       "code_lines": 31,
       "comment_lines": 2,
       "blank_lines": 2
-    },
-    {
-      "path": "infra/cloudflare/wrangler.jsonc",
-      "category": "configuration/resource",
-      "bytes": 1434,
-      "kind": "text",
-      "lines": 35,
-      "nonblank_lines": 35,
-      "sha256": "2b3fa3b951adb4c164194c3a0238c97d7d5775d8c54900b86c2b78b81aca88e1",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "research/studies/a5-a8/pipelines/team-page-coding/README.md",
@@ -44746,6 +44704,19 @@
       "blank_lines": 4
     },
     {
+      "path": "apps/web/src/lib/workspace/submissions/contracts.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 833,
+      "kind": "text",
+      "lines": 23,
+      "nonblank_lines": 22,
+      "sha256": "a950e5cba10616673cacadeae62768d9969879d1d15905895b7ff7de9e62917b",
+      "language": "TypeScript",
+      "code_lines": 21,
+      "comment_lines": 1,
+      "blank_lines": 1
+    },
+    {
       "path": "infra/supabase/migrations/13_prevent_duplicate_evaluations.sql",
       "category": "ordered database migration",
       "bytes": 795,
@@ -45108,19 +45079,6 @@
       "code_lines": 19,
       "comment_lines": 0,
       "blank_lines": 2
-    },
-    {
-      "path": "apps/web/src/lib/workspace/submissions/contracts.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 692,
-      "kind": "text",
-      "lines": 21,
-      "nonblank_lines": 20,
-      "sha256": "9114d270acc37d0803a52b4cc4bf00f4ba3986b12b50f914298bd3e281e6721d",
-      "language": "TypeScript",
-      "code_lines": 20,
-      "comment_lines": 0,
-      "blank_lines": 1
     },
     {
       "path": "apps/desktop/tsconfig.json",
@@ -46759,19 +46717,6 @@
       "code_lines": 12,
       "comment_lines": 0,
       "blank_lines": 1
-    },
-    {
-      "path": "infra/cloudflare/Dockerfile.dockerignore",
-      "category": "configuration/resource",
-      "bytes": 248,
-      "kind": "text",
-      "lines": 13,
-      "nonblank_lines": 13,
-      "sha256": "1475f67df40563c4b7f670c6633a9f480b3184e959f0699590b979a860b33ba8",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/summary.json",

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { adminRoles, requireRole } from '@/lib/server-auth'
 import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '@/lib/llm/llm-providers'
 import { getDefaultSettings, normalizeEvaluationMetrics, type EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric, Judge, LLMProvider } from '@/lib/types'
@@ -88,6 +89,15 @@ export async function POST(request: NextRequest) {
       { error: 'Calibrated evaluation lab is disabled. Set EVALUATION_LAB_ENABLED=1 to enable it.' },
       { status: 404 }
     )
+  }
+
+  // This runs paid models, so a deployment that turns the lab on
+  // (EVALUATION_LAB_ENABLED=1) must not leave it open to anyone on the
+  // internet: production requires an admin, like the Gemini PDF lab.
+  // Local development stays open for the lab screen.
+  if (process.env.NODE_ENV === 'production') {
+    const auth = await requireRole(request, adminRoles())
+    if ('response' in auth) return auth.response
   }
 
   const body = await request.json().catch(() => ({})) as RequestBody
