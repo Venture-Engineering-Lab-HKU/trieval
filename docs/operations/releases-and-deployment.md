@@ -64,10 +64,10 @@ in `apps/web/docs/CURRENT_SYSTEM_TECHNICAL_DOCUMENTATION.md` and examples are in
 ## Temporary Cloudflare hosting
 
 Since the repository moved to the `Venture-Engineering-Lab-HKU` organization,
-Vercel's Hobby plan cannot deploy it. Until that is resolved, `make
-deploy-cloudflare` runs the same `apps/web` server on Cloudflare Containers
-(Workers Paid plan). The setup, secrets handling and costs are in
-`infra/cloudflare/README.md`. It does not change the Vercel project.
+Vercel's Hobby plan cannot deploy it. Until that is resolved, the same
+`apps/web` server runs on Cloudflare Containers (Workers Paid plan), built by
+Cloudflare's Workers Builds from GitHub. The setup, secrets handling and costs
+are in `infra/cloudflare/README.md`. It does not change the Vercel project.
 
 ## Make targets
 
@@ -79,4 +79,5 @@ Run `make help` for the current command list. The important gates are:
 - `make desktop-installer` creates a local macOS app and DMG.
 - `make release-desktop` creates the release tag that publishes GitHub assets.
 - `make deploy-web` performs an explicit Vercel production deployment.
-- `make deploy-cloudflare` deploys the temporary Cloudflare copy of the web app.
+- `make cloudflare-secrets` uploads `apps/web/.env.local` as secrets of the
+  temporary Cloudflare copy of the web app.

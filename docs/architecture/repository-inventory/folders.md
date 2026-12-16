@@ -1,6 +1,6 @@
 # Complete repository folder tree
 
-Source snapshot: 2026-12-16T08:50:26.518Z. See [scope and definitions](README.md#scope-and-counting-rules).
+Source snapshot: 2026-12-16T09:01:08.250Z. See [scope and definitions](README.md#scope-and-counting-rules).
 Each folder shows recursive included-file count and exact bytes, not disk usage.
 Empty or ignored-content-only in-scope folders have zero included files.
 Generated inventory outputs themselves are excluded.
@@ -407,17 +407,17 @@ trieval/
 │   │           │   └── per_pair_markdown/ [5 files; 45058 bytes]
 │   │           └── stray_files/ [2 files; 1391 bytes]
 │   └── samples/ [1 files; 176 bytes]
-├── docs/ [18 files; 381033 bytes]
+├── docs/ [18 files; 381097 bytes]
 │   ├── architecture/ [1 files; 2032 bytes]
 │   ├── archive/ [8 files; 48407 bytes]
 │   │   └── legacy-vcdeck/ [8 files; 48407 bytes]
 │   ├── decisions/ [1 files; 1188 bytes]
 │   ├── migration/ [1 files; 4239 bytes]
-│   ├── operations/ [1 files; 3062 bytes]
+│   ├── operations/ [1 files; 3126 bytes]
 │   ├── product/ [4 files; 313378 bytes]
 │   └── research/ [1 files; 6497 bytes]
-├── infra/ [79 files; 349497 bytes]
-│   ├── cloudflare/ [6 files; 14117 bytes]
+├── infra/ [79 files; 351218 bytes]
+│   ├── cloudflare/ [6 files; 15838 bytes]
 │   │   └── src/ [1 files; 4736 bytes]
 │   └── supabase/ [73 files; 335380 bytes]
 │       ├── manual/ [19 files; 90687 bytes]

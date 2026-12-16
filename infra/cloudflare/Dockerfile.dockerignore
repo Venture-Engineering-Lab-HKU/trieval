@@ -1,7 +1,6 @@
 # Keeps local files out of the Docker build context (apps/web). The Dockerfile
 # also copies only named files, so this is a second guard, not the only one.
 **/.env*
-!.env.production.local
 **/node_modules
 .next
 .vercel
