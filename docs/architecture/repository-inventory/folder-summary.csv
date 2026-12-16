@@ -1,5 +1,5 @@
 path,files,direct_files,bytes,text_lines,code_lines
-".",4412,10,244437513,1503383,244975
+".",4412,10,244437685,1503385,244975
 ".github",1,0,1529,55,0
 ".github/workflows",1,1,1529,55,0
 "apps",912,0,41608791,163354,117068
@@ -409,8 +409,8 @@ path,files,direct_files,bytes,text_lines,code_lines
 "docs/operations",1,1,3062,82,0
 "docs/product",4,4,313378,647,0
 "docs/research",1,1,6497,130,0
-"infra",79,0,349325,7432,5968
-"infra/cloudflare",6,5,13945,321,143
+"infra",79,0,349497,7434,5968
+"infra/cloudflare",6,5,14117,323,143
 "infra/cloudflare/src",1,1,4736,116,83
 "infra/supabase",73,0,335380,7111,5825
 "infra/supabase/manual",19,19,90687,2242,1757

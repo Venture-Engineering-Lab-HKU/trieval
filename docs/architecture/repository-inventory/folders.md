@@ -1,6 +1,6 @@
 # Complete repository folder tree
 
-Source snapshot: 2026-12-15T11:30:24.010Z. See [scope and definitions](README.md#scope-and-counting-rules).
+Source snapshot: 2026-12-16T08:50:26.518Z. See [scope and definitions](README.md#scope-and-counting-rules).
 Each folder shows recursive included-file count and exact bytes, not disk usage.
 Empty or ignored-content-only in-scope folders have zero included files.
 Generated inventory outputs themselves are excluded.
@@ -416,8 +416,8 @@ trieval/
 │   ├── operations/ [1 files; 3062 bytes]
 │   ├── product/ [4 files; 313378 bytes]
 │   └── research/ [1 files; 6497 bytes]
-├── infra/ [79 files; 349325 bytes]
-│   ├── cloudflare/ [6 files; 13945 bytes]
+├── infra/ [79 files; 349497 bytes]
+│   ├── cloudflare/ [6 files; 14117 bytes]
 │   │   └── src/ [1 files; 4736 bytes]
 │   └── supabase/ [73 files; 335380 bytes]
 │       ├── manual/ [19 files; 90687 bytes]

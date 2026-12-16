@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T11:30:24.010Z",
-  "source_fingerprint": "b62788d9799d3a14fe1160f79a03ae1e4f83117d22b687c99a9678fee86cc3e0",
+  "generated_at": "2026-12-16T08:50:26.518Z",
+  "source_fingerprint": "d6a437826178049b7597c66b87314a5e9cf58603248ec30936db835ea471e780",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -19,9 +19,9 @@
   "totals": {
     "files": 4412,
     "folders": 677,
-    "bytes": 244437513,
+    "bytes": 244437685,
     "text_files": 4249,
-    "text_lines": 1503383,
+    "text_lines": 1503385,
     "source_files": 1006,
     "code_lines": 244975
   },
@@ -36,8 +36,8 @@
       "path": ".",
       "files": 4412,
       "direct_files": 10,
-      "bytes": 244437513,
-      "text_lines": 1503383,
+      "bytes": 244437685,
+      "text_lines": 1503385,
       "code_lines": 244975
     },
     {
@@ -3316,16 +3316,16 @@
       "path": "infra",
       "files": 79,
       "direct_files": 0,
-      "bytes": 349325,
-      "text_lines": 7432,
+      "bytes": 349497,
+      "text_lines": 7434,
       "code_lines": 5968
     },
     {
       "path": "infra/cloudflare",
       "files": 6,
       "direct_files": 5,
-      "bytes": 13945,
-      "text_lines": 321,
+      "bytes": 14117,
+      "text_lines": 323,
       "code_lines": 143
     },
     {
@@ -36855,6 +36855,19 @@
       "blank_lines": 2
     },
     {
+      "path": "infra/cloudflare/deploy.mjs",
+      "category": "configuration/resource",
+      "bytes": 2994,
+      "kind": "text",
+      "lines": 59,
+      "nonblank_lines": 52,
+      "sha256": "1e61da226e1162fb1552b73720e983b2d3f715458fcc60472baf78ea6b9177e2",
+      "language": "JavaScript",
+      "code_lines": 37,
+      "comment_lines": 15,
+      "blank_lines": 7
+    },
+    {
       "path": "apps/web/scripts/test-support/scripted-database.mjs",
       "category": "web command/tool",
       "bytes": 2900,
@@ -37269,19 +37282,6 @@
       "code_lines": 51,
       "comment_lines": 3,
       "blank_lines": 3
-    },
-    {
-      "path": "infra/cloudflare/deploy.mjs",
-      "category": "configuration/resource",
-      "bytes": 2822,
-      "kind": "text",
-      "lines": 57,
-      "nonblank_lines": 50,
-      "sha256": "2a0ca020283b55be3c62011df8eb962ff19d769997cef0a3503ccb3f2056bc3d",
-      "language": "JavaScript",
-      "code_lines": 37,
-      "comment_lines": 13,
-      "blank_lines": 7
     },
     {
       "path": "apps/web/src/app/user/submissions/page.tsx",

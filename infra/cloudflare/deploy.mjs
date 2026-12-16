@@ -19,8 +19,10 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 const envFile = join(here, '../../apps/web/.env.local')
 const publicEnvFile = join(here, '../../apps/web/.env.production.local')
 const requiredPublic = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY']
-// Set by the container itself, never taken from the local file.
-const notSecrets = new Set(['NODE_ENV', 'PORT', 'HOSTNAME'])
+// Never taken from the local file: the container sets the first three, and
+// EVALUATION_LAB_ENABLED turns on local lab routes, one of which runs paid
+// models without sign-in (api/dev/calibrated-evaluation).
+const notSecrets = new Set(['NODE_ENV', 'PORT', 'HOSTNAME', 'EVALUATION_LAB_ENABLED'])
 
 function fail(message) {
   console.error(`[cloudflare] ${message}`)

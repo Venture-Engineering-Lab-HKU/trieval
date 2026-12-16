@@ -734,7 +734,7 @@ path,category,lines,nonblank_lines,code_lines,comment_lines,blank_lines,bytes,la
 "infra/supabase/migrations/45_create_evaluation_profiles.sql","ordered database migration",48,40,38,2,8,2432,"SQL","text"
 "apps/web/src/hooks/use-require-role.ts","web shared hook",48,38,38,0,10,1331,"TypeScript","text"
 "apps/web/src/components/teams/workspace/export-csv-button.tsx","web feature presentation",43,38,38,0,5,1358,"TypeScript","text"
-"infra/cloudflare/deploy.mjs","configuration/resource",57,50,37,13,7,2822,"JavaScript","text"
+"infra/cloudflare/deploy.mjs","configuration/resource",59,52,37,15,7,2994,"JavaScript","text"
 "infra/supabase/migrations/29_create_cohort_members.sql","ordered database migration",56,49,37,12,7,2811,"SQL","text"
 "apps/web/src/app/api/me/active-role/route.ts","web API handler",46,37,37,0,9,1601,"TypeScript","text"
 "infra/supabase/migrations/22_add_submission_branch_metadata.sql","ordered database migration",46,40,37,3,6,1461,"SQL","text"
