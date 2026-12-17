@@ -728,7 +728,10 @@ test('Jev panel report opens with the verdict and deck summary, then one line pe
     at = next + part.length
   }
   assert.match(html, /role="img" aria-label="Panel score 6\.8 out of 10"/)
-  assert.equal((html.match(/would back it<\/span>/g) || []).length, 1)
+  // Every judge's score sits in the verdict band, before the deck summary (first screen).
+  const band = html.slice(0, html.indexOf('What&#x27;s working'))
+  for (const part of ['>Judges<', 'Maya', '7.4', 'Daniel', '6.0']) assert.ok(band.includes(part), `band misses ${part}`)
+  assert.equal((html.match(/would back it<\/span>/g) || []).length, 2)
   // Judge lines and further fixes are closed native disclosures; every action is the shared Button.
   assert.equal((html.match(/<details/g) || []).length, 4)
   assert.doesNotMatch(html, /<details[^>]* open/)

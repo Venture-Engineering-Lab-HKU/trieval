@@ -1,5 +1,13 @@
 # TriEval web design: preservation and approval contract
 
+## Judge scores in the Jev report's verdict band — 17 December 2026
+
+The owner requires every judge's score on a report's first screen, without
+scrolling. The dark green verdict band of the 15 December Jev report now ends
+with "Judges": each judge's name and score in two columns (lime chip when the
+judge would back it). A judge opens their line further down. Nothing else in
+that composition changed. Static render only, at 1280 and 390 pixels.
+
 ## Team leaderboard — 17 December 2026 (feature first, design not yet approved)
 
 The owner asked for competition features before design work and for a
