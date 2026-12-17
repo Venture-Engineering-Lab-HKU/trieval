@@ -591,3 +591,24 @@ test('a PDF becomes its text plus one 1024-pixel JPEG per slide', async () => {
   assert.deepEqual([image.text, image.slides[0].format], ['', 'png'])
   await assert.rejects(job.questionPanelMaterial({ mimeType: null, text: '  ' }), /No readable material/)
 })
+
+test('the submitter\'s context notes reach Jev beside the deck, never as deck text', async () => {
+  assert.equal(config.jevQuestions.material.submitterNotes, true)
+  const ids = scoring.questionIdsFor(scoring.panelJudgesFor(['J101']))
+  const withNotes = await job.questionPanelMaterial({ mimeType: null, text: TEXT_DECK.text, submitterNotes: '  Raised $2M after this deck.\r\n\r\n\r\nTwo pilots signed.  ' })
+  assert.equal(withNotes.submitterNotes, 'Raised $2M after this deck.\n\nTwo pilots signed.')
+  assert.ok(withNotes.notes.some((note) => /context notes were sent to Jev/.test(note)))
+  const { body } = jev.jevRequest(withNotes, ids)
+  assert.equal(body.state.submitter_notes_not_in_deck, withNotes.submitterNotes)
+  assert.ok(!body.state.pitch_deck_text.includes('Raised $2M'))
+  // No notes: the request is exactly as before.
+  const plain = await job.questionPanelMaterial({ mimeType: null, text: TEXT_DECK.text, submitterNotes: '   ' })
+  assert.equal(plain.submitterNotes, undefined)
+  assert.equal(jev.jevRequest(plain, ids).body.state.submitter_notes_not_in_deck, undefined)
+  const long = material.withSubmitterNotes(plain, 'x'.repeat(config.jevQuestions.material.maxNotesCharacters + 50))
+  assert.equal(long.submitterNotes.length, config.jevQuestions.material.maxNotesCharacters)
+  assert.ok(long.notes.some((note) => /Context notes cut/.test(note)))
+  // The job runner passes the saved notes into the panel's material.
+  const runner = readFileSync(path.resolve('src/lib/evaluation-agent/job-runner.ts'), 'utf8')
+  assert.match(runner, /questionPanelMaterial\(\{[\s\S]{0,400}submitterNotes: job\.user_notes,/)
+})

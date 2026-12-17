@@ -1,5 +1,62 @@
 # TriEval web design: preservation and approval contract
 
+## Submission scoring line and context notes — 17 December 2026 (owner's checklist item 8)
+
+New submission's Judge panel now opens with one line saying which scoring the
+deck gets: lime "Jev panel score · ranks on team leaderboards" for the default
+Pitch Deck template with default judges, grey "Custom judges or template: older
+GPT scoring · not on leaderboards" otherwise (custom judges and templates used
+to switch silently). The default template's words now describe the Jev panel
+(four parts, one panel score). Context notes gained a hint ("Read by the judges
+beside the deck, never as part of it."): Jev now receives them. Static render only.
+
+## Menu: five items per role — 17 December 2026 (owner's checklist item 7)
+
+The owner asked to cut the menu (19 entries across roles) to five. Admin:
+Submissions, Teams, Users, Judges, Settings; Teams opens the competition
+workspace (leaderboard, submit link) and the old admin team pages stay reachable
+from its "Admin view" button. Everyone else: Workspace, Submissions, Teams,
+My reviews, Settings; Templates moved into Settings (a "Templates" panel), and
+Review requests still appears only for people who have them. Research and
+diagnostic pages (Human review, Review groups, Analytics, Shortlist,
+Experiments, Quality lab, Gemini lab) keep their URLs and leave the menu unless
+`showLabs` is on in `apps/web/src/lib/workspace/navigation/config.ts`. Same
+sidebar look; static render only.
+
+## Founder submit link and page — 17 December 2026 (feature first, design not yet approved)
+
+For running a competition on a team. A manager sees "Founder submit link" at
+the top of the team Overview: create the link, copy or open it, turn it off,
+set optional tracks; the deadline is the team's existing submission dates in
+Setup. Founders open /submit/<link> without an account: the competition name,
+a lime deadline pill and one form (startup name, their name, email, track if
+any, one PDF up to 40 MB). After sending they get a private link to replace
+their deck until the deadline; the latest deck counts. Both reuse existing
+panel, input and button patterns. Static render only (1280 and 390 pixels).
+
+## Judge scores in the Jev report's verdict band — 17 December 2026
+
+The owner requires every judge's score on a report's first screen, without
+scrolling. The dark green verdict band of the 15 December Jev report now ends
+with "Judges": each judge's name and score in two columns (lime chip when the
+judge would back it). A judge opens their line further down. Nothing else in
+that composition changed. Static render only, at 1280 and 390 pixels.
+
+## Team leaderboard — 17 December 2026 (feature first, design not yet approved)
+
+The owner asked for competition features before design work and for a
+leaderboard ranking every deck by panel score. A "Leaderboard" tab now sits
+between Submissions and Analysis in a team (managers only): one table of
+startups ranked by the panel score of their latest deck (small lime ring),
+judges who would back it (pips, N of judges), the four part scores (lime at 7
+and above), the judges' lowest to highest score and a link to the report, then
+"Not ranked yet" with the reason (scoring, failed, old method, not scored). It
+reuses the team page's panel, pill and table patterns. Its look is not yet
+owner-approved; checked as a static render at 1280 and 390 pixels only.
+"Shortlist top N" (number field) tints the top N rows light green and draws
+one lime "Shortlist line" under them; a CSV button exports the table with
+founder name and email. Same status: static render only.
+
 ## Owner-approved Jev report summary — 15 December 2026
 
 The owner found the submission page's report too long to read: a panel summary

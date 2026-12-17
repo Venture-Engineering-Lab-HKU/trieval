@@ -25,6 +25,8 @@ export type DeckMaterial = {
   pageCount: number | null
   /** Plain-language notes about what was left out, kept with the evidence. */
   notes: string[]
+  /** The submitter's own context notes, sent beside the deck (not part of it). */
+  submitterNotes?: string
 }
 
 export type TokenUsage = { inputTokens: number; outputTokens: number }
@@ -85,6 +87,7 @@ export function jevRequest(material: DeckMaterial, questionIds: readonly string[
     })
   }
   if (!Object.keys(state).length) throw new QuestionPanelError('The deck has no readable text or slides')
+  if (material.submitterNotes?.trim()) state.submitter_notes_not_in_deck = material.submitterNotes
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     'TypeSafe-Danger-Zone-Long-Context': 'true',

@@ -1,30 +1,33 @@
 import { isPublicAuthRoute, type Profile } from '@/lib/auth'
+import { NAVIGATION_CONFIG } from './config'
 
 export type NavigationGroupId = 'work' | 'configure' | 'operations' | 'assessment' | 'configuration' | 'research' | 'diagnostics'
-export type NavigationItem = { href: string; label: string; group: NavigationGroupId; matches?: readonly string[] }
+export type NavigationItem = { href: string; label: string; group: NavigationGroupId; matches?: readonly string[]; lab?: true }
 export type NavigationGroup = { id: NavigationGroupId; label: string; items: NavigationItem[] }
 export type NavigationActor = { userId: string | null; profile: Profile | null }
 
+// Five destinations per role. Templates (custom judges) sit under Settings;
+// admins reach competitions (leaderboard, submit link) through /user/teams.
+// Lab items stay out of the menu unless NAVIGATION_CONFIG.showLabs is on.
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: '/user', label: 'Workspace', group: 'work' },
   { href: '/user/submissions', label: 'Submissions', group: 'work', matches: ['/user/team-submissions', '/user/new-submission'] },
+  { href: '/user/teams', label: 'Teams', group: 'work' },
   { href: '/user/reviews', label: 'My reviews', group: 'work' },
   { href: '/user/human-review', label: 'Review requests', group: 'work' },
-  { href: '/user/teams', label: 'Teams', group: 'work' },
-  { href: '/user/evaluation-profiles', label: 'Templates', group: 'configure' },
-  { href: '/user/settings', label: 'Settings', group: 'configure' },
+  { href: '/user/settings', label: 'Settings', group: 'configure', matches: ['/user/evaluation-profiles'] },
   { href: '/admin/submissions', label: 'Submissions', group: 'operations', matches: ['/admin/decks', '/admin/new-submission', '/admin/upload', '/admin/upload-video'] },
-  { href: '/admin/teams', label: 'Teams', group: 'operations' },
-  { href: '/admin/human-assignments', label: 'Human review', group: 'operations' },
+  { href: '/user/teams', label: 'Teams', group: 'operations', matches: ['/admin/teams'] },
   { href: '/admin/users', label: 'Users', group: 'operations' },
-  { href: '/admin/comparison-groups', label: 'Review groups', group: 'assessment' },
-  { href: '/admin/analytics', label: 'Analytics', group: 'assessment' },
-  { href: '/admin/shortlist', label: 'Shortlist', group: 'assessment' },
   { href: '/admin/judges', label: 'Judges', group: 'configuration' },
-  { href: '/admin/settings/evaluation', label: 'Evaluation settings', group: 'configuration' },
-  { href: '/admin/experiments', label: 'Experiments', group: 'research' },
-  { href: '/admin/quality-lab', label: 'Quality lab', group: 'diagnostics' },
-  { href: '/admin/gemini-pdf-lab', label: 'Gemini lab', group: 'diagnostics' },
+  { href: '/admin/settings/evaluation', label: 'Settings', group: 'configuration' },
+  { href: '/admin/human-assignments', label: 'Human review', group: 'assessment', lab: true },
+  { href: '/admin/comparison-groups', label: 'Review groups', group: 'assessment', lab: true },
+  { href: '/admin/analytics', label: 'Analytics', group: 'assessment', lab: true },
+  { href: '/admin/shortlist', label: 'Shortlist', group: 'assessment', lab: true },
+  { href: '/admin/experiments', label: 'Experiments', group: 'research', lab: true },
+  { href: '/admin/quality-lab', label: 'Quality lab', group: 'diagnostics', lab: true },
+  { href: '/admin/gemini-pdf-lab', label: 'Gemini lab', group: 'diagnostics', lab: true },
 ]
 
 const GROUP_LABELS: Record<NavigationGroupId, string> = {
@@ -32,7 +35,7 @@ const GROUP_LABELS: Record<NavigationGroupId, string> = {
   configuration: 'Configuration', research: 'Research', diagnostics: 'Diagnostics',
 }
 const PERSONAL_GROUPS: NavigationGroupId[] = ['work', 'configure']
-const ADMIN_GROUPS: NavigationGroupId[] = ['operations', 'assessment', 'configuration', 'research', 'diagnostics']
+const ADMIN_GROUPS: NavigationGroupId[] = ['operations', 'configuration', 'assessment', 'research', 'diagnostics']
 const BOTTOM_HREFS = ['/user', '/user/submissions', '/user/reviews']
 
 // Navigation visibility deliberately preserves the old platform-admin check.
@@ -51,7 +54,8 @@ export function isNavigationItemActive(pathname: string, item: NavigationItem): 
 }
 
 export function isPublicShellRoute(pathname: string) {
-  return pathname === '/' || isPublicAuthRoute(pathname)
+  // /submit/<token> is the founders' public submit page (no account).
+  return pathname === '/' || isPublicAuthRoute(pathname) || pathname.startsWith('/submit/')
 }
 
 // These contexts have their own editing/review actions. The global drawer and
@@ -62,7 +66,7 @@ export function hasContextualActions(pathname: string) {
     || pathname.startsWith('/user/reviews/')
 }
 
-export function navigationModel(pathname: string, actor: NavigationActor, showReviewRequests = false) {
+export function navigationModel(pathname: string, actor: NavigationActor, showReviewRequests = false, showLabs: boolean = NAVIGATION_CONFIG.showLabs) {
   const publicRoute = isPublicShellRoute(pathname)
   const knownActor = Boolean(actor.userId && actor.profile)
   const platform = isPlatformNavigationActor(actor.profile)
@@ -71,8 +75,10 @@ export function navigationModel(pathname: string, actor: NavigationActor, showRe
   const groups: NavigationGroup[] = groupIds.map(id => ({
     id,
     label: GROUP_LABELS[id],
-    items: NAVIGATION_ITEMS.filter(item => item.group === id && (item.href !== '/user/human-review' || showReviewRequests)),
-  }))
+    items: NAVIGATION_ITEMS.filter(item => item.group === id
+      && (item.href !== '/user/human-review' || showReviewRequests)
+      && (!item.lab || showLabs)),
+  })).filter(group => group.items.length > 0)
   const items = groups.flatMap(group => group.items)
   const activeItem = items.find(item => isNavigationItemActive(pathname, item)) || null
   const bottomItems = context === 'personal' ? BOTTOM_HREFS.map(href => items.find(item => item.href === href)!) : []

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Plus } from 'lucide-react'
 import { toast } from 'sonner'
@@ -17,11 +18,12 @@ import { SubmissionsEmptyState, SubmissionsHero, SubmissionsPageShell } from '@/
 import { DirectoryToolbar } from '@/components/layout/directory-toolbar'
 import { DataList, DataListItem, DataListItems } from '@/components/ui/data-list'
 import { filterTeamDirectory, summarizeTeamDirectory, type TeamDirectoryFilter } from '@/lib/workspace/teams/team-directory-model'
+import { isPlatformNavigationActor } from '@/lib/workspace/navigation/model'
 
 
 export default function UserTeamsPage() {
   const router = useRouter()
-  const { loading: authLoading, user } = useAuth()
+  const { loading: authLoading, user, profile } = useAuth()
   const [cohorts, setCohorts] = useState<UserTeamCohortRow[]>([])
   const [loading, setLoading] = useState(true)
   const [newTeamName, setNewTeamName] = useState('')
@@ -108,10 +110,13 @@ export default function UserTeamsPage() {
         title="Teams"
         variant="plain"
         actions={(
-          <Button type="button" onClick={openCreate}>
-            <Plus className="size-4" />
-            New team
-          </Button>
+          <>
+            {isPlatformNavigationActor(profile) ? <Button asChild variant="outline"><Link href="/admin/teams">Admin view</Link></Button> : null}
+            <Button type="button" onClick={openCreate}>
+              <Plus className="size-4" />
+              New team
+            </Button>
+          </>
         )}
       />
 

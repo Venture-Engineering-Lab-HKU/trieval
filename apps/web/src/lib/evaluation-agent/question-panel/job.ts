@@ -2,7 +2,7 @@ import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judge
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import type { EvaluationDepth } from '../types'
 import { QuestionPanelError, type DeckMaterial } from './jev'
-import { imageMaterial, pdfMaterial, textMaterial } from './material'
+import { imageMaterial, pdfMaterial, textMaterial, withSubmitterNotes } from './material'
 import { PANEL_PARTS, QUESTION_PANEL_BANK_VERSION } from './questions'
 import { QUESTION_PANEL_REPORT_VERSION } from './report'
 
@@ -59,9 +59,11 @@ export async function questionPanelMaterial(input: {
   mimeType?: string | null
   bytes?: Uint8Array
   text?: string | null
+  /** The submitter's "Context notes" (evaluation_jobs.user_notes). */
+  submitterNotes?: string | null
 }): Promise<DeckMaterial> {
-  if (input.bytes && input.mimeType === 'application/pdf') return pdfMaterial(input.bytes)
-  if (input.bytes && input.mimeType?.startsWith('image/')) return imageMaterial(input.bytes, input.mimeType)
-  if (input.text?.trim()) return textMaterial(input.text)
+  if (input.bytes && input.mimeType === 'application/pdf') return withSubmitterNotes(await pdfMaterial(input.bytes), input.submitterNotes)
+  if (input.bytes && input.mimeType?.startsWith('image/')) return withSubmitterNotes(imageMaterial(input.bytes, input.mimeType), input.submitterNotes)
+  if (input.text?.trim()) return withSubmitterNotes(textMaterial(input.text), input.submitterNotes)
   throw new QuestionPanelError('No readable material was found for this submission.')
 }

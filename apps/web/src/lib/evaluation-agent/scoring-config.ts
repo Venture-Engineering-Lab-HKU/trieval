@@ -51,6 +51,10 @@ export const PITCH_DECK_SCORING_CONFIG = {
       maxTextCharacters: EVALUATION_TEXT_LIMIT,
       // A PDF with less text than this and no slide images cannot be scored.
       minTextCharactersWithoutSlides: 200,
+      // The submitter's "Context notes" go to Jev beside the deck, labelled as
+      // notes (not deck content). The founder submit page has no notes field.
+      submitterNotes: true,
+      maxNotesCharacters: 4_000,
     },
     scoring: {
       // A judge's score is half the shared questions (with that judge's

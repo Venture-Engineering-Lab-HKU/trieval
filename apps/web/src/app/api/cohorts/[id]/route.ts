@@ -45,6 +45,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       locked_evaluation_mode,
       submission_opens_at,
       submission_closes_at,
+      submit_token,
+      tracks,
       created_at,
       updated_at,
       admin_profile:profiles!cohorts_admin_user_id_fkey(full_name, user_id),
@@ -66,6 +68,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     member_count: Array.isArray((data as Record<string, unknown>).member_count)
       ? ((data as Record<string, unknown>).member_count as { count: number }[])[0]?.count ?? 0
       : 0,
+    // The founder submit link is shown to managers only.
+    submit_token: access.canManage ? (data as Record<string, unknown>).submit_token ?? null : null,
     access_role: access.role,
     can_manage: access.canManage,
   }

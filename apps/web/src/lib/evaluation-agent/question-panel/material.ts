@@ -108,3 +108,13 @@ export function textMaterial(text: string): DeckMaterial {
   if (!limited) throw new QuestionPanelError('The submission has no readable text to score.')
   return { text: limited, slides: [], pageCount: null, notes }
 }
+
+/** Adds the submitter's context notes, when the config sends them. They never count as deck text. */
+export function withSubmitterNotes(material: DeckMaterial, submitterNotes?: string | null): DeckMaterial {
+  const clean = MATERIAL.submitterNotes ? cleanText(submitterNotes || '') : ''
+  if (!clean) return material
+  const notes = [...material.notes]
+  if (clean.length > MATERIAL.maxNotesCharacters) notes.push(`Context notes cut to the first ${MATERIAL.maxNotesCharacters.toLocaleString('en-US')} characters.`)
+  notes.push('The submitter\u2019s context notes were sent to Jev beside the deck.')
+  return { ...material, submitterNotes: clean.slice(0, MATERIAL.maxNotesCharacters), notes }
+}

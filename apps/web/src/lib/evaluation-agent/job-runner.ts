@@ -898,6 +898,7 @@ async function runEvaluationJobInner(input: {
           bytes: directReviewMaterial ? await fetchOriginalMaterialBytes(directReviewMaterial.fileUrl) : undefined,
           // A video pitch has no file Jev can read: it gets the video analysis as text.
           text: directReviewMaterial ? null : formatDeckEvidence(deckRead.evidence),
+          submitterNotes: job.user_notes,
         }),
       }))
       questionPanelLedger = panelRun.ledger

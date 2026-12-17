@@ -31,6 +31,43 @@ function PanelScoreRing({ score }: { score: number }) {
   )
 }
 
+const judgeLineId = (id: string, index: number) => `${id}-judge-${index}`
+
+/** Opens a judge's line further down and scrolls to it. */
+function openJudgeLine(id: string) {
+  const line = document.getElementById(id)
+  if (!(line instanceof HTMLDetailsElement)) return
+  line.open = true
+  line.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+// Every judge's score in the verdict band, so they show on the first screen.
+function JudgeScores({ id, reports }: { id: string; reports: EvaluationResultsReport[] }) {
+  return (
+    <div className="min-w-0">
+      <h3 className="text-sm font-semibold text-background/75">Judges</h3>
+      <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
+        {reports.map((report, index) => (
+          <li key={report.evaluation_id} className="min-w-0">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => openJudgeLine(judgeLineId(id, index))}
+              className="h-auto w-full min-w-0 justify-between gap-2 rounded-full py-0.5 pl-0 pr-0.5 text-left font-normal text-background hover:bg-background/10 hover:text-background"
+            >
+              <span className="min-w-0 truncate text-sm font-semibold">{reviewerIdentity(report, index).name}</span>
+              <span className={cn('min-w-11 shrink-0 rounded-full px-2 py-0.5 text-center text-sm font-bold tabular-nums', report.pass_fail ? 'bg-primary text-primary-foreground' : 'bg-background/15 text-background')}>
+                {formatScore(report.overall_score)}
+                {report.pass_fail ? <span className="sr-only">, would back it</span> : null}
+              </span>
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function PointCard({ point, detail = true, evidence, fix }: { point: PanelPoint; detail?: boolean; evidence: boolean; fix: boolean }) {
   return (
     <li className="min-w-0 rounded-[var(--radius-card)] border border-border bg-card p-4">
@@ -80,7 +117,8 @@ function JudgeNotes({ label, points, empty, evidence, risks, fixes }: {
   )
 }
 
-function JudgeLine({ report, index, show, onOpenProfile }: {
+function JudgeLine({ id, report, index, show, onOpenProfile }: {
+  id: string
   report: EvaluationResultsReport
   index: number
   show: Record<ReportOutputField, boolean>
@@ -94,7 +132,7 @@ function JudgeLine({ report, index, show, onOpenProfile }: {
   const concerns = show.risks || show.recommendations
   return (
     <li>
-      <details className="group rounded-[var(--radius-card)] border border-border bg-card">
+      <details id={id} className="group scroll-mt-4 rounded-[var(--radius-card)] border border-border bg-card">
         <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 rounded-[var(--radius-card)] px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring @3xl:grid-cols-[11rem_auto_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
           <span className="min-w-0">
             <span className="block break-words text-sm font-semibold">{identity.name}</span>
@@ -152,7 +190,7 @@ export function PanelReport({ summary, reports, visibleOutputFields, onOpenProfi
 
   return (
     <div className="min-w-0 @container space-y-5">
-      <section aria-labelledby={`${id}-verdict`} className="grid min-w-0 items-center gap-5 overflow-hidden rounded-[var(--radius-panel)] bg-success p-6 text-background @xl:grid-cols-[auto_minmax(0,1fr)] @3xl:gap-8 @3xl:p-8">
+      <section aria-labelledby={`${id}-verdict`} className="grid min-w-0 items-center gap-5 overflow-hidden rounded-[var(--radius-panel)] bg-success p-6 text-background @xl:grid-cols-[auto_minmax(0,1fr)] @3xl:gap-8 @3xl:p-8 @5xl:grid-cols-[auto_minmax(0,1fr)_minmax(0,20rem)]">
         <PanelScoreRing score={summary.panelScore} />
         <div className="min-w-0">
           <h2 id={`${id}-verdict`} className="text-sm font-semibold text-background/75">Panel verdict</h2>
@@ -163,6 +201,7 @@ export function PanelReport({ summary, reports, visibleOutputFields, onOpenProfi
             {summary.verdict} · {summary.backers} of {summary.judges} judges would back it
           </p>
         </div>
+        {reports.length ? <div className="min-w-0 @xl:col-span-2 @5xl:col-span-1"><JudgeScores id={id} reports={reports} /></div> : null}
       </section>
 
       {strengths.length || concerns.length ? (
@@ -205,7 +244,7 @@ export function PanelReport({ summary, reports, visibleOutputFields, onOpenProfi
         </div>
         <p className="mt-1 text-sm text-muted-foreground">Open a judge to see their own strengths and concerns.</p>
         <ul className="mt-4 space-y-2">
-          {reports.map((report, index) => <JudgeLine key={report.evaluation_id} report={report} index={index} show={show} onOpenProfile={onOpenProfile} />)}
+          {reports.map((report, index) => <JudgeLine key={report.evaluation_id} id={judgeLineId(id, index)} report={report} index={index} show={show} onOpenProfile={onOpenProfile} />)}
         </ul>
       </section>
 

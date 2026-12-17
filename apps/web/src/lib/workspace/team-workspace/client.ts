@@ -1,4 +1,5 @@
 import type { AiEvaluator, AnalyticsSummary, CohortDetail, DeckRow, Invitation, Member } from './contracts'
+import type { Leaderboard } from '@/lib/workspace/leaderboard/contracts'
 
 type Request = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
 
@@ -37,6 +38,12 @@ export function createTeamWorkspaceClient(request: Request) {
     async readSubmissions(id: string) {
       const payload = await readPayload(request, `/api/decks?cohort_id=${id}`, 'Failed to load submissions')
       return Array.isArray(payload) ? payload as DeckRow[] : arrayField<DeckRow>(payload, 'data', 'Failed to load submissions')
+    },
+    async readLeaderboard(id: string) {
+      const payload = await readPayload(request, `/api/cohorts/${id}/leaderboard`, 'Failed to load leaderboard')
+      const leaderboard = payload && typeof payload === 'object' ? (payload as { leaderboard?: Leaderboard }).leaderboard : null
+      if (!leaderboard || !Array.isArray(leaderboard.rows) || !Array.isArray(leaderboard.notRanked) || !Array.isArray(leaderboard.tracks)) throw new Error('Failed to load leaderboard: invalid response')
+      return leaderboard
     },
     async readMembers(id: string) {
       return arrayField<Member>(await readPayload(request, `/api/cohorts/${id}/members`, 'Failed to load members'), 'members', 'Failed to load members')

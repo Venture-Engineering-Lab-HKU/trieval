@@ -1,12 +1,15 @@
 import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 
-export type TeamSection = 'overview' | 'submissions' | 'analysis' | 'members' | 'settings'
+export type TeamSection = 'overview' | 'submissions' | 'leaderboard' | 'analysis' | 'members' | 'settings'
 
 export type CohortDetail = TeamSettingsCohort & {
   description?: string | null
   member_count?: number
   access_role?: 'super_admin' | 'team_admin' | 'entrepreneur' | 'evaluator' | 'member' | null
   can_manage?: boolean
+  /** Founder submit link token (managers only); null when the link is off. */
+  submit_token?: string | null
+  tracks?: string[]
 }
 
 export type AnalyticsSummary = {
