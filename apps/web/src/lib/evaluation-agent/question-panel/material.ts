@@ -31,11 +31,27 @@ async function toJpeg(png: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await canvas.encode('jpeg', MATERIAL.jpegQuality))
 }
 
+/**
+ * Loads pdf-parse so it works where only the files the build traced are
+ * deployed (Vercel). On its own, pdf.js loads its worker file and
+ * @napi-rs/canvas by paths the build cannot follow, so on Vercel both were
+ * missing and every PDF failed with "Setting up fake worker failed".
+ * pdf-parse/worker carries the worker inline and gives pdf.js its canvas, so
+ * it must load before pdf-parse. scripts/verify-scout-traces.mjs checks the
+ * build keeps these files.
+ */
+async function loadPdfParse() {
+  const { CanvasFactory, getData } = await import('pdf-parse/worker')
+  const { PDFParse } = await import('pdf-parse')
+  PDFParse.setWorker(getData())
+  return { PDFParse, CanvasFactory }
+}
+
 /** A PDF's text and slide images. Rendering failures fall back to text only and are noted. */
 export async function pdfMaterial(pdfBytes: Uint8Array): Promise<DeckMaterial> {
-  const { PDFParse } = await import('pdf-parse')
+  const { PDFParse, CanvasFactory } = await loadPdfParse()
   const notes: string[] = []
-  const parser = new PDFParse({ data: new Uint8Array(pdfBytes) })
+  const parser = new PDFParse({ data: new Uint8Array(pdfBytes), CanvasFactory })
   try {
     let text = ''
     let pageCount: number | null = null
