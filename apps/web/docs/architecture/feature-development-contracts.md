@@ -74,14 +74,19 @@ Do not recreate the removed module or a parallel `product-assistant` feature.
 | Sign-in and navigation | Supabase Auth supplies the session; AuthProvider resolves the matching profile; role/context gates and the navigation model choose visible routes; each API/database operation independently checks authority |
 | Submission and versions | Personal/team/cohort intake obtains fresh Storage objects; the acknowledged workspace RPC creates material and version/branch relationships; domain reads project the permitted submission/version detail |
 | Evaluation configuration | Profile controllers hold the local rubric, instructions and judge selection draft; preflight validates it; an explicit manual Save uses migration 50 rather than persisting each form section independently |
-| AI evaluation and reports | Authorized evaluation endpoints dispatch the existing job runner; material/provider/reviewer/aggregation/persistence modules produce job/report records; report readers expose completed published-job outputs and compatible score provenance |
+| AI evaluation and reports | Authorized evaluation endpoints queue a job and start a scoring-queue worker run, which runs the existing job runner; material/provider/reviewer/aggregation/persistence modules produce job/report records; report readers expose completed published-job outputs and compatible score provenance |
 | Human review | Assignment-scoped endpoints and views retain drafts and submitted human rubric results; reviewers do not gain cohort/job management merely by receiving an assignment |
 | Comparison, exports and analytics | Cohort-scoped comparison/result readers obtain canonical parent-linked records; pure projections feed screens/tables; bounded CSV owners serialize complete authorized sources; optional plots consume the same values |
 | Scout assistance | Profile-editor/dashboard surfaces pass message-scoped context to the shared assistant runtime/tools; approval decisions govern proposed local draft patches; the editor's explicit Save remains the manual persistence command |
 | Research catalog | Authorized catalog/detail readers expose deliberately published activities, artifacts and provenance; signing/preview actions do not promote partial, caveated or invalidated work to valid scientific findings |
 
-The existing evaluation dispatcher uses Next's request-lifetime `after` support,
-not a crash-durable worker/checkpointer. PDF/video/audio/OCR integrations and
+Evaluations go through the scoring queue (migration 54,
+`lib/evaluation-agent/queue.ts`, `docs/operations/scoring-queue.md`): jobs wait
+in `evaluation_jobs`, at most the configured number run at once, failed tries
+are retried, and a try whose function was killed is re-queued once stale. A
+worker run starts after each queued request (`after`) and from Supabase pg_cron
+every minute. It is job-level durability, not step checkpoints: a killed try
+starts again from the beginning. PDF/video/audio/OCR integrations and
 legacy/direct reviewer formats coexist; actual usable providers depend on server
 configuration. Do not enable a provider, change model/prompts, run inference or
 rewrite the runner merely to document this flow. Agent durability, publication
@@ -201,12 +206,12 @@ These boundaries do not guarantee exactly-once commands or background cleanup.
 | CSV/pagination/provenance/RLS hardening | Implemented and offline-tested; migration 52 still awaits application |
 | Source test evidence | Latest full `test:phase5`: 2,431 passed, zero failed/skipped; 34 boundary SQL cases include managed-table ALTER rejection and rollback |
 | Hosted release | Full build, deployment and live JWT/RLS/Storage/workflow acceptance remain unverified; required public build inputs are absent from this cloud runtime |
-| AI changes | The approved default Pitch Deck evaluator is implemented separately; LangGraph rewrite, crash-durable checkpoints/workers and migration 49 approval-ledger rollout remain paused |
+| AI changes | The approved default Pitch Deck evaluator is implemented separately; LangGraph rewrite, crash-durable step checkpoints and migration 49 approval-ledger rollout remain paused; the job-level scoring queue (migration 54) is approved and in place |
 
 Earlier agent reliability/approval code exists in source; the current pause is
 not a claim it never existed. The default evaluator exception is limited to the
 documented judge-owned contract. Do not apply migration 49 or call an
-in-memory/`after`-based dispatcher durable without a separately approved phase.
+in-memory/`after`-based run durable: durability comes from the queued job row and its recovery.
 
 Vercel Hobby and Supabase Free are the approved hosting boundary. AI inference is
 the only currently authorized paid operating cost. No new queue/cache/worker

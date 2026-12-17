@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
-import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
+import { queueEvaluation } from '@/lib/evaluation-agent/dispatch'
 
 export const maxDuration = 300
 
@@ -48,8 +48,9 @@ export async function POST(
       )
     }
 
+    const jobDb = createServiceRoleClient() || db
     const jobId = await startEvaluationJob({
-      db: createServiceRoleClient() || db,
+      db: jobDb,
       payload: {
         deckId: versionId,
         teamId: deck.team_id,
@@ -63,15 +64,13 @@ export async function POST(
       },
     })
 
-    dispatchEvaluation(() => runEvaluationJob({ db: createServiceRoleClient() || db, jobId }), (error) => {
-      console.error('[evaluation-agent] Background evaluation failed:', error)
-    })
+    await queueEvaluation(jobDb, { jobId, deckId: versionId })
 
     return NextResponse.json({
       success: true,
       job_id: jobId,
       status: 'queued',
-      message: 'Evaluation queued. Track progress on this page.',
+      message: 'Evaluation queued. It starts as soon as a scoring slot is free.',
     }, { status: 202 })
   } catch (error) {
     return NextResponse.json(

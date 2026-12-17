@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
 import { SYSTEM_EVALUATION_PROFILE_ID } from '@/lib/profiles/evaluation-profiles'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
-import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
+import { queueEvaluation } from '@/lib/evaluation-agent/dispatch'
 
 export const maxDuration = 300
 
@@ -141,9 +141,7 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    dispatchEvaluation(() => runEvaluationJob({ db: jobDb, jobId }), (error) => {
-      console.error('Background re-evaluation failed:', error)
-    })
+    await queueEvaluation(jobDb, { jobId, deckId: deck_id })
 
     return NextResponse.json({
       success: true,
