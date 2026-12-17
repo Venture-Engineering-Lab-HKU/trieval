@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
+import { fetchMaterial } from '@/lib/workspace/material-storage-server'
 
 export const runtime = 'nodejs'
 
@@ -36,8 +37,8 @@ export async function POST(
       })
     }
 
-    // Download PDF from Supabase storage
-    const pdfResponse = await fetch(deck.file_url)
+    // Download PDF from private Supabase storage through a signed link
+    const pdfResponse = await fetchMaterial(deck.file_url, undefined, { db })
     if (!pdfResponse.ok) {
       return NextResponse.json({ error: 'Failed to download PDF' }, { status: 500 })
     }

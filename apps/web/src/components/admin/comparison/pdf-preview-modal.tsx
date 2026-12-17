@@ -3,10 +3,14 @@ import { Dialog } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import type { DeckRow } from '@/lib/workspace/comparison/contracts'
 import { deckEmbedUrl } from '@/lib/workspace/comparison/read'
+import { useMaterialUrl } from '@/hooks/use-material-url'
+import { MaterialLink } from '@/components/submissions/material-link'
 
 export function PdfPreviewModal({ deck, onClose }: { deck: DeckRow; onClose: () => void }) {
-  const previewUrl = deckEmbedUrl(deck.file_url)
   const fileName = `${deck.team_name || 'pitch-deck'}.pdf`
+  // Deck files are private: the preview embeds a signed link, and the open and
+  // download buttons sign a fresh one when clicked.
+  const previewUrl = deckEmbedUrl(useMaterialUrl(deck.file_url, { refresh: false }))
 
   return (
     <Dialog label={`PDF preview: ${deck.team_name || 'Pitch'}`} onClose={onClose} size="large">
@@ -25,16 +29,16 @@ export function PdfPreviewModal({ deck, onClose }: { deck: DeckRow; onClose: () 
             {deck.file_url ? (
               <>
                 <Button asChild variant="outline">
-                  <a href={deck.file_url} target="_blank" rel="noreferrer">
+                  <MaterialLink fileUrl={deck.file_url} target="_blank" rel="noreferrer">
                     <ArrowUpRight className="size-4" />
                     Open
-                  </a>
+                  </MaterialLink>
                 </Button>
                 <Button asChild variant="outline">
-                  <a href={deck.file_url} download={fileName}>
+                  <MaterialLink fileUrl={deck.file_url} downloadName={fileName}>
                     <Download className="size-4" />
                     Download
-                  </a>
+                  </MaterialLink>
                 </Button>
               </>
             ) : null}

@@ -5,6 +5,7 @@ import { formatVideoEvidenceText, normalizeVideoAnalysisOutput, detectVideoProvi
 import { getYouTubeTranscript } from './youtube-adapter'
 import { getLoomVideoInfo } from './loom-adapter'
 import { transcribeFromUrl } from './whisper'
+import { materialAccessConfig } from '../workspace/material-storage'
 
 const DEFAULT_MODEL = process.env.GEMINI_VIDEO_MODEL || 'gemini-2.5-flash'
 
@@ -80,7 +81,7 @@ async function getSpeechTranscript(
   if (asset.audio_storage_path && asset.audio_storage_bucket) {
     const { data: signedUrlData } = await dbClient.storage
       .from(asset.audio_storage_bucket)
-      .createSignedUrl(asset.audio_storage_path, 3600)
+      .createSignedUrl(asset.audio_storage_path, materialAccessConfig.serverReadSeconds)
 
     if (signedUrlData?.signedUrl) {
       try {

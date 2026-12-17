@@ -48,6 +48,7 @@ import { PITCH_DECK_SCORING_CONFIG } from './scoring-config'
 import { isQuestionPanelSnapshot, QUESTION_PANEL_TEMPLATE, questionPanelMaterial } from './question-panel/job'
 import { runQuestionPanel } from './question-panel/run'
 import { isJudgeOwnedModelSnapshot } from '@/lib/evaluation/reports/report-contract'
+import { fetchMaterial } from '@/lib/workspace/material-storage-server'
 
 type DeckRow = {
   deck_id: string
@@ -305,7 +306,7 @@ async function runProductionReviewerPanel(input: {
 }
 
 async function fetchOriginalMaterialBytes(fileUrl: string): Promise<Uint8Array> {
-  const response = await fetch(fileUrl)
+  const response = await fetchMaterial(fileUrl)
   if (!response.ok) {
     throw new Error(`Failed to download original material: ${response.status}`)
   }

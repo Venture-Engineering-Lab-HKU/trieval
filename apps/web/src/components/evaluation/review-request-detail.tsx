@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, Plus } from 'lucide
 import { Button } from '@/components/ui/button'
 import { ReviewStatusPill } from '@/components/evaluation/review-status-pill'
 import { PageFrame } from '@/components/layout/page-frame'
+import { MaterialLink } from '@/components/submissions/material-link'
 
 export type ReviewRequestAssignmentItem = {
   id: string
@@ -70,7 +71,7 @@ export function ReviewRequestDetail({ title, status, version, mode, requestedLab
             <span className="px-2 text-[0.6875rem] font-semibold tabular-nums">{position} of {total}</span>
             <Button type="button" variant="ghost" size="icon-sm" onClick={onNext} disabled={total < 2} aria-label="Next review request"><ChevronRight className="size-4" /></Button>
           </div>
-          {fileUrl ? <Button asChild variant="outline"><a href={fileUrl} target="_blank" rel="noreferrer">Open PDF <ExternalLink className="size-3.5" /></a></Button> : null}
+          {fileUrl ? <Button asChild variant="outline"><MaterialLink fileUrl={fileUrl} target="_blank" rel="noreferrer">Open PDF <ExternalLink className="size-3.5" /></MaterialLink></Button> : null}
           <Button type="button" data-open-assignment="true" onClick={onAssign}><Plus className="size-4" />Assign evaluator</Button>
         </div>
       </header>

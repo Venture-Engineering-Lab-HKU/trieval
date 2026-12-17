@@ -25,6 +25,8 @@ import {
 import { ContentState } from '@/components/layout/content-state'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
 import { SubmissionGrowthWorkspace } from './submission-growth-workspace'
+import { MaterialLink } from './material-link'
+import { signMaterialUrl } from '@/hooks/use-material-url'
 import { RawDataDialog } from '@/components/submissions/raw-data-dialog'
 import {
   isJudgeOwnedReportPayload,
@@ -835,6 +837,8 @@ export function DeckModal({
   const needsObjectPreview = Boolean(branch?.file_url) && (!isVideo || hostedVideoEmbedUrl === null)
   const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null)
   const [objectPreviewState, setObjectPreviewState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
+  // Deck files are private: previews read a short-lived signed link.
+  const [signedSourceUrl, setSignedSourceUrl] = useState<string | null>(null)
   const fileName = branch
     ? materialDownloadName(safeFilePart(branch.branch_name || 'submission'), branch.content_type)
     : 'submission.pdf'
@@ -843,10 +847,10 @@ export function DeckModal({
   // browser-generated error surface inside an otherwise polished dialog.
   const pdfEmbedUrl = !isVideo && !isImage ? deckEmbedUrl(objectPreviewUrl) : null
   const imagePreviewUrl = isImage
-    ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
+    ? objectPreviewUrl || (objectPreviewState === 'error' ? signedSourceUrl : null)
     : null
   const directVideoUrl = isVideo && hostedVideoEmbedUrl === null
-    ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
+    ? objectPreviewUrl || (objectPreviewState === 'error' ? signedSourceUrl : null)
     : null
   const examplePreviewUrl = !isVideo && !isImage ? exampleDeckPreviewUrl(branch?.file_url) : null
 
@@ -854,6 +858,7 @@ export function DeckModal({
     if (!branch?.file_url || !needsObjectPreview) {
       setObjectPreviewUrl(null)
       setObjectPreviewState('idle')
+      setSignedSourceUrl(null)
       return
     }
 
@@ -862,12 +867,18 @@ export function DeckModal({
 
     setObjectPreviewState('loading')
     setObjectPreviewUrl(null)
+    setSignedSourceUrl(null)
 
-    fetch(objectPreviewFetchUrl(branch.file_url), {
-      signal: controller.signal,
-      mode: 'cors',
-      credentials: 'omit',
-    })
+    signMaterialUrl(branch.file_url)
+      .then((sourceUrl) => {
+        if (!sourceUrl) throw new Error('Material link unavailable')
+        if (!controller.signal.aborted) setSignedSourceUrl(sourceUrl)
+        return fetch(objectPreviewFetchUrl(sourceUrl), {
+          signal: controller.signal,
+          mode: 'cors',
+          credentials: 'omit',
+        })
+      })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(`Preview fetch failed with status ${response.status}`)
@@ -916,17 +927,17 @@ export function DeckModal({
             {branch?.file_url ? (
               <>
                 <Button asChild variant="outline">
-                  <a href={branch.file_url} target="_blank" rel="noreferrer">
+                  <MaterialLink fileUrl={branch.file_url} target="_blank" rel="noreferrer">
                     <ArrowUpRight className="size-4" />
                     Open
-                  </a>
+                  </MaterialLink>
                 </Button>
                 {!isVideo ? (
                   <Button asChild variant="outline">
-                    <a href={branch.file_url} download={fileName}>
+                    <MaterialLink fileUrl={branch.file_url} downloadName={fileName}>
                       <Download className="size-4" />
                       Download
-                    </a>
+                    </MaterialLink>
                   </Button>
                 ) : null}
               </>
@@ -1029,7 +1040,7 @@ export function DeckModal({
               <FileText className="mx-auto size-8 text-muted-foreground" />
               <h3 className="mt-4 text-lg font-extrabold">Preview unavailable</h3>
               <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">Open the original material in a new tab or download it to review the complete file.</p>
-              <div className="mt-5 flex justify-center gap-2"><Button asChild><a href={branch.file_url} target="_blank" rel="noreferrer"><ArrowUpRight className="size-4" />Open material</a></Button></div>
+              <div className="mt-5 flex justify-center gap-2"><Button asChild><MaterialLink fileUrl={branch.file_url} target="_blank" rel="noreferrer"><ArrowUpRight className="size-4" />Open material</MaterialLink></Button></div>
             </div>
           </div>
         ) : (

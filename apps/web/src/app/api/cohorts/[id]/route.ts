@@ -106,6 +106,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     locked_evaluation_mode,
     submission_opens_at,
     submission_closes_at,
+    decks_delete_after,
   } = body
 
   if (name !== undefined && !name?.trim()) {
@@ -128,6 +129,19 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   }
   if (submission_opens_at !== undefined) updatePayload.submission_opens_at = submission_opens_at || null
   if (submission_closes_at !== undefined) updatePayload.submission_closes_at = submission_closes_at || null
+  if (decks_delete_after !== undefined) {
+    // Deck files and text are deleted on or after this time (migration 55).
+    // Only a future time is accepted, so a typo cannot delete decks at once.
+    if (decks_delete_after === null || decks_delete_after === '') {
+      updatePayload.decks_delete_after = null
+    } else {
+      const deleteAt = typeof decks_delete_after === 'string' ? new Date(decks_delete_after) : null
+      if (!deleteAt || Number.isNaN(deleteAt.getTime()) || deleteAt.getTime() <= Date.now()) {
+        return NextResponse.json({ error: 'decks_delete_after must be a future date and time' }, { status: 400 })
+      }
+      updatePayload.decks_delete_after = deleteAt.toISOString()
+    }
+  }
 
   const { data, error } = await auth.supabase
     .from('cohorts')

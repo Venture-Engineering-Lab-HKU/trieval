@@ -2,6 +2,7 @@ import { INTERNAL_VISION_MODEL } from './constants'
 import { normalizeDeckEvidence } from './deck-evidence'
 import { EvaluationAgentError } from './errors'
 import type { DeckEvidence } from './types'
+import { fetchMaterial } from '@/lib/workspace/material-storage-server'
 
 const DECK_READER_JSON_SHAPE = `{
   "startup_name": "detected project, company, topic, or submission name; use Unknown if absent",
@@ -90,7 +91,7 @@ function getGeminiApiKey() {
 }
 
 async function fetchMaterialBytes(fileUrl: string): Promise<Uint8Array> {
-  const response = await fetch(fileUrl)
+  const response = await fetchMaterial(fileUrl)
   if (!response.ok) {
     throw new EvaluationAgentError(
       `Failed to download material: ${response.status}`,

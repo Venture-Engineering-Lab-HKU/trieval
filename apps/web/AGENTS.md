@@ -117,7 +117,9 @@ Do not add broad, generic files to `src/lib` unless they are true cross-cutting 
   from `lib/evaluation/reports/score-scale.ts`, not guessed multiplication.
 - Supabase owns `storage.objects`: manage policies through supported SQL admin
   permissions, verify its existing RLS, never alter table ownership/managed DDL.
-  Public downloads remain public until an explicitly approved signed-reader cutover.
+  Deck buckets are private after migration 55: read material only through
+  `lib/workspace/material-storage-server.ts` (server) or `useMaterialUrl`/
+  `MaterialLink` (browser), never a raw `decks.file_url`.
 
 ## Validation
 

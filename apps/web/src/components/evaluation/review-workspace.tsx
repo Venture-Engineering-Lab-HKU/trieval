@@ -6,6 +6,7 @@ import { ArrowUpRight, FileText, Scale, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { MaterialLink } from '@/components/submissions/material-link'
 
 export function ReviewQueueCard({
   href,
@@ -33,7 +34,7 @@ export function ReviewQueueCard({
       <span className="col-start-1 text-xs font-semibold text-muted-foreground md:col-auto">{secondaryStatusLabel}</span>
       <span className={cn('col-start-1 text-xs font-bold capitalize md:col-auto md:text-right', statusLabel === 'completed' ? 'text-success' : 'text-foreground')}>{statusLabel}</span>
       <div className="col-start-2 row-start-1 row-end-5 flex items-center justify-end gap-1 md:col-auto md:row-auto">
-        {fileUrl ? <Button asChild size="icon-sm" variant="ghost"><a href={fileUrl} target="_blank" rel="noreferrer" aria-label={`Open material for ${title}`}><FileText className="size-3.5" /></a></Button> : null}
+        {fileUrl ? <Button asChild size="icon-sm" variant="ghost"><MaterialLink fileUrl={fileUrl} target="_blank" rel="noreferrer" aria-label={`Open material for ${title}`}><FileText className="size-3.5" /></MaterialLink></Button> : null}
         <Button asChild size="icon-sm" className="rounded-full"><Link href={href} aria-label={`${actionLabel}: ${title}`}><ArrowUpRight className="size-3.5" /></Link></Button>
       </div>
     </article>

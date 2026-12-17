@@ -103,7 +103,9 @@ dashboard URL. The app appends `/parse-pdf` automatically.
    -- 06_seed_judges.sql
    ```
 
-3. Create a storage bucket named `pitch-decks` with public access
+3. Create a **private** storage bucket named `pitch-decks`, then apply the
+   numbered migrations in `infra/supabase/migrations` (52 adds its Storage
+   policies, 55 keeps it private). Readers use short-lived signed links.
 
 ### 4. Run Development Server
 

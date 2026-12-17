@@ -18,6 +18,8 @@ import {
   MAX_REDACTED_PDF_BYTES,
   type PdfRedactionSummary,
 } from '@/lib/media/pdf-redaction'
+import { signMaterialUrl } from '@/hooks/use-material-url'
+import { isPrivateMaterialUrl } from '@/lib/workspace/material-storage'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -606,6 +608,15 @@ export function PitchInputShelf({
       previewObjectUrlRef.current = url
     } else if (item.kind === 'drive') {
       url = item.fileUrl || item.url
+      if (item.fileUrl && isPrivateMaterialUrl(item.fileUrl)) {
+        // Imported Drive files are saved to private storage: preview a signed link.
+        const name = getShelfItemName(item)
+        void signMaterialUrl(item.fileUrl).then((signed) => {
+          setPreviewName(name)
+          setPreviewUrl(signed || item.url)
+        })
+        return
+      }
     } else if (item.kind === 'example') {
       url = item.fileUrl
       setPreviewExampleFileUrl(item.fileUrl)
