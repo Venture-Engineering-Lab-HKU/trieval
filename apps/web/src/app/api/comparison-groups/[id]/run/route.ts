@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { LLMProvider } from '@/lib/types'
 import { createServiceRoleClient, requireRole, superAdminOnly } from '@/lib/server-auth'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
-import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
+import { kickEvaluationQueue } from '@/lib/evaluation-agent/dispatch'
+import { markEvaluationQueued } from '@/lib/evaluation-agent/queue'
 import {
   getPanelName,
   isAllowedComparisonProvider,
@@ -17,6 +18,9 @@ import {
 } from '@/lib/workspace/comparison-track'
 
 export const maxDuration = 300
+
+// Jobs are created this many at a time; each creation makes several reads.
+const JOB_CREATION_BATCH = 5
 
 type DeckRow = {
   deck_id: string
@@ -461,48 +465,48 @@ export async function POST(
     const evaluationDepth = normalizeEvaluationDepth(body?.evaluation_depth)
     const fixedJudgePanel = (judgeAssignmentMode === 'fixed' || judgeAssignmentMode === 'all') && groupJudgeIds.length > 0
 
-    dispatchEvaluation(async () => {
-      const results = await Promise.allSettled(
-        deckIdsToGenerate.map(async (deckId) => {
-          const deck = deckById.get(deckId)
-          if (!deck) throw new Error(`Deck not found for comparison run: ${deckId}`)
+    // Every deck gets a saved, queued job before the response, so a killed
+    // request cannot drop decks. The scoring queue runs them a few at a time
+    // and closes the group run when the last one ends.
+    const results: PromiseSettledResult<string>[] = []
+    for (let index = 0; index < deckIdsToGenerate.length; index += JOB_CREATION_BATCH) {
+      const batch = deckIdsToGenerate.slice(index, index + JOB_CREATION_BATCH)
+      results.push(...await Promise.allSettled(batch.map(async (deckId) => {
+        const deck = deckById.get(deckId)
+        if (!deck) throw new Error(`Deck not found for comparison run: ${deckId}`)
 
-          const jobId = await startEvaluationJob({
-            db: jobDb,
-            payload: {
-              deckId,
-              teamId: deck.team_id,
-              cohortId: deck.cohort_id ?? null,
-              createdByUserId: auth.user.id,
-              mode: 'standard',
-              evaluationDepth,
-              reviewerSelection: fixedJudgePanel ? 'manual' : 'random',
-              requestedJudgeIds: fixedJudgePanel ? groupJudgeIds : [],
-              avoidPreviousJudges: false,
-              userNotes: `Comparison group ${id}`,
-            },
-          })
-
-          await runEvaluationJob({ db: jobDb, jobId })
+        const jobId = await startEvaluationJob({
+          db: jobDb,
+          payload: {
+            deckId,
+            teamId: deck.team_id,
+            cohortId: deck.cohort_id ?? null,
+            createdByUserId: auth.user.id,
+            mode: 'standard',
+            evaluationDepth,
+            reviewerSelection: fixedJudgePanel ? 'manual' : 'random',
+            requestedJudgeIds: fixedJudgePanel ? groupJudgeIds : [],
+            avoidPreviousJudges: false,
+            userNotes: `Comparison group ${id}`,
+            comparisonGroupId: id,
+          },
         })
-      )
-      const failedCount = results.filter((r) => r.status === 'rejected').length
-      results.forEach((r, i) => {
-        if (r.status === 'rejected') {
-          console.error(`[comparison-run] deck failed ${deckIdsToGenerate[i]}:`, r.reason)
+        try {
+          await markEvaluationQueued(jobDb, { jobId, deckId })
+        } catch (error) {
+          console.error(`[comparison-run] could not mark ${deckId} as queued:`, error)
         }
-      })
+        return jobId
+      })))
+    }
+    const queuedCount = results.filter((result) => result.status === 'fulfilled').length
+    results.forEach((result, index) => {
+      if (result.status === 'rejected') {
+        console.error(`[comparison-run] deck not queued ${deckIdsToGenerate[index]}:`, result.reason)
+      }
+    })
 
-      await db
-        .from('comparison_groups')
-        .update({
-          status: failedCount > 0 ? 'failed' : 'completed',
-          completed_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        })
-        .eq('group_id', id)
-    }, async (error) => {
-      console.error('Comparison group run failed:', error)
+    if (queuedCount === 0) {
       await db
         .from('comparison_groups')
         .update({
@@ -511,7 +515,10 @@ export async function POST(
           updated_at: new Date().toISOString(),
         })
         .eq('group_id', id)
-    })
+      return NextResponse.json({ error: 'No submission could be queued for evaluation' }, { status: 500 })
+    }
+
+    kickEvaluationQueue(jobDb)
 
     const modeLabel =
       judgeAssignmentMode === 'all'
@@ -527,19 +534,22 @@ export async function POST(
           ? 'Re-evaluation started for failed submissions that are ready'
           : `Evaluation started for ready submissions — ${modeLabel}`
 
+    const notQueued = deckIdsToGenerate.length - queuedCount
     return NextResponse.json({
       success: true,
       group_id: id,
       mode: effectiveRunMode,
-      deck_count: deckIdsToGenerate.length,
+      deck_count: queuedCount,
+      not_queued_count: notQueued,
       judge_count: groupJudgeIds.length || null,
       skipped_video_analysis_count: skippedVideoDecks,
       llm_provider: llmProvider,
       judge_assignment_mode: judgeAssignmentMode,
-      message:
-        skippedVideoDecks > 0
-          ? `${baseMessage}. ${skippedVideoDecks} video submission${skippedVideoDecks === 1 ? '' : 's'} still need analysis.`
-          : baseMessage,
+      message: [
+        baseMessage,
+        notQueued > 0 ? `${notQueued} submission${notQueued === 1 ? '' : 's'} could not be queued` : null,
+        skippedVideoDecks > 0 ? `${skippedVideoDecks} video submission${skippedVideoDecks === 1 ? '' : 's'} still need analysis` : null,
+      ].filter(Boolean).join('. ') + (notQueued > 0 || skippedVideoDecks > 0 ? '.' : ''),
     })
   } catch (error) {
     console.error('Failed to run comparison group:', error)

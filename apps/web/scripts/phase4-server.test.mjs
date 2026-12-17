@@ -128,30 +128,29 @@ for (const index of [0, 1, 2]) test('progress read/update/event failures are exp
 const job = (status = 'failed') => ({ job_id: 'job', deck_id: 'deck', created_by_user_id: 'actor', status })
 const deck = { deck_id: 'deck', submitted_by_user_id: 'actor' }
 const auth = db => ({ supabase: db, user: { id: 'actor' }, profile: activeProfile })
-function retryRoute(f, allowed = true) {
-  const dispatched = []
+function retryRoute(f, allowed = true, requeued = true) {
+  const dispatched = [], requeues = []
   const route = loadWebSource('app/api/user/evaluation-jobs/[jobId]/retry/route.ts', {
     '@/lib/server-auth': { requireAuth: async () => auth(f.db), createServiceRoleClient: () => null }, '@/lib/workspace/cohort-utils': { canAccessDeck: async () => allowed },
-    '@/lib/evaluation-agent/dispatch': { dispatchEvaluation: work => { void work() } },
-    '@/lib/evaluation-agent/job-runner': { retryEvaluationJob: async input => { dispatched.push(input) } },
-    '@/lib/evaluation-agent/persistence': persistence(),
+    '@/lib/evaluation-agent/dispatch': { kickEvaluationQueue: db => { dispatched.push(db) } },
+    '@/lib/evaluation-agent/queue': { requeueFailedEvaluationJob: async (db, jobId) => { requeues.push(jobId); return requeued } },
   })
-  return { route, dispatched }
+  return { route, dispatched, requeues }
 }
-for (const status of ['queued', 'running', 'completed', 'partial']) test('retry refuses non-failed jobs without any claim/artifact deletion: ' + status, async () => {
+for (const status of ['queued', 'running', 'completed', 'partial']) test('retry refuses non-failed jobs without re-queueing them: ' + status, async () => {
   const f = scriptedDatabase([{ table: 'evaluation_jobs', data: job(status) }, { table: 'decks', data: deck }]), r = retryRoute(f)
-  assert.equal((await r.route.POST(request(), { params: Promise.resolve({ jobId: 'job' }) })).status, 409); assert.equal(r.dispatched.length, 0); f.done()
+  assert.equal((await r.route.POST(request(), { params: Promise.resolve({ jobId: 'job' }) })).status, 409); assert.equal(r.requeues.length, 0); assert.equal(r.dispatched.length, 0); f.done()
 })
-test('successful retry acknowledges only after claiming; losing the claim returns conflict with no dispatch', async () => {
-  for (const claimed of [true, false]) {
-    const f = scriptedDatabase([{ table: 'evaluation_jobs', data: job() }, { table: 'decks', data: deck }, { table: 'evaluation_jobs', data: claimed ? { job_id: 'job' } : null }]), r = retryRoute(f)
-    assert.equal((await r.route.POST(request(), { params: Promise.resolve({ jobId: 'job' }) })).status, claimed ? 202 : 409)
-    assert.equal(r.dispatched.length, claimed ? 1 : 0); if (claimed) assert.equal(r.dispatched[0].claimed, true); f.done()
+test('successful retry acknowledges only after re-queueing; a job already re-queued returns conflict with no worker run', async () => {
+  for (const requeued of [true, false]) {
+    const f = scriptedDatabase([{ table: 'evaluation_jobs', data: job() }, { table: 'decks', data: deck }]), r = retryRoute(f, true, requeued)
+    assert.equal((await r.route.POST(request(), { params: Promise.resolve({ jobId: 'job' }) })).status, requeued ? 202 : 409)
+    assert.deepEqual(r.requeues, ['job']); assert.equal(r.dispatched.length, requeued ? 1 : 0); f.done()
   }
 })
-test('cross-actor retry access is denied before claiming a job', async () => {
+test('cross-actor retry access is denied before re-queueing a job', async () => {
   const f = scriptedDatabase([{ table: 'evaluation_jobs', data: job() }, { table: 'decks', data: deck }]), r = retryRoute(f, false)
-  assert.equal((await r.route.POST(request(), { params: Promise.resolve({ jobId: 'job' }) })).status, 403); assert.equal(r.dispatched.length, 0); f.done()
+  assert.equal((await r.route.POST(request(), { params: Promise.resolve({ jobId: 'job' }) })).status, 403); assert.equal(r.requeues.length, 0); assert.equal(r.dispatched.length, 0); f.done()
 })
 test('job polling hides uncommitted/failed report headers and rejects missing completed results', async () => {
   for (const status of ['running', 'failed', 'completed']) {
@@ -171,15 +170,28 @@ for (const name of ['evaluations/generate', 'evaluations/re-evaluate', 'user/tea
     '@/lib/evaluation-agent/job-runner': { startEvaluationJob: async () => { started++; return 'job' } },
     '@/lib/evaluation-agent/persistence': { normalizeEvaluationDepth: () => 'fast' },
     '@/lib/evaluation-agent/reviewer-engine': {}, '@/lib/profiles/evaluation-profiles': {},
-    '@/lib/evaluation-agent/dispatch': { dispatchEvaluation: () => { throw new Error('Must not dispatch unauthorized work') } },
+    '@/lib/evaluation-agent/dispatch': { queueEvaluation: () => { throw new Error('Must not queue unauthorized work') } },
   })
   const res = await route.POST(request('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deck_id: 'deck' }) }), { params: Promise.resolve({ versionId: 'deck' }) })
   assert.equal(res.status, 403); assert.equal(started, 0); f.done()
 })
-test('Next request-lifetime dispatch schedules work after the response and awaits its error handler', async () => {
-  const pending = [], events = [], { dispatchEvaluation } = loadWebSource('lib/evaluation-agent/dispatch.ts', { 'next/server': { after: callback => pending.push(callback) } })
-  dispatchEvaluation(async () => { events.push('work'); throw new Error('Failure') }, async () => { await Promise.resolve(); events.push('failure recorded') })
-  assert.deepEqual(events, []); assert.equal(pending.length, 1); await pending[0](); assert.deepEqual(events, ['work', 'failure recorded'])
+test('queueing marks the job waiting and starts a worker run only after the response', async () => {
+  const pending = [], events = [], errors = [], db = { name: 'db' }
+  const dispatch = loadWebSource('lib/evaluation-agent/dispatch.ts', {
+    'next/server': { after: callback => pending.push(callback) },
+    './queue': {
+      markEvaluationQueued: async (_, input) => { events.push('marked ' + input.jobId); if (input.jobId === 'bad') throw new Error('Offline') },
+      processEvaluationQueue: async input => { events.push('worker'); assert.equal(input.db, db); throw new Error('Worker failed') },
+    },
+  })
+  const savedError = console.error; console.error = (...args) => errors.push(args)
+  try {
+    await dispatch.queueEvaluation(db, { jobId: 'job', deckId: 'deck' })
+    assert.deepEqual(events, ['marked job']); assert.equal(pending.length, 1)
+    await pending[0](); assert.deepEqual(events, ['marked job', 'worker']); assert.equal(errors.length, 1)
+    await dispatch.queueEvaluation(db, { jobId: 'bad', deckId: 'deck' })
+    assert.equal(pending.length, 2, 'a job that could not be marked still gets a worker run'); assert.equal(errors.length, 2)
+  } finally { console.error = savedError }
 })
 for (const failure of ['reviewers', 'evidence', 'incomplete panel']) test('version report details are unavailable, not a ready partial report: ' + failure, async () => {
   const f = scriptedDatabase([{ table: 'decks', data: deck }, { table: 'evaluation_reports', data: { report_id: 'r', job_id: 'j', reviewer_count: 1 } }, { table: 'reviewer_evaluations', data: failure === 'incomplete panel' ? [] : [{ reviewer_evaluation_id: 'v' }], error: failure === 'reviewers' ? { message: 'Denied' } : null }, { table: 'evaluation_evidence', error: failure === 'evidence' ? { message: 'Denied' } : null }])

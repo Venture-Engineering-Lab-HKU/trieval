@@ -69,6 +69,7 @@ export async function createEvaluationJob(input: {
       avoid_previous_judges: input.payload.avoidPreviousJudges,
       user_notes: input.payload.userNotes || null,
       evaluation_profile_id: input.payload.evaluationProfileId || null,
+      ...(input.payload.comparisonGroupId ? { comparison_group_id: input.payload.comparisonGroupId } : {}),
       evaluation_profile_snapshot: input.profileSnapshot || {},
       rubric_snapshot: {
         metrics: input.settings.evaluation_metrics,

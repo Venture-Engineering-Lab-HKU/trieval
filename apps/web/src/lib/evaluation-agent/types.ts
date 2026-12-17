@@ -32,6 +32,8 @@ export type StartEvaluationInput = {
   avoidPreviousJudges: boolean
   userNotes?: string | null
   evaluationProfileId?: string | null
+  /** Set when a comparison group run queues the job (migration 54). */
+  comparisonGroupId?: string | null
 }
 
 export type DeckEvidence = {

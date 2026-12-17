@@ -100,3 +100,27 @@ export const PITCH_DECK_SCORING_CONFIG = {
     },
   },
 } as const
+
+/**
+ * How evaluations wait and run. Every AI evaluation, one deck or a bulk run,
+ * is a row in evaluation_jobs that waits with status 'queued' until a worker
+ * starts it. A worker runs right after a deck is queued, and Supabase pg_cron
+ * wakes one every minute while work is waiting (migration 54).
+ */
+export const EVALUATION_QUEUE_CONFIG = {
+  // At most this many evaluations run at the same time, across all servers.
+  maxRunning: 5,
+  // Tries per evaluation, counting the first. A failed try is retried after
+  // the delay for that try (the last delay repeats), unless the failure cannot
+  // change on a retry (for example a PDF with no readable text).
+  maxAttempts: 3,
+  retryDelaysSeconds: [60, 300],
+  // A running evaluation with no progress for this long was killed (a Vercel
+  // function stops after 300 s) and is retried or failed. Migration 54's
+  // evaluation_queue_wake() checks the same 10 minutes.
+  staleAfterMinutes: 10,
+  // A worker starts new evaluations only in its first this-many seconds, so
+  // that each one can finish inside the 300 s function limit. Jev evaluations
+  // take about 20 s; the old GPT method up to about 4 minutes.
+  startNewForSeconds: 60,
+} as const

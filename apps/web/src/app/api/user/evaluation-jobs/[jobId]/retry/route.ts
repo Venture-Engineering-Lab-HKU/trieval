@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
-import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
-import { claimEvaluationJob } from '@/lib/evaluation-agent/persistence'
-import { dispatchEvaluation } from '@/lib/evaluation-agent/dispatch'
+import { requeueFailedEvaluationJob } from '@/lib/evaluation-agent/queue'
+import { kickEvaluationQueue } from '@/lib/evaluation-agent/dispatch'
 
 export const maxDuration = 300
 
@@ -55,17 +54,16 @@ export async function POST(
     }
 
     const jobDb = createServiceRoleClient() || db
-    if (!await claimEvaluationJob(jobDb, jobId, 'failed')) {
-      return NextResponse.json({ error: 'Evaluation retry already claimed' }, { status: 409 })
+    if (!await requeueFailedEvaluationJob(jobDb, jobId)) {
+      return NextResponse.json({ error: 'Evaluation retry already queued' }, { status: 409 })
     }
-    dispatchEvaluation(() => retryEvaluationJob({ db: jobDb, jobId, claimed: true }), (caughtError) => {
-      console.error('[evaluation-agent] Background retry failed:', caughtError)
-    })
+    kickEvaluationQueue(jobDb)
 
     return NextResponse.json({
       success: true,
       job_id: jobId,
-      message: 'Evaluation retry started.',
+      status: 'queued',
+      message: 'Evaluation retry queued.',
     }, { status: 202 })
   } catch {
     return NextResponse.json({ error: 'Failed to retry evaluation' }, { status: 500 })

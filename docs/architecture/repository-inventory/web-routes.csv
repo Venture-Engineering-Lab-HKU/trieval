@@ -58,6 +58,7 @@ route,type,path
 "/api/dev/gemini-direct-pdf-lab","API handler","apps/web/src/app/api/dev/gemini-direct-pdf-lab/route.ts"
 "/api/dev/trieval-experiment","API handler","apps/web/src/app/api/dev/trieval-experiment/route.ts"
 "/api/evaluations/generate","API handler","apps/web/src/app/api/evaluations/generate/route.ts"
+"/api/evaluations/queue","API handler","apps/web/src/app/api/evaluations/queue/route.ts"
 "/api/evaluations/re-evaluate","API handler","apps/web/src/app/api/evaluations/re-evaluate/route.ts"
 "/api/exports/evaluations","API handler","apps/web/src/app/api/exports/evaluations/route.ts"
 "/api/human-assignment-requests","API handler","apps/web/src/app/api/human-assignment-requests/route.ts"
