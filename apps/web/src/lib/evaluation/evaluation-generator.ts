@@ -15,6 +15,7 @@ import {
 } from './prompt-generator'
 import type { Judge, DetailedEvaluationResult, LLMProvider, EvaluationMetric } from '../types'
 import { generateVisualAnalysisReport } from '../media/visual-analysis'
+import { fetchMaterial } from '../workspace/material-storage-server'
 
 const DEFAULT_EVALUATION_CONCURRENCY = 4
 const ENABLE_SCORE_COMPRESSION_RETRY = process.env.SCORE_COMPRESSION_RETRY !== '0'
@@ -551,8 +552,8 @@ export async function generateAllEvaluations(
         // Import PDF parser and extract text directly
         const pdfParse = (await import('pdf-parse-fork')).default
 
-        // Download PDF from Supabase storage
-        const pdfResponse = await fetch(deck.file_url)
+        // Download PDF from private Supabase storage through a signed link
+        const pdfResponse = await fetchMaterial(deck.file_url, undefined, { db: dbClient })
         if (pdfResponse.ok) {
           const pdfBuffer = await pdfResponse.arrayBuffer()
           const uint8Array = new Uint8Array(pdfBuffer)

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { DeckSourceType, VideoAnalysisNormalizedOutput, VideoAnalysisStatus } from '../types'
+import { fetchMaterial } from '../workspace/material-storage-server'
 import {
   detectVideoProvider,
   formatVideoEvidenceText,
@@ -210,7 +211,7 @@ async function uploadRemoteVideo(
   mimeType?: string | null,
   displayName?: string | null
 ) {
-  const response = await fetch(sourceUrl)
+  const response = await fetchMaterial(sourceUrl)
 
   if (!response.ok) {
     throw new Error(`Failed to download video from source URL (${response.status})`)

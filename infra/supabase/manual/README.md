@@ -68,6 +68,12 @@ Use these scripts when DB permissions are restricted and migrations must be run 
   - Non-destructive rollback of phase 7 constraints/indexes.
   - Keeps columns and historical records intact.
 
+### Migration 55: Private deck storage
+- `55_rollback_private_deck_storage.sql`
+  - Emergency switch: makes `pitch-decks`/`pitch-deck` public again. Signed
+    links keep working, so the app needs no change. Leaves 55's clean-up
+    columns/functions and advisor fixes in place.
+
 ## Important
 - Scripts are designed to avoid destructive changes to historical records.
 - Apply order:

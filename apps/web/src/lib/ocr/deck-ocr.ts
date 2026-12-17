@@ -1,6 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isModalOcrConfigured, parsePdfWithModal } from './modal-client'
 import type { ModalOcrResponse } from './types'
+import { materialAccessConfig } from '@/lib/workspace/material-storage'
+import { materialReadUrl } from '@/lib/workspace/material-storage-server'
 
 type DeckForOcr = {
   deck_id: string
@@ -161,9 +163,14 @@ export async function ensureDeckOcrText(
   const jobId = await createParseJob(dbClient, deckId, provider)
 
   try {
+    // The OCR service downloads the file itself, so it gets a signed link
+    // that outlives its queue wait but still expires the same hour.
     const result = await parsePdfWithModal({
       deckId,
-      fileUrl: typedDeck.file_url,
+      fileUrl: await materialReadUrl(typedDeck.file_url, {
+        seconds: materialAccessConfig.externalServiceSeconds,
+        db: dbClient,
+      }),
     })
     await storeOcrResult(dbClient, jobId, deckId, result)
     return result.combined_markdown

@@ -8,6 +8,7 @@ import type { GrowthAction } from '@/lib/workspace/submissions/growth/contracts'
 import { evaluationActionCandidates, mergeEvaluationActions } from '@/lib/workspace/submissions/growth/actions'
 import type { GrowthResource } from '@/lib/workspace/submissions/growth/use-growth-section'
 import { GrowthState } from './growth-state'
+import { MaterialLink } from './material-link'
 
 export const ACTION_STATUSES = { todo: 'To do', in_progress: 'In progress', done: 'Done', dismissed: 'Dismissed' } as const
 
@@ -52,7 +53,7 @@ export function SubmissionActionPlan({ reports, resource, materialUrl }: { repor
               {item.reason ? <p>{item.reason}</p> : null}
               {item.completion ? <p><span className="font-semibold text-foreground">Done when: </span>{item.completion}</p> : null}
               {item.references.map(reference => /^https?:\/\//.test(reference) ? <a key={reference} href={reference} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="block break-all underline">Source</a> : <p key={reference}>{reference}</p>)}
-              {materialUrl && /^https?:\/\//.test(materialUrl) && item.origin === 'evaluation' ? <a href={materialUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline">Open submission evidence</a> : null}
+              {materialUrl && /^https?:\/\//.test(materialUrl) && item.origin === 'evaluation' ? <MaterialLink fileUrl={materialUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline">Open submission evidence</MaterialLink> : null}
               {item.notes ? <p className="whitespace-pre-wrap">{item.notes}</p> : null}
               {item.owner || item.dueDate ? <p>{item.owner}{item.dueDate ? ` · ${item.dueDate}` : ''}</p> : null}
             </div>

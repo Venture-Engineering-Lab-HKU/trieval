@@ -102,35 +102,13 @@ INSERT INTO judges (judge_id, name, traits, current_workload) VALUES
 2. Navigate to **Storage** in the left sidebar
 3. Click **"Create a new bucket"**
 4. Set bucket name to: `pitch-decks`
-5. Make the bucket **Public** (important for file access)
+5. Leave the bucket **private** (do not tick Public)
 
-### Step 2: Set Bucket Policies
-Go to **Storage** > **Policies** and create these policies:
-
-**Policy 1: Allow Public Upload**
-```sql
-CREATE POLICY "Allow public uploads" ON storage.objects
-FOR INSERT WITH CHECK (bucket_id = 'pitch-decks');
-```
-
-**Policy 2: Allow Public Download**
-```sql
-CREATE POLICY "Allow public downloads" ON storage.objects
-FOR SELECT USING (bucket_id = 'pitch-decks');
-```
-
-**Policy 3: Allow Public Read**
-```sql
-CREATE POLICY "Allow public read access" ON storage.buckets
-FOR SELECT USING (id = 'pitch-decks');
-```
-
-### Alternative: Disable RLS (Quick Fix)
-If you want to disable Row Level Security for testing:
-
-1. Go to **Storage** > **Settings**
-2. Find the `pitch-decks` bucket
-3. **Disable** RLS (Row Level Security)
+### Step 2: Storage Policies
+Apply the numbered migrations in `infra/supabase/migrations`. Migration 52 adds
+the scoped Storage policies and migration 55 keeps `pitch-decks` private. The
+app reads every deck through a short-lived signed link, so no public or
+"Allow public download" policy is needed. Never disable RLS on Storage.
 
 ## 4. Test the Setup
 
@@ -138,13 +116,13 @@ After completing the setup:
 
 1. Try uploading a PDF file
 2. Check that it appears in **Storage** > **pitch-decks**
-3. Verify the file has a public URL
+3. Open it from the app: the link is a signed URL that stops working after a few minutes
 
 ## 5. Troubleshooting
 
 **Error: "new row violates row-level security policy"**
 - Make sure the storage bucket exists
-- Verify RLS is disabled OR policies are correctly set
+- Verify migrations 52 and 55 are applied
 - Check bucket name is exactly `pitch-decks`
 
 **Error: "Failed to upload file"**

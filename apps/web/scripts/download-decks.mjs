@@ -14,6 +14,16 @@ if (!supabaseUrl || !supabaseServiceKey) {
 
 const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
+// Deck buckets are private: saved file_url values identify the object but no
+// longer open. Sign a short-lived link for each workspace Storage file.
+async function downloadUrl(fileUrl) {
+  const match = new URL(fileUrl).pathname.match(/^\/storage\/v1\/object\/(?:public|sign|authenticated)\/(pitch-decks?)\/(.+)$/)
+  if (!match || new URL(fileUrl).origin !== new URL(supabaseUrl).origin) return fileUrl
+  const { data, error } = await supabase.storage.from(match[1]).createSignedUrl(decodeURIComponent(match[2]), 300)
+  if (error || !data?.signedUrl) throw new Error(`Could not sign ${fileUrl}: ${error?.message || 'no link'}`)
+  return data.signedUrl
+}
+
 async function downloadDecks() {
   const downloadDir = path.join(process.cwd(), 'downloads', 'pitch-decks')
   
@@ -70,7 +80,7 @@ async function downloadDecks() {
 
       console.log(`Downloading: ${filename}...`)
       
-      const response = await fetch(deck.file_url)
+      const response = await fetch(await downloadUrl(deck.file_url))
       
       if (!response.ok) {
         throw new Error(`Failed to fetch ${deck.file_url}: ${response.statusText}`)

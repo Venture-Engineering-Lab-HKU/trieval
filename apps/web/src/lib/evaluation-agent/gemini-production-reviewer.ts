@@ -7,6 +7,7 @@ import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manage
 import type { EvaluationMetric, Judge } from '@/lib/types'
 import { withOpikSpan } from '@/lib/observability/opik'
 import type { EvaluationDepth, ReviewerEvaluationResult, SanitizedEvidencePackage } from './types'
+import { fetchMaterial } from '@/lib/workspace/material-storage-server'
 
 type GeminiReviewerResponse = {
   scores?: Record<string, unknown>
@@ -55,7 +56,7 @@ function getGeminiApiKey() {
 }
 
 async function fetchMaterialBytes(fileUrl: string): Promise<Uint8Array> {
-  const response = await fetch(fileUrl)
+  const response = await fetchMaterial(fileUrl)
   if (!response.ok) {
     throw new Error(`Failed to download review material: ${response.status}`)
   }

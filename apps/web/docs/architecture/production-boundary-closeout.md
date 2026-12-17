@@ -327,10 +327,10 @@ includes earlier work, not only this correction.
    exposed in this runtime. No fake credentials or configuration bypass was used.
    This does not establish a failure of the separately configured Vercel project.
    Reuse the supplied URL/anon key when its existing bindings are available.
-3. Public bucket downloads **remain public**. RLS protects SDK listing/mutation
-   permissions, not public-object URLs. Private media requires a coordinated
-   signed-reader cutover, including the active evaluation agent's material reader.
-   Do not flip `storage.buckets.public` and break current evaluation/media reads.
+3. Superseded by migration 55 (2026-12-17): the signed-reader cutover is done,
+   including the evaluation agent's material reader. Deploy that code before
+   applying migration 55; `manual/55_rollback_private_deck_storage.sql` makes
+   the buckets public again in an emergency.
 4. The default Pitch Deck evaluation path is replaced as documented above, but
    LangGraph, crash-durable execution/report publication and migration 49's
    approval-ledger boundary remain paused. The current `after()` dispatcher is

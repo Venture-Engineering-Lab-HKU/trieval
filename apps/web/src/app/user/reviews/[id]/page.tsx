@@ -17,6 +17,8 @@ import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
 import { isImageContentType, materialTitle } from '@/lib/workspace/materials'
 import { toast } from 'sonner'
+import { MaterialLink } from '@/components/submissions/material-link'
+import { useMaterialUrl } from '@/hooks/use-material-url'
 
 type AssignmentPayload = {
   assignment_id: string
@@ -261,7 +263,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
               <span>{metrics.length} rubric metrics</span>
             </p>
           </div>
-          {deck.file_url ? <Button asChild variant="outline" size="sm"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)} ↗</a></Button> : null}
+          {deck.file_url ? <Button asChild variant="outline" size="sm"><MaterialLink fileUrl={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)} ↗</MaterialLink></Button> : null}
         </header>
 
         <div className="grid min-h-0 min-w-0 flex-1 gap-4 @4xl:grid-cols-[minmax(0,1.02fr)_minmax(24rem,0.98fr)]">
@@ -270,21 +272,8 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             <h2 className="text-sm font-black">{materialTitle(deck.content_type)} <span className="font-semibold text-muted-foreground">· submitted material</span></h2>
             <span className="text-xs font-semibold text-muted-foreground">Preview</span>
           </div>
-          {deck.file_url && isImageContentType(deck.content_type) ? (
-            <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={deck.file_url}
-                alt={`${getTeamName(deck.teams)} submission image`}
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-          ) : deck.file_url ? (
-            <iframe
-              src={deck.file_url}
-              title="Submission PDF"
-              className="min-h-[32rem] flex-1 w-full bg-muted"
-            />
+          {deck.file_url ? (
+            <SubmittedMaterialPreview fileUrl={deck.file_url} isImage={isImageContentType(deck.content_type)} teamName={getTeamName(deck.teams)} />
           ) : (
             <div className="grid min-h-[32rem] flex-1 place-items-center bg-muted p-8 text-center">
               <p className="text-sm font-semibold text-muted-foreground">A submission file is not attached to this assignment.</p>
@@ -335,5 +324,27 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
       </div>
       </div>
     </SubmissionsPageShell>
+  )
+}
+
+/** Private deck files embed through a signed link, signed once per view. */
+function SubmittedMaterialPreview({ fileUrl, isImage, teamName }: { fileUrl: string; isImage: boolean; teamName: string }) {
+  const src = useMaterialUrl(fileUrl, { refresh: false })
+  if (!src) return <div className="min-h-[32rem] flex-1 w-full bg-muted" aria-busy="true" />
+  return isImage ? (
+    <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={`${teamName} submission image`}
+        className="max-h-full max-w-full object-contain"
+      />
+    </div>
+  ) : (
+    <iframe
+      src={src}
+      title="Submission PDF"
+      className="min-h-[32rem] flex-1 w-full bg-muted"
+    />
   )
 }

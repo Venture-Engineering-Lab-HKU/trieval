@@ -55,7 +55,10 @@ active deployment:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (scoring and every deck view sign private deck links with it)
+- `CRON_SECRET` (any long random string; Vercel sends it to the daily deck clean-up)
+
+Deck storage is private from migration 55. See `private-deck-storage.md`.
 
 Provider and OCR variables are feature-dependent. The authoritative full list is
 in `apps/web/docs/CURRENT_SYSTEM_TECHNICAL_DOCUMENTATION.md` and examples are in

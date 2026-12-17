@@ -334,7 +334,7 @@ test('original PDF text is extracted after claim without invoking a vision provi
   materialEnvironment(t)
   let reads = 0
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    reads++; assert.equal(url, reads === 1 ? signedUrl : materialUrl); assert.equal(init.redirect, 'error')
+    reads++; assert.equal(url, signedUrl); assert.equal(init.redirect, 'error')
     return new Response('%PDF-offline fixture', { headers: { 'Content-Type': 'application/pdf' } })
   })
   const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts', {
@@ -343,9 +343,10 @@ test('original PDF text is extracted after claim without invoking a vision provi
   })
   const source = await prepareResearchSource(materialDatabase(), { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
   assert.equal(source.sourceText, context.description); assert.equal(reads, 1)
-  const publicDb = { storage: { from: () => ({ createSignedUrl: async () => ({ data: null, error: { message: 'Signing unavailable' } }) }) } }
-  const olderPublic = await prepareResearchSource(publicDb, { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
-  assert.equal(olderPublic.sourceText, context.description); assert.equal(reads, 2)
+  // Private buckets: without a signed link there is no public fallback to read.
+  const unsignedDb = { storage: { from: () => ({ createSignedUrl: async () => ({ data: null, error: { message: 'Signing unavailable' } }) }) } }
+  await assert.rejects(prepareResearchSource(unsignedDb, { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } }), /could not be opened/)
+  assert.equal(reads, 1)
 })
 test('oversized saved material fails within the download bound and never reaches a model', async t => {
   materialEnvironment(t)

@@ -20,13 +20,9 @@ export function pitchStoragePath(fileUrl: string, projectUrl: string): string {
 async function materialBytes(db: SupabaseClient, source: NonNullable<SubmissionResearchSource['material']>) {
   const project = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
   const path = pitchStoragePath(source.url, project)
+  // The bucket is private: only a caller-scoped signed link can read it.
   const signed = await db.storage.from('pitch-decks').createSignedUrl(path, 60)
-  const original = new URL(source.url)
-  original.search = ''; original.hash = ''
-  // Older public uploads remain readable under the existing public-bucket
-  // contract even when the caller cannot create a signed Storage URL.
-  const downloadUrl = !signed.error && signed.data?.signedUrl ? signed.data.signedUrl
-    : original.pathname.startsWith('/storage/v1/object/public/pitch-decks/') ? original.href : null
+  const downloadUrl = !signed.error && signed.data?.signedUrl ? signed.data.signedUrl : null
   if (!downloadUrl) throw new GrowthError('The saved pitch file could not be opened. Check file access and try again.')
   pitchStoragePath(downloadUrl, project)
   const response = await fetch(downloadUrl, { redirect: 'error', signal: AbortSignal.timeout(20_000), cache: 'no-store' })

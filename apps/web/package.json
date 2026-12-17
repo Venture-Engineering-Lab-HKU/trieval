@@ -72,7 +72,7 @@
     "test:performance-readiness": "node --test scripts/performance-readiness.test.mjs",
     "test:workspace-reliability": "node --test scripts/workspace-transactions.test.mjs scripts/workspace-reliability.test.mjs",
     "test:phase5": "npm run test:phase4 && npm run test:performance-readiness && npm run test:workspace-reliability && npm run test:production-boundaries",
-    "test:production-boundaries": "node --test scripts/production-boundaries.test.mjs scripts/security-boundaries.test.mjs",
+    "test:production-boundaries": "node --test scripts/production-boundaries.test.mjs scripts/security-boundaries.test.mjs scripts/private-deck-storage.test.mjs",
     "verify:release": "node scripts/verify-release.mjs",
     "measure:client-bundles": "node scripts/measure-client-bundles.mjs",
     "verify:phase3-source": "node scripts/verify-phase3-source.mjs",

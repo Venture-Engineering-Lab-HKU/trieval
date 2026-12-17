@@ -434,7 +434,9 @@ test('failed source fetch announces the fallback and retains original URL/open/d
   assert.match(html, /embedded preview is unavailable/)
   assert.match(html, /Preview unavailable/)
   assert.ok(!nodes(value).some(node => node.type === 'iframe'))
-  assert.equal(nodes(value).filter(node => node.type === 'a' && node.props.href === branch().file_url).length, 3)
+  // Open, download and the fallback "Open material" link go through MaterialLink,
+  // which signs private deck files when clicked.
+  assert.equal(nodes(value).filter(node => node.props?.fileUrl === branch().file_url).length, 3)
   assert.deepEqual(fixture.created, [])
 })
 test('closing during blob consumption cannot create a leaked URL or update preview', async t => {

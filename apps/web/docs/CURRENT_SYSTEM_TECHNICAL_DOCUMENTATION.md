@@ -453,7 +453,8 @@ Evaluator APIs:
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase client/server connection |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase client/server auth |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-side privileged operations and background jobs |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side privileged operations and background jobs; required to sign deck links once the deck buckets are private (migration 55) |
+| `CRON_SECRET` | Vercel Cron bearer token for the daily deck clean-up (`/api/admin/deck-retention`); without it the cron call is refused |
 | `GEMINI_API_KEY` | PDF evidence and video analysis |
 | `EVALUATION_AGENT_VISION_MODEL` | Optional PDF evidence model override |
 | `GEMINI_VIDEO_MODEL` | Optional video model override |

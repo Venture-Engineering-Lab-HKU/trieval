@@ -69,6 +69,27 @@ before(async () => {
   const flags=(await db.query("SELECT relrowsecurity FROM pg_class WHERE relnamespace='public'::regnamespace AND relname=ANY($1::text[])",[Object.keys(definitions)])).rows
   assert.equal(flags.length,16);assert.ok(flags.every(row=>!row.relrowsecurity))
   await db.exec(sql('52_workspace_security_boundaries.sql'));await db.exec(sql('52_workspace_security_boundaries.sql'))
+  // Migration 55 fixture: live-schema columns it clears, the old open Storage
+  // policies it drops, a definer sign-up trigger, a mutable-search-path helper,
+  // a definer RLS helper and the server-only counters table.
+  await db.exec(`ALTER TABLE public.decks ADD COLUMN extracted_text text;
+    ALTER TABLE public.deck_parse_jobs ADD COLUMN combined_markdown text;
+    CREATE TABLE public.video_analyses(deck_id uuid,transcript_text text,evidence_text text,summary text);
+    CREATE TABLE public.usage_period_counters(counter_id integer PRIMARY KEY);
+    ALTER TABLE public.usage_period_counters ENABLE ROW LEVEL SECURITY;
+    CREATE TABLE public.evaluation_orchestration_jobs(job_id integer PRIMARY KEY,state text);
+    INSERT INTO public.evaluation_orchestration_jobs VALUES (1,'done');
+    GRANT SELECT,INSERT,UPDATE,DELETE ON public.video_analyses,public.usage_period_counters,public.evaluation_orchestration_jobs TO authenticated,anon,service_role;
+    INSERT INTO storage.buckets VALUES ('pitch-deck',true);
+    CREATE POLICY "Anyone can view files" ON storage.objects FOR SELECT TO PUBLIC USING (bucket_id='pitch-decks');
+    CREATE POLICY "Anyone can upload files" ON storage.objects FOR INSERT TO PUBLIC WITH CHECK (bucket_id='pitch-decks');
+    CREATE POLICY "Anyone can update files" ON storage.objects FOR UPDATE TO PUBLIC USING (bucket_id='pitch-decks') WITH CHECK (bucket_id='pitch-decks');
+    CREATE POLICY "Anyone can delete files" ON storage.objects FOR DELETE TO PUBLIC USING (bucket_id='pitch-decks');
+    CREATE FUNCTION public.touch_updated_at() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RETURN NEW; END$$;
+    CREATE FUNCTION public.fixture_definer_flag() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER AS 'SELECT true';
+    CREATE FUNCTION public.fixture_signup_stamp() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER AS $$BEGIN NEW.roles:=coalesce(NEW.roles,ARRAY['user']); RETURN NEW; END$$;
+    CREATE TRIGGER fixture_signup_stamp BEFORE INSERT ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.fixture_signup_stamp();`)
+  await db.exec(sql('55_private_deck_storage.sql'));await db.exec(sql('55_private_deck_storage.sql'))
 })
 after(async()=>{await db?.close()})
 beforeEach(async()=>{
@@ -189,7 +210,69 @@ test('Storage supports fresh-owner cleanup and reviewer audio reads, denies anon
   await db.query('INSERT INTO public.video_assets VALUES($1,$2,$3,$4,$5)',[DA,'pitch-decks','video.mp4','pitch-decks','audio.mp3'])
   await db.query('INSERT INTO storage.objects VALUES($1,$2,$3,$4)',[id(121),'audio.mp3','pitch-decks',A])
   assert.equal((await actor(R,()=>db.query("SELECT * FROM storage.objects WHERE name='audio.mp3'"))).rows.length,1)
-  assert.equal((await db.query("SELECT public FROM storage.buckets WHERE id='pitch-decks'")).rows[0].public,true,'Do not claim public downloads became private')
+  assert.deepEqual((await db.query("SELECT id,public FROM storage.buckets WHERE id LIKE 'pitch-deck%' ORDER BY id")).rows,
+    [{id:'pitch-deck',public:false},{id:'pitch-decks',public:false}],'Migration 55 makes deck downloads private')
+})
+test('migration 55 drops the pre-52 open Storage policies and keeps the scoped ones',async()=>{
+  const names=(await db.query("SELECT polname FROM pg_policy WHERE polrelid='storage.objects'::regclass ORDER BY polname")).rows.map(r=>r.polname)
+  assert.ok(!names.some(name=>name.startsWith('Anyone can')),names.join(','))
+  assert.equal(names.filter(name=>name.startsWith('workspace_storage_')).length,7)
+})
+test('signed-out callers lose definer helpers while signed-in RLS, RPCs and triggers keep working',async()=>{
+  await assert.rejects(actor(null,()=>db.query('SELECT public.fixture_definer_flag()'),'anon'),e=>e.code==='42501')
+  assert.equal((await actor(A,()=>db.query('SELECT public.fixture_definer_flag() AS ok'))).rows[0].ok,true)
+  assert.equal((await actor(A,()=>db.query('SELECT public.workspace_security_deck($1,false) AS ok',[DA]))).rows[0].ok,true)
+  assert.equal((await actor(A,()=>db.query('SELECT * FROM public.evaluation_jobs'))).rows.length,1)
+  assert.deepEqual((await actor(R,()=>db.query("SELECT name FROM storage.objects WHERE bucket_id='pitch-decks' ORDER BY name"))).rows.map(r=>r.name),['a.pdf'])
+  // Trigger functions fire without EXECUTE: sign-up still stamps the profile.
+  await actor(S,()=>db.query("INSERT INTO public.profiles(user_id,is_active,role) VALUES($1,true,'user')",[id(130)]))
+  assert.deepEqual((await db.query('SELECT roles FROM public.profiles WHERE user_id=$1',[id(130)])).rows[0].roles,['user'])
+  assert.equal((await db.query("SELECT has_function_privilege('authenticated','public.fixture_signup_stamp()','EXECUTE') AS ok")).rows[0].ok,false)
+  const config=(await db.query("SELECT proconfig FROM pg_proc WHERE oid='public.touch_updated_at()'::regprocedure")).rows[0].proconfig
+  assert.deepEqual(config,['search_path=""'])
+  assert.equal((await db.query("SELECT count(*)::int AS n FROM pg_policies WHERE tablename='usage_period_counters'")).rows[0].n,1)
+})
+test('the leftover orchestration table is server-only',async()=>{
+  const row=(await db.query("SELECT relrowsecurity FROM pg_class WHERE oid='public.evaluation_orchestration_jobs'::regclass")).rows[0]
+  assert.equal(row.relrowsecurity,true)
+  for (const role of ['anon','authenticated']) {
+    await assert.rejects(actor(role==='anon'?null:A,()=>db.query('SELECT * FROM public.evaluation_orchestration_jobs'),role),e=>e.code==='42501')
+  }
+  assert.equal((await actor(null,()=>db.query('SELECT * FROM public.evaluation_orchestration_jobs'),'service_role')).rows.length,1)
+  assert.equal((await db.query("SELECT count(*)::int AS n FROM pg_policies WHERE tablename='evaluation_orchestration_jobs'")).rows[0].n,1)
+})
+test('competition clean-up deletes only due decks and never a file a live deck still uses',async()=>{
+  const X=id(140),Y=id(141),Z=id(142),W=id(143)
+  const url=name=>`https://example.invalid/storage/v1/object/public/pitch-decks/${name}`
+  assert.equal((await actor(null,()=>db.query('SELECT * FROM public.due_competition_material(10)'),'service_role')).rows.length,0,'nothing is due without a delete date')
+  await db.query(`UPDATE public.cohorts SET decks_delete_after=now()-interval '1 hour' WHERE cohort_id=$1`,[C])
+  await db.query(`UPDATE public.decks SET extracted_text='deck text' WHERE deck_id IN ($1,$2)`,[DA,DB])
+  await db.query(`INSERT INTO public.decks(deck_id,submitted_by_user_id,team_id,cohort_id,file_url,material_deleted_at) VALUES
+    ($1,$5,$6,$7,$8,NULL),($2,$5,$6,$7,'https://www.youtube.com/watch?v=abc',NULL),($3,$5,$6,$7,$9,NULL),($4,$5,$6,$7,$10,now())`,
+    [X,Y,Z,W,A,TA,C,url('b.pdf'),url('v.mp4'),url('old.pdf')])
+  await db.query(`INSERT INTO public.video_assets VALUES ($1,'pitch-decks','v.mp4','pitch-decks','v.mp3')`,[Z])
+  await db.query(`UPDATE public.deck_parse_jobs SET combined_markdown='ocr'`)
+  await db.query(`INSERT INTO public.video_analyses VALUES ($1,'transcript','evidence','summary')`,[Z])
+  await assert.rejects(actor(A,()=>db.query('SELECT * FROM public.due_competition_material(10)')),e=>e.code==='42501')
+  await assert.rejects(actor(A,()=>db.query('SELECT public.finish_competition_material_deletion($1)',[[DA]])),e=>e.code==='42501')
+  const due=(await actor(null,()=>db.query('SELECT deck_id,bucket_id,object_name FROM public.due_competition_material(10) ORDER BY deck_id,object_name'),'service_role')).rows
+  assert.deepEqual(due,[
+    {deck_id:DA,bucket_id:'pitch-decks',object_name:'a.pdf'},
+    {deck_id:X,bucket_id:null,object_name:null},
+    {deck_id:Y,bucket_id:null,object_name:null},
+    {deck_id:Z,bucket_id:'pitch-decks',object_name:'v.mp3'},
+    {deck_id:Z,bucket_id:'pitch-decks',object_name:'v.mp4'},
+  ],'b.pdf stays for the live deck in another competition; marked decks are skipped')
+  assert.equal(new Set((await actor(null,()=>db.query('SELECT deck_id FROM public.due_competition_material(1)'),'service_role')).rows.map(r=>r.deck_id)).size,1)
+  const marked=(await actor(null,()=>db.query('SELECT public.finish_competition_material_deletion($1) AS n',[[DA,X,Y,Z,DB]]),'service_role')).rows[0].n
+  assert.equal(marked,4,'the deck in a competition without a delete date is never marked')
+  const decks=(await db.query('SELECT deck_id,extracted_text,material_deleted_at IS NOT NULL AS gone FROM public.decks WHERE deck_id IN ($1,$2)',[DA,DB])).rows
+  assert.deepEqual(Object.fromEntries(decks.map(r=>[r.deck_id,[r.extracted_text,r.gone]])),{[DA]:[null,true],[DB]:['deck text',false]})
+  assert.deepEqual((await db.query('SELECT deck_id FROM public.deck_ocr_pages')).rows.map(r=>r.deck_id),[DB])
+  assert.deepEqual((await db.query('SELECT deck_id,combined_markdown FROM public.deck_parse_jobs ORDER BY deck_id')).rows.map(r=>r.combined_markdown),[null,'ocr'])
+  assert.deepEqual((await db.query('SELECT transcript_text,evidence_text,summary FROM public.video_analyses WHERE deck_id=$1',[Z])).rows[0],{transcript_text:null,evidence_text:null,summary:'summary'})
+  assert.equal((await actor(null,()=>db.query('SELECT * FROM public.due_competition_material(10)'),'service_role')).rows.length,0)
+  await db.query('DELETE FROM public.video_analyses')
 })
 test('missing prerequisites roll back without replacing working security functions',async()=>{
   const previous=(await db.query("SELECT pg_get_functiondef('public.workspace_security_deck(uuid,boolean)'::regprocedure) AS definition")).rows[0].definition

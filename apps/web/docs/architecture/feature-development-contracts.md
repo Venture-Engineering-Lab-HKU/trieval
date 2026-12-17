@@ -159,9 +159,18 @@ These boundaries do not guarantee exactly-once commands or background cleanup.
   cleanup; overwrite and linked-object removal are denied for ordinary callers.
   Reviewer/admin reads follow associated deck scope. Other buckets are not
   silently opened by this migration.
-- Public bucket downloads remain public. `storage.objects` RLS cannot make a
-  public-object URL private. A private/signed-reader cutover is separate and
-  includes the paused agent's material reader.
+- Migration 55 makes `pitch-decks` and `pitch-deck` private and drops the
+  pre-52 "Anyone can ..." policies. `decks.file_url` keeps the canonical
+  `/object/public/` address as the object's identifier; every reader signs a
+  short-lived link instead of fetching it. Server code (scoring, Jev material
+  reader, OCR, video, growth context) uses `materialReadUrl`/`fetchMaterial`
+  with the service role; browser views use `useMaterialUrl`/`MaterialLink`,
+  signed under the caller's own Storage RLS. Link lifetimes live in
+  `materialAccessConfig` (`lib/workspace/material-storage.ts`).
+- A cohort's `decks_delete_after` schedules deletion of its deck/video files
+  and deck text copies (scores and reports stay). The daily Vercel cron
+  `/api/admin/deck-retention` (Bearer `CRON_SECRET`) or a super admin POST runs
+  it; files still used by a deck outside a due cohort are kept.
 - Numbered migrations alone are not certified for a fresh database: migration
   25 is empty and some existing evaluation tables come from manual schema
   history. Never replay `manual/database_schema.sql` blindly against production.
