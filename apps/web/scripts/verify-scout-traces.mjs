@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -29,5 +30,43 @@ for (const [route, packages] of Object.entries(routes)) {
       if (file.startsWith(realPackagePath + path.sep)) assert.ok(existsSync(file), `${route}: missing traced file ${file}`)
     }
     console.log(`[scout-build] /api/user/${route}: ${name} runtime files verified`)
+  }
+}
+
+// Scoring reads PDFs with pdf-parse (lib/evaluation-agent/question-panel/
+// material.ts). pdf.js finds its worker and @napi-rs/canvas by paths the
+// tracer cannot follow, so material.ts loads them through pdf-parse/worker.
+// Every route that runs scoring must ship these files, or every PDF fails on
+// Vercel with "Setting up fake worker failed" (as on 17 Dec 2026).
+const scoringRoutes = [
+  'evaluations/queue',
+  'evaluations/re-evaluate',
+  'user/versions/[versionId]/evaluate',
+  'user/team-versions/[versionId]/evaluate',
+  'user/evaluation-jobs/[jobId]/retry',
+  'comparison-groups/[id]/run',
+]
+const pdfParseRoot = realpathSync(path.join(webRoot, 'node_modules/pdf-parse'))
+const fromPdfParse = createRequire(path.join(pdfParseRoot, 'package.json'))
+const scoringFiles = {
+  'pdf-parse worker': path.join(pdfParseRoot, 'dist/worker/esm/index.js'),
+  'pdf.js worker': fromPdfParse.resolve('pdfjs-dist/legacy/build/pdf.worker.mjs'),
+  '@napi-rs/canvas': path.join(path.dirname(fromPdfParse.resolve('@napi-rs/canvas/package.json')), 'index.js'),
+}
+for (const route of scoringRoutes) {
+  const traceFile = path.join(webRoot, '.next/server/app/api', route, 'route.js.nft.json')
+  const trace = JSON.parse(readFileSync(traceFile, 'utf8'))
+  const files = new Set(trace.files.map(file => realpathOrSelf(path.resolve(path.dirname(traceFile), file))))
+  for (const [label, file] of Object.entries(scoringFiles)) {
+    assert.ok(files.has(file), `/api/${route}: missing ${label} (${file})`)
+  }
+  console.log(`[scoring-build] /api/${route}: PDF reading files verified`)
+}
+
+function realpathOrSelf(file) {
+  try {
+    return realpathSync(file)
+  } catch {
+    return file
   }
 }

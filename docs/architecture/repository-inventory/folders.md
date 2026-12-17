@@ -1,6 +1,6 @@
 # Complete repository folder tree
 
-Source snapshot: 2026-12-17T11:49:59.561Z. See [scope and definitions](README.md#scope-and-counting-rules).
+Source snapshot: 2026-12-17T14:56:58.637Z. See [scope and definitions](README.md#scope-and-counting-rules).
 Each folder shows recursive included-file count and exact bytes, not disk usage.
 Empty or ignored-content-only in-scope folders have zero included files.
 Generated inventory outputs themselves are excluded.
@@ -9,7 +9,7 @@ Generated inventory outputs themselves are excluded.
 trieval/
 ├── .github/ [1 files; 1529 bytes]
 │   └── workflows/ [1 files; 1529 bytes]
-├── apps/ [918 files; 41710717 bytes]
+├── apps/ [918 files; 41713167 bytes]
 │   ├── desktop/ [106 files; 1435380 bytes]
 │   │   ├── scripts/ [1 files; 848 bytes]
 │   │   ├── src/ [6 files; 255754 bytes]
@@ -33,7 +33,7 @@ trieval/
 │   │       ├── private/ [1 files; 347 bytes]
 │   │       ├── resources/ [5 files; 23420 bytes]
 │   │       └── src/ [16 files; 601204 bytes]
-│   └── web/ [812 files; 40275337 bytes]
+│   └── web/ [812 files; 40277787 bytes]
 │       ├── data/ [3 files; 144932 bytes]
 │       │   └── imports/ [3 files; 144932 bytes]
 │       │       └── hku/ [3 files; 144932 bytes]
@@ -57,9 +57,9 @@ trieval/
 │       │   ├── product-polish/ [3 files; 50290 bytes]
 │       │   └── trieval-report/ [5 files; 313593 bytes]
 │       │       └── assets/ [2 files; 41419 bytes]
-│       ├── scripts/ [80 files; 1589714 bytes]
+│       ├── scripts/ [80 files; 1591439 bytes]
 │       │   └── test-support/ [4 files; 51826 bytes]
-│       └── src/ [615 files; 3414531 bytes]
+│       └── src/ [615 files; 3415256 bytes]
 │           ├── app/ [141 files; 827363 bytes]
 │           │   ├── admin/ [23 files; 161006 bytes]
 │           │   │   ├── analytics/ [1 files; 1566 bytes]
@@ -264,7 +264,7 @@ trieval/
 │           │   └── ui/ [20 files; 40009 bytes]
 │           ├── data/ [1 files; 1189 bytes]
 │           ├── hooks/ [1 files; 1331 bytes]
-│           ├── lib/ [282 files; 1529620 bytes]
+│           ├── lib/ [282 files; 1530345 bytes]
 │           │   ├── assistant/ [28 files; 100087 bytes]
 │           │   │   ├── approvals/ [7 files; 19577 bytes]
 │           │   │   ├── observability/ [2 files; 1745 bytes]
@@ -278,9 +278,9 @@ trieval/
 │           │   │   ├── labs/ [6 files; 30052 bytes]
 │           │   │   │   └── client/ [3 files; 12259 bytes]
 │           │   │   └── reports/ [18 files; 73823 bytes]
-│           │   ├── evaluation-agent/ [52 files; 548167 bytes]
+│           │   ├── evaluation-agent/ [52 files; 548892 bytes]
 │           │   │   ├── fact-sheet/ [12 files; 69126 bytes]
-│           │   │   └── question-panel/ [10 files; 110340 bytes]
+│           │   │   └── question-panel/ [10 files; 111065 bytes]
 │           │   ├── exports/ [2 files; 2611 bytes]
 │           │   ├── llm/ [4 files; 13000 bytes]
 │           │   ├── media/ [10 files; 56125 bytes]

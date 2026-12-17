@@ -1,8 +1,8 @@
 path,files,direct_files,bytes,text_lines,code_lines
-".",4415,10,244541666,1505314,246545
+".",4415,10,244544116,1505369,246583
 ".github",1,0,1529,55,0
 ".github/workflows",1,1,1529,55,0
-"apps",918,0,41710717,165218,118531
+"apps",918,0,41713167,165273,118569
 "apps/desktop",106,12,1435380,35002,24067
 "apps/desktop/scripts",1,1,848,22,19
 "apps/desktop/src",6,1,255754,9266,8491
@@ -26,7 +26,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/desktop/src/components",1,1,3590,165,161
 "apps/desktop/src/domain",1,1,10761,452,409
 "apps/desktop/src/lib",1,1,7754,246,221
-"apps/web",812,15,40275337,130216,94464
+"apps/web",812,15,40277787,130271,94502
 "apps/web/data",3,0,144932,144,0
 "apps/web/data/imports",3,0,144932,144,0
 "apps/web/data/imports/hku",3,3,144932,144,0
@@ -50,9 +50,9 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/reports/product-polish",3,3,50290,616,0
 "apps/web/reports/trieval-report",5,3,313593,718,628
 "apps/web/reports/trieval-report/assets",2,2,41419,0,0
-"apps/web/scripts",80,76,1589714,21283,20050
+"apps/web/scripts",80,76,1591439,21322,20082
 "apps/web/scripts/test-support",4,4,51826,185,161
-"apps/web/src",615,1,3414531,80576,71935
+"apps/web/src",615,1,3415256,80592,71941
 "apps/web/src/app",141,5,827363,20699,18274
 "apps/web/src/app/admin",23,1,161006,3870,3494
 "apps/web/src/app/admin/analytics",1,1,1566,27,23
@@ -257,7 +257,7 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/components/ui",20,20,40009,1212,1088
 "apps/web/src/data",1,1,1189,57,0
 "apps/web/src/hooks",1,1,1331,48,38
-"apps/web/src/lib",282,7,1529620,38469,33811
+"apps/web/src/lib",282,7,1530345,38485,33817
 "apps/web/src/lib/assistant",28,0,100087,2316,2099
 "apps/web/src/lib/assistant/approvals",7,7,19577,341,302
 "apps/web/src/lib/assistant/observability",2,2,1745,42,40
@@ -267,9 +267,9 @@ path,files,direct_files,bytes,text_lines,code_lines
 "apps/web/src/lib/assistant/surfaces/profile-editor",9,9,61361,1357,1242
 "apps/web/src/lib/assistant/tools",5,5,6067,216,196
 "apps/web/src/lib/evaluation",43,11,221807,5862,5073
-"apps/web/src/lib/evaluation-agent",52,30,548167,14135,12456
+"apps/web/src/lib/evaluation-agent",52,30,548892,14151,12462
 "apps/web/src/lib/evaluation-agent/fact-sheet",12,12,69126,1827,1519
-"apps/web/src/lib/evaluation-agent/question-panel",10,10,110340,2742,2393
+"apps/web/src/lib/evaluation-agent/question-panel",10,10,111065,2758,2399
 "apps/web/src/lib/evaluation/admin-results",8,8,35425,930,845
 "apps/web/src/lib/evaluation/labs",6,3,30052,907,793
 "apps/web/src/lib/evaluation/labs/client",3,3,12259,362,316

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T11:49:59.561Z",
-  "source_fingerprint": "fa943be7d45327cf5b0aeb40e1fb1c0aa62c6fd4f68b45ad2c02cea8bccf29f2",
+  "generated_at": "2026-12-17T14:56:58.637Z",
+  "source_fingerprint": "4f51b6a8d0c7deb6ec94644cf99a1b90664b4d155f069dcbb6dba50c970d6d78",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -19,11 +19,11 @@
   "totals": {
     "files": 4415,
     "folders": 676,
-    "bytes": 244541666,
+    "bytes": 244544116,
     "text_files": 4252,
-    "text_lines": 1505314,
+    "text_lines": 1505369,
     "source_files": 1011,
-    "code_lines": 246545
+    "code_lines": 246583
   },
   "excluded_listed_paths": [
     {
@@ -36,9 +36,9 @@
       "path": ".",
       "files": 4415,
       "direct_files": 10,
-      "bytes": 244541666,
-      "text_lines": 1505314,
-      "code_lines": 246545
+      "bytes": 244544116,
+      "text_lines": 1505369,
+      "code_lines": 246583
     },
     {
       "path": ".github",
@@ -60,9 +60,9 @@
       "path": "apps",
       "files": 918,
       "direct_files": 0,
-      "bytes": 41710717,
-      "text_lines": 165218,
-      "code_lines": 118531
+      "bytes": 41713167,
+      "text_lines": 165273,
+      "code_lines": 118569
     },
     {
       "path": "apps/desktop",
@@ -252,9 +252,9 @@
       "path": "apps/web",
       "files": 812,
       "direct_files": 15,
-      "bytes": 40275337,
-      "text_lines": 130216,
-      "code_lines": 94464
+      "bytes": 40277787,
+      "text_lines": 130271,
+      "code_lines": 94502
     },
     {
       "path": "apps/web/data",
@@ -444,9 +444,9 @@
       "path": "apps/web/scripts",
       "files": 80,
       "direct_files": 76,
-      "bytes": 1589714,
-      "text_lines": 21283,
-      "code_lines": 20050
+      "bytes": 1591439,
+      "text_lines": 21322,
+      "code_lines": 20082
     },
     {
       "path": "apps/web/scripts/test-support",
@@ -460,9 +460,9 @@
       "path": "apps/web/src",
       "files": 615,
       "direct_files": 1,
-      "bytes": 3414531,
-      "text_lines": 80576,
-      "code_lines": 71935
+      "bytes": 3415256,
+      "text_lines": 80592,
+      "code_lines": 71941
     },
     {
       "path": "apps/web/src/app",
@@ -2100,9 +2100,9 @@
       "path": "apps/web/src/lib",
       "files": 282,
       "direct_files": 7,
-      "bytes": 1529620,
-      "text_lines": 38469,
-      "code_lines": 33811
+      "bytes": 1530345,
+      "text_lines": 38485,
+      "code_lines": 33817
     },
     {
       "path": "apps/web/src/lib/assistant",
@@ -2180,9 +2180,9 @@
       "path": "apps/web/src/lib/evaluation-agent",
       "files": 52,
       "direct_files": 30,
-      "bytes": 548167,
-      "text_lines": 14135,
-      "code_lines": 12456
+      "bytes": 548892,
+      "text_lines": 14151,
+      "code_lines": 12462
     },
     {
       "path": "apps/web/src/lib/evaluation-agent/fact-sheet",
@@ -2196,9 +2196,9 @@
       "path": "apps/web/src/lib/evaluation-agent/question-panel",
       "files": 10,
       "direct_files": 10,
-      "bytes": 110340,
-      "text_lines": 2742,
-      "code_lines": 2393
+      "bytes": 111065,
+      "text_lines": 2758,
+      "code_lines": 2399
     },
     {
       "path": "apps/web/src/lib/evaluation/admin-results",
@@ -25581,6 +25581,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/src/lib/evaluation-agent/question-panel/material.ts",
+      "category": "web domain/infrastructure logic",
+      "bytes": 4850,
+      "kind": "text",
+      "lines": 110,
+      "nonblank_lines": 99,
+      "sha256": "14766927e89e00c78b4b97616f6e4c441178cf1885a254f888a7da91e456e546",
+      "language": "TypeScript",
+      "code_lines": 82,
+      "comment_lines": 17,
+      "blank_lines": 11
+    },
+    {
       "path": "apps/web/src/app/api/comparison-groups/[id]/export/route.ts",
       "category": "web API handler",
       "bytes": 3342,
@@ -26879,19 +26892,6 @@
       "code_lines": null,
       "comment_lines": null,
       "blank_lines": null
-    },
-    {
-      "path": "apps/web/src/lib/evaluation-agent/question-panel/material.ts",
-      "category": "web domain/infrastructure logic",
-      "bytes": 4125,
-      "kind": "text",
-      "lines": 94,
-      "nonblank_lines": 84,
-      "sha256": "8537a2031414930b6c87244becffdd04e264cad8d04788ebe4d8387a4d76fc2e",
-      "language": "TypeScript",
-      "code_lines": 76,
-      "comment_lines": 8,
-      "blank_lines": 10
     },
     {
       "path": "apps/web/src/components/assistant/assistant-message-content.tsx",
@@ -28686,6 +28686,19 @@
       "code_lines": 62,
       "comment_lines": 4,
       "blank_lines": 6
+    },
+    {
+      "path": "apps/web/scripts/verify-scout-traces.mjs",
+      "category": "web command/tool",
+      "bytes": 3548,
+      "kind": "text",
+      "lines": 72,
+      "nonblank_lines": 68,
+      "sha256": "4ccfbb8dce640e485d28fee22abc15864aa99f37d092e799aab973db5653d074",
+      "language": "JavaScript",
+      "code_lines": 61,
+      "comment_lines": 7,
+      "blank_lines": 4
     },
     {
       "path": "apps/web/docs/ROLE_MVP_FINAL_TEST_RUNBOOK.md",
@@ -41218,19 +41231,6 @@
       "code_lines": 32,
       "comment_lines": 0,
       "blank_lines": 1
-    },
-    {
-      "path": "apps/web/scripts/verify-scout-traces.mjs",
-      "category": "web command/tool",
-      "bytes": 1823,
-      "kind": "text",
-      "lines": 33,
-      "nonblank_lines": 31,
-      "sha256": "82475a5fc6a044822b337ca1a1bce64feaff490f60b81541eebc132eff48f92e",
-      "language": "JavaScript",
-      "code_lines": 29,
-      "comment_lines": 2,
-      "blank_lines": 2
     },
     {
       "path": "infra/supabase/migrations/07_add_detailed_scoring.sql",
