@@ -62,6 +62,7 @@ export function useTeamWorkspaceState({ cohortId, client = teamWorkspaceClient }
     cohort: () => client.readCohort(cohortId),
     analytics: () => client.readAnalytics(cohortId),
     submissions: () => client.readSubmissions(cohortId),
+    leaderboard: () => client.readLeaderboard(cohortId),
     members: () => client.readMembers(cohortId),
     invitations: () => client.readInvitations(cohortId),
     evaluators: () => client.readAiEvaluators(cohortId),
@@ -69,6 +70,7 @@ export function useTeamWorkspaceState({ cohortId, client = teamWorkspaceClient }
   const cohort = useWorkspaceRead(reads.cohort, 'Failed to load team', false)
   const analytics = useWorkspaceRead(reads.analytics, 'Failed to load analytics')
   const submissions = useWorkspaceRead(reads.submissions, 'Failed to load submissions')
+  const leaderboard = useWorkspaceRead(reads.leaderboard, 'Failed to load leaderboard')
   const members = useWorkspaceRead(reads.members, 'Failed to load members')
   const invitations = useWorkspaceRead(reads.invitations, 'Failed to load invitations')
   const evaluators = useWorkspaceRead(reads.evaluators, 'Failed to load AI evaluators')
@@ -95,6 +97,10 @@ export function useTeamWorkspaceState({ cohortId, client = teamWorkspaceClient }
     submissionsLoading: submissions.loading,
     submissionsError: submissions.error,
     submissionsReady: submissions.ready,
+    leaderboard: leaderboard.data,
+    leaderboardLoading: leaderboard.loading,
+    leaderboardError: leaderboard.error,
+    leaderboardReady: leaderboard.ready,
     members: members.data ?? [],
     invitations: invitations.data ?? [],
     membersLoading: members.loading || invitations.loading,
@@ -109,6 +115,7 @@ export function useTeamWorkspaceState({ cohortId, client = teamWorkspaceClient }
     loadCohort,
     loadAnalytics: analytics.load,
     loadSubmissions: submissions.load,
+    loadLeaderboard: leaderboard.load,
     loadMembers,
     loadAiEvaluators: evaluators.load,
   }

@@ -1,5 +1,17 @@
 # TriEval web design: preservation and approval contract
 
+## Team leaderboard — 17 December 2026 (feature first, design not yet approved)
+
+The owner asked for competition features before design work and for a
+leaderboard ranking every deck by panel score. A "Leaderboard" tab now sits
+between Submissions and Analysis in a team (managers only): one table of
+startups ranked by the panel score of their latest deck (small lime ring),
+judges who would back it (pips, N of judges), the four part scores (lime at 7
+and above), the judges' lowest to highest score and a link to the report, then
+"Not ranked yet" with the reason (scoring, failed, old method, not scored). It
+reuses the team page's panel, pill and table patterns. Its look is not yet
+owner-approved; checked as a static render at 1280 and 390 pixels only.
+
 ## Owner-approved Jev report summary — 15 December 2026
 
 The owner found the submission page's report too long to read: a panel summary
