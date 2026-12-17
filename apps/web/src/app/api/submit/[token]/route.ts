@@ -6,7 +6,10 @@ import { publicCompetition, readCompetition, readPublicEntry, submitEntry, Submi
 // Public founder submit link (no account). GET: the competition, and the
 // founder's own entry when ?entry=<their replace token>. POST: save a deck.
 
-export const maxDuration = 60
+// A submit starts a scoring-queue run after the response (dispatch.ts), so the
+// route gets the same 300 s as the other scoring routes: a deck that is still
+// scoring when the function stops waits ~10 minutes for the queue to retry it.
+export const maxDuration = 300
 
 type RouteParams = { params: Promise<{ token: string }> }
 

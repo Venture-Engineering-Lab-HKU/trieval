@@ -45,6 +45,8 @@ const scoringRoutes = [
   'user/team-versions/[versionId]/evaluate',
   'user/evaluation-jobs/[jobId]/retry',
   'comparison-groups/[id]/run',
+  // Founder submit link: queues the deck and starts a scoring run in-process.
+  'submit/[token]',
 ]
 const pdfParseRoot = realpathSync(path.join(webRoot, 'node_modules/pdf-parse'))
 const fromPdfParse = createRequire(path.join(pdfParseRoot, 'package.json'))

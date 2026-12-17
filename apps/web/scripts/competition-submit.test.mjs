@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { loadWebSource } from './test-support/load-web-source.mjs'
@@ -163,4 +164,11 @@ test('the founder page shows the deadline, the form and a replace form for a ret
   const closed = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: null, initialData: { competition: { ...competition, state: 'closed' }, entry: null } }))
   assert.match(closed, /Submissions are closed\./)
   assert.doesNotMatch(closed, /<form/)
+})
+
+test('the submit route gets the scoring routes\' time limit and its PDF files are checked at build', () => {
+  const route = readFileSync('src/app/api/submit/[token]/route.ts', 'utf8')
+  assert.match(route, /export const maxDuration = 300\b/)
+  const traces = readFileSync('scripts/verify-scout-traces.mjs', 'utf8')
+  assert.match(traces, /'submit\/\[token\]'/)
 })
