@@ -347,6 +347,24 @@ test('personal default pitch template presents ten judges with none preselected 
   assert.ok(find(tree, 'ReportDisplayFieldPicker'))
   assert.equal(nodes(tree).some(node => node.type?.name === 'OptionCards' && node.props.label === 'Judge selection'), false)
   assert.doesNotMatch(text(tree), /Evaluation depth|Fast review|Detailed review/)
+  // The form says which scoring the submission gets.
+  assert.match(text(tree), /Jev panel score · ranks on team leaderboards/)
+  assert.match(text(tree), /Four parts \(Novelty, Market, Solution, Team\)/)
+})
+
+test('custom templates and custom judges say they get the older scoring', () => {
+  const { submissionScoring } = loadWebSource('lib/workspace/submissions/scoring-method.ts')
+  assert.equal(submissionScoring({ independent: true, defaultTemplate: true, manual: true, judgeIds: ['J101', 'J102', 'J103'] }), 'panel')
+  assert.equal(submissionScoring({ independent: true, defaultTemplate: true, manual: true, judgeIds: ['J101', 'J102', 'custom:x'] }), 'older')
+  assert.equal(submissionScoring({ independent: true, defaultTemplate: false, manual: false, judgeIds: [] }), 'older')
+  assert.equal(submissionScoring({ independent: false, defaultTemplate: false, manual: false, judgeIds: [] }), null)
+  assert.equal(submissionScoring({ independent: false, defaultTemplate: false, manual: true, judgeIds: ['custom:x', 'J101', 'J102'] }), 'older')
+})
+
+test('a custom template shows the older scoring on the judge panel', async () => {
+  const c = routeFixture('user', { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] })
+  const tree = await addAndCreate(c, [example()])
+  assert.match(text(tree), /older GPT scoring · not on leaderboards/)
 })
 for (const role of ['user', 'admin']) test(role + ' manual evaluation requires at least three reviewers and accepts more', async () => {
   const c = routeFixture(role, role === 'user'

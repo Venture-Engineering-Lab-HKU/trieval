@@ -1,5 +1,15 @@
 # TriEval web design: preservation and approval contract
 
+## Submission scoring line and context notes — 17 December 2026 (owner's checklist item 8)
+
+New submission's Judge panel now opens with one line saying which scoring the
+deck gets: lime "Jev panel score · ranks on team leaderboards" for the default
+Pitch Deck template with default judges, grey "Custom judges or template: older
+GPT scoring · not on leaderboards" otherwise (custom judges and templates used
+to switch silently). The default template's words now describe the Jev panel
+(four parts, one panel score). Context notes gained a hint ("Read by the judges
+beside the deck, never as part of it."): Jev now receives them. Static render only.
+
 ## Menu: five items per role — 17 December 2026 (owner's checklist item 7)
 
 The owner asked to cut the menu (19 entries across roles) to five. Admin:

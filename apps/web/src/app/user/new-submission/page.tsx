@@ -32,6 +32,8 @@ import {
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
 import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
+import { SUBMISSION_SCORING_TEXT, submissionScoring } from '@/lib/workspace/submissions/scoring-method'
+import { PITCH_DECK_SCORING_CONFIG } from '@/lib/evaluation-agent/scoring-config'
 
 type JudgeOption = {
   reviewer_id: string
@@ -165,6 +167,9 @@ export default function UserNewSubmissionPage() {
   )
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
   const usesDefaultPitchTemplate = selectedTeamId === 'independent' && selectedProfile.profile_id === SYSTEM_PROFILE_ID
+  // The default template runs the Jev question panel (scoring-config.ts): 10 judges, 4 parts, one panel score.
+  const jevPanelTemplate = usesDefaultPitchTemplate && PITCH_DECK_SCORING_CONFIG.method === 'jev-questions'
+  const scoring = submissionScoring({ independent: selectedTeamId === 'independent', defaultTemplate: usesDefaultPitchTemplate, manual: judgeSelection === 'manual', judgeIds: selectedJudgeIds })
   const independentJudgePool = useMemo(() => {
     if (selectedTeamId !== 'independent' || selectedProfileJudgeIds.length === 0) return judges
     const candidateIds = new Set(selectedProfileJudgeIds)
@@ -827,13 +832,17 @@ export default function UserNewSubmissionPage() {
               { label: 'Add material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
               {
                 label: 'Set up evaluation',
-                detail: usesDefaultPitchTemplate
+                detail: jevPanelTemplate
+                  ? 'Jev reads the deck once; each judge scores it from their own questions.'
+                  : usesDefaultPitchTemplate
                   ? 'Your selected judges score the same shared evidence through their own review profiles.'
                   : 'The configured judges score the same evidence using your active rubric.',
               },
               {
                 label: 'Report',
-                detail: usesDefaultPitchTemplate
+                detail: jevPanelTemplate
+                  ? 'You get a panel score, each judge\u2019s score on four parts, strengths, concerns and fixes.'
+                  : usesDefaultPitchTemplate
                   ? 'You get judge-owned category scores, evidence, reasoning, concerns, and actions without a panel aggregate.'
                   : 'You get the report defined by the active evaluation profile.',
               },
@@ -850,6 +859,7 @@ export default function UserNewSubmissionPage() {
           <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
             <SubmissionWizardPanel title="Judge panel" meta={usesDefaultPitchTemplate ? 'Pitch Deck template' : selectedProfile.name}>
             <div className="min-w-0 space-y-6">
+            {scoring ? <p data-scoring={scoring} className={`rounded-[var(--radius-control)] px-3 py-2 text-sm font-bold ${scoring === 'panel' ? 'bg-success-surface' : 'bg-neutral-surface'}`}>{SUBMISSION_SCORING_TEXT[scoring]}</p> : null}
             {selectedTeamId === 'independent' ? (
               <>
                 {profileError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Evaluation profiles could not be loaded. Venture Pitch Review remains available.</p> : null}
@@ -867,7 +877,9 @@ export default function UserNewSubmissionPage() {
                       </NativeSelect>}
                     </Field>
                     <p className="mt-3 text-sm font-semibold leading-5 text-muted-foreground">
-                      {usesDefaultPitchTemplate
+                      {jevPanelTemplate
+                        ? 'Four parts (Novelty, Market, Solution, Team), scored by each judge from their own questions, then one panel score.'
+                        : usesDefaultPitchTemplate
                         ? 'Five rubrics, scored separately by each judge. Every judge reads the same shared evidence through their own lens.'
                         : selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
                     </p>
@@ -973,7 +985,7 @@ export default function UserNewSubmissionPage() {
             <SubmissionWizardPanel title="Submitting" meta={`${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}`}>
               <ul className="divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="flex min-w-0 items-center gap-3 py-3 first:pt-0"><span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0"><strong className="block break-words text-sm font-extrabold">{getShelfItemName(item)}</strong><span className="mt-0.5 block break-words text-xs font-semibold text-muted-foreground">{item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.file.type || 'Uploaded file'}</span></span></li>)}</ul>
               <div className="mt-5 border-t border-border pt-5">
-                <Field id="evaluationNotes" label="Context notes (optional)">
+                <Field id="evaluationNotes" label="Context notes (optional)" hint="Read by the judges beside the deck, never as part of it.">
                   {(control) => <Textarea {...control}
                     value={evaluationNotes}
                     onChange={(e) => setEvaluationNotes(e.target.value)}
@@ -993,7 +1005,7 @@ export default function UserNewSubmissionPage() {
           <div className="mt-5">
             <SubmissionWizardFooter status={judgeSelection === 'manual' && selectedJudgeIds.length < 3
               ? `${selectedJudgeIds.length} judges selected · choose ${3 - selectedJudgeIds.length} more to continue`
-              : `${judgeSelection === 'manual' ? selectedJudgeIds.length : independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${usesDefaultPitchTemplate ? ' in 5 rubrics' : ''}`}>
+              : `${judgeSelection === 'manual' ? selectedJudgeIds.length : independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${jevPanelTemplate ? ' on 4 parts' : usesDefaultPitchTemplate ? ' in 5 rubrics' : ''}`}>
               <Button type="button" variant="outline" onClick={() => setPhase('form')}>Back</Button>
               <Button type="button" variant="outline" onClick={goToSubmission}>Skip for now</Button>
               <Button
