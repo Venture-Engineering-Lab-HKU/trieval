@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, BarChart3, FilePlus2, Settings2, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { StatStrip } from '@/components/ui/stat-strip'
 import { ContentState } from '@/components/layout/content-state'
 import { TeamSubmissionRow } from '@/components/teams/workspace/team-submission-row'
+import { TeamSubmitLink } from '@/components/teams/workspace/team-submit-link'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
 import {
   Panel,
@@ -34,7 +35,10 @@ export default function UserTeamOverviewPage() {
     submissionsReady,
     loadCohort,
     loadSubmissions,
+    setCohort,
   } = useTeamWorkspace()
+  const [origin, setOrigin] = useState('')
+  useEffect(() => { setOrigin(window.location.origin) }, [])
 
   useEffect(() => {
     void loadSubmissions()
@@ -71,6 +75,14 @@ export default function UserTeamOverviewPage() {
         </Button>
       }
     >
+      {cohort.can_manage ? (
+        <TeamSubmitLink
+          cohort={cohort}
+          origin={origin}
+          onSaved={(saved) => setCohort((current) => current ? { ...current, ...saved } : current)}
+        />
+      ) : null}
+
       {submissionsReady && !submissionsError ? <StatStrip items={[
         { label: 'Submissions', value: summary.total, detail: 'all team materials' },
         { label: 'In progress', value: summary.inProgress, detail: 'assigned or evaluating' },

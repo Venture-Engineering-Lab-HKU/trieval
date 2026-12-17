@@ -1,5 +1,16 @@
 # TriEval web design: preservation and approval contract
 
+## Founder submit link and page — 17 December 2026 (feature first, design not yet approved)
+
+For running a competition on a team. A manager sees "Founder submit link" at
+the top of the team Overview: create the link, copy or open it, turn it off,
+set optional tracks; the deadline is the team's existing submission dates in
+Setup. Founders open /submit/<link> without an account: the competition name,
+a lime deadline pill and one form (startup name, their name, email, track if
+any, one PDF up to 40 MB). After sending they get a private link to replace
+their deck until the deadline; the latest deck counts. Both reuse existing
+panel, input and button patterns. Static render only (1280 and 390 pixels).
+
 ## Judge scores in the Jev report's verdict band — 17 December 2026
 
 The owner requires every judge's score on a report's first screen, without

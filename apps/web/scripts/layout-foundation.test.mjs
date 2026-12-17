@@ -45,7 +45,7 @@ test('multi-role visibility retains the old roles-super-admin check, not isAdmin
 })
 
 test('public, anonymous and missing-profile states never acquire a rail or protected destinations', () => {
-  for (const pathname of ['/', '/auth/login', '/auth/signup', '/auth/login/return']) {
+  for (const pathname of ['/', '/auth/login', '/auth/signup', '/auth/login/return', '/submit/token']) {
     const value = model.navigationModel(pathname, actor('super_admin'))
     assert.equal(value.context, 'public')
     assert.deepEqual(value.items, [])
@@ -66,11 +66,11 @@ test('review requests depend on capability evidence and never become a platform 
 })
 
 test('every existing page has an explicit shell context and contextual active destination, except the admin redirect', () => {
-  assert.equal(pages.length, 45)
+  assert.equal(pages.length, 47)
   for (const file of pages) {
     const pathname = routePath(file)
     const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'), true)
-    if (pathname === '/' || pathname.startsWith('/auth/')) assert.equal(value.context, 'public', pathname)
+    if (pathname === '/' || pathname.startsWith('/auth/') || pathname.startsWith('/submit/')) assert.equal(value.context, 'public', pathname)
     else {
       assert.equal(value.context, pathname.startsWith('/admin') ? 'admin' : 'personal', pathname)
       if (pathname !== '/admin') assert.ok(value.activeItem, `Missing route mapping: ${pathname}`)

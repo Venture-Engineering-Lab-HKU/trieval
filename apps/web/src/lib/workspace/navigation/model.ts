@@ -51,7 +51,8 @@ export function isNavigationItemActive(pathname: string, item: NavigationItem): 
 }
 
 export function isPublicShellRoute(pathname: string) {
-  return pathname === '/' || isPublicAuthRoute(pathname)
+  // /submit/<token> is the founders' public submit page (no account).
+  return pathname === '/' || isPublicAuthRoute(pathname) || pathname.startsWith('/submit/')
 }
 
 // These contexts have their own editing/review actions. The global drawer and

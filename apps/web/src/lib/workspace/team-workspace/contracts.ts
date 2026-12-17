@@ -7,6 +7,9 @@ export type CohortDetail = TeamSettingsCohort & {
   member_count?: number
   access_role?: 'super_admin' | 'team_admin' | 'entrepreneur' | 'evaluator' | 'member' | null
   can_manage?: boolean
+  /** Founder submit link token (managers only); null when the link is off. */
+  submit_token?: string | null
+  tracks?: string[]
 }
 
 export type AnalyticsSummary = {

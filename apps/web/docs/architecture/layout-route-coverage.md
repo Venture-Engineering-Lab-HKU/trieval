@@ -153,6 +153,7 @@ Interior patterns:
 | `/admin/upload-video` | admin | Submissions | No | Wizard; labeled URL/file intake and named source selection |
 | `/admin/users` | admin | Users | No | Admin form; labeled directory/role controls and read recovery; original PATCH |
 | `/auth/login` | public | — | No | Public auth |
+| `/submit/[token]` | public | — | No | Public founder submit link (no account): one PDF, private replace link |
 | `/auth/signup` | public | — | No | Public auth |
 | `/user` | personal | Workspace | Yes | Dashboard; independent source recovery, activation-bound Scout composition and shared pane-sized presentation |
 | `/user/evaluation-profiles` | personal | Templates | No | Editor; persistent workbench, common controls/profile dialogs and native Scout drawer |
@@ -169,6 +170,7 @@ Interior patterns:
 | `/user/teams` | personal | Teams | Yes | Shared team list/cards; native creation dialog adopted |
 | `/user/teams/[id]` | personal | Teams | Yes | Team overview; shared submission rows/read states |
 | `/user/teams/[id]/analysis` | personal | Teams | Yes | Team analytics; failure/retry and trend-data table |
+| `/user/teams/[id]/leaderboard` | personal | Teams | Yes | Team leaderboard by panel score; not-ranked list with reasons |
 | `/user/teams/[id]/members` | personal | Teams | Yes | Team people; labeled fields, independent read states |
 | `/user/teams/[id]/settings` | personal | Teams | Yes | Team + Settings; shared workflow/profile fields, read recovery and retained management gate |
 | `/user/teams/[id]/submissions` | personal | Teams | Yes | Team submission list; shared rows/read states |
