@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -53,6 +54,13 @@ export function AccountSettingsScreen({
           </div>
         </SettingsSurface>
       </div>
+      <div className="grid min-w-0 gap-5">
+      <SettingsSurface>
+        <div className="min-w-0 space-y-5">
+          <SettingsSectionHeader title="Templates" subtitle="Your own judges, rubrics and instructions for submissions." />
+          <SettingsActionRow><Button asChild variant="outline"><Link href="/user/evaluation-profiles">Open templates</Link></Button></SettingsActionRow>
+        </div>
+      </SettingsSurface>
       <SettingsSurface>
           <div className="min-w-0 space-y-5">
             <SettingsSectionHeader title="Team memberships" subtitle="Your teams control shared evaluation settings and access." />
@@ -68,6 +76,7 @@ export function AccountSettingsScreen({
                   </li>)}</ul>}
           </div>
       </SettingsSurface>
+      </div>
     </div>
   </SettingsPageShell>
 }

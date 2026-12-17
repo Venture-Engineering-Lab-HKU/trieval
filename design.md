@@ -1,5 +1,18 @@
 # TriEval web design: preservation and approval contract
 
+## Menu: five items per role — 17 December 2026 (owner's checklist item 7)
+
+The owner asked to cut the menu (19 entries across roles) to five. Admin:
+Submissions, Teams, Users, Judges, Settings; Teams opens the competition
+workspace (leaderboard, submit link) and the old admin team pages stay reachable
+from its "Admin view" button. Everyone else: Workspace, Submissions, Teams,
+My reviews, Settings; Templates moved into Settings (a "Templates" panel), and
+Review requests still appears only for people who have them. Research and
+diagnostic pages (Human review, Review groups, Analytics, Shortlist,
+Experiments, Quality lab, Gemini lab) keep their URLs and leave the menu unless
+`showLabs` is on in `apps/web/src/lib/workspace/navigation/config.ts`. Same
+sidebar look; static render only.
+
 ## Founder submit link and page — 17 December 2026 (feature first, design not yet approved)
 
 For running a competition on a team. A manager sees "Founder submit link" at
