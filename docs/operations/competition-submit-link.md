@@ -8,11 +8,15 @@ A team can take decks from founders through a public link, without accounts.
 - Founder: `/submit/<token>` → startup name, name, email, track, one PDF
   (≤ 40 MB). The browser uploads straight to Storage with a one-time signed
   upload URL (Vercel's 4.5 MB body limit never applies). The server checks the
-  file, creates the startup (`teams`), a `competition_entries` row (name, email,
-  sha-256 of the private replace token) and a deck in the team, then queues
-  scoring. The founder gets `/submit/<token>?entry=<replace token>`; using it
+  file, then one database call (`competition_save_entry`, service role only)
+  writes the startup (`teams`), the `competition_entries` row (name, email,
+  sha-256 of the private replace token) and the deck together, or nothing.
+  Then it queues scoring. The founder gets `/submit/<token>?entry=<replace token>`; using it
   adds a new deck version to the same startup. The latest deck ranks.
 - Settings: `apps/web/src/lib/workspace/competition/config.ts`.
+- Shortlist: team → Leaderboard → "Shortlist top N" (kept in the URL as
+  `?top=N`, ties at the line stay in). CSV exports every row with founder
+  name and email.
 - Owner of founder rows: the team's admin (`cohorts.admin_user_id`, else its creator).
 
 ## Release

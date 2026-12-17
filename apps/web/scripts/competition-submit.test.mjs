@@ -14,7 +14,7 @@ const server = loadWebSource('lib/workspace/competition/submit-server.ts', {
 })
 const link = { __esModule: true, default: ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children) }
 const { TeamSubmitLink, submitLinkUrl } = loadWebSource('components/teams/workspace/team-submit-link.tsx', { 'next/link': link })
-const { fileProblem } = loadWebSource('components/competition/founder-submit-form.tsx', { '@/lib/supabase': { supabase: {} } })
+const { fileProblem } = loadWebSource('components/teams/founder-submit-form.tsx', { '@/lib/supabase': { supabase: {} } })
 
 const COHORT = '11111111-2222-3333-4444-555555555555'
 const competition = (patch = {}) => ({ cohort_id: COHORT, name: 'Spring Challenge', description: null, status: 'active', submission_opens_at: null, submission_closes_at: null, tracks: [], admin_user_id: 'owner-1', created_by: 'creator-1', ...patch })
@@ -58,29 +58,16 @@ test('the founder form needs a name, an email, a listed track and this competiti
   assert.ok(rules.isUploadPath(rules.uploadPath(COHORT), COHORT))
 })
 
-// A small double for the service-role client: records writes, answers reads.
-function fakeDb({ entries = 0, entry = null, decks = [], uploadSize = 2048 } = {}) {
-  const writes = []
+// A small double for the service-role client: answers reads and the save RPC.
+function fakeDb({ entry = null, decks = [], uploadSize = 2048, rpc = { team_id: 'team-new', deck_id: 'deck-new', version: 1 } } = {}) {
+  const calls = []
   const removed = []
-  const answer = (table, op, payload) => {
-    if (table === 'competition_entries' && op === 'count') return { count: entries, error: null }
-    if (table === 'competition_entries' && op === 'read') return { data: entry, error: null }
-    if (table === 'decks' && op === 'read') return { data: decks, error: null }
-    if (table === 'teams' && op === 'insert') return { data: { team_id: 'team-new' }, error: null }
-    if (table === 'decks' && op === 'insert') return { data: { deck_id: 'deck-new' }, error: null }
-    return { data: payload ?? null, error: null }
-  }
   const db = {
+    async rpc(name, args) { calls.push([name, args]); return { data: rpc, error: null } },
     from(table) {
-      let op = 'read'
-      let payload
       const chain = {
-        select: (_columns, options) => { if (options?.head) op = 'count'; return chain },
-        insert: (value) => { op = 'insert'; payload = value; writes.push([table, 'insert', value]); return chain },
-        update: (value) => { op = 'update'; payload = value; writes.push([table, 'update', value]); return chain },
-        delete: () => { op = 'delete'; writes.push([table, 'delete']); return chain },
-        eq: () => chain, order: () => chain, single: () => chain, maybeSingle: () => chain,
-        then: (resolve, reject) => Promise.resolve(answer(table, op, payload)).then(resolve, reject),
+        select: () => chain, eq: () => chain, order: () => chain, single: () => chain, maybeSingle: () => chain,
+        then: (resolve, reject) => Promise.resolve(table === 'decks' ? { data: decks, error: null } : { data: entry, error: null }).then(resolve, reject),
       }
       return chain
     },
@@ -91,52 +78,51 @@ function fakeDb({ entries = 0, entry = null, decks = [], uploadSize = 2048 } = {
       createSignedUploadUrl: async (p) => ({ data: { token: 'upload-token', path: p }, error: null }),
     }) },
   }
-  return { db, writes, removed }
+  return { db, calls, removed }
 }
 const input = { startupName: 'Nimbus Rx', founderName: 'Ana', email: 'ana@x.io', track: null, path }
 
-test('a new founder gets a startup, an entry with a hashed replace token, a deck in the team and a queued score', async () => {
+test('a new founder is saved in one call with a hashed replace token, then the deck is queued for scoring', async () => {
   started.length = 0
-  const { db, writes } = fakeDb()
+  const { db, calls } = fakeDb()
   const result = await server.submitEntry(db, competition(), input, null)
   assert.ok(rules.isToken(result.editToken))
   assert.equal(result.replaced, false)
-  const [team, entry, deck] = writes
-  assert.deepEqual(team, ['teams', 'insert', { team_name: 'Nimbus Rx', track: null, owner_user_id: 'owner-1', created_by_user_id: 'owner-1' }])
-  assert.equal(entry[1], 'insert')
-  assert.equal(entry[2].edit_token_hash, rules.hashToken(result.editToken))
-  assert.equal(entry[2].founder_email, 'ana@x.io')
-  assert.equal(JSON.stringify(writes).includes(result.editToken), false)
-  assert.equal(deck[2].cohort_id, COHORT)
-  assert.equal(deck[2].branch_order, 1)
-  assert.equal(deck[2].version, 'before')
-  assert.equal(deck[2].file_url, `https://storage.invalid/pitch-decks/${path}`)
+  assert.equal(calls.length, 1)
+  const [name, args] = calls[0]
+  assert.equal(name, 'competition_save_entry')
+  assert.deepEqual(args, {
+    p_cohort_id: COHORT, p_owner_id: 'owner-1', p_edit_token_hash: null, p_new_token_hash: rules.hashToken(result.editToken),
+    p_startup_name: 'Nimbus Rx', p_track: null, p_founder_name: 'Ana', p_founder_email: 'ana@x.io',
+    p_file_url: `https://storage.invalid/pitch-decks/${path}`, p_max_entries: 1000,
+  })
+  assert.equal(JSON.stringify(calls).includes(result.editToken), false)
   assert.equal(started[0].deckId, 'deck-new')
+  assert.equal(started[0].teamId, 'team-new')
   assert.equal(started[0].createdByUserId, 'owner-1')
   assert.deepEqual(started[1], { queued: { jobId: 'job-1', deckId: 'deck-new' } })
+  assert.equal((await server.submitEntry(fakeDb().db, competition({ admin_user_id: null }), input, null)).replaced, false)
 })
 
-test('a replace link adds the next version to the same startup; the latest counts', async () => {
-  const { db, writes } = fakeDb({ entry: { entry_id: 'e1', team_id: 'team-a', founder_name: 'Ana', teams: { team_name: 'Old', track: null } }, decks: [{ deck_id: 'd1', branch_order: 1, created_at: '' }, { deck_id: 'd2', branch_order: 2, created_at: '' }] })
+test('a replace link sends only the hash of the founder\'s token and keeps it', async () => {
+  const { db, calls } = fakeDb({ rpc: { team_id: 'team-a', deck_id: 'deck-3', version: 3 } })
   const token = rules.newToken()
   const result = await server.submitEntry(db, competition(), { ...input, email: '' }, token)
   assert.deepEqual(result, { editToken: token, replaced: true })
-  assert.deepEqual(writes.find(([t, op]) => t === 'competition_entries' && op === 'update')[2], { founder_name: 'Ana' })
-  const deck = writes.find(([t, op]) => t === 'decks' && op === 'insert')[2]
-  assert.equal(deck.team_id, 'team-a')
-  assert.equal(deck.branch_order, 3)
-  assert.equal(deck.version, 'after')
-  assert.equal(writes.some(([t, op]) => t === 'teams' && op === 'insert'), false)
+  assert.equal(calls[0][1].p_edit_token_hash, rules.hashToken(token))
+  assert.equal(calls[0][1].p_new_token_hash, null)
+  assert.equal(calls[0][1].p_founder_email, '')
 })
 
 test('closed, full, missing or oversized uploads are refused', async () => {
   await assert.rejects(server.submitEntry(fakeDb().db, competition({ submission_closes_at: '2020-01-01T00:00:00Z' }), input, null), /closed/)
-  await assert.rejects(server.submitEntry(fakeDb({ entries: 1000 }).db, competition(), input, null), /full/)
+  await assert.rejects(server.submitEntry(fakeDb({ rpc: { error: 'full' } }).db, competition(), input, null), /full/)
   await assert.rejects(server.submitEntry(fakeDb({ uploadSize: null }).db, competition(), input, null), /Upload your deck again/)
   const big = fakeDb({ uploadSize: 41 * 1024 * 1024 })
   await assert.rejects(server.submitEntry(big.db, competition(), input, null), /over 40 MB/)
   assert.deepEqual(big.removed, [path])
-  await assert.rejects(server.submitEntry(fakeDb({ entry: null }).db, competition(), input, rules.newToken()), /replace link is not valid/)
+  await assert.rejects(server.submitEntry(fakeDb({ rpc: { error: 'invalid-entry' } }).db, competition(), input, rules.newToken()), /replace link is not valid/)
+  await assert.rejects(server.submitEntry(fakeDb({ rpc: null }).db, competition(), input, null), /could not be saved/)
   await assert.rejects(server.createUpload(fakeDb().db, competition(), 41 * 1024 * 1024, 'application/pdf'), /over 40 MB/)
   await assert.rejects(server.createUpload(fakeDb().db, competition(), 100, 'image/png'), /Upload a PDF/)
   const upload = await server.createUpload(fakeDb().db, competition(), 100, 'application/pdf')
@@ -168,7 +154,7 @@ test('the founder page refuses a missing, non-PDF or oversized file before uploa
 })
 
 test('the founder page shows the deadline, the form and a replace form for a returning founder', () => {
-  const { FounderSubmitForm } = loadWebSource('components/competition/founder-submit-form.tsx', { '@/lib/supabase': { supabase: {} } })
+  const { FounderSubmitForm } = loadWebSource('components/teams/founder-submit-form.tsx', { '@/lib/supabase': { supabase: {} } })
   const competition = { name: 'Spring Challenge', description: 'Pitch by Friday.', opensAt: null, closesAt: '2099-01-20T10:00:00Z', tracks: ['Health', 'Climate'], state: 'open' }
   const fresh = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: null, initialData: { competition, entry: null } }))
   for (const part of ['Spring Challenge', 'Deadline', 'Submit your deck', 'Startup name', 'Your name', 'Email', 'Pick a track', 'Climate', 'Pitch deck (PDF, up to 40 MB)', 'Submit deck', 'The latest one counts.']) assert.ok(fresh.includes(part), part)

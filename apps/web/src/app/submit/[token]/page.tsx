@@ -2,7 +2,7 @@
 
 import { Suspense, use } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { FounderSubmitForm } from '@/components/competition/founder-submit-form'
+import { FounderSubmitForm } from '@/components/teams/founder-submit-form'
 
 // Public founder page behind a team's submit link (no account needed).
 function WithEntry({ token }: { token: string }) {

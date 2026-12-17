@@ -26,6 +26,9 @@ export type LeaderboardRow = {
   lowestJudge: number | null
   highestJudge: number | null
   scoredAt: string
+  /** From the founder submit link, when the startup entered through it. */
+  founderName: string | null
+  founderEmail: string | null
 }
 
 export type NotRankedReason = 'scoring' | 'failed' | 'older-method' | 'not-scored'
@@ -37,6 +40,8 @@ export type NotRankedRow = {
   deckId: string
   reason: NotRankedReason
   submittedAt: string
+  founderName: string | null
+  founderEmail: string | null
 }
 
 export type Leaderboard = {
@@ -63,6 +68,12 @@ export type LeaderboardReport = {
   criteria_averages: Record<string, unknown> | null
   created_at: string
   evaluation_jobs?: { report_contract?: string | null } | Array<{ report_contract?: string | null }> | null
+}
+
+export type LeaderboardEntry = {
+  team_id: string
+  founder_name: string | null
+  founder_email: string | null
 }
 
 export type LeaderboardJudgeScore = {

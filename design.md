@@ -30,6 +30,9 @@ and above), the judges' lowest to highest score and a link to the report, then
 "Not ranked yet" with the reason (scoring, failed, old method, not scored). It
 reuses the team page's panel, pill and table patterns. Its look is not yet
 owner-approved; checked as a static render at 1280 and 390 pixels only.
+"Shortlist top N" (number field) tints the top N rows light green and draws
+one lime "Shortlist line" under them; a CSV button exports the table with
+founder name and email. Same status: static render only.
 
 ## Owner-approved Jev report summary — 15 December 2026
 

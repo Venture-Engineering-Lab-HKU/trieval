@@ -99,3 +99,46 @@ test('not-ranked list names the reason and hides when empty', () => {
   assert.match(html, /Old method/)
   assert.match(html, /href="\/user\/teams\/team-1\/submissions\/d9"/)
 })
+
+const shortlist = loadWebSource('lib/workspace/leaderboard/shortlist.ts')
+
+test('shortlist size reads from the address and keeps ties across the line', () => {
+  assert.equal(shortlist.readShortlistSize('10'), 10)
+  for (const bad of [null, '', '0', '-3', '2.5', 'ten']) assert.equal(shortlist.readShortlistSize(bad), 0)
+  assert.equal(shortlist.readShortlistSize('9999'), 500)
+  const rows = rankRows([
+    { startup: 'A', deckId: 'a', panelScore: 7, backers: 7, judges: 10 },
+    { startup: 'B', deckId: 'b', panelScore: 6.5, backers: 5, judges: 10 },
+    { startup: 'C', deckId: 'c', panelScore: 6.5, backers: 4, judges: 10 },
+    { startup: 'D', deckId: 'd', panelScore: 6, backers: 2, judges: 10 },
+  ])
+  assert.deepEqual(rows.filter(row => shortlist.isShortlisted(row, 2)).map(row => row.startup), ['A', 'B', 'C'])
+  assert.deepEqual(rows.filter(row => shortlist.isShortlisted(row, 0)), [])
+})
+
+test('the table marks the shortlist and draws one line under it', () => {
+  const board = buildLeaderboard({ decks: ['a', 'b', 'c'].map((id, i) => deck(`d${i}`, id)), reports: [report('r0', 'd0', 7), report('r1', 'd1', 6), report('r2', 'd2', 5)], judgeScores: [] })
+  const html = renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows, shortlistSize: 2 }))
+  assert.equal((html.match(/\(shortlisted\)/g) || []).length, 2)
+  assert.equal((html.match(/Shortlist line · top 2/g) || []).length, 1)
+  assert.ok(html.indexOf('Startup b') < html.indexOf('Shortlist line') && html.indexOf('Shortlist line') < html.indexOf('Startup c'))
+  const none = renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows }))
+  assert.doesNotMatch(none, /Shortlist line|shortlisted/)
+  // No line when everyone is on the shortlist.
+  assert.doesNotMatch(renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows, shortlistSize: 5 })), /Shortlist line/)
+})
+
+test('CSV lists ranked startups with the shortlist mark and founder contact, then the not-ranked ones', () => {
+  const board = buildLeaderboard({
+    decks: [deck('d1', 'a'), deck('d2', 'b'), deck('d3', 'c', { status: 'failed' })],
+    reports: [report('r1', 'd1', 7.256), report('r2', 'd2', 6)],
+    judgeScores: [{ report_id: 'r1', overall_score: 5.5 }, { report_id: 'r1', overall_score: 8.2 }],
+    entries: [{ team_id: 'a', founder_name: 'Ana', founder_email: 'ana@x.io' }, { team_id: 'c', founder_name: '=HYPERLINK("x")', founder_email: 'c@x.io' }],
+  })
+  const lines = shortlist.leaderboardCsv(board.rows, board.notRanked, 1).split('\n')
+  assert.equal(lines[0], 'Rank,Shortlisted,Startup,Track,Panel score,Judges who would back it,Judges,Novelty,Market,Solution,Team,Lowest judge,Highest judge,Status,Founder,Email,Deck id')
+  assert.equal(lines[1], '"1","Y","Startup a","","7.26","6","10","8","7","6.3","7.6","5.5","8.2","Ranked","Ana","ana@x.io","d1"')
+  assert.match(lines[2], /^"2","N","Startup b"/)
+  assert.match(lines[3], /^"","N","Startup c",.*"Failed","'=HYPERLINK\(""x""\)","c@x.io","d3"$/)
+  assert.equal(lines.length, 4)
+})

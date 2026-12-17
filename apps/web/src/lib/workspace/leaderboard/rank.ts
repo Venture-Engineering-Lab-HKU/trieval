@@ -3,6 +3,7 @@ import {
   LEADERBOARD_PARTS,
   type Leaderboard,
   type LeaderboardDeck,
+  type LeaderboardEntry,
   type LeaderboardJudgeScore,
   type LeaderboardReport,
   type LeaderboardRow,
@@ -63,7 +64,9 @@ export function buildLeaderboard(input: {
   decks: LeaderboardDeck[]
   reports: LeaderboardReport[]
   judgeScores: LeaderboardJudgeScore[]
+  entries?: LeaderboardEntry[]
 }): Leaderboard {
+  const founders = new Map((input.entries ?? []).map((entry) => [entry.team_id, entry]))
   const latestDeck = new Map<string, LeaderboardDeck>()
   for (const deck of [...input.decks].sort(newestFirst)) {
     if (!latestDeck.has(deck.team_id)) latestDeck.set(deck.team_id, deck)
@@ -89,6 +92,9 @@ export function buildLeaderboard(input: {
     const startup = team?.team_name?.trim() || 'Unnamed startup'
     const track = team?.track?.trim() || null
     if (track) tracks.add(track)
+    const founder = founders.get(deck.team_id)
+    const founderName = founder?.founder_name?.trim() || null
+    const founderEmail = founder?.founder_email?.trim() || null
     const reports = reportsByDeck.get(deck.deck_id) ?? []
     const panel = reports.find(isPanelReport)
     const panelScore = panel ? score(panel.average_score) : null
@@ -96,7 +102,7 @@ export function buildLeaderboard(input: {
     const backers = panel ? count(panel.pass_count) : null
 
     if (!panel || panelScore === null || !judges || backers === null || backers > judges) {
-      notRanked.push({ startupId: deck.team_id, startup, track, deckId: deck.deck_id, reason: reason(deck, reports.length > 0), submittedAt: deck.created_at })
+      notRanked.push({ startupId: deck.team_id, startup, track, deckId: deck.deck_id, reason: reason(deck, reports.length > 0), submittedAt: deck.created_at, founderName, founderEmail })
       continue
     }
 
@@ -115,6 +121,8 @@ export function buildLeaderboard(input: {
       lowestJudge: scores.length ? Math.min(...scores) : null,
       highestJudge: scores.length ? Math.max(...scores) : null,
       scoredAt: panel.created_at,
+      founderName,
+      founderEmail,
     })
   }
 

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Leaderboard, LeaderboardDeck, LeaderboardJudgeScore, LeaderboardReport } from './contracts'
+import type { Leaderboard, LeaderboardDeck, LeaderboardEntry, LeaderboardJudgeScore, LeaderboardReport } from './contracts'
 import { buildLeaderboard, isPanelReport } from './rank'
 
 // Reads one team's decks, their completed reports and the judges' scores of
@@ -42,5 +42,13 @@ export async function readTeamLeaderboard(db: SupabaseClient, cohortId: string):
       .in('report_id', ids), 'judge scores'))
   }
 
-  return buildLeaderboard({ decks, reports, judgeScores })
+  // Founders who entered through the submit link (migration 56). Read with the
+  // service role only; without the table the leaderboard shows no founders.
+  const entries = await db
+    .from('competition_entries')
+    .select('team_id, founder_name, founder_email')
+    .eq('cohort_id', cohortId)
+  if (entries.error) console.warn('[leaderboard] founder entries unavailable:', entries.error.message)
+
+  return buildLeaderboard({ decks, reports, judgeScores, entries: entries.error ? [] : (entries.data ?? []) as LeaderboardEntry[] })
 }

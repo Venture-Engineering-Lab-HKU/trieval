@@ -151,61 +151,28 @@ export async function submitEntry(db: SupabaseClient, row: CompetitionRow, input
   }
   const ownerId = row.admin_user_id || row.created_by
   const fileUrl = db.storage.from(BUCKET).getPublicUrl(input.path).data.publicUrl
+  const token = editToken ?? newToken()
 
-  let teamId: string
-  let token = editToken
-  let order = 1
-  if (editToken) {
-    const entry = await findEntry(db, row.cohort_id, editToken)
-    if (!entry) throw new SubmitError('This replace link is not valid.', 404)
-    teamId = entry.team_id
-    order = Math.max(0, ...(await teamDecks(db, teamId)).map((deck) => deck.branch_order ?? 1)) + 1
-    const [team, saved] = await Promise.all([
-      db.from('teams').update({ team_name: input.startupName, track: input.track }).eq('team_id', teamId),
-      db.from('competition_entries').update({ founder_name: input.founderName, ...(input.email ? { founder_email: input.email } : {}) }).eq('entry_id', entry.entry_id),
-    ])
-    if (team.error || saved.error) throw new SubmitError('Your entry could not be saved. Try again.', 500)
-  } else {
-    const { count, error: countError } = await db.from('competition_entries').select('entry_id', { count: 'exact', head: true }).eq('cohort_id', row.cohort_id)
-    if (countError) throw new SubmitError('Your entry could not be saved. Try again.', 500)
-    if ((count ?? 0) >= CONFIG.maxEntries) throw new SubmitError('This competition is full.', 409)
-    const { data: team, error: teamError } = await db
-      .from('teams')
-      .insert({ team_name: input.startupName, track: input.track, owner_user_id: ownerId, created_by_user_id: ownerId })
-      .select('team_id')
-      .single()
-    if (teamError || !team) throw new SubmitError('Your entry could not be saved. Try again.', 500)
-    teamId = team.team_id as string
-    token = newToken()
-    const { error: entryError } = await db.from('competition_entries').insert({
-      cohort_id: row.cohort_id, team_id: teamId, founder_name: input.founderName, founder_email: input.email, edit_token_hash: hashToken(token),
-    })
-    if (entryError) {
-      await db.from('teams').delete().eq('team_id', teamId)
-      throw new SubmitError('Your entry could not be saved. Try again.', 500)
-    }
-  }
+  // One transaction (migration 56): the startup, the founder's entry and the deck.
+  const { data, error } = await db.rpc('competition_save_entry', {
+    p_cohort_id: row.cohort_id,
+    p_owner_id: ownerId,
+    p_edit_token_hash: editToken ? hashToken(editToken) : null,
+    p_new_token_hash: editToken ? null : hashToken(token),
+    p_startup_name: input.startupName,
+    p_track: input.track,
+    p_founder_name: input.founderName,
+    p_founder_email: input.email,
+    p_file_url: fileUrl,
+    p_max_entries: CONFIG.maxEntries,
+  })
+  const saved = data as { team_id?: string; deck_id?: string; error?: string } | null
+  if (saved?.error === 'invalid-entry') throw new SubmitError('This replace link is not valid.', 404)
+  if (saved?.error === 'full') throw new SubmitError('This competition is full.', 409)
+  if (error || !saved?.team_id || !saved.deck_id) throw new SubmitError('Your deck could not be saved. Try again.', 500)
+  const teamId = saved.team_id
+  const deck = { deck_id: saved.deck_id }
 
-  const { data: deck, error: deckError } = await db
-    .from('decks')
-    .insert({
-      team_id: teamId,
-      version: order === 1 ? 'before' : 'after',
-      file_url: fileUrl,
-      status: 'uploaded',
-      submitted_by_user_id: ownerId,
-      requested_evaluation_mode: 'ai',
-      requested_at: new Date().toISOString(),
-      branch_name: order === 1 ? 'Initial pitch' : `Version ${order}`,
-      branch_order: order,
-      content_type: 'pdf',
-      source_type: 'upload',
-      cohort_id: row.cohort_id,
-    })
-    .select('deck_id')
-    .single()
-  if (deckError || !deck) throw new SubmitError('Your deck could not be saved. Try again.', 500)
-
-  await startScoring(db, { deckId: deck.deck_id as string, teamId, cohortId: row.cohort_id, ownerId })
-  return { editToken: token as string, replaced: Boolean(editToken) }
+  await startScoring(db, { deckId: deck.deck_id, teamId, cohortId: row.cohort_id, ownerId })
+  return { editToken: token, replaced: Boolean(editToken) }
 }

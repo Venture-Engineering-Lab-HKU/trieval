@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
+import { Fragment } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PITCH_DECK_SCORING_CONFIG } from '@/lib/evaluation-agent/scoring-config'
 import { LEADERBOARD_PARTS, type LeaderboardRow, type NotRankedReason, type NotRankedRow } from '@/lib/workspace/leaderboard/contracts'
+import { isShortlisted } from '@/lib/workspace/leaderboard/shortlist'
 import { Panel, StatePill } from './team-workspace-ui'
 
 // One table: every ranked startup with its panel score, how many judges would
@@ -61,7 +63,8 @@ const REASONS: Record<NotRankedReason, { label: string; tone: 'neutral' | 'warn'
 const cell = 'px-3 py-2.5 align-middle'
 const head = 'px-3 py-2 text-left text-[0.6875rem] font-bold uppercase tracking-wide text-muted-foreground'
 
-export function LeaderboardTable({ cohortId, rows }: { cohortId: string; rows: LeaderboardRow[] }) {
+export function LeaderboardTable({ cohortId, rows, shortlistSize = 0 }: { cohortId: string; rows: LeaderboardRow[]; shortlistSize?: number }) {
+  const shortlisted = rows.filter((row) => isShortlisted(row, shortlistSize)).length
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[52rem] border-collapse text-sm">
@@ -78,9 +81,13 @@ export function LeaderboardTable({ cohortId, rows }: { cohortId: string; rows: L
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
-            <tr key={row.deckId} className="border-b border-border last:border-0 hover:bg-muted/40">
-              <td className={cn(cell, 'text-base font-black tabular-nums')}>{row.tied ? `=${row.rank}` : row.rank}</td>
+          {rows.map((row, index) => (
+            <Fragment key={row.deckId}>
+            <tr className={cn('border-b border-border last:border-0 hover:bg-muted/40', isShortlisted(row, shortlistSize) && 'bg-success-surface/60')}>
+              <td className={cn(cell, 'text-base font-black tabular-nums')}>
+                {row.tied ? `=${row.rank}` : row.rank}
+                {isShortlisted(row, shortlistSize) ? <span className="sr-only"> (shortlisted)</span> : null}
+              </td>
               <th scope="row" className={cn(cell, 'text-left font-bold')}>
                 <span className="block break-words">{row.startup}</span>
                 {row.track ? <span className="block text-xs font-semibold text-muted-foreground">{row.track}</span> : null}
@@ -97,6 +104,16 @@ export function LeaderboardTable({ cohortId, rows }: { cohortId: string; rows: L
                 </Link>
               </td>
             </tr>
+            {shortlisted > 0 && index === shortlisted - 1 && index < rows.length - 1 ? (
+              <tr aria-hidden="true">
+                <td colSpan={LEADERBOARD_PARTS.length + 6} className="p-0">
+                  <div className="flex items-center gap-2 py-1 text-[0.6875rem] font-bold uppercase tracking-wide text-success">
+                    <span className="h-0.5 flex-1 bg-primary" />Shortlist line · top {shortlisted}<span className="h-0.5 flex-1 bg-primary" />
+                  </div>
+                </td>
+              </tr>
+            ) : null}
+            </Fragment>
           ))}
         </tbody>
       </table>
