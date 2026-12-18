@@ -153,3 +153,9 @@ test('the Rubric tab lists AI scores beside human scores, best overall first', (
   assert.match(summary, /1\.00/)
   assert.match(summary, /Overall, asked first/)
 })
+
+test('deck text drops control characters Postgres cannot store', () => {
+  const text = core.deckText(['Acme\u0000 builds\u0007 robots\nline two\ttab'])
+  assert.ok(!/[\u0000\u0007]/.test(text))
+  assert.match(text, /line two\ttab/)
+})

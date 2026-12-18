@@ -83,8 +83,12 @@ export function hideNames(pages: string[], names: HiddenNames): HideResult {
   return { pages: out, hidden, leftover }
 }
 
+// Control characters (a PDF can carry NUL bytes) are dropped: Postgres text
+// cannot store NUL, and they mean nothing to the model.
+const CONTROL_CHARACTERS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g
+
 export function deckText(pages: string[]): string {
-  const text = pages.map((page, index) => `--- Slide ${index + 1} ---\n${page.trim()}`).join('\n\n')
+  const text = pages.map((page, index) => `--- Slide ${index + 1} ---\n${page.replace(CONTROL_CHARACTERS, ' ').trim()}`).join('\n\n')
   return text.length > CONFIG.material.maxDeckCharacters ? text.slice(0, CONFIG.material.maxDeckCharacters) : text
 }
 
