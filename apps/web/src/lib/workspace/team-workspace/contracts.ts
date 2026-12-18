@@ -1,6 +1,6 @@
 import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 
-export type TeamSection = 'overview' | 'submissions' | 'leaderboard' | 'analysis' | 'members' | 'settings'
+export type TeamSection = 'overview' | 'submissions' | 'leaderboard' | 'rubric' | 'analysis' | 'members' | 'settings'
 
 export type CohortDetail = TeamSettingsCohort & {
   description?: string | null

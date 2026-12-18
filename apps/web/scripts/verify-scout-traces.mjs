@@ -47,6 +47,8 @@ const scoringRoutes = [
   'comparison-groups/[id]/run',
   // Founder submit link: queues the deck and starts a scoring run in-process.
   'submit/[token]',
+  // Blind rubric study: reads each deck's pages (blind-rubric/run.ts).
+  'cohorts/[id]/rubric',
 ]
 const pdfParseRoot = realpathSync(path.join(webRoot, 'node_modules/pdf-parse'))
 const fromPdfParse = createRequire(path.join(pdfParseRoot, 'package.json'))
