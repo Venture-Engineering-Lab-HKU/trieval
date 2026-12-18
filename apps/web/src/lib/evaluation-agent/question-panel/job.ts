@@ -45,6 +45,8 @@ export function questionPanelModelSnapshot(input: {
     reviewer: METHOD.reader.model,
     writer: METHOD.writer.enabled ? METHOD.writer.model : null,
     question_bank_version: QUESTION_PANEL_BANK_VERSION,
+    // Leaderboards rank only reports made on the current scale.
+    scoring_scale: METHOD.scoring.scaleVersion,
     score_max: 10,
   }
 }

@@ -1,17 +1,20 @@
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import { PANEL_JUDGES, PANEL_PARTS, PANEL_QUESTIONS, type PanelJudge, type PanelPartId, type PanelQuestion } from './questions'
 
-// Turns Jev's answers into each judge's scores, in code. This is the scoring
-// of the 2026-12-14 test (final_result.py, design C), unchanged:
+// Turns Jev's answers into each judge's scores, in code. The scoring of the
+// 2026-12-14 test (final_result.py, design C), on the scale fitted to human
+// graders on 2026-12-18 (scoring-config.ts: scoreCurve, leaveOut):
 //   - an answer's value is Jev's probability-weighted level ÷ the top level (0 to 1);
 //   - half of a judge's score comes from the 20 shared questions, weighted by
 //     that judge (9 critical, 3 important, 1 minor), and half from the judge's
 //     own questions, counted equally;
 //   - each question sits under one rubric part, so a judge gets a score per
-//     part (1 + 9 × weighted mean of its answers) and a weight per part, and the
-//     judge's overall score is the weighted mean of the part scores;
+//     part (1 + 9 × weighted mean of its answers ^ scoreCurve) and a weight per
+//     part, and the judge's overall score is the weighted mean of the part scores;
 //   - the panel score is the mean of the judges' overall scores.
-// An unanswered question is left out and the rest of its half is reweighted.
+// Left-out questions (proof only a launched company has) are not asked and
+// count for nothing. An unanswered question is left out and the rest of its
+// half is reweighted. AS_TESTED_SCALE gives the 2026-12-14 numbers exactly.
 
 export type JevAnswer = {
   /** Most likely level; a tie goes to the lower one. */
@@ -56,7 +59,10 @@ export type PanelJudgeScore = {
 
 export type PanelWeakAnswer = {
   questionId: string
-  /** Panel points (1 to 10 scale, averaged over the judges) this answer cost the deck. */
+  /**
+   * Panel points this answer cost the deck, averaged over the judges, on the
+   * straight-line scale (9 × share × gap). It orders the recommendations.
+   */
   pointsLost: number
 }
 
@@ -69,6 +75,20 @@ export type PanelScore = {
   /** Questions Jev did not answer; they count for nothing. */
   unanswered: string[]
 }
+
+/** How answers become scores: the curve from answer share to 1-10, and the bank questions left out. */
+export type PanelScale = {
+  curve: number
+  leaveOut: readonly string[]
+}
+
+const SCORING = PITCH_DECK_SCORING_CONFIG.jevQuestions.scoring
+
+/** The scale production scores on (scoring-config.ts). */
+export const PANEL_SCALE: PanelScale = { curve: SCORING.scoreCurve, leaveOut: SCORING.leaveOut }
+
+/** The straight-line scale with every question, as tested on 2026-12-14. */
+export const AS_TESTED_SCALE: PanelScale = { curve: 1, leaveOut: [] }
 
 const QUESTION_BY_ID = new Map(PANEL_QUESTIONS.map((question) => [question.id, question]))
 const ALL_OWN_QUESTION_IDS = new Set(PANEL_JUDGES.flatMap((judge) => judge.ownQuestionIds))
@@ -93,9 +113,19 @@ export function panelJudgesFor(judgeIds: readonly string[]): PanelJudge[] {
   })
 }
 
-/** The questions to put to Jev for these judges: the shared ones, then each judge's own. */
-export function questionIdsFor(judges: readonly PanelJudge[]): string[] {
-  return [...SHARED_QUESTION_IDS, ...judges.flatMap((judge) => judge.ownQuestionIds)]
+function counts(scale: PanelScale): (id: string) => boolean {
+  const leftOut = new Set(scale.leaveOut)
+  return (id) => !leftOut.has(id)
+}
+
+/** The questions to put to Jev for these judges: the shared ones, then each judge's own, without left-out ones. */
+export function questionIdsFor(judges: readonly PanelJudge[], scale: PanelScale = PANEL_SCALE): string[] {
+  return [...SHARED_QUESTION_IDS, ...judges.flatMap((judge) => judge.ownQuestionIds)].filter(counts(scale))
+}
+
+/** A share of the best answers (0 to 1) on the 1 to 10 scale. */
+export function scoreFromShare(fraction: number, scale: PanelScale = PANEL_SCALE): number {
+  return 1 + 9 * Math.min(1, Math.max(0, fraction)) ** scale.curve
 }
 
 function importance(weight: number): QuestionImportance {
@@ -105,10 +135,11 @@ function importance(weight: number): QuestionImportance {
 }
 
 /** Each answered question's share of the judge's overall score. */
-export function judgeQuestionShares(judge: PanelJudge, answers: PanelAnswers): JudgeQuestionScore[] {
-  const sharedShare = PITCH_DECK_SCORING_CONFIG.jevQuestions.scoring.sharedQuestionShare
-  const shared = Object.entries(judge.sharedWeights).filter(([id, weight]) => weight > 0 && answers[id])
-  const own = judge.ownQuestionIds.filter((id) => answers[id])
+export function judgeQuestionShares(judge: PanelJudge, answers: PanelAnswers, scale: PanelScale = PANEL_SCALE): JudgeQuestionScore[] {
+  const sharedShare = SCORING.sharedQuestionShare
+  const counted = counts(scale)
+  const shared = Object.entries(judge.sharedWeights).filter(([id, weight]) => weight > 0 && answers[id] && counted(id))
+  const own = judge.ownQuestionIds.filter((id) => answers[id] && counted(id))
   // When one half has no answers at all, the other half carries the whole score.
   const sharedPart = !shared.length ? 0 : !own.length ? 1 : sharedShare
   const ownPart = !own.length ? 0 : 1 - sharedPart
@@ -131,12 +162,8 @@ export function judgeQuestionShares(judge: PanelJudge, answers: PanelAnswers): J
   ]
 }
 
-function toScore(fraction: number): number {
-  return 1 + 9 * fraction
-}
-
-export function scoreJudge(judge: PanelJudge, answers: PanelAnswers): PanelJudgeScore {
-  const questions = judgeQuestionShares(judge, answers)
+export function scoreJudge(judge: PanelJudge, answers: PanelAnswers, scale: PanelScale = PANEL_SCALE): PanelJudgeScore {
+  const questions = judgeQuestionShares(judge, answers, scale)
   if (!questions.length) throw new Error(`Jev answered none of ${judge.key}'s questions`)
   const parts = PANEL_PARTS.map(({ id }): JudgePartScore => {
     const inPart = questions.filter((question) => panelQuestion(question.questionId).part === id)
@@ -144,7 +171,7 @@ export function scoreJudge(judge: PanelJudge, answers: PanelAnswers): PanelJudge
     return {
       part: id,
       weight,
-      score: weight > 0 ? toScore(inPart.reduce((sum, question) => sum + question.share * question.value, 0) / weight) : null,
+      score: weight > 0 ? scoreFromShare(inPart.reduce((sum, question) => sum + question.share * question.value, 0) / weight, scale) : null,
       questions: inPart,
     }
   })
@@ -152,9 +179,9 @@ export function scoreJudge(judge: PanelJudge, answers: PanelAnswers): PanelJudge
   return { judgeId: judge.judgeId, key: judge.key, overall, parts }
 }
 
-export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers): PanelScore {
+export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers, scale: PanelScale = PANEL_SCALE): PanelScore {
   if (!judges.length) throw new Error('The question panel needs at least one judge')
-  const scored = judges.map((judge) => scoreJudge(judge, answers))
+  const scored = judges.map((judge) => scoreJudge(judge, answers, scale))
   const lost = new Map<string, number>()
   for (const judge of scored) {
     for (const part of judge.parts) {
@@ -163,7 +190,7 @@ export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers)
       }
     }
   }
-  const limit = PITCH_DECK_SCORING_CONFIG.jevQuestions.scoring.recommendations
+  const limit = SCORING.recommendations
   const weakest = [...lost.entries()]
     .filter(([, points]) => points > 1e-9)
     .sort((left, right) => right[1] - left[1])
@@ -173,6 +200,6 @@ export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers)
     judges: scored,
     panel: scored.reduce((sum, judge) => sum + judge.overall, 0) / scored.length,
     weakest,
-    unanswered: questionIdsFor(judges).filter((id) => !answers[id]),
+    unanswered: questionIdsFor(judges, scale).filter((id) => !answers[id]),
   }
 }

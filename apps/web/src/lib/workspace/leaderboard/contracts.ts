@@ -59,6 +59,12 @@ export type LeaderboardDeck = {
   teams?: { team_name?: string | null; track?: string | null } | Array<{ team_name?: string | null; track?: string | null }> | null
 }
 
+/** What the leaderboard reads of a report's job: its report contract and score scale. */
+export type LeaderboardReportJob = {
+  report_contract?: string | null
+  report_scale?: string | null
+}
+
 export type LeaderboardReport = {
   report_id: string
   deck_id: string
@@ -67,7 +73,7 @@ export type LeaderboardReport = {
   reviewer_count: number | null
   criteria_averages: Record<string, unknown> | null
   created_at: string
-  evaluation_jobs?: { report_contract?: string | null } | Array<{ report_contract?: string | null }> | null
+  evaluation_jobs?: LeaderboardReportJob | LeaderboardReportJob[] | null
 }
 
 export type LeaderboardEntry = {

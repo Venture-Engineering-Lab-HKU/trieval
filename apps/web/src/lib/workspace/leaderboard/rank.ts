@@ -1,4 +1,5 @@
 import { QUESTION_PANEL_REPORT_VERSION } from '@/lib/evaluation-agent/question-panel/contract'
+import { PITCH_DECK_SCORING_CONFIG } from '@/lib/evaluation-agent/scoring-config'
 import {
   LEADERBOARD_PARTS,
   type Leaderboard,
@@ -12,8 +13,10 @@ import {
 } from './contracts'
 
 // Pure ranking over saved rows. Each startup counts once, by its latest deck.
-// A deck ranks by the panel score of its latest Jev question-panel report;
-// reports of other methods use other scales and do not rank.
+// A deck ranks by the panel score of its latest Jev question-panel report on
+// the current score scale; reports of other methods or scales do not rank.
+
+const SCALE_VERSION = PITCH_DECK_SCORING_CONFIG.jevQuestions.scoring.scaleVersion
 
 function one<T>(value: T | T[] | null | undefined): T | null {
   if (!value) return null
@@ -33,8 +36,10 @@ function newestFirst<T extends { created_at: string }>(left: T, right: T) {
   return Date.parse(right.created_at) - Date.parse(left.created_at)
 }
 
+/** A Jev question-panel report on the current score scale. Older ones need scoring again. */
 export function isPanelReport(report: LeaderboardReport): boolean {
-  return one(report.evaluation_jobs)?.report_contract === QUESTION_PANEL_REPORT_VERSION
+  const job = one(report.evaluation_jobs)
+  return job?.report_contract === QUESTION_PANEL_REPORT_VERSION && job.report_scale === SCALE_VERSION
 }
 
 const round2 = (value: number) => Math.round(value * 100) / 100

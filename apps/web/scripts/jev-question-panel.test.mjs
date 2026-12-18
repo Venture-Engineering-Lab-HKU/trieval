@@ -159,10 +159,10 @@ test('the question bank is the tested one: 20 shared questions, each judge\'s ow
   }
 })
 
-test('scores match the tested method on all 10 graded decks (final_result.py, text + slide images)', () => {
+test('on the as-tested scale, scores match the tested method on all 10 graded decks (final_result.py, text + slide images)', () => {
   assert.equal(parity.decks.length, 10)
   for (const deck of parity.decks) {
-    const score = scoring.scorePanel(bank.PANEL_JUDGES, answersFrom(deck.probabilities))
+    const score = scoring.scorePanel(bank.PANEL_JUDGES, answersFrom(deck.probabilities), scoring.AS_TESTED_SCALE)
     assert.ok(Math.abs(score.panel - deck.panel) < 1e-3, `${deck.deck} panel ${score.panel} vs ${deck.panel}`)
     assert.deepEqual(score.weakest.map((item) => item.questionId), deck.weakest, deck.deck)
     assert.deepEqual(score.unanswered, [])
@@ -180,14 +180,49 @@ test('scores match the tested method on all 10 graded decks (final_result.py, te
   }
   // Same ranking as the test.
   const order = (scores) => parity.decks.map((deck, index) => [deck.deck, scores[index]]).sort((a, b) => b[1] - a[1]).map(([name]) => name)
-  const computed = parity.decks.map((deck) => scoring.scorePanel(bank.PANEL_JUDGES, answersFrom(deck.probabilities)).panel)
+  const computed = parity.decks.map((deck) => scoring.scorePanel(bank.PANEL_JUDGES, answersFrom(deck.probabilities), scoring.AS_TESTED_SCALE).panel)
   assert.deepEqual(order(computed), order(parity.decks.map((deck) => deck.panel)))
+})
+
+test('the production scale is fitted to the graders: curve 0.5, proof-only questions left out', () => {
+  const scale = config.jevQuestions.scoring
+  assert.equal(scale.scoreCurve, 0.5)
+  assert.equal(scale.scaleVersion, 'graders-2026-12-18')
+  assert.deepEqual([...scale.leaveOut], ['s2', 't5', 'daniel_revenue_to_date', 'nora_usage', 'nora_retention', 'marcus_repeat_use', 'isaac_pilots', 'lina_real_use'])
+  assert.ok(scale.leaveOut.every((id) => scoring.panelQuestion(id)))
+  // 1 + 9 × share ^ 0.5: the ends stay put, the middle rises, the order never changes.
+  assert.equal(scoring.scoreFromShare(0), 1)
+  assert.equal(scoring.scoreFromShare(1), 10)
+  assert.ok(Math.abs(scoring.scoreFromShare(0.25) - 5.5) < 1e-9)
+  assert.ok(Math.abs(scoring.scoreFromShare(4 / 9) - 7) < 1e-9)
+  assert.ok(Math.abs(scoring.scoreFromShare(0.25, scoring.AS_TESTED_SCALE) - 3.25) < 1e-9)
+  // Left-out questions are not asked, and count for nothing even when answered.
+  assert.equal(ALL_QUESTION_IDS.length, 89 - 8)
+  assert.ok(scale.leaveOut.every((id) => !ALL_QUESTION_IDS.includes(id)))
+  const nora = bank.PANEL_JUDGES.find((judge) => judge.key === 'Nora')
+  const everything = flatAnswers(1, scoring.questionIdsFor([nora], scoring.AS_TESTED_SCALE))
+  const shares = scoring.judgeQuestionShares(nora, everything).map((question) => question.questionId)
+  assert.ok(!shares.includes('nora_usage') && !shares.includes('s2'))
+  assert.ok(Math.abs(scoring.judgeQuestionShares(nora, everything).reduce((sum, question) => sum + question.share, 0) - 1) < 1e-9)
+  // The curve only lifts scores: every part of every judge on every graded deck
+  // scores at least its straight-line score.
+  for (const deck of parity.decks) {
+    const answers = answersFrom(deck.probabilities)
+    const straight = scoring.scorePanel(bank.PANEL_JUDGES, answers, { curve: 1, leaveOut: scale.leaveOut })
+    const curved = scoring.scorePanel(bank.PANEL_JUDGES, answers)
+    for (const [index, judge] of curved.judges.entries()) {
+      for (const [partIndex, part] of judge.parts.entries()) {
+        const line = straight.judges[index].parts[partIndex].score
+        assert.ok(part.score >= line - 1e-9, `${deck.deck} ${judge.key} ${part.part}`)
+      }
+    }
+  }
 })
 
 test('half shared, half own: a judge with perfect own answers and worst shared answers scores 5.5', () => {
   const maya = bank.PANEL_JUDGES[0]
   const answers = { ...flatAnswers(0, scoring.SHARED_QUESTION_IDS), ...flatAnswers(1, maya.ownQuestionIds) }
-  const scored = scoring.scoreJudge(maya, answers)
+  const scored = scoring.scoreJudge(maya, answers, scoring.AS_TESTED_SCALE)
   assert.ok(Math.abs(scored.overall - 5.5) < 1e-9)
   const shared = scored.parts.flatMap((part) => part.questions).filter((question) => question.kind === 'shared')
   assert.ok(Math.abs(shared.reduce((sum, question) => sum + question.share, 0) - 0.5) < 1e-9)
@@ -226,7 +261,8 @@ test('Jev answers: probabilities normalised, ties go to the lower level, malform
 test('one Jev request per deck carries the text, the slides as images and the selected judges\' questions', () => {
   const judges = scoring.panelJudgesFor(['J101', 'J110'])
   const ids = scoring.questionIdsFor(judges)
-  assert.equal(ids.length, 20 + judges[0].ownQuestionIds.length + judges[1].ownQuestionIds.length)
+  // Maya keeps all her own questions; Lina's "real use" is proof only a launched company has, and s2 and t5 are left out of the shared ones.
+  assert.equal(ids.length, 20 - 2 + judges[0].ownQuestionIds.length + judges[1].ownQuestionIds.length - 1)
   const slide = { slide: 1, format: 'jpg', data: new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]) }
   const { body, headers } = jev.jevRequest({ ...TEXT_DECK, slides: [slide, { ...slide, slide: 2, data: new Uint8Array([0xff, 0xd8, 4]) }] }, ids)
   assert.equal(body.model, 'jev-1.14.0')
@@ -288,16 +324,18 @@ test('a full run builds judge-owned reports: four rubric parts per judge, DeepSe
     writer: scriptedWriter(fullWords, prompts),
   })
   assert.equal(calls.length, 1)
-  assert.equal(calls[0].questionIds.length, 89)
+  assert.equal(calls[0].questionIds.length, ALL_QUESTION_IDS.length)
   assert.equal(result.reviewerEvaluations.length, 10)
-  assert.ok(Math.abs(result.summary.average_score - Math.round(deck.panel * 100) / 100) < 1e-9)
+  const fitted = scoring.scorePanel(bank.PANEL_JUDGES, answersFrom(deck.probabilities))
+  assert.ok(Math.abs(result.summary.average_score - Math.round(fitted.panel * 100) / 100) < 1e-9)
   // The deck summary: three strengths, three concerns, a fix for each of the five costliest answers.
   assert.deepEqual(result.summary.strengths.map((text) => text.split(':')[0]), ['Deck strength 1', 'Deck strength 2', 'Deck strength 3'])
   assert.deepEqual(result.summary.concerns.map((text) => text.split(':')[0]), ['Deck concern 1', 'Deck concern 2', 'Deck concern 3'])
   assert.deepEqual(result.summary.recommendations, [1, 2, 3, 4, 5].map((index) => `Fix ${index}: add evidence`))
   for (const evaluation of result.reviewerEvaluations) {
-    const expected = deck.judges[evaluation.raw_response.judge_key]
     const key = evaluation.raw_response.judge_key
+    const fittedJudge = fitted.judges.find((judge) => judge.key === key)
+    const expected = { overall: fittedJudge.overall, parts: Object.fromEntries(fittedJudge.parts.map((part) => [part.part, part.score])) }
     assert.ok(reportContract.isJudgeOwnedReportPayload(evaluation))
     assert.equal(evaluation.overall_score, Math.round(expected.overall * 10) / 10)
     assert.equal(evaluation.pass_fail, evaluation.overall_score >= 7)
@@ -338,7 +376,8 @@ test('a full run builds judge-owned reports: four rubric parts per judge, DeepSe
   // A concern names the best answer level, so the writer knows the exact gap.
   assert.match(summaryPrompt, /C1\. ".+" Answer: ".+"\. A stronger deck: ".+"/)
   assert.equal(result.ledger.scoring_method, 'jev-questions')
-  assert.equal(result.ledger.reader.questions, 89)
+  assert.equal(result.ledger.reader.questions, ALL_QUESTION_IDS.length)
+  assert.deepEqual(result.ledger.scores.scale, { version: 'graders-2026-12-18', curve: 0.5, left_out: config.jevQuestions.scoring.leaveOut })
   assert.equal(result.ledger.writer.comments_written, 10)
   assert.equal(result.ledger.writer.requests, 3)
   assert.equal(result.ledger.report.deck.headline, 'Clear problem, thin traction.')
@@ -396,7 +435,8 @@ test('a subset of the default judges asks only their own questions', async () =>
     judges, material: TEXT_DECK, evaluationDepth: 'detailed', reader: scriptedReader(parity.decks[0].probabilities, calls), writer: null,
   })
   const own = judges.flatMap((judge) => scoring.panelJudgesFor([judge.judge_id])[0].ownQuestionIds)
-  assert.deepEqual(calls[0].questionIds, [...scoring.SHARED_QUESTION_IDS, ...own])
+  const leftOut = new Set(config.jevQuestions.scoring.leaveOut)
+  assert.deepEqual(calls[0].questionIds, [...scoring.SHARED_QUESTION_IDS, ...own].filter((id) => !leftOut.has(id)))
   assert.deepEqual(result.reviewerEvaluations.map((item) => item.judge.judge_id), ['J102', 'J109', 'J110'])
   assert.equal(result.reviewerEvaluations[0].rubric_evaluations[0].run_mode, 'detailed')
   await assert.rejects(run.runQuestionPanel({

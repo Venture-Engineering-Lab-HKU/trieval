@@ -27,7 +27,8 @@ export const PITCH_DECK_SCORING_CONFIG = {
   method: 'jev-questions' as PitchDeckScoringMethod,
 
   // Settings of the 'jev-questions' method, as tested on 2026-12-14
-  // (judge-experiment/2026-12-14-final-result).
+  // (judge-experiment/2026-12-14-final-result), with the score scale fitted to
+  // human graders on 2026-12-18 (scoring.scoreCurve and scoring.leaveOut).
   jevQuestions: {
     reader: {
       name: 'Jev',
@@ -60,6 +61,25 @@ export const PITCH_DECK_SCORING_CONFIG = {
       // A judge's score is half the shared questions (with that judge's
       // weights) and half the judge's own questions (design C).
       sharedQuestionShare: 0.5,
+      // How an answer share (0 = every answer at the worst level, 1 = every
+      // answer at the best) becomes a 1 to 10 score: 1 + 9 × share ^ scoreCurve.
+      // 1 is the straight line of the 2026-12-14 test, on which judges backed
+      // 6% of cohort-4 decks while the human graders backed 57%. 0.5 was fitted
+      // on 2026-12-18 to the graders' "Overall investment interest" on the 17
+      // cohort-4 decks scored live: judges back 59%, the average deck reads 7.1
+      // (graders 7.2 on the same scale), and the ranking is unchanged. A
+      // monotone curve never reorders decks. Re-fit before changing it.
+      scoreCurve: 0.5,
+      // Proof that only exists after launch: traction, revenue, money raised,
+      // active use and retention. Early-stage decks cannot have it, so these
+      // bank questions are neither asked nor scored. Ids are from questions.ts.
+      leaveOut: [
+        's2', 't5', 'daniel_revenue_to_date', 'nora_usage', 'nora_retention',
+        'marcus_repeat_use', 'isaac_pilots', 'lina_real_use',
+      ],
+      // Saved on each job. Leaderboards rank only reports made on this scale;
+      // change it whenever scoreCurve or leaveOut changes.
+      scaleVersion: 'graders-2026-12-18',
       // Scores run from 1 to 10. A judge "would back it" at or above this score.
       backItScore: 7,
       // Rubric parts below the back-it score and at or above this one are borderline.
