@@ -5,7 +5,7 @@ import { jevReader, shortMessage, type DeckMaterial, type JevReader } from './je
 import { QUESTION_PANEL_BANK_VERSION } from './questions'
 import { pickReportPoints } from './points'
 import { buildQuestionPanelReport, QUESTION_PANEL_REPORT_VERSION } from './report'
-import { panelJudgesFor, questionIdsFor, scorePanel } from './scoring'
+import { PANEL_SCALE, panelJudgesFor, questionIdsFor, scorePanel } from './scoring'
 import { deepSeekWriter, writeReport, type PanelWriter, type WrittenReport } from './writer'
 
 // The 'jev-questions' scoring method, end to end, for one deck:
@@ -93,6 +93,7 @@ export async function runQuestionPanel(input: {
       },
       answers: reading.answers,
       scores: {
+        scale: { version: PITCH_DECK_SCORING_CONFIG.jevQuestions.scoring.scaleVersion, curve: PANEL_SCALE.curve, left_out: PANEL_SCALE.leaveOut },
         panel: score.panel,
         judges: score.judges.map((judge) => ({
           judge_id: judge.judgeId,

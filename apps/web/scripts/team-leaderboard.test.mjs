@@ -11,11 +11,12 @@ const { LeaderboardTable, NotRankedList } = loadWebSource('components/teams/work
 })
 
 const PANEL = 'judge-owned-pitch-report-jev-questions-v1'
+const SCALE = 'graders-2026-12-18'
 const deck = (id, team, patch = {}) => ({ deck_id: id, team_id: team, status: 'completed', created_at: '2026-12-01T10:00:00Z', teams: { team_name: `Startup ${team}`, track: null }, ...patch })
 const report = (id, deckId, score, patch = {}) => ({
   report_id: id, deck_id: deckId, average_score: score, pass_count: 6, reviewer_count: 10,
   criteria_averages: { novelty: 8, market: 7, solution: 6.3, team: 7.6 }, created_at: '2026-12-02T10:00:00Z',
-  evaluation_jobs: { report_contract: PANEL }, ...patch,
+  evaluation_jobs: { report_contract: PANEL, report_scale: SCALE }, ...patch,
 })
 
 test('ranks startups by panel score, highest first, with judge range and parts', () => {
@@ -58,16 +59,19 @@ test('startups without a panel score are listed with the reason, not ranked', ()
       deck('d3', 'older'),
       deck('d4', 'none', { status: 'uploaded' }),
       deck('d5', 'bad'),
+      deck('d6', 'old scale'),
     ],
     reports: [
       report('r3', 'd3', 3.4, { evaluation_jobs: { report_contract: 'judge-owned-pitch-report-v5' } }),
       report('r5', 'd5', 80),
+      // A Jev report from before the scale was fitted to the graders needs scoring again.
+      report('r6', 'd6', 5.1, { evaluation_jobs: { report_contract: PANEL, report_scale: null } }),
     ],
     judgeScores: [],
   })
   assert.deepEqual(board.rows, [])
   assert.deepEqual(board.notRanked.map(row => [row.startup, row.reason]), [
-    ['Startup scoring', 'scoring'], ['Startup failed', 'failed'], ['Startup bad', 'older-method'], ['Startup older', 'older-method'], ['Startup none', 'not-scored'],
+    ['Startup scoring', 'scoring'], ['Startup failed', 'failed'], ['Startup bad', 'older-method'], ['Startup old scale', 'older-method'], ['Startup older', 'older-method'], ['Startup none', 'not-scored'],
   ])
 })
 

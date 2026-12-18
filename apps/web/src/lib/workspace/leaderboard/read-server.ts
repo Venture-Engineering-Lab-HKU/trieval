@@ -29,7 +29,7 @@ export async function readTeamLeaderboard(db: SupabaseClient, cohortId: string):
   for (const ids of chunks(decks.map((deck) => deck.deck_id))) {
     reports.push(...rows<LeaderboardReport>(await db
       .from('evaluation_reports')
-      .select('report_id, deck_id, average_score, pass_count, reviewer_count, criteria_averages, created_at, evaluation_jobs!inner(status, report_contract:model_snapshot->>report_contract_version)')
+      .select('report_id, deck_id, average_score, pass_count, reviewer_count, criteria_averages, created_at, evaluation_jobs!inner(status, report_contract:model_snapshot->>report_contract_version, report_scale:model_snapshot->>scoring_scale)')
       .eq('evaluation_jobs.status', 'completed')
       .in('deck_id', ids), 'reports'))
   }

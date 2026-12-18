@@ -4,7 +4,7 @@ import { QUESTION_PANEL_PIPELINE, QUESTION_PANEL_REPORT_VERSION } from './contra
 import type { EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, ReviewerRubricEvaluationResult } from '../types'
 import type { PointKind, PointPick, ReportPicks } from './points'
 import { PANEL_PARTS, QUESTION_PANEL_BANK_VERSION, type PanelJudge, type PanelPartId } from './questions'
-import { panelQuestion, type JudgePartScore, type JudgeQuestionScore, type PanelAnswers, type PanelScore } from './scoring'
+import { panelQuestion, scoreFromShare, type JudgePartScore, type JudgeQuestionScore, type PanelAnswers, type PanelScore } from './scoring'
 import { levelText, QUESTION_PANEL_WORDS_VERSION, verdictLabel, type WrittenPoint, type WrittenReport } from './writer'
 
 // Builds the saved report in the judge-owned report shape that every existing
@@ -38,7 +38,7 @@ function twoDecimals(value: number): number {
 }
 
 function toScore(value: number): number {
-  return oneDecimal(1 + 9 * value)
+  return oneDecimal(scoreFromShare(value))
 }
 
 function verdict(score: number | null): 'yes' | 'borderline' | 'no' | null {
