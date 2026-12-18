@@ -179,6 +179,7 @@ Interior patterns:
 | `/user/teams/[id]` | personal | Teams | Yes | Team overview; shared submission rows/read states |
 | `/user/teams/[id]/analysis` | personal | Teams | Yes | Team analytics; failure/retry and trend-data table |
 | `/user/teams/[id]/leaderboard` | personal | Teams | Yes | Team leaderboard by panel score; not-ranked list with reasons |
+| `/user/teams/[id]/rubric` | personal | Teams | Yes | Blind rubric study: AI rubric scores with names hidden beside imported human scores |
 | `/user/teams/[id]/members` | personal | Teams | Yes | Team people; labeled fields, independent read states |
 | `/user/teams/[id]/settings` | personal | Teams | Yes | Team + Settings; shared workflow/profile fields, read recovery and retained management gate |
 | `/user/teams/[id]/submissions` | personal | Teams | Yes | Team submission list; shared rows/read states |

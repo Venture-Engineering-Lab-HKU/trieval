@@ -35,7 +35,7 @@ for (const role of ['super_admin', 'team_admin', 'entrepreneur', 'evaluator', 'm
       const html = render(ui.TeamDetailShell, { cohort: { ...cohort, access_role: role, can_manage: canManage }, active: 'submissions' })
       const nav = html.match(/<nav\b[^>]*aria-label="Team navigation"[^>]*>(.*?)<\/nav>/s)[1]
       const links = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1])
-      assert.deepEqual(links, ['', '/submissions', ...(canManage ? ['/leaderboard', '/analysis', '/members', '/settings'] : [])].map(suffix => `/user/teams/team-1${suffix}`))
+      assert.deepEqual(links, ['', '/submissions', ...(canManage ? ['/leaderboard', '/rubric', '/analysis', '/members', '/settings'] : [])].map(suffix => `/user/teams/team-1${suffix}`))
       const activeLink = [...nav.matchAll(/<a\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes('aria-current="page"'))
       assert.ok(activeLink.includes('href="/user/teams/team-1/submissions"'))
       assert.equal((nav.match(/aria-current="page"/g) || []).length, 1)

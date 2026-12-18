@@ -16,6 +16,7 @@ const sections: Array<{ key: TeamSection; label: string; suffix: string }> = [
   { key: 'overview', label: 'Overview', suffix: '' },
   { key: 'submissions', label: 'Submissions', suffix: '/submissions' },
   { key: 'leaderboard', label: 'Leaderboard', suffix: '/leaderboard' },
+  { key: 'rubric', label: 'Rubric', suffix: '/rubric' },
   { key: 'analysis', label: 'Analysis', suffix: '/analysis' },
   { key: 'members', label: 'People', suffix: '/members' },
   { key: 'settings', label: 'Setup', suffix: '/settings' },
