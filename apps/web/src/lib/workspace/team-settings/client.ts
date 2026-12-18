@@ -64,6 +64,8 @@ export function createTeamSettingsClient(request: Request) {
     },
     saveWorkflow: (cohortId: string, body: ReturnType<typeof teamWorkflowPayload>) =>
       write(`/api/cohorts/${cohortId}`, 'PUT', body, 'Failed to save submission rules'),
+    saveName: (cohortId: string, name: string) =>
+      write(`/api/cohorts/${cohortId}`, 'PUT', { name }, 'Failed to rename the team'),
     saveSettings: (cohortId: string, body: TeamSettingsPatch, fallback: string) =>
       write(`/api/cohorts/${cohortId}/settings`, 'PUT', body, fallback),
     async createRubricGroup(cohortId: string, body: RubricGroupInput, fallback: string, activate = false): Promise<RubricGroup> {

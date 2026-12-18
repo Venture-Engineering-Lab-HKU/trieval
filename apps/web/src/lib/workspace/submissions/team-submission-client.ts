@@ -97,5 +97,14 @@ export function createTeamSubmissionClient({ request, storage, now = Date.now }:
       const response = await request(`/api/user/team-versions/${branchId}`, { method: 'DELETE' })
       return commandResponse<CommandResponse>(response, 'Could not remove version')
     },
+
+    async renameStartup(cohortId: string, teamId: string, name: string) {
+      const response = await request(`/api/cohorts/${cohortId}/startups/${teamId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      })
+      return commandResponse<CommandResponse & { name?: string }>(response, 'Could not rename the startup')
+    },
   }
 }

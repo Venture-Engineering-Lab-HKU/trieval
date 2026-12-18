@@ -11,14 +11,15 @@ import { TeamSubmissionWorkspace } from './team-submission-workspace'
 import { useTeamSubmissionDetail } from '@/lib/workspace/submissions/client/use-team-submission-detail'
 import { teamSubmissionBackHref, type TeamSubmissionContext } from '@/lib/workspace/submissions/team-submission-detail'
 
-export function TeamSubmissionDetailScreen({ deckId, checking, authorized, context, actorId }: {
+export function TeamSubmissionDetailScreen({ deckId, checking, authorized, context, actorId, onStartupRenamed }: {
   deckId: string
   checking: boolean
   authorized: boolean
   context: TeamSubmissionContext
   actorId?: string
+  onStartupRenamed?: () => void
 }) {
-  const controller = useTeamSubmissionDetail({ deckId, authorized, context })
+  const controller = useTeamSubmissionDetail({ deckId, authorized, context, onStartupRenamed })
   const backHref = teamSubmissionBackHref(context)
   if (checking) return <PageLoader label="Opening submission" />
   if (!authorized) return null

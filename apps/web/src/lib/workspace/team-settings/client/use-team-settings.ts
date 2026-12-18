@@ -55,6 +55,8 @@ export function useTeamSettings({ cohort, onCohortUpdate, activeTab, onActiveTab
   const [profiles, setProfiles] = useState<EvaluationProfileOption[]>([DEFAULT_PROFILE_OPTION])
   const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
   const [savingProfile, setSavingProfile] = useState(false)
+  const [teamName, setTeamName] = useState('')
+  const [savingName, setSavingName] = useState(false)
   const rubric = useTeamRubricDraft()
   const { metrics, setMetrics, setSelectedMetricId } = rubric
   const selectedTab = activeTab ?? tab
@@ -66,6 +68,7 @@ export function useTeamSettings({ cohort, onCohortUpdate, activeTab, onActiveTab
 
   useEffect(() => {
     if (!cohort) return
+    setTeamName(cohort.name ?? '')
     const workflow = teamWorkflowDraft(cohort)
     setEvaluationModePolicy(workflow.evaluationModePolicy)
     setLockedEvaluationMode(workflow.lockedEvaluationMode)
@@ -172,6 +175,22 @@ export function useTeamSettings({ cohort, onCohortUpdate, activeTab, onActiveTab
       toast.error(error instanceof Error ? error.message : 'Failed to save submission rules')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const saveName = async () => {
+    if (!cohort) return
+    const name = teamName.trim()
+    if (!name || name === cohort.name.trim()) return
+    setSavingName(true)
+    try {
+      await client.saveName(cohort.cohort_id, name)
+      onCohortUpdate?.({ ...cohort, name })
+      toast.success('Team renamed')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to rename the team')
+    } finally {
+      setSavingName(false)
     }
   }
 
@@ -328,6 +347,10 @@ export function useTeamSettings({ cohort, onCohortUpdate, activeTab, onActiveTab
     ...rubric,
     selectedTab,
     selectTab,
+    teamName,
+    setTeamName,
+    savingName,
+    saveName,
     loading,
     loadError,
     retryLoadSettings: () => setReload(value => value + 1),

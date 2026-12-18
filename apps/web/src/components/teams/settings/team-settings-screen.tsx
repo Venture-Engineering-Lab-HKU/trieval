@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { ContentState } from '@/components/layout/content-state'
 import { TeamRubricSettings } from './team-rubric-settings'
 import { TeamWorkflowSettings } from './team-workflow-settings'
+import { TeamNameSettings } from './team-name-settings'
 import { TeamInstructionsSettings } from './team-instructions-settings'
 
 type Props = {
@@ -52,7 +53,10 @@ export function TeamSettingsScreen({ cohort, hideTabs = false, controller }: Pro
         <ContentState kind="error" title="Team settings unavailable" description={loadError}
           action={<Button type="button" variant="outline" onClick={retryLoadSettings}>Retry settings</Button>} />
       ) : selectedTab === 'workflow' ? (
-        <TeamWorkflowSettings {...controller} />
+        <>
+          <TeamNameSettings {...controller} currentName={cohort.name} />
+          <TeamWorkflowSettings {...controller} />
+        </>
       ) : selectedTab === 'rubric' ? (
         <TeamRubricSettings {...controller} />
       ) : (
