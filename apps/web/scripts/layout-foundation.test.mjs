@@ -68,7 +68,7 @@ test('review requests depend on capability evidence and never become a platform 
 })
 
 test('every existing page has an explicit shell context and contextual active destination, except the admin redirect', () => {
-  assert.equal(pages.length, 47)
+  assert.equal(pages.length, 48)
   for (const file of pages) {
     const pathname = routePath(file)
     const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'), true)
