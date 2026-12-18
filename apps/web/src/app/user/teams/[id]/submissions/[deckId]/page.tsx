@@ -10,7 +10,12 @@ export default function UserTeamSubmissionDetailPage({ params }: { params: Promi
   const { id, deckId } = use(params)
   const { user } = useAuth()
   const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'evaluator', 'team_admin', 'admin', 'super_admin'])
-  const { cohort } = useTeamWorkspace()
+  const { cohort, submissionsReady, leaderboardReady, loadSubmissions, loadLeaderboard } = useTeamWorkspace()
+  // Lists already loaded in this team show the new startup name when reopened.
+  const refreshLists = () => {
+    if (submissionsReady) void loadSubmissions(true)
+    if (leaderboardReady) void loadLeaderboard(true)
+  }
   return (
     <TeamSubmissionDetailScreen
       deckId={deckId}
@@ -18,6 +23,7 @@ export default function UserTeamSubmissionDetailPage({ params }: { params: Promi
       authorized={authorized}
       actorId={user?.id}
       context={{ kind: 'team', cohortId: id, canManage: Boolean(cohort?.can_manage) }}
+      onStartupRenamed={refreshLists}
     />
   )
 }

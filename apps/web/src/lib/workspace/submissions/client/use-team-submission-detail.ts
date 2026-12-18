@@ -18,12 +18,14 @@ import type { BranchPayload } from '../contracts'
 
 const client = createTeamSubmissionClient({ request: authFetch, storage: supabase.storage.from('pitch-decks') })
 
-export function useTeamSubmissionDetail({ deckId, authorized, context }: {
+export function useTeamSubmissionDetail({ deckId, authorized, context, onStartupRenamed }: {
   deckId: string
   authorized: boolean
   context: TeamSubmissionContext
+  onStartupRenamed?: () => void
 }) {
   const contextKind = context.kind
+  const teamCohortId = context.kind === 'team' ? context.cohortId : null
   const inputRef = useRef<HTMLInputElement>(null)
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
   const [branches, setBranches] = useState<BranchPayload[]>([])
@@ -49,6 +51,8 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [runningBranchId, setRunningBranchId] = useState<string | null>(null)
   const [removingBranchId, setRemovingBranchId] = useState<string | null>(null)
+  const [showRename, setShowRename] = useState(false)
+  const [renamingStartup, setRenamingStartup] = useState(false)
   const [activeJobId, setActiveJobId] = useState<string | null>(null)
   const [activeJob, setActiveJob] = useState<EvaluationJobPayload | null>(null)
   const [jobEvents, setJobEvents] = useState<EvaluationJobEvent[]>([])
@@ -204,6 +208,24 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
     }
   }
 
+  const renameStartup = async (name: string) => {
+    if (!teamCohortId || !submission) return false
+    setRenamingStartup(true)
+    try {
+      const result = await client.renameStartup(teamCohortId, submission.submission_id, name)
+      const nextName = result.name || name.trim()
+      setSubmission((current) => current ? { ...current, title: nextName } : current)
+      onStartupRenamed?.()
+      toast.success('Startup renamed')
+      return true
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not rename the startup')
+      return false
+    } finally {
+      setRenamingStartup(false)
+    }
+  }
+
   const handleRemoveVersion = async (branch: BranchPayload) => {
     if (branch.status === 'evaluating') {
       toast.error('This version is currently being evaluated')
@@ -247,11 +269,11 @@ export function useTeamSubmissionDetail({ deckId, authorized, context }: {
     showAddBranch, showDeckPanel, showBranchesPanel, showRawData, showExport, showEvaluationPanel,
     reviewers, reviewerState, retryReviewers: () => setReviewerReload(value => value + 1),
     reviewerSelection, selectedReviewerIds, useDifferentJudges, evaluationNotes,
-    runningBranchId, removingBranchId, activeJob, jobEvents, retryingJob,
+    runningBranchId, removingBranchId, activeJob, jobEvents, retryingJob, showRename, renamingStartup,
     setBranchName, setBranchNotes, setBranchFile, setSelectedBranchId, setSelectedReportId,
-    setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowExport, setShowEvaluationPanel,
+    setShowAddBranch, setShowDeckPanel, setShowBranchesPanel, setShowRawData, setShowExport, setShowEvaluationPanel, setShowRename,
     setReviewerSelection, setSelectedReviewerIds, setUseDifferentJudges, setEvaluationNotes,
-    handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, exportToCSV,
+    handleAddBranch, handleRunEvaluation, handleRetryEvaluation, handleRemoveVersion, renameStartup, exportToCSV,
     closeProgress: () => { setActiveJob(null); setActiveJobId(null); setJobEvents([]) },
   }
 }
