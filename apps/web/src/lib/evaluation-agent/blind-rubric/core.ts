@@ -243,13 +243,15 @@ export function spearman(x: number[], y: number[]): number | null {
 
 export type BenchmarkComparison = { label: string; criterion: string; benchmark: string; n: number; spearman: number | null }
 
+// Only pairs the team's benchmark scores actually have (n > 0) are returned.
 export function compareWithBenchmark(rows: Array<{ means: Record<string, number | null>; benchmark: Record<string, number> | null }>): BenchmarkComparison[] {
-  return CONFIG.comparisons.map((pair) => {
+  return CONFIG.comparisons.flatMap((pair) => {
     const pairs = rows.flatMap((row) => {
       const ai = row.means[pair.criterion]
       const human = row.benchmark?.[pair.benchmark]
       return typeof ai === 'number' && typeof human === 'number' ? [[ai, human] as const] : []
     })
-    return { label: pair.label, criterion: pair.criterion, benchmark: pair.benchmark, n: pairs.length, spearman: spearman(pairs.map((p) => p[0]), pairs.map((p) => p[1])) }
+    if (!pairs.length) return []
+    return [{ label: pair.label, criterion: pair.criterion, benchmark: pair.benchmark, n: pairs.length, spearman: spearman(pairs.map((p) => p[0]), pairs.map((p) => p[1])) }]
   })
 }
