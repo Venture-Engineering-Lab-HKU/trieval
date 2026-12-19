@@ -99,10 +99,11 @@ export function nameFindingMessages(text: string): ChatMessage[] {
       role: 'user',
       content: [
         'List every string in the deck below that identifies THIS venture or its people:',
-        '- "venture_names": the venture\'s company name, legal name, product, app, brand or project names, abbreviations and logo text, exactly as spelled in the deck (every spelling variant).',
         '- "person_names": every person named in the deck (founders, team, advisors, mentors, customers quoted), exactly as spelled.',
-        'Do NOT list competitors, partners, big public companies, universities, places or generic words.',
-        'Return {"venture_names":[...],"person_names":[...]}.',
+        '- "venture_names": the venture\'s company name, legal name, product, app, brand or project names, abbreviations and logo text, exactly as spelled in the deck (every spelling variant). Names only, not descriptions or slide titles.',
+        'Do NOT list competitors, partners, big public companies, universities, places or generic words. List each string once, at most 40 per list.',
+        // People first: if a long reply is cut off, the people are already listed.
+        'Return {"person_names":[...],"venture_names":[...]}.',
         '',
         '<<<DECK_START>>>',
         text,
@@ -114,8 +115,50 @@ export function nameFindingMessages(text: string): ChatMessage[] {
 
 export function readFoundNames(value: unknown): HiddenNames {
   const record = value && typeof value === 'object' ? value as Record<string, unknown> : {}
-  const list = (key: string) => (Array.isArray(record[key]) ? (record[key] as unknown[]).filter((item): item is string => typeof item === 'string') : [])
+  const max = CONFIG.hideNames.maxFoundNameLength
+  const list = (key: string) => (Array.isArray(record[key]) ? (record[key] as unknown[]).filter((item): item is string => typeof item === 'string' && item.trim().length <= max) : [])
   return { ventureNames: list('venture_names'), personNames: list('person_names') }
+}
+
+/**
+ * A JSON reply cut off at the token limit, closed after its last complete
+ * value, or null. The model can run on listing names until it hits the limit;
+ * what it listed before that is still usable.
+ */
+export function repairTruncatedJson(raw: string): unknown {
+  const text = raw.replace(/^```(?:json)?\s*/, '')
+  const stack: string[] = []
+  let inString = false
+  let escaped = false
+  let cut = -1
+  let closersAtCut: string[] = []
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]
+    if (inString) {
+      if (escaped) escaped = false
+      else if (char === '\\') escaped = true
+      else if (char === '"') {
+        inString = false
+        // A complete string inside an array is a complete value.
+        if (stack.at(-1) === ']') { cut = index + 1; closersAtCut = [...stack] }
+      }
+      continue
+    }
+    if (char === '"') inString = true
+    else if (char === '{') stack.push('}')
+    else if (char === '[') stack.push(']')
+    else if (char === '}' || char === ']') {
+      if (stack.pop() !== char) return null
+      cut = index + 1
+      closersAtCut = [...stack]
+    }
+  }
+  if (cut < 0) return null
+  try {
+    return JSON.parse(text.slice(0, cut) + closersAtCut.reverse().join(''))
+  } catch {
+    return null
+  }
 }
 
 export const SYSTEM_PROMPT = [
