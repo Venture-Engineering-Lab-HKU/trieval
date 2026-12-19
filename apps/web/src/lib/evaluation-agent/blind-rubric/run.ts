@@ -1,6 +1,7 @@
 import { BLIND_RUBRIC_CONFIG as CONFIG } from './config'
 import {
   deckText,
+  repairTruncatedJson,
   hideNames,
   nameFindingMessages,
   readFoundNames,
@@ -77,7 +78,9 @@ export function createDeepSeekRubricModel(send: typeof fetch = (input, init) => 
     try {
       value = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g, ''))
     } catch {
-      throw new BlindRubricError('DeepSeek did not return JSON', true)
+      // Cut off at the token limit: keep what was complete (callers check it).
+      value = payload?.choices?.[0]?.finish_reason === 'length' ? repairTruncatedJson(raw) : null
+      if (value === null) throw new BlindRubricError('DeepSeek did not return JSON', true)
     }
     return { value, model: payload?.model || settings.model, usage: payload?.usage ?? null, raw }
   }

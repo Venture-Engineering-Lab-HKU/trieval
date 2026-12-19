@@ -7,7 +7,7 @@ import { loadWebSource } from './test-support/load-web-source.mjs'
 // Offline: model doubles only. No database, provider or browser session.
 const core = loadWebSource('lib/evaluation-agent/blind-rubric/core.ts')
 const { BLIND_RUBRIC_CONFIG, BLIND_RUBRIC_RUNS_PER_DECK } = loadWebSource('lib/evaluation-agent/blind-rubric/config.ts')
-const { prepareDeck, scoreDeck } = loadWebSource('lib/evaluation-agent/blind-rubric/run.ts', { 'pdf-parse': {}, 'pdf-parse/worker': {}, '@napi-rs/canvas': {} })
+const { prepareDeck, scoreDeck, createDeepSeekRubricModel } = loadWebSource('lib/evaluation-agent/blind-rubric/run.ts', { 'pdf-parse': {}, 'pdf-parse/worker': {}, '@napi-rs/canvas': {} })
 const { RubricTable, RubricSummary } = loadWebSource('components/teams/workspace/team-rubric.tsx')
 
 const CRITERIA = BLIND_RUBRIC_CONFIG.criteria.map((criterion) => criterion.id)
@@ -70,6 +70,34 @@ test('a programme context is saved as one line, and blank means the default', ()
   assert.equal(core.cleanRubricContext(42), null)
   assert.equal(core.rubricContextError('x'.repeat(BLIND_RUBRIC_CONFIG.contextMaxLength)), null)
   assert.match(core.rubricContextError('x'.repeat(BLIND_RUBRIC_CONFIG.contextMaxLength + 1)), /under/)
+})
+
+test('a reply cut off at the token limit keeps its complete names', () => {
+  assert.deepEqual(core.repairTruncatedJson('{"venture_names":["Orbit","Orbit AI","Orbit Lab'), { venture_names: ['Orbit', 'Orbit AI'] })
+  assert.deepEqual(core.repairTruncatedJson('```json\n{"venture_names":["Orbit"],"person_names":["Ann Lee","Bo'), { venture_names: ['Orbit'], person_names: ['Ann Lee'] })
+  assert.deepEqual(core.repairTruncatedJson('{"venture_names":["a \\"b\\"","c'), { venture_names: ['a "b"'] })
+  assert.equal(core.repairTruncatedJson('{"venture_names":['), null)
+  assert.equal(core.repairTruncatedJson('not json'), null)
+})
+
+test('found names longer than a name are not hidden', () => {
+  const long = '仿'.repeat(BLIND_RUBRIC_CONFIG.hideNames.maxFoundNameLength + 1)
+  assert.deepEqual(core.readFoundNames({ venture_names: ['Orbit', long], person_names: ['Ann Lee', 7] }), { ventureNames: ['Orbit'], personNames: ['Ann Lee'] })
+})
+
+test('the model call repairs only a reply cut off at the token limit', async () => {
+  const reply = (content, finish_reason) => async () => new Response(JSON.stringify({ model: 'deepseek-flash', choices: [{ message: { content }, finish_reason }], usage: {} }), { status: 200 })
+  const env = process.env.DEEPSEEK_API_KEY
+  process.env.DEEPSEEK_API_KEY = 'test-key'
+  try {
+    const cut = createDeepSeekRubricModel(reply('{"venture_names":["Orbit","Orb', 'length'), async () => {})
+    assert.deepEqual((await cut.json([], 0)).value, { venture_names: ['Orbit'] })
+    const broken = createDeepSeekRubricModel(reply('{"venture_names":["Orbit","Orb', 'stop'), async () => {})
+    await assert.rejects(broken.json([], 0), /did not return JSON/)
+  } finally {
+    if (env === undefined) delete process.env.DEEPSEEK_API_KEY
+    else process.env.DEEPSEEK_API_KEY = env
+  }
 })
 
 test('reads only complete answers on the 1-5 scale', () => {

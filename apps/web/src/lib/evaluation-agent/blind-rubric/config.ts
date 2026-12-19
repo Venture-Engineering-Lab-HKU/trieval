@@ -108,6 +108,9 @@ export const BLIND_RUBRIC_CONFIG = {
     findWithModel: true,
     ventureTag: '[VENTURE]',
     personTag: '[PERSON]',
+    // A "name" the model lists that is longer than this is a phrase or a
+    // sentence (the model can run on), so it is not hidden.
+    maxFoundNameLength: 40,
     // Single name words this short or this common are not hidden on their own.
     minPersonWordLength: 3,
     commonWords: ['law', 'kit', 'wing', 'man', 'to', 'ho', 'hei', 'yin', 'dr', 'prof', 'the', 'and', 'ai', 'app', 'lab', 'labs', 'team', 'studio', 'limited', 'ltd', 'tech', 'technology', 'global', 'smart', 'platform', 'project', 'manager'],
