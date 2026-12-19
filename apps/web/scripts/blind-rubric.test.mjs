@@ -159,3 +159,21 @@ test('deck text drops control characters Postgres cannot store', () => {
   assert.ok(!/[\u0000\u0007]/.test(text))
   assert.match(text, /line two\ttab/)
 })
+
+test('comparisons follow the benchmark keys a team has', () => {
+  const means = (overall, novelty) => ({ overall, novelty, market_attractiveness: 3, solution_potential: 3, team_potential: 3 })
+  const seed = core.compareWithBenchmark([
+    { means: means(4, 4), benchmark: { total: 80, innovativeness: 8 } },
+    { means: means(2, 3), benchmark: { total: 20, innovativeness: 2 } },
+  ])
+  assert.deepEqual(seed.map((pair) => pair.label), ['Overall vs total', 'Novelty vs innovativeness'])
+  const judges = core.compareWithBenchmark([
+    { means: means(4, 2), benchmark: { overall: 4.5, novelty: 5, market: 3, solution: 3, team: 3 } },
+    { means: means(2, 4), benchmark: { overall: 2, novelty: 1, market: 3, solution: 3, team: 3 } },
+    { means: means(3, 3), benchmark: { overall: 3, novelty: 3, market: 3, solution: 3, team: 3 } },
+  ])
+  assert.deepEqual(judges.map((pair) => pair.label), ['Team vs team', 'Overall vs overall', 'Novelty vs novelty', 'Market vs market', 'Solution vs solution'])
+  assert.equal(judges.find((pair) => pair.label === 'Overall vs overall').spearman, 1)
+  assert.equal(judges.find((pair) => pair.label === 'Novelty vs novelty').spearman, -1)
+})
+

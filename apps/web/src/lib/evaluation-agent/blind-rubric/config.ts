@@ -123,6 +123,11 @@ export const BLIND_RUBRIC_CONFIG = {
     { criterion: 'market_attractiveness', benchmark: 'business_development', label: 'Market vs business development' },
     { criterion: 'solution_potential', benchmark: 'research_development', label: 'Solution vs R&D' },
     { criterion: 'team_potential', benchmark: 'team', label: 'Team vs team' },
+    // Judges who scored the same 5 criteria (the Thai programme's Rubric A).
+    { criterion: 'overall', benchmark: 'overall', label: 'Overall vs overall' },
+    { criterion: 'novelty', benchmark: 'novelty', label: 'Novelty vs novelty' },
+    { criterion: 'market_attractiveness', benchmark: 'market', label: 'Market vs market' },
+    { criterion: 'solution_potential', benchmark: 'solution', label: 'Solution vs solution' },
   ],
 } as const
 
