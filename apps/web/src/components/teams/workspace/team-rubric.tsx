@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RubricBoard, RubricBoardRow } from '@/lib/workspace/blind-rubric/contracts'
 
@@ -21,6 +23,51 @@ export function benchmarkKeys(rows: RubricBoardRow[]): string[] {
 }
 
 const keyLabel = (key: string) => key.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
+
+/** The programme line the model is told; editable until the team has scores. */
+export function RubricContext({ board, onSave }: { board: RubricBoard; onSave: (context: string | null) => Promise<string | null> }) {
+  const [draft, setDraft] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  const save = async (value: string | null) => {
+    setSaving(true)
+    setProblem(null)
+    const failure = await onSave(value)
+    setSaving(false)
+    if (failure) setProblem(failure)
+    else setDraft(null)
+  }
+  return (
+    <div className="mb-3 rounded-[var(--radius-control)] border border-border p-3 text-sm">
+      <p className="text-xs font-semibold text-muted-foreground">AI is told each deck is</p>
+      {draft === null ? (
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <p className="font-semibold">{board.context}{board.customContext ? '' : ' (default)'}</p>
+          {board.contextLocked
+            ? <span className="text-xs text-muted-foreground">Locked: decks already scored</span>
+            : <Button type="button" size="sm" variant="outline" onClick={() => setDraft(board.customContext ? board.context : '')}>Edit</Button>}
+        </div>
+      ) : (
+        <div className="mt-1 grid gap-2">
+          <textarea
+            className="min-h-16 w-full rounded-[var(--radius-control)] border border-border bg-background p-2 text-sm"
+            aria-label="Programme context"
+            maxLength={400}
+            value={draft}
+            placeholder="an early-stage venture in a startup accelerator in Thailand in 2022"
+            onChange={(event) => setDraft(event.target.value)}
+          />
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" size="sm" disabled={saving || !draft.trim()} onClick={() => void save(draft)}>{saving ? 'Saving…' : 'Save'}</Button>
+            {board.customContext ? <Button type="button" size="sm" variant="outline" disabled={saving} onClick={() => void save(null)}>Use default</Button> : null}
+            <Button type="button" size="sm" variant="ghost" disabled={saving} onClick={() => { setDraft(null); setProblem(null) }}>Cancel</Button>
+          </div>
+        </div>
+      )}
+      {problem ? <p className="mt-1 text-xs text-destructive" role="alert">{problem}</p> : null}
+    </div>
+  )
+}
 
 export function RubricSummary({ board }: { board: RubricBoard }) {
   const scored = board.rows.filter((row) => row.calls > 0).length

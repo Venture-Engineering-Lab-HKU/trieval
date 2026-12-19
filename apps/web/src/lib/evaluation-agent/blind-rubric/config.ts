@@ -50,7 +50,12 @@ export const BLIND_RUBRIC_CONFIG = {
     labels: ['Strongly disagree', 'Disagree', 'Fair', 'Agree', 'Strongly agree'],
   },
 
-  context: 'an early-stage venture applying to a university startup programme in Hong Kong in 2026',
+  // What the model is told about the programme each deck was pitched to. A
+  // team can set its own line on its Rubric tab (cohorts.rubric_context,
+  // migration 58); this is used when it has none. The line used is saved on
+  // every call, and it is locked once a team has scores.
+  defaultContext: 'an early-stage venture applying to a university startup programme in Hong Kong in 2026',
+  contextMaxLength: 400,
 
   // Rubric A (professional judges, A5/A8), in the course rubric's own words
   // (research/.../evidence/sheet_4_Rubrics.csv).

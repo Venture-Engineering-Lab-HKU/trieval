@@ -226,11 +226,13 @@ export async function scoreDeck(input: {
   text: string
   missing: Array<{ order_key: string; run_number: number }>
   model?: RubricModel
+  /** The programme context line; the config default when left out. */
+  context?: string
 }): Promise<RubricRunResult[]> {
   const model = input.model ?? deepSeekRubricModel
   const jobs = [...input.missing].sort(() => Math.random() - 0.5)
   return parallel(jobs, CONFIG.batch.parallelCalls, async ({ order_key, run_number }) => {
-    const messages = scoringMessages(input.text, order_key)
+    const messages = scoringMessages(input.text, order_key, input.context)
     let lastError: string | null = null
     let last: { model: string; usage: Record<string, unknown> | null; raw: string } | null = null
     for (let attempt = 1; attempt <= 2; attempt += 1) {

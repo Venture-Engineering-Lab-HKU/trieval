@@ -55,6 +55,23 @@ test('the scoring prompt lists the criteria in the order asked, with the deck fi
   assert.throws(() => core.scoringMessages('x', 'Z'))
 })
 
+test('the scoring prompt tells the model the team\'s programme context', () => {
+  const [, fallback] = core.scoringMessages('deck', 'A')
+  assert.match(fallback.content, new RegExp(`^Context: ${BLIND_RUBRIC_CONFIG.defaultContext}\\.`))
+  const [, thai] = core.scoringMessages('deck', 'A', 'an early-stage venture in a startup accelerator in Thailand in 2022')
+  assert.match(thai.content, /^Context: an early-stage venture in a startup accelerator in Thailand in 2022\./)
+  assert.doesNotMatch(thai.content, /Hong Kong/)
+})
+
+test('a programme context is saved as one line, and blank means the default', () => {
+  assert.equal(core.cleanRubricContext('  a venture in\n Thailand.  '), 'a venture in Thailand')
+  assert.equal(core.cleanRubricContext('   '), null)
+  assert.equal(core.cleanRubricContext(null), null)
+  assert.equal(core.cleanRubricContext(42), null)
+  assert.equal(core.rubricContextError('x'.repeat(BLIND_RUBRIC_CONFIG.contextMaxLength)), null)
+  assert.match(core.rubricContextError('x'.repeat(BLIND_RUBRIC_CONFIG.contextMaxLength + 1)), /under/)
+})
+
 test('reads only complete answers on the 1-5 scale', () => {
   assert.equal(core.readScores(answer(4), 'A').overall.score, 4)
   assert.equal(core.readScores({ ...answer(4), novelty: { score: '5', reason: 'x' } }, 'A').novelty.score, 5)
