@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Play } from 'lucide-react'
 import { ContentState } from '@/components/layout/content-state'
 import { Button } from '@/components/ui/button'
-import { RubricSummary, RubricTable } from '@/components/teams/workspace/team-rubric'
+import { RubricContext, RubricSummary, RubricTable } from '@/components/teams/workspace/team-rubric'
 import { authFetch } from '@/lib/api-client'
 import type { RubricBoard } from '@/lib/workspace/blind-rubric/contracts'
 import {
@@ -42,6 +42,15 @@ export default function TeamRubricPage() {
   useEffect(() => {
     if (cohort?.can_manage) void load()
   }, [cohort?.can_manage, load])
+
+  // Returns an error message, or null once saved.
+  const saveContext = async (context: string | null) => {
+    if (!cohortId) return 'No team loaded'
+    const response = await authFetch(`/api/cohorts/${cohortId}/rubric`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ context }) })
+    if (!response.ok) return readError(response, 'Could not save the context')
+    await load()
+    return null
+  }
 
   // Scores a few decks per request until none is left; the table refreshes after each.
   const run = async () => {
@@ -84,6 +93,7 @@ export default function TeamRubricPage() {
       {board ? (
         <>
           <Panel title={board.name} description={`${board.model} · names hidden · ${board.runsPerDeck} calls per deck · ${board.version}`}>
+            <RubricContext board={board} onSave={saveContext} />
             <RubricSummary board={board} />
           </Panel>
           <Panel title="Scores" description="AI: mean of all calls, 1–5. Human scores on their own scale.">

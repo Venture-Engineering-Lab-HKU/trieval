@@ -128,7 +128,19 @@ export const SYSTEM_PROMPT = [
   '5. Reply with exactly one JSON object and nothing else.',
 ].join('\n')
 
-export function scoringMessages(text: string, order: string): ChatMessage[] {
+/** A team's programme context as saved: one line, or null for the default. */
+export function cleanRubricContext(value: unknown): string | null {
+  if (typeof value !== 'string') return null
+  const line = value.replace(/\s+/g, ' ').trim().replace(/\.+$/, '')
+  return line || null
+}
+
+export function rubricContextError(value: string | null): string | null {
+  if (value && value.length > CONFIG.contextMaxLength) return `Keep the context under ${CONFIG.contextMaxLength} characters`
+  return null
+}
+
+export function scoringMessages(text: string, order: string, context: string = CONFIG.defaultContext): ChatMessage[] {
   const ids = CONFIG.orders[order]
   if (!ids) throw new Error(`Unknown order ${order}`)
   const byId = new Map(CONFIG.criteria.map((criterion) => [criterion.id, criterion]))
@@ -143,7 +155,7 @@ export function scoringMessages(text: string, order: string): ChatMessage[] {
     {
       role: 'user',
       content: [
-        `Context: ${CONFIG.context}.`,
+        `Context: ${context}.`,
         '',
         'PITCH DECK TO EVALUATE:',
         '<<<DECK_START>>>',

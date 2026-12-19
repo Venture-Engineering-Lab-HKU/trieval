@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { BLIND_RUBRIC_CONFIG as CONFIG, BLIND_RUBRIC_RUNS_PER_DECK } from '@/lib/evaluation-agent/blind-rubric/config'
-import { compareWithBenchmark, knownVentureNames, summarizeDeck, type RubricRun } from '@/lib/evaluation-agent/blind-rubric/core'
+import { cleanRubricContext, compareWithBenchmark, knownVentureNames, rubricContextError, summarizeDeck, type RubricRun } from '@/lib/evaluation-agent/blind-rubric/core'
 import { prepareDeck, readDeckPages, scoreDeck, type RubricModel } from '@/lib/evaluation-agent/blind-rubric/run'
 import type { RubricBoard, RubricBoardRow } from './contracts'
 
@@ -44,6 +44,37 @@ async function readRuns(db: SupabaseClient, deckIds: string[]): Promise<RunRow[]
 
 const okRun = (run: { status: string }) => run.status === 'ok' || run.status === 'repaired'
 
+/** The team's own programme context line (migration 58), or null. */
+async function savedContext(db: SupabaseClient, cohortId: string): Promise<string | null> {
+  const { data, error } = await db.from('cohorts').select('rubric_context').eq('cohort_id', cohortId).maybeSingle()
+  if (error) throw new Error(`Rubric context unavailable: ${error.message}`)
+  return cleanRubricContext((data as { rubric_context?: unknown } | null)?.rubric_context)
+}
+
+export class RubricContextError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message)
+  }
+}
+
+/**
+ * Sets the team's programme context (null = the default). Locked once any of
+ * the team's decks has scores, so a team is never scored under two contexts.
+ */
+export async function saveRubricContext(db: SupabaseClient, cohortId: string, value: unknown): Promise<{ context: string; customContext: boolean }> {
+  const context = cleanRubricContext(value)
+  const problem = rubricContextError(context)
+  if (problem) throw new RubricContextError(problem, 400)
+  const current = await savedContext(db, cohortId)
+  if (current === context) return { context: context ?? CONFIG.defaultContext, customContext: Boolean(context) }
+  const runs = await db.from('blind_rubric_runs').select('run_id', { count: 'exact', head: true }).eq('cohort_id', cohortId).eq('rubric_version', CONFIG.version)
+  if (runs.error) throw new Error(`Rubric runs unavailable: ${runs.error.message}`)
+  if (runs.count) throw new RubricContextError('This team already has rubric scores, so its context is locked.', 409)
+  const { error } = await db.from('cohorts').update({ rubric_context: context }).eq('cohort_id', cohortId)
+  if (error) throw new Error(`Could not save the rubric context: ${error.message}`)
+  return { context: context ?? CONFIG.defaultContext, customContext: Boolean(context) }
+}
+
 function plannedRuns() {
   return Object.keys(CONFIG.orders).flatMap((order_key) => Array.from({ length: CONFIG.runsPerOrder }, (_, index) => ({ order_key, run_number: index + 1 })))
 }
@@ -52,6 +83,7 @@ export async function readRubricBoard(db: SupabaseClient, cohortId: string): Pro
   const decks = await latestDecks(db, cohortId)
   const ids = decks.map((deck) => deck.deck_id)
   const runs = await readRuns(db, ids)
+  const context = await savedContext(db, cohortId)
   const prepared = await inChunks(ids, async (chunk) => list<{ deck_id: string; hidden_counts: Record<string, number>; leftover_names: string[]; pages_from_images: number[] }>(await db
     .from('blind_rubric_decks')
     .select('deck_id, hidden_counts, leftover_names, pages_from_images')
@@ -99,6 +131,9 @@ export async function readRubricBoard(db: SupabaseClient, cohortId: string): Pro
     name: CONFIG.name,
     model: CONFIG.model.model,
     criteria: CONFIG.criteria.map((criterion) => ({ id: criterion.id, label: criterion.label })),
+    context: context ?? CONFIG.defaultContext,
+    customContext: Boolean(context),
+    contextLocked: runs.length > 0,
     runsPerDeck: BLIND_RUBRIC_RUNS_PER_DECK,
     rows,
     remaining: rows.filter((row) => row.calls < BLIND_RUBRIC_RUNS_PER_DECK).length,
@@ -147,6 +182,7 @@ export async function runRubricBatch(db: SupabaseClient, cohortId: string, input
   const waiting = decks.filter((deck) => missingFor(deck.deck_id).length)
   const limit = Math.max(1, Math.min(input.limit ?? CONFIG.batch.decksPerRequest, CONFIG.batch.decksPerRequest))
   const batch = waiting.slice(0, limit)
+  const context = await savedContext(db, cohortId) ?? CONFIG.defaultContext
 
   const entries = await db.from('competition_entries').select('team_id, founder_name').eq('cohort_id', cohortId)
   const foundersByTeam = new Map<string, string[]>()
@@ -158,7 +194,7 @@ export async function runRubricBatch(db: SupabaseClient, cohortId: string, input
     const startup = deck.teams?.team_name || 'Untitled startup'
     try {
       const text = await hiddenText(db, cohortId, deck, deck.team_id ? foundersByTeam.get(deck.team_id) ?? [] : [], input.model)
-      const results = await scoreDeck({ text, missing: missingFor(deck.deck_id), model: input.model })
+      const results = await scoreDeck({ text, missing: missingFor(deck.deck_id), model: input.model, context })
       const { error } = await db.from('blind_rubric_runs').upsert(results.map((result) => ({
         deck_id: deck.deck_id,
         cohort_id: cohortId,
@@ -168,6 +204,7 @@ export async function runRubricBatch(db: SupabaseClient, cohortId: string, input
         status: result.status,
         model: result.model,
         temperature: CONFIG.model.temperature,
+        context,
         scores: result.scores ? Object.fromEntries(Object.entries(result.scores).map(([id, value]) => [id, value.score])) : null,
         reasons: result.scores ? Object.fromEntries(Object.entries(result.scores).map(([id, value]) => [id, value.reason])) : null,
         raw_reply: result.raw,

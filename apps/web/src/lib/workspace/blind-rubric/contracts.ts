@@ -17,6 +17,11 @@ export type RubricBoard = {
   name: string
   model: string
   criteria: Array<{ id: string; label: string }>
+  /** The programme line the model is told; the team's own or the default. */
+  context: string
+  customContext: boolean
+  /** True once any deck has scores; the context can no longer change. */
+  contextLocked: boolean
   runsPerDeck: number
   rows: RubricBoardRow[]
   remaining: number
