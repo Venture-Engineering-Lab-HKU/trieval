@@ -16,7 +16,7 @@ export default function HomePage() {
       ? ROLE_HOME_ROUTE[profile.active_role]
       : profile?.role ? ROLE_HOME_ROUTE[profile.role] : null
 
-  if (loading) return <PageLoader label="Opening TriEval" />
+  if (loading) return <PageLoader variant="screen" label="Opening TriEval" />
   const signedIn = Boolean(user && dashboardHref)
 
   return (

@@ -1,19 +1,46 @@
 'use client'
 
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 
+// A page that is opening shows its shape: the menu stays (it lives in the
+// shell), and grey shapes hold the place of the title and content. The
+// full-screen mark is only for the public pages, which have no shell.
 export function PageLoader({
   label = 'Loading',
   className,
+  variant = 'page',
 }: {
   label?: string
   className?: string
+  variant?: 'page' | 'screen'
 }) {
+  if (variant === 'screen') {
+    return (
+      <div role="status" aria-live="polite" aria-busy="true" className={cn('flex min-h-[var(--app-content-height,100dvh)] items-center justify-center bg-background px-6', className)}>
+        <div className="flex flex-col items-center gap-5">
+          <BranchLoaderIcon />
+          <p className="text-sm font-semibold text-foreground">{label}</p>
+        </div>
+      </div>
+    )
+  }
   return (
-    <div role="status" aria-live="polite" aria-busy="true" className={cn('flex min-h-[var(--app-content-height,100dvh)] items-center justify-center bg-background px-6', className)}>
-      <div className="flex flex-col items-center gap-5">
-        <BranchLoaderIcon />
-        <p className="text-sm font-semibold text-foreground">{label}</p>
+    <div role="status" aria-live="polite" aria-busy="true" className={cn('trieval-page-frame text-foreground', className)}>
+      <span className="sr-only">{label}</span>
+      <div aria-hidden="true" className="trieval-width-standard mx-auto w-full min-w-0 space-y-6">
+        <div className="space-y-2.5">
+          <Skeleton className="h-9 w-full max-w-64" />
+          <Skeleton className="h-3.5 w-full max-w-80" />
+        </div>
+        <div className="rounded-[var(--radius-panel)] border border-border px-6 py-2">
+          {Array.from({ length: 5 }, (_, index) => (
+            <div key={index} className="flex items-center justify-between gap-6 border-b border-border py-4.5 last:border-b-0">
+              <div className="min-w-0 flex-1 space-y-2"><Skeleton className="h-3.5 w-2/5" /><Skeleton className="h-2.5 w-3/5" /></div>
+              <Skeleton className="h-9 w-24" />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

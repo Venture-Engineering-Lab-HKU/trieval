@@ -8,7 +8,8 @@ import { PageFrame } from '@/components/layout/page-frame'
 import { PageState } from '@/components/layout/page-state'
 import { ContentState } from '@/components/layout/content-state'
 import { SectionHeading } from '@/components/layout/section-heading'
-import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
+import { PageLoadingSkeleton } from '@/components/layout/page-loading-skeleton'
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { NAVIGATION_CONFIG } from '@/lib/workspace/navigation/config'
 import type { CohortDetail, TeamSection } from '@/lib/workspace/team-workspace/contracts'
@@ -171,5 +172,11 @@ export function TeamManagerOnly({ cohort }: { cohort: CohortDetail }) {
 }
 
 export function TeamPageSkeleton({ label }: { label: string }) {
-  return <PageLoadingSkeleton label={label} width="wide" statCount={4} actionCount={1}><SkeletonPanel rows={3} /></PageLoadingSkeleton>
+  return (
+    <PageLoadingSkeleton label={label} width="standard" statCount={4} actionCount={1}>
+      <div aria-hidden="true" className="rounded-[var(--radius-panel)] border border-border px-6 py-2">
+        {Array.from({ length: 5 }, (_, index) => <div key={index} className="flex items-center gap-6 border-b border-border py-4.5 last:border-b-0"><Skeleton className="h-3.5 flex-[3]" /><Skeleton className="h-3.5 flex-1" /><Skeleton className="h-3.5 flex-[2]" /></div>)}
+      </div>
+    </PageLoadingSkeleton>
+  )
 }
