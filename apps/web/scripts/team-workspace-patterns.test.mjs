@@ -35,7 +35,9 @@ for (const role of ['super_admin', 'team_admin', 'entrepreneur', 'evaluator', 'm
       const html = render(ui.TeamDetailShell, { cohort: { ...cohort, access_role: role, can_manage: canManage }, active: 'submissions' })
       const nav = html.match(/<nav\b[^>]*aria-label="Team navigation"[^>]*>(.*?)<\/nav>/s)[1]
       const links = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1])
-      assert.deepEqual(links, ['', '/submissions', ...(canManage ? ['/leaderboard', '/rubric', '/analysis', '/members', '/settings'] : [])].map(suffix => `/user/teams/team-1${suffix}`))
+      // The Rubric study tab shows for system admins only (its URL still works).
+      const managed = ['/leaderboard', ...(role === 'super_admin' ? ['/rubric'] : []), '/analysis', '/members', '/settings']
+      assert.deepEqual(links, ['', '/submissions', ...(canManage ? managed : [])].map(suffix => `/user/teams/team-1${suffix}`))
       const activeLink = [...nav.matchAll(/<a\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes('aria-current="page"'))
       assert.ok(activeLink.includes('href="/user/teams/team-1/submissions"'))
       assert.equal((nav.match(/aria-current="page"/g) || []).length, 1)
@@ -397,7 +399,7 @@ for (const suffix of ['', 'submissions/']) {
 test('analysis failure never manufactures zero metrics; valid empty analytics and trend-table values remain visible', t => {
   const failed = pageHtml('analysis/', { analytics: null, analyticsReady: false, analyticsError: 'Offline' })
   assert.ok(failed.includes('Offline'))
-  assert.doesNotMatch(failed, /Mean score|No completed reports|Score spread/)
+  assert.doesNotMatch(failed, /Average score|No completed reports|Score spread/)
   const unknown = pageHtml('analysis/', { analytics: null, analyticsReady: false })
   assert.ok(unknown.includes('Loading analysis'))
   assert.doesNotMatch(unknown, /No completed reports/)

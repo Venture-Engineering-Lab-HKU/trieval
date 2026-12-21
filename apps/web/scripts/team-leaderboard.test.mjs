@@ -100,7 +100,7 @@ test('not-ranked list names the reason and hides when empty', () => {
   assert.equal(renderToStaticMarkup(React.createElement(NotRankedList, { cohortId: 'team-1', rows: [] })), '')
   const html = renderToStaticMarkup(React.createElement(NotRankedList, { cohortId: 'team-1', rows: [{ startupId: 's', startup: 'Nimbus', track: null, deckId: 'd9', reason: 'older-method', submittedAt: '' }] }))
   assert.match(html, /Not ranked yet \(1\)/)
-  assert.match(html, /Old method/)
+  assert.match(html, /Older scoring: re-evaluate to rank/)
   assert.match(html, /href="\/user\/teams\/team-1\/submissions\/d9"/)
 })
 

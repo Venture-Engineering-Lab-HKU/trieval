@@ -29,7 +29,7 @@ export function AccountSettingsScreen({
 }) {
   return <SettingsPageShell>
     <PageHeader title="Settings" variant="plain" />
-    <div className="grid min-w-0 items-start gap-5 @3xl:grid-cols-2">
+    <div className="mt-5 grid min-w-0 items-start gap-5 @3xl:grid-cols-2">
       <div className="grid min-w-0 gap-5">
         <SettingsSurface>
           <div className="min-w-0 space-y-5" aria-busy={saving}>
@@ -58,7 +58,7 @@ export function AccountSettingsScreen({
       <SettingsSurface>
         <div className="min-w-0 space-y-5">
           <SettingsSectionHeader title="Templates" subtitle="Your own judges, rubrics and instructions for submissions." />
-          <SettingsActionRow><Button asChild variant="outline"><Link href="/user/evaluation-profiles">Open templates</Link></Button></SettingsActionRow>
+          <div><Button asChild variant="outline"><Link href="/user/evaluation-profiles">Open templates</Link></Button></div>
         </div>
       </SettingsSurface>
       <SettingsSurface>
@@ -72,7 +72,7 @@ export function AccountSettingsScreen({
                   : <ul className="min-w-0 divide-y divide-border">{teams.map(team => <li key={team.team_id} className="min-w-0 py-4 first:pt-0 last:pb-0">
                     <p className="break-words text-sm font-bold">{team.name}</p>
                     <p className="mt-1 text-xs leading-5 text-muted-foreground">{team.evaluation_mode_policy === 'locked' && team.locked_evaluation_mode
-                      ? `Evaluation mode locked to ${team.locked_evaluation_mode.toUpperCase()}` : 'Evaluation mode chosen during submission'}</p>
+                      ? `${team.locked_evaluation_mode === 'hybrid' ? 'AI + human' : team.locked_evaluation_mode === 'ai' ? 'AI' : 'Human'} review for every submission` : 'Submitter picks review type'}</p>
                   </li>)}</ul>}
           </div>
       </SettingsSurface>

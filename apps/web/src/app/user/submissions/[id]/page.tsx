@@ -94,7 +94,7 @@ export default function UserSubmissionDetailsPage({
   const resolvedParams = use(params)
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
-  const { loading: authLoading, user } = useAuth()
+  const { loading: authLoading, user, profile } = useAuth()
 
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
   const [branches, setBranches] = useState<BranchPayload[]>([])
@@ -465,6 +465,7 @@ export default function UserSubmissionDetailsPage({
         onMaterial={() => setShowDeckPanel(true)}
         onVersions={() => setShowBranchesPanel(true)}
         onRawData={() => setShowRawData(true)}
+        showRawData={profile?.role === 'super_admin'}
         onExport={() => setShowExport(true)}
         onEvaluation={() => setShowEvaluationPanel(true)}
       />

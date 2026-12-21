@@ -1,5 +1,21 @@
 # TriEval web design: preservation and approval contract
 
+## UI/UX fixes — 21 December 2026 (owner's UI/UX thread)
+
+The owner opened a thread to fix confusing, research-heavy screens and watch the
+fixes on localhost. Small fixes only, same look: the sign-in picture no longer
+covers its headline on laptop-height screens and the landing headline no longer
+runs into the example card; team pages wait for sign-in before loading, so a
+refreshed or shared team link no longer fails with "Authentication session
+changed during request"; the Rubric tab (names-hidden study) shows for system
+admins only (its URL still works); "Ai review" reads "AI review" and "Flexible
+review" reads "Submitter picks review type"; the team report drops its
+Average score / Pass rate / Best version strip when it would only show dashes
+(panel reports); Raw data is for system admins; plainer words on Analysis,
+the leaderboard's not-ranked reasons and Settings memberships; Settings gets
+space under its title and loses a doubled line. Checked in a browser with test
+data at 1440 pixels.
+
 ## Submission scoring line and context notes — 17 December 2026 (owner's checklist item 8)
 
 New submission's Judge panel now opens with one line saying which scoring the

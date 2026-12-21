@@ -54,10 +54,10 @@ function PartScore({ value }: { value: number | null }) {
 }
 
 const REASONS: Record<NotRankedReason, { label: string; tone: 'neutral' | 'warn' }> = {
-  scoring: { label: 'Scoring', tone: 'neutral' },
-  failed: { label: 'Failed', tone: 'warn' },
-  'older-method': { label: 'Old method', tone: 'neutral' },
-  'not-scored': { label: 'Not scored', tone: 'neutral' },
+  scoring: { label: 'Scoring now', tone: 'neutral' },
+  failed: { label: 'Scoring failed: open to retry', tone: 'warn' },
+  'older-method': { label: 'Older scoring: re-evaluate to rank', tone: 'neutral' },
+  'not-scored': { label: 'Not scored yet', tone: 'neutral' },
 }
 
 const cell = 'px-3 py-2.5 align-middle'

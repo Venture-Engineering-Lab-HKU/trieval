@@ -10,6 +10,7 @@ import { ContentState } from '@/components/layout/content-state'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { cn } from '@/lib/utils'
+import { NAVIGATION_CONFIG } from '@/lib/workspace/navigation/config'
 import type { CohortDetail, TeamSection } from '@/lib/workspace/team-workspace/contracts'
 
 const sections: Array<{ key: TeamSection; label: string; suffix: string }> = [
@@ -21,6 +22,8 @@ const sections: Array<{ key: TeamSection; label: string; suffix: string }> = [
   { key: 'members', label: 'People', suffix: '/members' },
   { key: 'settings', label: 'Setup', suffix: '/settings' },
 ]
+
+const REVIEW_LABELS: Record<string, string> = { ai: 'AI review', human: 'Human review', hybrid: 'AI + human review' }
 
 function accessLabel(cohort: CohortDetail) {
   if (cohort.access_role === 'super_admin') return 'System admin'
@@ -36,10 +39,14 @@ export function TeamDetailShell({ cohort, active, actions, children }: {
   actions?: ReactNode
   children: ReactNode
 }) {
-  const visibleSections = cohort.can_manage ? sections : sections.filter(section => section.key === 'overview' || section.key === 'submissions')
+  // Rubric is the names-hidden research study: system admins (or labs) only.
+  // Its page still opens by URL for team managers.
+  const showRubric = cohort.access_role === 'super_admin' || NAVIGATION_CONFIG.showLabs
+  const visibleSections = (cohort.can_manage ? sections : sections.filter(section => section.key === 'overview' || section.key === 'submissions'))
+    .filter(section => section.key !== 'rubric' || showRubric || active === 'rubric')
   const reviewMode = cohort.evaluation_mode_policy === 'locked' && cohort.locked_evaluation_mode
-    ? `${cohort.locked_evaluation_mode.charAt(0).toUpperCase()}${cohort.locked_evaluation_mode.slice(1)} review`
-    : 'Flexible review'
+    ? REVIEW_LABELS[cohort.locked_evaluation_mode] ?? 'Review'
+    : 'Submitter picks review type'
   const closes = cohort.submission_closes_at
     ? `Submissions close ${new Date(cohort.submission_closes_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`
     : null

@@ -81,7 +81,7 @@ for (const state of ['loading', 'unavailable', 'empty', 'populated']) test('acco
   assert.equal(html.includes('You are not a member'), state === 'empty')
   assert.equal(html.includes('Retry memberships'), state === 'unavailable')
   assert.equal(html.includes('Loading team memberships'), state === 'loading')
-  assert.equal(html.includes('locked to HUMAN'), state === 'populated')
+  assert.equal(html.includes('Human review for every submission'), state === 'populated')
   assert.match(html, /@3xl:grid-cols-2/)
 })
 for (const saving of [false, true]) for (const password of ['', 'new-password']) test('account shared saving/password guard: saving=' + saving + ', present=' + !!password, () => {
