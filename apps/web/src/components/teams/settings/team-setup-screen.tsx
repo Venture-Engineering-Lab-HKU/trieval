@@ -10,11 +10,9 @@ import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { authFetch } from '@/lib/api-client'
-import { SYSTEM_PROFILE_ID } from '@/lib/profiles/editor-contracts'
 import { useTeamSettings } from '@/lib/workspace/team-settings/client/use-team-settings'
 import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
-import { teamProfilePayload } from '@/lib/workspace/team-settings/save-contracts'
+import { useTeamSetupCommands, type SubmitLinkSaved } from '@/lib/workspace/team-settings/client/use-team-setup-commands'
 import type { CohortDetail, Member } from '@/lib/workspace/team-workspace/contracts'
 import { cn } from '@/lib/utils'
 import { ChoiceSwitch } from '@/components/ui/choice-switch'
@@ -23,7 +21,6 @@ import { ChoiceSwitch } from '@/components/ui/choice-switch'
 // submit link, dates, tracks, who scores, template, and "next round". The
 // settings controller keeps its saves; the submit link keeps its own endpoint.
 
-type LinkSaved = { submit_token: string | null; tracks: string[] }
 type WhoScores = 'ai' | 'human' | 'hybrid' | 'choice'
 const WHO_SCORES: Array<{ value: WhoScores; label: string }> = [
   { value: 'ai', label: 'AI judges' }, { value: 'human', label: 'People' }, { value: 'hybrid', label: 'AI, then people' }, { value: 'choice', label: 'Submitter picks' },
@@ -44,7 +41,7 @@ function SetupRow({ title, description, children, last = false }: { title: strin
 export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMembers }: {
   cohort: CohortDetail
   onCohortUpdate: (cohort: TeamSettingsCohort) => void
-  onLinkSaved: (saved: LinkSaved) => void
+  onLinkSaved: (saved: SubmitLinkSaved) => void
   /** Reads the team's people, for "Duplicate team". */
   loadMembers: () => Promise<Member[]>
 }) {
@@ -59,9 +56,8 @@ export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMember
   const [origin, setOrigin] = useState('')
   useEffect(() => { setOrigin(window.location.origin) }, [])
   const [tracks, setTracks] = useState((cohort.tracks ?? []).join(', '))
-  const [linkBusy, setLinkBusy] = useState(false)
   const [savingAll, setSavingAll] = useState(false)
-  const [duplicating, setDuplicating] = useState(false)
+  const { linkBusy, duplicating, saveLink, toggleLink, duplicate } = useTeamSetupCommands({ cohort, onLinkSaved, loadMembers })
   // The template as it was loaded: saving it again would clear the team's own rubric changes.
   const loadedProfileId = useRef<string | null>(null)
   useEffect(() => { if (!loading && loadedProfileId.current === null) loadedProfileId.current = selectedProfileId }, [loading, selectedProfileId])
@@ -72,20 +68,6 @@ export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMember
   const whoScores: WhoScores = evaluationModePolicy === 'locked' ? lockedEvaluationMode : 'choice'
   const busy = savingAll || saving || savingProfile || savingName
 
-  const saveLink = async (body: Record<string, unknown>, done: string | null) => {
-    const response = await authFetch(`/api/cohorts/${cohort.cohort_id}/submit-link`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    const payload = await response.json().catch(() => null) as (LinkSaved & { error?: string }) | null
-    if (!response.ok || !payload) throw new Error(payload?.error || 'Failed to save the submit link')
-    onLinkSaved({ submit_token: payload.submit_token, tracks: payload.tracks ?? [] })
-    setTracks((payload.tracks ?? []).join(', '))
-    if (done) toast.success(done)
-  }
-  const toggleLink = async (link: 'on' | 'off') => {
-    setLinkBusy(true)
-    try { await saveLink({ link }, link === 'on' ? 'Submit link turned on' : 'Submit link turned off') }
-    catch (error) { toast.error(error instanceof Error ? error.message : 'Failed to save the submit link') }
-    finally { setLinkBusy(false) }
-  }
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); toast.success('Submit link copied') }
     catch { toast.error('Copy failed. Select the link and copy it.') }
@@ -95,7 +77,7 @@ export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMember
     setSavingAll(true)
     try {
       if (teamName.trim() && teamName.trim() !== cohort.name.trim()) await saveName()
-      if (tracks.trim() !== savedTracks) await saveLink({ tracks }, null)
+      if (tracks.trim() !== savedTracks) setTracks((await saveLink({ tracks })).tracks.join(', '))
       if (loadedProfileId.current !== null && selectedProfileId !== loadedProfileId.current) {
         await saveTeamProfile()
         loadedProfileId.current = selectedProfileId
@@ -108,36 +90,9 @@ export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMember
     }
   }
 
-  // Next round: a new team with this one's setup and people. Decks stay here.
-  const duplicate = async () => {
-    setDuplicating(true)
-    try {
-      const created = await authFetch('/api/cohorts', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: `${cohort.name} (next round)`, description: cohort.description ?? null, program_type: 'other',
-          evaluation_mode_policy: evaluationModePolicy, locked_evaluation_mode: evaluationModePolicy === 'locked' ? lockedEvaluationMode : null }),
-      })
-      const payload = await created.json().catch(() => ({})) as { cohort?: { cohort_id?: string }; cohort_id?: string; error?: string }
-      const newId = payload.cohort?.cohort_id || payload.cohort_id
-      if (!created.ok || !newId) throw new Error(payload.error || 'Could not create the new team')
-      const steps: Array<Promise<Response>> = []
-      const json = (body: unknown, method: 'PUT' | 'POST') => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      if (selectedProfileId !== SYSTEM_PROFILE_ID) steps.push(authFetch(`/api/cohorts/${newId}/settings`, json(teamProfilePayload(selectedProfileId), 'PUT')))
-      if ((cohort.tracks ?? []).length) steps.push(authFetch(`/api/cohorts/${newId}/submit-link`, json({ tracks: cohort.tracks }, 'PUT')))
-      const people = await loadMembers().catch(() => [] as Member[])
-      for (const role of ['evaluator', 'entrepreneur'] as const) {
-        const emails = people.filter(member => member.role === role).map(member => member.profiles?.email).filter((email): email is string => Boolean(email))
-        if (emails.length) steps.push(authFetch(`/api/cohorts/${newId}/invitations`, json({ emails, role }, 'POST')))
-      }
-      const results = await Promise.allSettled(steps)
-      const failed = results.filter(result => result.status === 'rejected' || !result.value.ok).length
-      if (failed) toast.warning('The new team was created, but some of its setup or people could not be copied. Check its Setup and People.')
-      else toast.success('New team created')
-      router.push(`/user/teams/${newId}/settings`)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Could not duplicate the team')
-      setDuplicating(false)
-    }
+  const duplicateTeam = async () => {
+    const newId = await duplicate({ evaluationModePolicy, lockedEvaluationMode, profileId: selectedProfileId })
+    if (newId) router.push(`/user/teams/${newId}/settings`)
   }
 
   if (loading) {
@@ -217,7 +172,7 @@ export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMember
         </SetupRow>
 
         <SetupRow title="Next round" description="Makes a new team with the same setup and people. Decks stay here." last>
-          <div><Button type="button" variant="outline" className="h-11 font-bold" disabled={duplicating} onClick={() => { void duplicate() }}>{duplicating ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}{duplicating ? 'Creating the new team' : 'Duplicate team'}</Button></div>
+          <div><Button type="button" variant="outline" className="h-11 font-bold" disabled={duplicating} onClick={() => { void duplicateTeam() }}>{duplicating ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}{duplicating ? 'Creating the new team' : 'Duplicate team'}</Button></div>
         </SetupRow>
       </section>
 

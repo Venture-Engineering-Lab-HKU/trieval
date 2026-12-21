@@ -141,47 +141,48 @@ Interior patterns:
 | `/admin/analytics` | admin | — | No | Analytics; scoped required-read recovery, independent team options and native chart data; original metric scopes retained (lab: menu only when `showLabs` is on) |
 | `/admin/comparison-groups` | admin | — | No | Shared admin; native creation dialog and labeled pane-sized queue (lab: menu only when `showLabs` is on) |
 | `/admin/comparison-groups/[id]` | admin | — | No | Comparison; chart data, result/PDF/add/export/panel dialogs adopted; form interiors owned (lab: menu only when `showLabs` is on) |
-| `/admin/decks/[id]/assign` | admin | Submissions | No | Admin form; shared reviewer panel, required-read recovery; original SDK writes |
-| `/admin/decks/[id]/results` | admin | Submissions | No | Report + Version; shared version form, distinct profile-based re-evaluation |
+| `/admin/decks/[id]/assign` | admin | System | No | Admin form; shared reviewer panel, required-read recovery; original SDK writes |
+| `/admin/decks/[id]/results` | admin | System | No | Report + Version; shared version form, distinct profile-based re-evaluation |
 | `/admin/experiments` | admin | — | No | Research; scoped read recovery, labelled catalog filters/count scope and native chart data (lab: menu only when `showLabs` is on) |
 | `/admin/experiments/[id]` | admin | — | No | Research; detail tabs, artifact preview activation and unchanged provenance (lab: menu only when `showLabs` is on) |
 | `/admin/gemini-pdf-lab` | admin | — | No | Lab; separate model/command/view; Report reader inherited; diagnostic policy unchanged (lab: menu only when `showLabs` is on) |
 | `/admin/human-assignments` | admin | — | No | Admin form; independent reads, deck-keyed queue and shared assignment dialog (lab: menu only when `showLabs` is on) |
-| `/admin/judges` | admin | Judges | No | Admin form; library/detail and native persona editor, draft-preserving recovery |
+| `/admin/judges` | admin | System | No | Admin form; library/detail and native persona editor, draft-preserving recovery |
 | `/admin/new-submission` | admin | Submissions | No | Wizard; labeled creation/setup, shared judge/progress and explicit reviewer read states |
 | `/admin/quality-lab/fact-judges` | admin | — | No | Lab; separate model/command/view; fact-sheet judges behind a super-admin API switched on in its config file, not in navigation (lab: menu only when `showLabs` is on) |
-| `/admin/settings/evaluation` | admin | Settings | No | Settings; shared rubric/judge/prompt/guidance forms and independent group recovery |
+| `/admin/settings/evaluation` | admin | System | No | Settings; shared rubric/judge/prompt/guidance forms and independent group recovery |
 | `/admin/shortlist` | admin | — | No | Directory; labeled automatic controls, keyed recovery, semantic ranking table; server rules retained (lab: menu only when `showLabs` is on) |
-| `/admin/submissions` | admin | Submissions | No | Directory; shared cards/filter/pagination/read states; original unfiltered evaluation export |
-| `/admin/teams` | admin | Teams | No | Team directory; semantic table, status-keyed recovery and retained archive command |
-| `/admin/teams/[id]` | admin | Teams | No | Team + Settings workflow + Admin metadata; people lists/read recovery adopted, activity placeholder retained |
-| `/admin/teams/new` | admin | Teams | No | Shared creation frame, labeled fields and inline errors |
+| `/admin/submissions` | admin | System | No | Directory; shared cards/filter/pagination/read states; original unfiltered evaluation export |
+| `/admin/teams` | admin | All teams | No | Team directory; semantic table, status-keyed recovery and retained archive command |
+| `/admin/teams/[id]` | admin | All teams | No | Team + Settings workflow + Admin metadata; people lists/read recovery adopted, activity placeholder retained |
+| `/admin/teams/new` | admin | All teams | No | Shared creation frame, labeled fields and inline errors |
 | `/admin/upload` | admin | Submissions | No | Wizard; labeled PDF/image queue, existing SDK/version intake |
 | `/admin/upload-video` | admin | Submissions | No | Wizard; labeled URL/file intake and named source selection |
-| `/admin/users` | admin | Users | No | Admin form; labeled directory/role controls and read recovery; original PATCH |
+| `/admin/users` | admin | Users | No | Users table with an Admin switch per person; read recovery; original PATCH |
 | `/auth/login` | public | — | No | Public auth |
 | `/submit/[token]` | public | — | No | Public founder submit link (no account): one PDF, private replace link |
 | `/auth/signup` | public | — | No | Public auth |
-| `/user` | personal | Workspace | Yes | Dashboard; independent source recovery, activation-bound Scout composition and shared pane-sized presentation |
-| `/user/evaluation-profiles` | personal | Settings | No | Editor; persistent workbench, common controls/profile dialogs and native Scout drawer |
+| `/user` | personal | Home | Yes | Home; the managed team closing soonest, one place to score a deck, what needs you, other teams and latest reports; independent source recovery |
+| `/user/evaluation-profiles` | personal | Settings | No | Templates list and editor (Scoring parts, Judges, Questions) with the native Scout drawer |
 | `/user/evaluation-profiles/assistant-playground` | personal | Settings | No | Editor sandbox; scoped read recovery, local-only patch/reset and native Scout drawer |
-| `/user/human-review` | personal | Review requests | Yes | Review management; independent read states, shared assignment dialog/status; approval commands retained |
-| `/user/new-submission` | personal | Submissions | No | Wizard; labeled team/profile/setup, shared material/judge/progress and explicit reviewer reads |
-| `/user/reviews` | personal | My reviews | Yes | Review queue; shared cards and error/retry states |
-| `/user/reviews/[id]` | personal | My reviews | No | Review reading/form; labeled rubric/feedback, native decision, draft/final actions |
-| `/user/settings` | personal | Settings | Yes | Settings; labeled account/security forms and explicit membership recovery |
-| `/user/submissions` | personal | Submissions | Yes | Directory; owned grouped view/read recovery, actor-keyed state and original login redirect |
+| `/user/human-review` | personal | Reviews | Yes | Review management; independent read states, shared assignment dialog/status; approval commands retained |
+| `/user/new-submission` | personal | Submissions | No | One page: add decks, how to score, one button; then one progress row per deck |
+| `/user/reviews` | personal | Reviews | Yes | Review list (to do, done); shared error/retry states |
+| `/user/reviews/[id]` | personal | Reviews | No | Review reading/form; labeled rubric/feedback, native decision, draft/final actions |
+| `/user/settings` | personal | Settings | Yes | Settings on one panel: details, password, templates list |
+| `/user/submissions` | personal | Submissions | Yes | Own decks table; owned read recovery, actor-keyed state and original login redirect |
 | `/user/submissions/[id]` | personal | Submissions | Yes | Report + Version; shared setup/progress and reviewer recovery; personal commands retained |
 | `/user/team-submissions` | personal | Submissions | Yes | Directory; labeled accessible-version filters/cards, auth-aware recovery and original conditional report links |
 | `/user/team-submissions/[deckId]` | personal | Submissions | Yes | Report + Version; shared forms/reviewer recovery; standalone actions retained |
-| `/user/teams` | personal | Teams | Yes | Shared team list/cards; native creation dialog adopted |
-| `/user/teams/[id]` | personal | Teams | Yes | Team overview; shared submission rows/read states |
+| `/user/teams` | personal | Teams | Yes | Team table with your role; New team opens its own page |
+| `/user/teams/new` | personal | Teams | Yes | New team: name, closing date and who scores; creates through the cohort command |
+| `/user/teams/[id]` | personal | Teams | Yes | Entry: opens the leaderboard for managers and the decks for everyone else |
 | `/user/teams/[id]/analysis` | personal | Teams | Yes | Team analytics; failure/retry and trend-data table |
-| `/user/teams/[id]/leaderboard` | personal | Teams | Yes | Team leaderboard by panel score; not-ranked list with reasons |
+| `/user/teams/[id]/leaderboard` | personal | Teams | Yes | Team leaderboard by panel score: stats, track, shortlist line, export; not-ranked list with reasons |
 | `/user/teams/[id]/rubric` | personal | Teams | Yes | Blind rubric study: AI rubric scores with names hidden beside imported human scores |
-| `/user/teams/[id]/members` | personal | Teams | Yes | Team people; labeled fields, independent read states |
-| `/user/teams/[id]/settings` | personal | Teams | Yes | Team + Settings; shared workflow/profile fields, read recovery and retained management gate |
-| `/user/teams/[id]/submissions` | personal | Teams | Yes | Team submission list; shared rows/read states |
+| `/user/teams/[id]/members` | personal | Teams | Yes | Team people: invite row, members with Remove, waiting to join; independent read states |
+| `/user/teams/[id]/settings` | personal | Teams | Yes | Team setup on one panel: name, submit link, dates, tracks, who scores, template, Duplicate team; retained management gate |
+| `/user/teams/[id]/submissions` | personal | Teams | Yes | Team decks table with status filters; shared read states |
 | `/user/teams/[id]/submissions/[deckId]` | personal | Teams | Yes | Team-scoped Report + Version; shared forms/reviewer recovery; keyed context and management guards retained |
 
 The role/server gates, route parameters, team secondary-navigation visibility and

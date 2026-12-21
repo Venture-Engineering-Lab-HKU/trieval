@@ -81,7 +81,7 @@ export function LeaderboardTable({ cohortId, rows, shortlistSize = 0, parts = LE
           </tbody>
         </table>
       </div>
-      {shortlisted > 0 ? <p className="px-3 pb-2.5 pt-3 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">The green line is the shortlist: the top {shortlisted} {shortlisted === 1 ? 'is' : 'are'} in.</p> : null}
+      {shortlisted > 0 && shortlisted < rows.length ? <p className="px-3 pb-2.5 pt-3 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">The green line is the shortlist: the top {shortlisted} {shortlisted === 1 ? 'is' : 'are'} in.</p> : null}
     </>
   )
 }

@@ -88,19 +88,17 @@ test('tracks are collected and ranking within a track restarts at 1', () => {
 test('table shows rank, score, backers, parts, judge range and links each row to its report', () => {
   const [row] = buildLeaderboard({ decks: [deck('d1', 'a')], reports: [report('r1', 'd1', 6.81)], judgeScores: [{ report_id: 'r1', overall_score: 4.7 }, { report_id: 'r1', overall_score: 7.9 }] }).rows
   const html = renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: [row] }))
-  assert.match(html, /Panel score 6.81 out of 10/)
   assert.match(html, />6\.8</)
-  assert.match(html, />6\/10</)
-  assert.match(html, /4\.7–7\.9/)
+  assert.match(html, />6 of 10</); assert.match(html, /aria-label="6 of 10 judges would back [^"]+"/)
   assert.match(html, /href="\/user\/teams\/team-1\/submissions\/d1"/)
-  for (const label of ['Novelty', 'Market', 'Solution', 'Team', 'Would back']) assert.match(html, new RegExp(`>${label}<`))
+  for (const label of ['Novelty', 'Market', 'Solution', 'Team', 'Judges who would back it']) assert.match(html, new RegExp(`>${label}<`))
 })
 
 test('not-ranked list names the reason and hides when empty', () => {
   assert.equal(renderToStaticMarkup(React.createElement(NotRankedList, { cohortId: 'team-1', rows: [] })), '')
   const html = renderToStaticMarkup(React.createElement(NotRankedList, { cohortId: 'team-1', rows: [{ startupId: 's', startup: 'Nimbus', track: null, deckId: 'd9', reason: 'older-method', submittedAt: '' }] }))
-  assert.match(html, /Not ranked yet \(1\)/)
-  assert.match(html, /Older scoring: re-evaluate to rank/)
+  assert.match(html, /Not ranked yet <span[^>]*>1<\/span>/)
+  assert.match(html, /Scored with an older method\. Score it again to rank it\./); assert.match(html, />Open to score again</)
   assert.match(html, /href="\/user\/teams\/team-1\/submissions\/d9"/)
 })
 
@@ -124,12 +122,14 @@ test('the table marks the shortlist and draws one line under it', () => {
   const board = buildLeaderboard({ decks: ['a', 'b', 'c'].map((id, i) => deck(`d${i}`, id)), reports: [report('r0', 'd0', 7), report('r1', 'd1', 6), report('r2', 'd2', 5)], judgeScores: [] })
   const html = renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows, shortlistSize: 2 }))
   assert.equal((html.match(/\(shortlisted\)/g) || []).length, 2)
-  assert.equal((html.match(/Shortlist line · top 2/g) || []).length, 1)
-  assert.ok(html.indexOf('Startup b') < html.indexOf('Shortlist line') && html.indexOf('Shortlist line') < html.indexOf('Startup c'))
+  assert.equal((html.match(/The green line is the shortlist: the top 2 are in\./g) || []).length, 1)
+  // The lime line sits under the last shortlisted row and nowhere else.
+  const rows = [...html.matchAll(/<tr\b[^>]*>.*?<\/tr>/gs)].map(match => match[0]).filter(row => /Startup [abc]/.test(row))
+  assert.deepEqual(rows.map(row => row.includes('border-b-2 border-primary')), [false, true, false])
   const none = renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows }))
-  assert.doesNotMatch(none, /Shortlist line|shortlisted/)
+  assert.doesNotMatch(none, /green line|shortlisted|border-b-2/)
   // No line when everyone is on the shortlist.
-  assert.doesNotMatch(renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows, shortlistSize: 5 })), /Shortlist line/)
+  assert.doesNotMatch(renderToStaticMarkup(React.createElement(LeaderboardTable, { cohortId: 'team-1', rows: board.rows, shortlistSize: 5 })), /green line|border-b-2/)
 })
 
 test('CSV lists ranked startups with the shortlist mark and founder contact, then the not-ranked ones', () => {

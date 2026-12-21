@@ -514,7 +514,9 @@ test('routes retain management gates and workflow-only configuration; owned pres
   const admin = readFileSync(new URL('../src/app/admin/teams/[id]/page.tsx', import.meta.url), 'utf8')
   assert.match(user, /if \(!cohort\.can_manage\) return <TeamManagerOnly/)
   assert.match(admin, /useRequireRole\(\['super_admin'\]\)/)
-  for (const source of [user, admin]) assert.match(source, /activeTab="workflow"\s+hideTabs/)
+  assert.match(admin, /activeTab="workflow"\s+hideTabs/)
+  // The user's Setup is the one-panel screen; its transport lives in the team-settings client folder.
+  assert.match(user, /<TeamSetupPanel/)
   const root = new URL('../src/components/teams/settings/', import.meta.url)
   for (const file of readdirSync(root)) assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), /authFetch|supabase|createTeamSettingsClient/)
   const local = readFileSync(new URL('../src/lib/workspace/team-settings/client/use-team-rubric-draft.ts', import.meta.url), 'utf8')
