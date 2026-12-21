@@ -55,7 +55,8 @@ const accessibleProps = (patch = {}) => ({ filtered: [deck()], summary: { total:
 for (const state of ['loading', 'unavailable', 'empty', 'populated']) test('personal directory distinguishes failed/empty reads and shares page/section/list semantics: ' + state, () => {
   const html = render(Own, ownProps({ readState: ['loading', 'unavailable'].includes(state) ? state : 'ready', rows: state === 'empty' ? [] : [submission()], loadError: 'Read failed' }))
   associations(html); assert.equal((html.match(/<h1\b/g) || []).length, 1); assert.match(html, /<h2[^>]*>Your submissions/)
-  assert.equal(html.includes('Try again'), state === 'unavailable'); assert.equal(html.includes('data-state="empty"'), state === 'empty')
+  assert.equal(html.includes('Try again'), state === 'unavailable'); assert.equal(html.includes('No decks yet'), state === 'empty')
+  assert.equal(html.includes('aria-label="Loading submissions"'), state === 'loading'); assert.equal(html.includes('<table'), state === 'populated')
   assert.equal(html.includes('/user/submissions/s1'), state === 'populated'); assert.equal(html.includes('My pitch s1'), state === 'populated')
   if (state === 'unavailable') assert.match(html, /Read failed/)
   assert.match(html, /href="\/user\/new-submission"/); assert.doesNotMatch(html, /<a[^>]*><button|<button[^>]*><a/)
@@ -88,9 +89,9 @@ test('per-deck card retains missing-team fallback and unique associations for re
 test('personal cards retain latest listed branch, score precision, team context, grouped identity and received order', () => {
   const rows = [submission('second', { latest_score: 0, branches: [branch('higher', { branch_order: 3 }), branch('last', { branch_order: 1 })], team_context: { name: 'Managed cohort' } }), submission('first')]
   const html = render(Own, ownProps({ rows }))
-  assert.match(html, /Latest version: Version last/); assert.match(html, />0\.0</); assert.match(html, /Team: Managed cohort/); assert.match(html, /Not scored/)
+  assert.match(html, /Version last · 2 versions · Climate/); assert.match(html, />0\.0</); assert.match(html, />Managed cohort</); assert.match(html, />Just you</); assert.match(html, />Ready</)
   assert.ok(html.indexOf('/user/submissions/second') < html.indexOf('/user/submissions/first'))
-  assert.doesNotMatch(html, /Latest version: Version higher/)
+  assert.doesNotMatch(html, /Version higher/)
 })
 test('directory views forward raw controls and read-only retry', () => {
   const events = [], tree = Accessible(accessibleProps({ onQueryChange: value => events.push(value), onStatusChange: value => events.push(value) }))
@@ -218,7 +219,8 @@ function commandFixture(kind, config = {}) {
 for (const kind of ['own', 'accessible']) for (const loading of [false, true]) test('auth hydration and anonymous state perform no data IO; preserve distinct redirect behavior: ' + kind + '/' + loading, async () => {
   const c = commandFixture(kind, { auth: { loading, user: null } }); const tree = await c.fixture.settle()
   assert.equal(c.calls.length, 0); assert.deepEqual(c.redirects, !loading && kind === 'own' ? ['/auth/login'] : [])
-  if (loading) assert.equal(tree.props.label, 'Opening submissions'); else if (kind === 'own') assert.equal(tree, null); else {
+  // Own submissions keep the page shape while the account loads; the accessible list keeps its loader.
+  if (loading && kind === 'own') assert.equal(tree.props.readState, 'loading'); else if (loading) assert.equal(tree.props.label, 'Opening submissions'); else if (kind === 'own') assert.equal(tree, null); else {
     const html = renderToStaticMarkup(tree); assert.match(html, /Sign in to view submissions/); assert.match(html, /href="\/auth\/login"/); assert.match(html, /data-state="forbidden"/)
   }
 })

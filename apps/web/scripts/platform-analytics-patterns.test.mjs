@@ -234,7 +234,7 @@ for (const [label, auth, expected, redirects] of [
   ['missing profile', { loading: false, user: { id: 'a' }, profile: null }, { checking: false, authorized: false }, []],
   ['legacy super-admin', { loading: false, user: { id: 'a' }, profile: { role: 'super_admin', roles: ['super_admin'] } }, { checking: false, authorized: true }, []],
   ['multi-role super-admin', { loading: false, user: { id: 'a' }, profile: { role: 'user', roles: ['user', 'super_admin'], active_role: 'user' } }, { checking: false, authorized: true }, []],
-  ['admin', { loading: false, user: { id: 'a' }, profile: { role: 'admin', roles: ['admin'], active_role: 'admin' } }, { checking: false, authorized: false }, ['/admin/submissions']],
+  ['admin', { loading: false, user: { id: 'a' }, profile: { role: 'admin', roles: ['admin'], active_role: 'admin' } }, { checking: false, authorized: false }, ['/user']],
   ['evaluator', { loading: false, user: { id: 'a' }, profile: { role: 'evaluator', roles: ['evaluator'], active_role: 'evaluator' } }, { checking: false, authorized: false }, ['/user']],
   ['profile error unauthorized', { loading: false, user: { id: 'a' }, profile: { role: 'user', roles: ['user'] }, profileError: 'Profile unavailable' }, { checking: false, authorized: false }, []],
   ['profile error authorized snapshot', { loading: false, user: { id: 'a' }, profile: { role: 'super_admin', roles: ['super_admin'] }, profileError: 'Profile unavailable' }, { checking: false, authorized: false }, []],
