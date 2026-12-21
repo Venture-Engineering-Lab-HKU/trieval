@@ -32,7 +32,7 @@ export const TEMPLATE_BANK_CONFIG = {
   /** Judges written at the same time. */
   concurrency: 5,
   /** Bumping this writes every template's questions again. */
-  promptVersion: 'template-questions-v1',
+  promptVersion: 'template-questions-v2',
   importanceWeights: { critical: 9, important: 3, minor: 1, ignore: 0 } as Record<string, number>,
 } as const
 
@@ -172,6 +172,15 @@ const QUESTION_RULES = `Rules for every question:
 material shows, states, names or gives, never for an opinion of its quality.
 - ${TEMPLATE_BANK_CONFIG.levels.min} to ${TEMPLATE_BANK_CONFIG.levels.max} answer levels, worst first and best last. Each level is a concrete, \
 checkable description of what the material shows and reads on its own. The worst level is that nothing is shown.
+- Fit the stage and kind of submission the organisers describe. Never ask for what such submissions cannot have yet \
+(for example traction, revenue, paying customers, a built product or team CVs when they judge early ideas) unless a \
+criterion asks for exactly that; ask instead what the material shows of the thinking behind it.
+- Spread the field: write the levels so a typical submission lands in the middle and only the strongest reach the \
+best level. Never ask whether something is merely there when nearly every submission will have it (a problem stated, \
+a solution described, a customer named); ask how specific or concrete it is, or what reasons and details it gives.
+- For a criterion about the people behind the submission (founder, team, authors), ask what the material itself shows \
+of them, such as first-hand detail about the users or the problem that only someone close to it would know, reasons \
+given for their choices, or work already done, not only whether a biography is included.
 - One thing per question, in plain words, at most 25 words. Never name a person, a company or a product.
 - No two questions ask the same thing.
 - "label": 2 to 4 words naming what the question checks.
@@ -327,8 +336,19 @@ export function readJudgeReply(value: unknown, partIds: readonly string[], share
 
 // ─── Building the bank ────────────────────────────────────────────────────────
 
+/**
+ * JSON with object keys sorted, so a spec read back from a job's JSONB snapshot
+ * (Postgres reorders keys) hashes the same as the spec a template save built.
+ */
+export function stableJson(value: unknown): string {
+  return JSON.stringify(value, (_key, item: unknown) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return item
+    return Object.fromEntries(Object.entries(item as Record<string, unknown>).sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)))
+  })
+}
+
 function hash(value: unknown): string {
-  return createHash('sha256').update(JSON.stringify(value)).digest('hex')
+  return createHash('sha256').update(stableJson(value)).digest('hex')
 }
 
 /** Each criterion's share of the score (0 to 1); equal shares when no weights are set. */

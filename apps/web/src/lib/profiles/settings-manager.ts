@@ -24,6 +24,8 @@ export type EffectiveEvaluationSettings = {
   default_llm_provider: LLMProvider
   guidance_prompt: string
   rejection_reasons: string[]
+  /** The template rubric's own description (what is judged, at what stage). */
+  rubric_description?: string | null
 }
 
 /**
