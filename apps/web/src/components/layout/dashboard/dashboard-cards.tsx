@@ -2,9 +2,7 @@
 
 import { useId, type ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Copy, Upload } from 'lucide-react'
-import { toast } from 'sonner'
-import { Button } from '@/components/ui/button'
+import { ArrowRight, Upload } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Home's building blocks. They show what the page's reads hold; none of them
@@ -29,23 +27,6 @@ export function HomeBigStat({ value, label }: { value: ReactNode; label: string 
       <dd className="text-[2.5rem] font-black leading-none tracking-[-0.05em] tabular-nums">{value}</dd>
       <dt className="mt-2 text-[0.8125rem] font-semibold leading-4 text-muted-foreground">{label}</dt>
     </div>
-  )
-}
-
-/** The founder submit link of a team, copied to the clipboard. */
-export function CopySubmitLinkButton({ token, label = 'Copy submit link', size = 'lg' }: { token: string; label?: string; size?: 'sm' | 'lg' }) {
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/submit/${token}`)
-      toast.success('Submit link copied')
-    } catch {
-      toast.error('Could not copy the link')
-    }
-  }
-  return (
-    <Button type="button" variant="outline" onClick={() => { void copy() }} className={cn('font-bold', size === 'lg' ? 'h-11' : 'h-9 px-4')}>
-      {size === 'lg' ? <Copy className="size-4" /> : null}{label}
-    </Button>
   )
 }
 

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowLeft, RefreshCw } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageFrame } from '@/components/layout/page-frame'
 import { PageState } from '@/components/layout/page-state'
@@ -13,24 +13,24 @@ import { cn } from '@/lib/utils'
 import { NAVIGATION_CONFIG } from '@/lib/workspace/navigation/config'
 import type { CohortDetail, TeamSection } from '@/lib/workspace/team-workspace/contracts'
 
+// Owner-approved redesign (21 December 2026): a team's tabs are Leaderboard,
+// Decks, People and Setup. Analysis and the rubric study keep their addresses.
 const sections: Array<{ key: TeamSection; label: string; suffix: string }> = [
-  { key: 'overview', label: 'Overview', suffix: '' },
-  { key: 'submissions', label: 'Submissions', suffix: '/submissions' },
   { key: 'leaderboard', label: 'Leaderboard', suffix: '/leaderboard' },
-  { key: 'rubric', label: 'Rubric', suffix: '/rubric' },
-  { key: 'analysis', label: 'Analysis', suffix: '/analysis' },
+  { key: 'submissions', label: 'Decks', suffix: '/submissions' },
   { key: 'members', label: 'People', suffix: '/members' },
   { key: 'settings', label: 'Setup', suffix: '/settings' },
+  { key: 'analysis', label: 'Analysis', suffix: '/analysis' },
+  { key: 'rubric', label: 'Rubric', suffix: '/rubric' },
 ]
 
-const REVIEW_LABELS: Record<string, string> = { ai: 'AI review', human: 'Human review', hybrid: 'AI + human review' }
+const REVIEW_LABELS: Record<string, string> = { ai: 'AI judges', human: 'People score', hybrid: 'AI, then people' }
 
 function accessLabel(cohort: CohortDetail) {
-  if (cohort.access_role === 'super_admin') return 'System admin'
-  if (cohort.can_manage || cohort.access_role === 'team_admin') return 'Manager'
-  if (cohort.access_role === 'evaluator') return 'Evaluator'
-  if (cohort.access_role === 'entrepreneur') return 'Submitter'
-  return 'Member'
+  if (cohort.can_manage || cohort.access_role === 'team_admin' || cohort.access_role === 'super_admin') return 'You manage this team'
+  if (cohort.access_role === 'evaluator') return 'You are a judge here'
+  if (cohort.access_role === 'entrepreneur') return 'You submit decks here'
+  return 'You are a member'
 }
 
 export function TeamDetailShell({ cohort, active, actions, children }: {
@@ -40,50 +40,47 @@ export function TeamDetailShell({ cohort, active, actions, children }: {
   children: ReactNode
 }) {
   // Rubric is the names-hidden research study: system admins (or labs) only.
-  // Its page still opens by URL for team managers.
+  // Analysis shows as a tab only while it is open. Both still open by URL.
   const showRubric = cohort.access_role === 'super_admin' || NAVIGATION_CONFIG.showLabs
-  const visibleSections = (cohort.can_manage ? sections : sections.filter(section => section.key === 'overview' || section.key === 'submissions'))
-    .filter(section => section.key !== 'rubric' || showRubric || active === 'rubric')
+  const visibleSections = (cohort.can_manage ? sections : sections.filter(section => section.key === 'submissions'))
+    .filter(section => (section.key !== 'rubric' || showRubric || active === 'rubric') && (section.key !== 'analysis' || active === 'analysis'))
   const reviewMode = cohort.evaluation_mode_policy === 'locked' && cohort.locked_evaluation_mode
     ? REVIEW_LABELS[cohort.locked_evaluation_mode] ?? 'Review'
-    : 'Submitter picks review type'
+    : 'Submitter picks who scores'
   const closes = cohort.submission_closes_at
-    ? `Submissions close ${new Date(cohort.submission_closes_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`
+    ? `${new Date(cohort.submission_closes_at).getTime() <= Date.now() ? 'Closed' : 'Closes'} ${new Date(cohort.submission_closes_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`
     : null
   return (
-    <PageFrame width="wide" contentClassName="@container min-w-0 space-y-4">
-      <header className="flex min-w-0 flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 items-start gap-3">
-          <Button asChild variant="ghost" size="icon" className="mt-0.5 size-7 shrink-0 text-muted-foreground">
-            <Link href="/user/teams"><ArrowLeft className="size-4" /><span className="sr-only">Back to teams</span></Link>
-          </Button>
-          <div className="min-w-0">
-            <h1 className="break-words text-[1.875rem] font-black leading-8 tracking-[-0.04em]">{cohort.name}</h1>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-muted-foreground">
-              <strong className="text-foreground">{accessLabel(cohort)}</strong>
-              {typeof cohort.member_count === 'number' ? <span>{cohort.member_count} members</span> : null}
-              <span>{reviewMode}</span>
-              {closes ? <span>{closes}</span> : null}
-            </div>
-            {cohort.description ? <span className="sr-only">{cohort.description}</span> : null}
+    <PageFrame width="standard" contentClassName="@container min-w-0 space-y-6">
+      <header className="flex min-w-0 flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <Link href="/user/teams" className="mb-2.5 inline-flex items-center text-[0.8125rem] font-semibold leading-none text-muted-foreground hover:text-foreground">Teams</Link>
+          <h1 className="break-words text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">{cohort.name}</h1>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">
+            <span>{accessLabel(cohort)}</span><span aria-hidden="true">·</span>
+            <span>{reviewMode}</span>
+            {closes ? <><span aria-hidden="true">·</span><span>{closes}</span></> : null}
           </div>
+          {cohort.description ? <span className="sr-only">{cohort.description}</span> : null}
         </div>
-        {actions ? <div className="shrink-0">{actions}</div> : null}
+        {actions ? <div className="flex shrink-0 flex-wrap gap-2">{actions}</div> : null}
       </header>
-      <nav aria-label="Team navigation" className="inline-flex max-w-full min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] bg-muted p-1 align-top">
-        {visibleSections.map(section => (
-          <Link
-            key={section.key}
-            href={`/user/teams/${cohort.cohort_id}${section.suffix}`}
-            prefetch
-            aria-current={active === section.key ? 'page' : undefined}
-            className={cn(
-              'shrink-0 rounded-[0.5rem] px-[1.35rem] py-2.5 text-xs font-semibold text-muted-foreground transition-colors duration-200 hover:bg-card hover:text-foreground',
-              active === section.key && 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
-            )}
-          >{section.label}</Link>
-        ))}
-      </nav>
+      {visibleSections.length > 1 ? (
+        <nav aria-label="Team navigation" className="!mt-4 flex max-w-full min-w-0 flex-wrap gap-x-7 border-b border-border">
+          {visibleSections.map(section => (
+            <Link
+              key={section.key}
+              href={`/user/teams/${cohort.cohort_id}${section.suffix}`}
+              prefetch
+              aria-current={active === section.key ? 'page' : undefined}
+              className={cn(
+                '-mb-px inline-flex h-11 shrink-0 items-center border-b-[3px] border-transparent px-0.5 text-[0.9375rem] font-semibold text-muted-foreground transition-colors hover:text-foreground',
+                active === section.key && 'border-foreground font-extrabold text-foreground'
+              )}
+            >{section.label}</Link>
+          ))}
+        </nav>
+      ) : null}
       {children}
     </PageFrame>
   )
@@ -101,7 +98,7 @@ export function Panel({ title, description, actions, children, className }: {
   className?: string
 }) {
   return (
-    <section className={cn('min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 text-card-foreground', className)}>
+    <section className={cn('min-w-0 rounded-[var(--radius-panel)] border border-border bg-card px-6 py-5 text-card-foreground', className)}>
       {title ? <SectionHeading title={title} description={description} actions={actions} level={3} className="mb-4" /> : (
         (description || actions) ? <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><p className="text-sm text-muted-foreground">{description}</p>{actions}</div> : null
       )}
@@ -161,13 +158,13 @@ export function TeamNotFound({ message = 'This team could not be opened.', onRet
 
 export function TeamManagerOnly({ cohort }: { cohort: CohortDetail }) {
   return (
-    <TeamDetailShell cohort={cohort} active="overview">
+    <TeamDetailShell cohort={cohort} active="submissions">
       <ContentState
         kind="forbidden"
         level={2}
-        title="Manager access required"
-        description="Team setup, people, and analytics are available to team managers. You can still open the overview and submissions."
-        action={<Button asChild><Link href={`/user/teams/${cohort.cohort_id}`}>Back to overview</Link></Button>}
+        title="Only team managers can open this"
+        description="The leaderboard, people and setup are for the team's managers. You can still open the team's decks."
+        action={<Button asChild><Link href={`/user/teams/${cohort.cohort_id}/submissions`}>Open decks</Link></Button>}
       />
     </TeamDetailShell>
   )

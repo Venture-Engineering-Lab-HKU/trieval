@@ -8,8 +8,9 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { PageFrame } from '@/components/layout/page-frame'
 import { dashboardSourceLabels, type DashboardData, type DashboardRead, type DashboardReads, type DashboardSource, type TeamRow } from '@/lib/workspace/dashboard/dashboard-contracts'
 import { dashboardScore, dashboardSubmissionDetail, greetingFor, teamNameFromReview, teamWindow, timeAgo, type summarizeDashboard } from '@/lib/workspace/dashboard/dashboard-model'
+import { CopySubmitLinkButton } from '@/components/teams/workspace/copy-submit-link-button'
 import type { TeamSpotlightRead } from '@/lib/workspace/dashboard/client/use-team-spotlight'
-import { CopySubmitLinkButton, HomeBigStat, HomePanel, HomeRowLink, HomeSectionHeading, LeadingRow, NeedsRow, ScoreDeckCard } from './dashboard-cards'
+import { HomeBigStat, HomePanel, HomeRowLink, HomeSectionHeading, LeadingRow, NeedsRow, ScoreDeckCard } from './dashboard-cards'
 
 // Home (owner-approved redesign, 21 December 2026): the team you manage that
 // needs you most, one place to score a deck, what needs you, then your other
