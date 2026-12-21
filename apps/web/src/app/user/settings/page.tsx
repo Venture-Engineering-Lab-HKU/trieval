@@ -2,44 +2,42 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { PageLoader } from '@/components/layout/page-loader'
-import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/components/layout/auth-provider'
-import { AccountSettingsScreen } from '@/components/settings/account-settings-screen'
-import type { AccountTeamContext } from '@/lib/profiles/account-contracts'
+import { AccountSettingsScreen, type AccountTemplate } from '@/components/settings/account-settings-screen'
+import type { ProfilesPayload } from '@/lib/profiles/editor-contracts'
 
 export default function UserSettingsPage() {
   const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])
   const { user, profile, refreshProfile } = useAuth()
-  const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [fullName, setFullName] = useState('')
   const [organization, setOrganization] = useState('')
   const [password, setPassword] = useState('')
-  const [teams, setTeams] = useState<AccountTeamContext[]>([])
-
-  const [teamsState, setTeamsState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
-  const teamReadGeneration = useRef(0)
-  const loadTeams = useCallback(async () => {
-    const generation = ++teamReadGeneration.current
-    setTeamsState('loading')
+  const [templates, setTemplates] = useState<AccountTemplate[]>([])
+  const [templatesState, setTemplatesState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+  const templateReadGeneration = useRef(0)
+  const loadTemplates = useCallback(async () => {
+    const generation = ++templateReadGeneration.current
+    setTemplatesState('loading')
     try {
-      const response = await authFetch('/api/user/team-contexts')
-      if (!response.ok) throw new Error('Failed to load memberships')
-      const payload = await response.json()
-      if (!Array.isArray(payload.teams)) throw new Error('Invalid membership response')
-      if (generation !== teamReadGeneration.current) return
-      setTeams(payload.teams)
-      setTeamsState('ready')
+      const response = await authFetch('/api/user/evaluation-profiles')
+      if (!response.ok) throw new Error('Failed to load templates')
+      const payload = await response.json() as ProfilesPayload
+      if (!Array.isArray(payload.profiles)) throw new Error('Invalid templates response')
+      if (generation !== templateReadGeneration.current) return
+      setTemplates(payload.profiles.map(profile => {
+        const parts = payload.rubrics?.find(rubric => rubric.rubric_version_id === profile.rubric_version_id)?.metrics.length ?? 0
+        const judges = profile.source_type === 'system' ? payload.systemJudges?.length ?? 0 : profile.default_system_judge_ids.length + profile.default_custom_judge_ids.length
+        return { id: profile.profile_id, name: profile.name, system: profile.source_type === 'system', parts, judges }
+      }))
+      setTemplatesState('ready')
     } catch {
-      if (generation !== teamReadGeneration.current) return
-      setTeams([])
-      setTeamsState('unavailable')
-    } finally {
-      if (generation === teamReadGeneration.current) setLoading(false)
+      if (generation !== templateReadGeneration.current) return
+      setTemplates([])
+      setTemplatesState('unavailable')
     }
   }, [])
 
@@ -47,11 +45,14 @@ export default function UserSettingsPage() {
     if (!authorized) return
     setFullName(profile?.full_name || '')
     setOrganization(profile?.organization || '')
+  }, [authorized, profile?.full_name, profile?.organization])
 
-    void loadTeams()
-    const generation = teamReadGeneration
+  useEffect(() => {
+    if (!authorized) return
+    void loadTemplates()
+    const generation = templateReadGeneration
     return () => { generation.current++ }
-  }, [authorized, profile?.full_name, profile?.organization, loadTeams])
+  }, [authorized, loadTemplates])
 
   const saveProfile = async () => {
     if (!user) return
@@ -94,27 +95,10 @@ export default function UserSettingsPage() {
     }
   }
 
-  if (checking) return <PageLoader label="Opening account settings" />
-  if (!authorized) return null
-  if (loading) {
-    return (
-      <PageLoadingSkeleton
-        label="Loading account settings"
-        maxWidthClassName="max-w-[1760px]"
-        statCount={3}
-        actionCount={0}
-      >
-        <div className="grid gap-4 md:grid-cols-2">
-          <SkeletonPanel rows={3} />
-          <SkeletonPanel rows={2} />
-          <SkeletonPanel rows={2} className="md:col-span-2" />
-        </div>
-      </PageLoadingSkeleton>
-    )
-  }
+  if (!checking && !authorized) return null
 
-  return <AccountSettingsScreen email={user?.email || ''}
+  return <AccountSettingsScreen email={user?.email || ''} loading={checking}
     fullName={fullName} organization={organization} password={password} saving={saving}
-    teams={teams} teamsState={teamsState} onFullNameChange={setFullName} onOrganizationChange={setOrganization}
-    onPasswordChange={setPassword} onSaveProfile={saveProfile} onUpdatePassword={updatePassword} onRetryTeams={() => void loadTeams()} />
+    templates={templates} templatesState={templatesState} onFullNameChange={setFullName} onOrganizationChange={setOrganization}
+    onPasswordChange={setPassword} onSaveProfile={saveProfile} onUpdatePassword={updatePassword} onRetryTemplates={() => void loadTemplates()} />
 }
