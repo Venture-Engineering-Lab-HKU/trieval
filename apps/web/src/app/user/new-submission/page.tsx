@@ -147,7 +147,9 @@ export default function UserNewSubmissionPage() {
     const candidateIds = new Set(selectedProfileJudgeIds)
     return judges.filter((judge) => candidateIds.has(judge.reviewer_id))
   }, [judges, selectedProfileJudgeIds, independent])
-  const judgeSelection: 'random' | 'manual' = independent && (usesDefaultPitchTemplate || customJudgeIds) ? 'manual' : 'random'
+  // A template that names its judges sends them by id, as does a panel the person changed.
+  const templateSendsJudges = usesDefaultPitchTemplate || (selectedProfile.judge_selection === 'manual' && selectedProfileJudgeIds.length > 0)
+  const judgeSelection: 'random' | 'manual' = independent && (templateSendsJudges || customJudgeIds) ? 'manual' : 'random'
   const selectedJudgeIds = useMemo(() => {
     const available = new Set(judgePool.map((judge) => judge.reviewer_id))
     if (customJudgeIds) return customJudgeIds.filter((id) => available.has(id))
