@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/components/layout/auth-provider'
-import { PageLoader } from '@/components/layout/page-loader'
 import { PersonalSubmissionDirectoryScreen } from '@/components/submissions/personal/personal-submission-directory-screen'
 import { readOwnSubmissionDirectory } from '@/lib/workspace/submissions/personal-directory-read'
 import {
@@ -32,13 +31,12 @@ export default function UserSubmissionsPage() {
     if (!user) router.replace('/auth/login')
   }, [authLoading, router, user])
 
-  if (authLoading) return <PageLoader label="Opening submissions" />
-  if (!user) return null
+  if (!authLoading && !user) return null
 
   return <PersonalSubmissionDirectoryScreen
     rows={pagination.rows}
     stats={stats}
-    readState={directory.readState}
+    readState={authLoading ? 'loading' : directory.readState}
     loadError={directory.loadError}
     onRetry={directory.retry}
     query={query}

@@ -1,9 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { CheckCircle2, Copy, FileUp } from 'lucide-react'
+import { Copy, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Skeleton } from '@/components/ui/skeleton'
 import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { COMPETITION_SUBMIT_CONFIG as CONFIG } from '@/lib/workspace/competition/config'
@@ -36,47 +37,56 @@ export function fileProblem(file: File | null): string | null {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto grid min-h-[100dvh] w-full max-w-xl content-start gap-5 px-4 py-10">
-      <p className="text-sm font-black tracking-tight">TriEval</p>
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-[35rem] flex-col gap-6 px-6 pb-14 pt-9">
+      <p className="text-[1.375rem] font-black leading-none tracking-[-0.02em]">TriEval</p>
       {children}
     </div>
   )
 }
 
 function Card({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <section className={cn('rounded-[var(--radius-panel)] border border-border bg-card p-5 text-card-foreground', className)}>{children}</section>
+  return <section className={cn('rounded-[var(--radius-panel)] border border-border bg-card px-7 py-6.5 text-card-foreground', className)}>{children}</section>
 }
+
+const pill = 'inline-flex rounded-full px-2.5 py-1 text-xs font-extrabold leading-[1.2]'
 
 function Header({ competition, entry }: { competition: PublicCompetition; entry: PublicEntry | null }) {
   const closes = when(competition.closesAt)
+  const open = competition.state === 'open'
   return (
-    <header>
-      <h1 className="break-words text-[1.875rem] font-black leading-9 tracking-[-0.04em]">{competition.name}</h1>
-      {competition.description ? <p className="mt-2 break-words text-sm text-muted-foreground">{competition.description}</p> : null}
-      <p className="mt-3 inline-flex rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
-        {competition.state === 'closed' ? 'Closed' : competition.state === 'not-open' ? `Opens ${when(competition.opensAt)}` : closes ? `Deadline ${closes}` : 'Open'}
+    <header className="flex flex-col items-start gap-3">
+      <p className={cn(pill, open ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground')}>
+        {competition.state === 'closed' ? 'Closed' : competition.state === 'not-open' ? `Opens ${when(competition.opensAt)}` : closes ? `Open · closes ${closes}` : 'Open'}
       </p>
-      {entry ? <p className="mt-3 text-sm font-semibold">{entry.startupName}: {entry.versions} {entry.versions === 1 ? 'deck' : 'decks'} sent, latest {when(entry.submittedAt)}. The latest counts.</p> : null}
+      <h1 className="break-words text-[2rem] font-black leading-[1.08] tracking-[-0.04em] sm:text-[2.375rem]">{competition.name}</h1>
+      <p className="break-words text-base font-semibold leading-6 text-muted-foreground">{competition.description || 'Send your pitch deck. You don\'t need an account.'}</p>
+      {entry ? <p className="text-sm font-semibold leading-5">{entry.startupName}: {entry.versions} {entry.versions === 1 ? 'deck' : 'decks'} sent, latest {when(entry.submittedAt)}. The latest counts.</p> : null}
     </header>
   )
 }
 
-function Done({ result, replaceUrl }: { result: SubmitResult; replaceUrl: string }) {
+function Done({ result, replaceUrl, startupName, teamName }: { result: SubmitResult; replaceUrl: string; startupName: string; teamName: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <Card className="grid gap-4">
-      <p className="flex items-center gap-2 text-lg font-bold"><CheckCircle2 className="size-5 text-success" />{result.replaced ? 'Deck replaced.' : 'Deck received.'} Scoring has started.</p>
-      <div className="grid gap-2">
-        <p className="text-sm font-semibold">Save this private link to replace your deck before the deadline:</p>
-        <div className="flex flex-wrap gap-2">
-          <Input readOnly value={replaceUrl} aria-label="Your private replace link" className="min-w-0 flex-1" onFocus={(event) => event.currentTarget.select()} />
-          <Button type="button" variant="outline" onClick={() => { void navigator.clipboard.writeText(replaceUrl).then(() => setCopied(true), () => setCopied(false)) }}>
+    <>
+      <header className="flex flex-col items-start gap-3">
+        <p className={cn(pill, 'bg-primary text-primary-foreground')}>{result.replaced ? 'Deck replaced' : 'Deck received'}</p>
+        <h1 className="break-words text-[2rem] font-black leading-[1.08] tracking-[-0.04em] sm:text-[2.375rem]">Thanks{startupName.trim() ? `, ${startupName.trim()}` : ''}</h1>
+        <p className="break-words text-base font-semibold leading-6 text-muted-foreground">{teamName} has your deck. Scoring has started.</p>
+      </header>
+      <Card className="grid gap-3">
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="grid min-w-[min(16rem,100%)] flex-1 gap-1.5 text-[0.8125rem] font-bold">Your private link
+            <Input readOnly value={replaceUrl} className="h-11 min-w-0 font-medium" onFocus={(event) => event.currentTarget.select()} />
+          </label>
+          <Button type="button" variant="outline" className="h-11 font-bold" onClick={() => { void navigator.clipboard.writeText(replaceUrl).then(() => setCopied(true), () => setCopied(false)) }}>
             <Copy className="size-4" />{copied ? 'Copied' : 'Copy'}
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">Anyone with this link can replace your deck. Don&apos;t share it.</p>
-      </div>
-    </Card>
+        {replaceUrl ? <div><Button asChild variant="outline" className="h-11 font-bold"><a href={replaceUrl}><Upload className="size-4" />Replace deck</a></Button></div> : null}
+      </Card>
+      <p className="text-[0.8125rem] font-semibold leading-5 text-muted-foreground">You can replace your deck until the deadline. The latest one counts.<br />Keep this link private. It is the only way back to this page, and anyone with it can replace your deck.</p>
+    </>
   )
 }
 
@@ -113,8 +123,10 @@ export function FounderSubmitForm({ token, editToken, initialData }: {
 
   useEffect(() => { if (!initialData) void read() }, [initialData, read])
 
-  if (load.state === 'loading') return <Shell><Card><p className="text-sm text-muted-foreground">Loading…</p></Card></Shell>
-  if (load.state === 'error') return <Shell><Card><h1 className="text-xl font-bold">Link not available</h1><p className="mt-2 text-sm text-muted-foreground">{load.message}</p></Card></Shell>
+  if (load.state === 'loading') {
+    return <Shell><div role="status" aria-label="Opening the submit page" className="flex flex-col gap-6"><div className="space-y-3"><Skeleton className="h-6 w-36 rounded-full" /><Skeleton className="h-10 w-4/5" /><Skeleton className="h-4 w-3/5" /></div><Skeleton className="h-96 w-full rounded-[var(--radius-panel)]" /></div></Shell>
+  }
+  if (load.state === 'error') return <Shell><Card><h1 className="text-xl font-black tracking-[-0.02em]">This link is not available</h1><p className="mt-2 text-sm font-semibold text-muted-foreground">{load.message}</p></Card></Shell>
 
   const { competition, entry } = load.data
   const replacing = Boolean(entry && editToken)
@@ -153,46 +165,59 @@ export function FounderSubmitForm({ token, editToken, initialData }: {
     }
   }
 
+  const label = 'grid gap-1.5 text-[0.8125rem] font-bold'
+  if (result) return <Shell><Done result={result} replaceUrl={replaceUrl} startupName={startupName} teamName={competition.name} /></Shell>
+
   return (
     <Shell>
-      <Header competition={competition} entry={result ? null : entry} />
-      {result ? <Done result={result} replaceUrl={replaceUrl} /> : competition.state !== 'open' ? (
-        <Card><p className="text-sm font-semibold">{competition.state === 'closed' ? 'Submissions are closed.' : 'Submissions are not open yet.'}</p></Card>
+      <Header competition={competition} entry={entry} />
+      {competition.state !== 'open' ? (
+        <Card><p className="text-sm font-bold">{competition.state === 'closed' ? 'This team has stopped taking decks.' : 'This team is not taking decks yet.'}</p></Card>
       ) : (
-        <Card>
-          <form className="grid gap-4" onSubmit={(event) => void submit(event)} noValidate>
-            <h2 className="text-lg font-bold">{replacing ? 'Replace your deck' : 'Submit your deck'}</h2>
-            <label className="grid gap-1 text-sm font-semibold">Startup name
-              <Input required value={startupName} maxLength={CONFIG.maxStartupName} onChange={(event) => setStartupName(event.target.value)} autoComplete="organization" />
-            </label>
-            <label className="grid gap-1 text-sm font-semibold">Your name
-              <Input required value={founderName} maxLength={CONFIG.maxFounderName} onChange={(event) => setFounderName(event.target.value)} autoComplete="name" />
-            </label>
-            <label className="grid gap-1 text-sm font-semibold">Email{replacing ? ' (blank keeps the one you gave)' : ''}
-              <Input required={!replacing} type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
-            </label>
-            {competition.tracks.length ? (
-              <label className="grid gap-1 text-sm font-semibold">Track
-                <select required value={track} onChange={(event) => setTrack(event.target.value)} className="h-10 rounded-[var(--radius-control)] border border-border bg-card px-3 text-sm">
-                  <option value="">Pick a track</option>
-                  {competition.tracks.map((name) => <option key={name} value={name}>{name}</option>)}
-                </select>
+        <>
+          <Card>
+            <form className="grid gap-4.5" onSubmit={(event) => void submit(event)} noValidate>
+              {replacing ? <h2 className="text-lg font-black tracking-[-0.02em]">Replace your deck</h2> : null}
+              <label className={label}>Startup name
+                <Input required value={startupName} maxLength={CONFIG.maxStartupName} onChange={(event) => setStartupName(event.target.value)} autoComplete="organization" placeholder="Your startup" className="h-11 font-medium" />
               </label>
-            ) : null}
-            <label className="grid cursor-pointer gap-1 text-sm font-semibold">Pitch deck (PDF, up to {MAX_MB} MB)
-              <span className="flex items-center gap-3 rounded-[var(--radius-control)] border border-dashed border-border bg-muted/40 px-3 py-4">
-                <FileUp className="size-5 shrink-0 text-muted-foreground" />
-                <span className="min-w-0 truncate font-normal">{file ? file.name : 'Choose a PDF'}</span>
-              </span>
-              <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(event) => { setFile(event.target.files?.[0] ?? null); setError(null) }} />
-            </label>
-            {error ? <p role="alert" className="rounded-[var(--radius-control)] bg-warning px-3 py-2 text-sm font-semibold text-warning-foreground">{error}</p> : null}
-            <Button type="submit" size="lg" disabled={busy}>
-              {step === 'uploading' ? 'Uploading…' : step === 'saving' ? 'Saving…' : replacing ? 'Replace deck' : 'Submit deck'}
-            </Button>
-            {replacing ? null : <p className="text-xs text-muted-foreground">You can replace your deck until the deadline. The latest one counts.</p>}
-          </form>
-        </Card>
+              <div className="flex min-w-0 flex-wrap gap-3">
+                <label className={cn(label, 'min-w-[min(12rem,100%)] flex-1')}>Your name
+                  <Input required value={founderName} maxLength={CONFIG.maxFounderName} onChange={(event) => setFounderName(event.target.value)} autoComplete="name" className="h-11 font-medium" />
+                </label>
+                <label className={cn(label, 'min-w-[min(12rem,100%)] flex-1')}>Email{replacing ? ' (blank keeps yours)' : ''}
+                  <Input required={!replacing} type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="h-11 font-medium" />
+                </label>
+              </div>
+              {competition.tracks.length ? (
+                <label className={label}>Track
+                  <select required value={track} onChange={(event) => setTrack(event.target.value)} className="h-11 rounded-[var(--radius-control)] border border-input bg-card px-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                    <option value="">Pick a track</option>
+                    {competition.tracks.map((name) => <option key={name} value={name}>{name}</option>)}
+                  </select>
+                </label>
+              ) : null}
+              <label className={cn(label, 'cursor-pointer')}>Pitch deck
+                <span className="flex min-w-0 flex-wrap items-center justify-between gap-3.5 rounded-2xl border-2 border-dashed border-foreground/40 bg-muted/60 px-5 py-4.5 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Upload className="size-[1.125rem]" /></span>
+                    <span className="min-w-0">
+                      <span className="block break-words text-sm font-bold leading-5">{file ? file.name : 'Choose your PDF'}</span>
+                      <span className="mt-0.5 block text-xs font-semibold leading-4 text-muted-foreground">{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `One PDF, up to ${MAX_MB} MB`}</span>
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="inline-flex h-11 items-center rounded-[var(--radius-control)] border border-input bg-card px-4 text-sm font-bold">{file ? 'Change file' : 'Choose file'}</span>
+                </span>
+                <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(event) => { setFile(event.target.files?.[0] ?? null); setError(null) }} />
+              </label>
+              {error ? <p role="alert" className="rounded-[var(--radius-control)] bg-danger-surface px-3 py-2.5 text-sm font-bold text-destructive">{error}</p> : null}
+              <Button type="submit" disabled={busy} className="h-13 rounded-[0.875rem] text-base">
+                {step === 'uploading' ? 'Uploading' : step === 'saving' ? 'Saving' : replacing ? 'Replace deck' : 'Send deck'}
+              </Button>
+            </form>
+          </Card>
+          {replacing ? null : <p className="text-[0.8125rem] font-semibold leading-5 text-muted-foreground">After you send it, you get a private link. You can replace your deck with it until the deadline.</p>}
+        </>
       )}
     </Shell>
   )
