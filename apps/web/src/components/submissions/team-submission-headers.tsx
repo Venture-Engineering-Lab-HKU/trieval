@@ -15,14 +15,14 @@ import type { TeamSubmissionDetailController } from '@/lib/workspace/submissions
 
 type HeaderProps = { controller: TeamSubmissionDetailController; backHref: string }
 
-export function StandaloneTeamSubmissionHeader({ controller, backHref }: HeaderProps) {
+export function StandaloneTeamSubmissionHeader({ controller, backHref, showRawData = true }: HeaderProps & { showRawData?: boolean }) {
   const { submission, selectedBranch, selectedReport, runningBranchId, setShowAddBranch, setShowDeckPanel,
     setShowBranchesPanel, setShowRawData, setShowEvaluationPanel, setShowExport } = controller
   if (!submission) return null
   const modeLabel = getEvaluationReportModeLabel(selectedReport?.evaluation_depth || getReportModeFromEvidence(selectedReport?.visual_evidence))
   const teamLabel = submission.team_context?.name?.trim() || 'Independent'
   return <SubmissionReadingHeader title={submission.title} backHref={backHref} backLabel="Current results" branch={selectedBranch} reportModeLabel={modeLabel} teamLabel={`Team: ${teamLabel}`} runningBranchId={runningBranchId}
-    onNewVersion={() => setShowAddBranch(true)} onMaterial={() => setShowDeckPanel(true)} onVersions={() => setShowBranchesPanel(true)} onRawData={() => setShowRawData(true)} onExport={() => setShowExport(true)} onEvaluation={() => setShowEvaluationPanel(true)} />
+    onNewVersion={() => setShowAddBranch(true)} onMaterial={() => setShowDeckPanel(true)} onVersions={() => setShowBranchesPanel(true)} onRawData={() => setShowRawData(true)} onExport={() => setShowExport(true)} onEvaluation={() => setShowEvaluationPanel(true)} showRawData={showRawData} />
 }
 
 export function ScopedTeamSubmissionHeader({ controller, backHref, canManageSubmission }: HeaderProps & { canManageSubmission: boolean }) {
@@ -45,10 +45,12 @@ export function ScopedTeamSubmissionHeader({ controller, backHref, canManageSubm
         {canManageSubmission && selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? <Button type="button" onClick={() => setShowEvaluationPanel(true)} disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}>{runningBranchId === selectedBranch.branch_id ? 'Starting...' : selectedBranch.latest_report ? 'Re-evaluate' : 'Run evaluation'}</Button> : canManageSubmission && selectedBranch?.requested_evaluation_mode === 'human' ? <Button type="button" variant="outline" disabled>Awaiting human review</Button> : null}
       </>}
     >
-      <SubmissionsStatsGrid columnsClassName="grid-cols-2 xl:grid-cols-4" items={[
+      {/* Panel (judge-owned) reports carry their score in the report itself, so
+          this strip would only show dashes; it stays for older scored reports. */}
+      {versionSummary.averageScore !== null ? <SubmissionsStatsGrid columnsClassName="grid-cols-2 xl:grid-cols-4" items={[
         { label: 'Average score', value: formatScore(versionSummary.averageScore), tone: 'success' },
         { label: 'Pass rate', value: versionSummary.passPercent }, { label: 'Assessments', value: String(versionSummary.reportCount) }, { label: 'Best version', value: summary.best?.branch_name || '-' },
-      ]} />
+      ]} /> : null}
     </ReportPageHeader>
     </>
   )

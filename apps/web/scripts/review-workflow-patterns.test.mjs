@@ -116,11 +116,14 @@ for (const queue of [true, false]) test((queue ? 'queue' : 'manual route') + ' w
     const { fixture, events } = reviewFixture(() => { reads++; return response({}) }, { ...options, queue })
     const tree = await fixture.settle()
     if (options.authenticated === false) { assert.equal(tree, null); assert.deepEqual(events, [['replace', '/auth/login']]) }
-    else assert.equal(find(tree, 'PageLoader')?.props.label, queue ? 'Opening review queue' : 'Opening manual review')
+    // The review list keeps its shape while the account loads; the review form keeps its loader.
+    else if (queue) assert.ok(nodes(tree).some(node => node.props['aria-label'] === 'Loading your reviews'))
+    else assert.equal(find(tree, 'PageLoader')?.props.label, 'Opening manual review')
     fixture.unmount()
   }
   assert.equal(reads, 0)
 })
+const queueText = tree => nodes(tree).filter(node => node.type === 'p').map(node => [node.props.children].flat().filter(child => typeof child === 'string').join('')).join(' | ')
 for (const failure of ['HTTP', 'network', 'malformed']) test('queue distinguishes ' + failure + ' failure from valid empty and supports read retry', async () => {
   let attempts = 0
   const { fixture } = reviewFixture(() => {
@@ -129,25 +132,23 @@ for (const failure of ['HTTP', 'network', 'malformed']) test('queue distinguishe
     return response(failure === 'malformed' ? {} : { error: 'Denied' }, failure !== 'HTTP')
   }, { queue: true })
   let tree = await fixture.settle()
-  assert.equal(find(tree, 'PageState')?.props.kind, 'error')
-  assert.equal(find(tree, 'SubmissionsEmptyState'), undefined)
-  action(tree, 'Retry loading queue'); tree = await fixture.settle()
-  assert.equal(find(tree, 'SubmissionsEmptyState')?.props.title, 'No assignments yet')
+  assert.ok(nodes(tree).some(node => node.props.role === 'alert'))
+  assert.match(queueText(tree), /Could not load your reviews/); assert.doesNotMatch(queueText(tree), /No one has asked you/)
+  action(tree, 'Try again'); tree = await fixture.settle()
+  assert.match(queueText(tree), /No one has asked you to score a deck yet\./); assert.ok(!nodes(tree).some(node => node.props.role === 'alert'))
   assert.equal(attempts, 2)
   fixture.unmount()
 })
-test('queue retains pending/active/completed counts, relation fallback, links and status formatting', async () => {
+test('queue retains to-do/done counts, relation fallback, links and action wording', async () => {
   const assignments = ['pending', 'evaluating', 'completed'].map((status, i) => ({ ...detail().assignment, assignment_id: `a${i}`, status, decks: [detail().assignment.decks] }))
   const { fixture } = reviewFixture(() => response({ data: assignments }), { queue: true })
   let tree = await fixture.settle()
-  assert.deepEqual(find(tree, 'DirectoryToolbar').props.filters.map(item => item.count), [2, 1])
-  let cards = nodes(tree).filter(node => String(node.props.href || '').startsWith('/user/reviews/'))
-  assert.deepEqual(cards.map(card => card.props.href), ['/user/reviews/a0', '/user/reviews/a1'])
-  assert.deepEqual(cards.map(card => card.props.actionLabel), ['Start review', 'Start review'])
-  assert.equal(cards[0].props.title, 'Pitch')
-  find(tree, 'DirectoryToolbar').props.onFilterChange('submitted'); tree = await fixture.settle()
-  cards = nodes(tree).filter(node => String(node.props.href || '').startsWith('/user/reviews/'))
-  assert.deepEqual(cards.map(card => [card.props.href, card.props.actionLabel]), [['/user/reviews/a2', 'View review']])
+  assert.deepEqual(find(tree, 'PillFilter').props.options.map(item => [item.label, item.count]), [['To do', 2], ['Done', 1]])
+  const rows = tree => nodes(tree).filter(node => String(node.props.href || '').startsWith('/user/reviews/')).map(link => [link.props.href, link.props.children])
+  assert.deepEqual(rows(tree), [['/user/reviews/a0', 'Start review'], ['/user/reviews/a1', 'Continue']])
+  assert.ok(nodes(tree).some(node => node.type === 'th' && node.props.scope === 'row' && node.props.children === 'Pitch'))
+  find(tree, 'PillFilter').props.onChange('submitted'); tree = await fixture.settle()
+  assert.deepEqual(rows(tree), [['/user/reviews/a2', 'View']])
   fixture.unmount()
 })
 test('manual route retains ordering, lower bounds, submitted-over-draft precedence and zero', async () => {

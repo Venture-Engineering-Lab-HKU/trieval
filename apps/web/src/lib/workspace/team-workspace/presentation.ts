@@ -18,7 +18,8 @@ export function formatDate(value?: string | null) {
 
 export function roleLabel(role: string) {
   if (role === 'entrepreneur') return 'Submitter'
-  if (role === 'evaluator') return 'Evaluator'
+  if (role === 'evaluator') return 'Judge'
+  if (role === 'team_admin') return 'Manager'
   return role
 }
 

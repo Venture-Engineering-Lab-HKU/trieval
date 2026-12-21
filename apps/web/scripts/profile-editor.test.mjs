@@ -507,10 +507,10 @@ test('actual React screen keeps loading/authorization guards and supplies read-o
     } },
   })
   const render = props => renderToStaticMarkup(React.createElement(ProfileEditorScreen, { checking: false, authorized: true, ...props }))
-  assert.match(render({ checking: true }), /Loading profiles/)
+  assert.match(render({ checking: true }), /aria-label="Loading templates"/)
   assert.equal(render({ authorized: false }), '')
   current = { ...c, payload: null }
-  assert.match(render(), /No profiles available.*Retry profiles/)
+  assert.match(render(), /No templates available.*Try again/)
   current = { ...c, scoutDrawerOpen: true }
   const scoutHtml = render()
   assert.match(scoutHtml, /Fixture Scout/)

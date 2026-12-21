@@ -1,28 +1,19 @@
 'use client'
 
-import { RefreshCw, Search, ShieldCheck, UserCog, UsersRound } from 'lucide-react'
+import { PageFrame } from '@/components/layout/page-frame'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Field } from '@/components/ui/field'
-import { NativeSelect } from '@/components/ui/native-select'
-import { Badge } from '@/components/ui/badge'
-import { ContentState } from '@/components/layout/content-state'
+import { Skeleton } from '@/components/ui/skeleton'
 import type { AppRole } from '@/lib/auth'
 import type { AdminDirectoryUser } from '@/lib/profiles/admin-directory-contracts'
-import { AdminOperationsHero, AdminOperationsSection, AdminOperationsShell, AdminOperationsStats } from '../admin-operations'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
+import { Toggle } from '@/components/ui/toggle'
 
-const ROLE_CONFIG: Record<AppRole, { label: string; color: string; icon: React.ElementType }> = {
-  super_admin: { label: 'Platform Admin', color: 'bg-foreground text-background border-transparent', icon: ShieldCheck },
-  admin: { label: 'Program Lead', color: 'bg-success-surface text-success border-success/25', icon: ShieldCheck },
-  user: { label: 'User', color: 'bg-muted text-muted-foreground border-border', icon: UsersRound },
-  team_admin: { label: 'Team Admin', color: 'bg-success-surface text-success border-success/25', icon: ShieldCheck },
-  evaluator: { label: 'Evaluator', color: 'bg-warning text-warning-foreground border-warning', icon: UserCog },
-  entrepreneur: { label: 'Entrepreneur', color: 'bg-muted text-muted-foreground border-border', icon: UsersRound },
-}
+// Admin: everyone with an account (owner-approved redesign, 21 December 2026).
+// Admin is a switch on an account, not a different kind of account: on is the
+// system admin role, off is a normal user. The server decides what is allowed.
 
-// Match the server's three writable roles. Displaying a legacy role grants none.
-const ALL_ROLES: AppRole[] = ['super_admin', 'admin', 'user']
-const ROLE_FILTER_LABELS = { all: 'All users', super_admin: 'Platform admins', admin: 'Program leads', user: 'Users' }
+const OTHER_ROLES: Partial<Record<AppRole, string>> = { admin: 'Program lead', team_admin: 'Team manager', evaluator: 'Judge', entrepreneur: 'Submitter' }
 
 export function UserDirectoryScreen({ users, filtered, counts, readState, search, roleFilter, updatingId,
   onSearchChange, onRoleFilterChange, onRefresh, onRoleChange,
@@ -39,68 +30,72 @@ export function UserDirectoryScreen({ users, filtered, counts, readState, search
   onRefresh: () => void
   onRoleChange: (id: string, role: AppRole) => void
 }) {
-  const value = (count: number) => readState === 'ready' ? count : readState === 'loading' ? 'Loading' : 'Unavailable'
-  return <AdminOperationsShell>
-    <AdminOperationsHero eyebrow="Platform operator" title="Users" description="Manage roles for everyone on the platform."
-      actions={<div className="flex min-w-0 max-w-full flex-wrap items-end gap-3">
-        <Field id="users-search" label="Search users" hint="Search name, email or organization.">
-          {control => <div className="relative min-w-0"><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input {...control} type="search" value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Search users…" className="pl-10" />
-          </div>}
-        </Field>
-        <Button type="button" variant="outline" onClick={onRefresh} disabled={readState === 'loading'}>
-          <RefreshCw aria-hidden="true" className={`size-4 ${readState === 'loading' ? 'animate-spin' : ''}`} />Refresh
-        </Button>
-      </div>}>
-      <AdminOperationsStats items={[
-        { label: 'Users', value: value(counts.total) }, { label: 'Platform admins', value: value(counts.super_admin) },
-        { label: 'Program leads', value: value(counts.admin), tone: 'success' }, { label: 'Normal users', value: value(counts.user) },
-      ]} columnsClassName="grid-cols-2 sm:grid-cols-4" />
-      <div role="group" aria-label="Filter users by role" className="mt-5 flex flex-wrap gap-2">
-        {(['all', 'super_admin', 'admin', 'user'] as const).map(role => <Button key={role} type="button"
-          variant={roleFilter === role ? 'secondary' : 'outline'} aria-pressed={roleFilter === role} onClick={() => onRoleFilterChange(role)}>
-          {ROLE_FILTER_LABELS[role]}<span className="ml-1 text-muted-foreground">{value(role === 'all' ? counts.total : counts[role])}</span>
-        </Button>)}
+  const ready = readState === 'ready'
+  const filters: Array<{ value: 'all' | AppRole; label: string; count: number }> = [{ value: 'all', label: 'All', count: counts.total }, { value: 'super_admin', label: 'Admins', count: counts.super_admin }]
+  const th = 'border-b border-border px-3 py-2.5 text-left text-xs font-bold leading-4 text-muted-foreground'
+  const td = 'px-3 py-3.5 align-middle text-sm'
+  const toggleAdmin = (user: AdminDirectoryUser) => {
+    const name = user.full_name || user.email || 'this person'
+    const admin = user.role === 'super_admin'
+    const question = admin ? `Stop ${name} being an admin? They keep their account, teams and decks.` : `Make ${name} an admin? Admins can open every team and change the system defaults.`
+    if (window.confirm(question)) onRoleChange(user.user_id, admin ? 'user' : 'super_admin')
+  }
+
+  return (
+    <PageFrame width="standard" contentClassName="space-y-6">
+      <header>
+        <h1 className="text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">Users</h1>
+        <p className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">{ready ? `${counts.total} ${counts.total === 1 ? 'person has' : 'people have'} an account.` : 'Everyone with an account.'}</p>
+      </header>
+
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <PillFilter label="Filter users by role" value={roleFilter} onChange={onRoleFilterChange} options={filters.map(option => ready ? option : { value: option.value, label: option.label })} />
+        <SearchBox label="Search users" placeholder="Search by name or email" value={search} onChange={onSearchChange} />
       </div>
-    </AdminOperationsHero>
-    <AdminOperationsSection title="User directory" description="Search the platform user base and change roles directly from the directory.">
-      {readState === 'loading' ? <ContentState kind="loading" description="Loading users…" />
-        : readState === 'unavailable' ? <ContentState kind="unavailable" title="User directory unavailable"
-          description="Users could not be loaded. Retry the directory before changing roles."
-          action={<Button type="button" variant="outline" onClick={onRefresh}>Retry users</Button>} />
-          : filtered.length === 0 ? <ContentState kind={users.length === 0 ? 'empty' : 'no-matches'} title="No users found"
-            description={search ? 'Try a different search term.' : 'No accounts match this filter.'} />
-            : <div className="max-w-full overflow-x-auto rounded-[var(--radius-control)] border border-border" role="region" aria-label="User directory table" tabIndex={0}>
-              <table className="w-full text-sm">
-                <caption className="sr-only">Platform users and role management</caption>
-                <thead><tr className="border-b border-border bg-muted/40">
-                  {['Name', 'Email', 'Organization', 'Current role', 'Joined', 'Change role'].map(label => <th key={label} scope="col" className="px-4 py-3 text-left font-semibold text-muted-foreground">{label}</th>)}
-                </tr></thead>
-                <tbody className="divide-y divide-border">{filtered.map(user => {
-                  const config = ROLE_CONFIG[user.role]
-                  const Icon = config.icon
-                  return <tr key={user.user_id} className="align-top hover:bg-muted/40" aria-busy={updatingId === user.user_id}>
-                    <th scope="row" className="px-4 py-4 text-left font-semibold">
-                      <div className="flex items-center gap-3"><Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-                        <span className="break-words">{user.full_name || 'No name set'}</span></div>
-                    </th>
-                    <td className="break-words px-4 py-4 text-muted-foreground">{user.email ?? '—'}</td>
-                    <td className="break-words px-4 py-4 text-muted-foreground">{user.organization ?? '—'}</td>
-                    <td className="px-4 py-4"><Badge variant="outline" className={config.color}>{config.label}</Badge></td>
-                    <td className="px-4 py-4 text-muted-foreground">{new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
-                    <td className="min-w-48 px-4 py-4">
-                      <Field id={`role-${user.user_id}`} label={`Change role for ${user.full_name || user.email || user.user_id}`}>
-                        {control => <NativeSelect {...control} value={user.role} disabled={updatingId === user.user_id}
-                          onChange={event => onRoleChange(user.user_id, event.target.value as AppRole)}>
-                          {!ALL_ROLES.includes(user.role) ? <option value={user.role} disabled>{config.label} (current)</option> : null}
-                          {ALL_ROLES.map(role => <option key={role} value={role}>{ROLE_CONFIG[role].label}</option>)}
-                        </NativeSelect>}
-                      </Field>
-                    </td>
-                  </tr>
-                })}</tbody>
+
+      {readState === 'unavailable' ? (
+        <div role="alert" className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-[var(--radius-panel)] border border-border bg-card px-6 py-5">
+          <div><p className="text-sm font-bold">Could not load the users</p><p className="mt-0.5 text-[0.8125rem] font-semibold text-muted-foreground">Try again before changing who is an admin.</p></div>
+          <Button type="button" variant="outline" className="h-10 font-bold" onClick={onRefresh}>Try again</Button>
+        </div>
+      ) : (
+        <section aria-label="Users" className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card px-3 py-1.5">
+          {readState === 'loading' ? (
+            <div role="status" aria-label="Loading users" className="px-3">
+              {Array.from({ length: 6 }, (_, index) => <div key={index} className="flex items-center gap-6 border-b border-border py-4.5 last:border-b-0"><Skeleton className="h-3.5 flex-[2]" /><Skeleton className="h-3.5 flex-[2]" /><Skeleton className="h-3.5 flex-1" /><Skeleton className="h-6 w-11 rounded-full" /></div>)}
+            </div>
+          ) : filtered.length === 0 ? (
+            <p className="px-3 py-4.5 text-sm font-semibold text-muted-foreground">{users.length === 0 ? 'No one has an account yet.' : 'No users match this search or filter.'}</p>
+          ) : (
+            <div className="overflow-x-auto" role="region" aria-label="User directory table" tabIndex={0}>
+              <table className="w-full min-w-[44rem] border-separate border-spacing-0">
+                <caption className="sr-only">Everyone with an account, and who is an admin</caption>
+                <thead><tr><th scope="col" className={th}>Name</th><th scope="col" className={th}>Email</th><th scope="col" className={th}>Organisation</th><th scope="col" className={th}>Joined</th><th scope="col" className={th}>Admin</th></tr></thead>
+                <tbody>
+                  {filtered.map((user, index) => {
+                    const edge = index === filtered.length - 1 ? '' : 'border-b border-border'
+                    const admin = user.role === 'super_admin'
+                    const busy = updatingId === user.user_id
+                    const name = user.full_name || user.email || 'this person'
+                    return (
+                      <tr key={user.user_id} aria-busy={busy}>
+                        <th scope="row" className={`${td} ${edge} break-words text-left font-bold`}>{user.full_name || 'No name set'}{OTHER_ROLES[user.role] ? <span className="mt-0.5 block text-xs font-semibold text-muted-foreground">{OTHER_ROLES[user.role]}</span> : null}</th>
+                        <td className={`${td} ${edge} break-words`}>{user.email ?? '–'}</td>
+                        <td className={`${td} ${edge} break-words`}>{user.organization ?? '–'}</td>
+                        <td className={`${td} ${edge} whitespace-nowrap`}>{new Date(user.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+                        <td className={`${td} ${edge}`}>
+                          <Toggle checked={admin} label={`Admin: ${name}`} disabled={busy} onChange={() => toggleAdmin(user)} />
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
               </table>
-            </div>}
-    </AdminOperationsSection>
-  </AdminOperationsShell>
+            </div>
+          )}
+        </section>
+      )}
+      <p className="text-[0.8125rem] font-semibold leading-5 text-muted-foreground">Admin is a switch on an account, not a different kind of account. Admins keep the same menu and get the Admin group.</p>
+    </PageFrame>
+  )
 }

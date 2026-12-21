@@ -30,28 +30,34 @@ const { NativeSelect } = loadWebSource('components/ui/native-select.tsx')
 const { ContentState } = loadWebSource('components/layout/content-state.tsx')
 
 for (const role of ['super_admin', 'team_admin', 'entrepreneur', 'evaluator', 'member', null]) {
-  test(`team navigation uses can_manage, not the role label (${role})`, () => {
+  test(`team tabs use can_manage, not the role label (${role})`, () => {
     for (const canManage of [false, true]) {
       const html = render(ui.TeamDetailShell, { cohort: { ...cohort, access_role: role, can_manage: canManage }, active: 'submissions' })
-      const nav = html.match(/<nav\b[^>]*aria-label="Team navigation"[^>]*>(.*?)<\/nav>/s)[1]
+      const nav = html.match(/<nav\b[^>]*aria-label="Team navigation"[^>]*>(.*?)<\/nav>/s)?.[1]
+      assert.match(html, /href="\/user\/teams"/)
+      // Only managers have more than one tab; everyone else sees the decks with no tab row.
+      if (!canManage) { assert.equal(nav, undefined); continue }
       const links = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1])
-      assert.deepEqual(links, ['', '/submissions', ...(canManage ? ['/leaderboard', '/rubric', '/analysis', '/members', '/settings'] : [])].map(suffix => `/user/teams/team-1${suffix}`))
+      // Analysis shows as a tab only while open; the Rubric study tab is for system admins (both URLs still work).
+      assert.deepEqual(links, ['/leaderboard', '/submissions', '/members', '/settings', ...(role === 'super_admin' ? ['/rubric'] : [])].map(suffix => `/user/teams/team-1${suffix}`))
       const activeLink = [...nav.matchAll(/<a\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes('aria-current="page"'))
       assert.ok(activeLink.includes('href="/user/teams/team-1/submissions"'))
       assert.equal((nav.match(/aria-current="page"/g) || []).length, 1)
-      assert.match(html, /href="\/user\/teams"/)
+      assert.match(nav, />Leaderboard<\/a>.*>Decks<\/a>.*>People<\/a>.*>Setup<\/a>/s)
     }
+    const analysis = render(ui.TeamDetailShell, { cohort: { ...cohort, access_role: role, can_manage: true }, active: 'analysis' })
+    assert.match(analysis, /aria-current="page"[^>]*>Analysis<\/a>/)
   })
 }
 
 test('team shell owns the only h1; sections and panels use h2/h3 and preserve long copy', () => {
   const name = 'Long team '.repeat(40), description = 'Description '.repeat(60)
-  const html = render(ui.TeamDetailShell, { cohort: { ...cohort, name, description }, active: 'overview', children: [React.createElement(ui.SectionHeader, { key: 'section', title: 'Overview' }), React.createElement(ui.Panel, { key: 'panel', title: 'Recent submissions' }, 'Rows')] })
+  const html = render(ui.TeamDetailShell, { cohort: { ...cohort, name, description }, active: 'leaderboard', children: [React.createElement(ui.SectionHeader, { key: 'section', title: 'Overview' }), React.createElement(ui.Panel, { key: 'panel', title: 'Recent submissions' }, 'Rows')] })
   assert.equal((html.match(/<h1\b/g) || []).length, 1)
   assert.match(html, /<h2\b[^>]*>Overview<\/h2>/)
   assert.match(html, /<h3\b[^>]*>Recent submissions<\/h3>/)
   assert.ok(html.includes(name) && html.includes(description.trim()))
-  assert.match(html, /trieval-width-wide/)
+  assert.match(html, /trieval-width-standard/); assert.match(html, /You manage this team/)
   assert.doesNotMatch(html, /<main\b/)
 })
 
@@ -112,7 +118,7 @@ test('presentation preserves legacy score/percent/material/name/mode/status rule
     assert.equal(presentation.submissionStatusTone(status), tone)
   }
   assert.equal(presentation.roleLabel('entrepreneur'), 'Submitter')
-  assert.equal(presentation.roleLabel('team_admin'), 'team_admin')
+  assert.equal(presentation.roleLabel('evaluator'), 'Judge'); assert.equal(presentation.roleLabel('team_admin'), 'Manager'); assert.equal(presentation.roleLabel('other'), 'other')
   assert.equal(presentation.pitchVideoStatus({ ...deck, content_type: 'video', source_type: 'external_url' }), 'submitted')
   assert.equal(presentation.pitchVideoStatus({ ...deck, content_type: 'video', source_type: 'upload' }), 'missing')
 })
@@ -150,7 +156,7 @@ test('loading skeleton shares the named page width and keeps decorative geometry
   const { PageLoadingSkeleton } = loadWebSource('components/layout/page-loading-skeleton.tsx')
   const html = render(PageLoadingSkeleton, { label: 'Loading team', width: 'reading', children: 'Placeholder' })
   assert.match(html, /trieval-width-reading/)
-  assert.match(html, /<header aria-hidden="true" class="trieval-page-header"/)
+  assert.match(html, /<header aria-hidden="true"/); assert.doesNotMatch(html, /trieval-page-header/)
   assert.equal((html.match(/role="status"/g) || []).length, 1)
   const legacy = render(PageLoadingSkeleton, { label: 'Legacy', maxWidthClassName: 'max-w-xl', children: 'Placeholder' })
   assert.match(legacy, /max-w-xl/)
@@ -354,50 +360,62 @@ function pageOverrides(value) {
     './_components/team-workspace-provider': { useTeamWorkspace: () => value },
     '../_components/team-workspace-provider': { useTeamWorkspace: () => value },
     '@/lib/api-client': { authFetch: unexpected },
-    '@/components/teams/team-settings-panel': { TeamSettingsPanel: props => React.createElement('div', { 'data-settings-tab': props.activeTab, 'data-hide-tabs': props.hideTabs }, props.cohort.name) },
+    '@/components/teams/settings/team-setup-screen': { TeamSetupPanel: props => React.createElement('div', { 'data-setup-team': props.cohort.cohort_id }, props.cohort.name) },
+    '@/lib/workspace/team-workspace/browser-client': { teamWorkspaceClient: { readMembers: unexpected } },
+    'next/navigation': { useRouter: () => ({ replace: noop, push: noop }), usePathname: () => '/user/teams/team-1', useSearchParams: () => new URLSearchParams() },
   }
 }
 function pageHtml(suffix, changes = {}) {
   return render(loadWebSource(`app/user/teams/[id]/${suffix}page.tsx`, pageOverrides(context(changes))).default)
 }
-for (const [suffix, title] of [['', 'Overview'], ['submissions/', 'Submissions'], ['analysis/', 'Analysis'], ['members/', 'People'], ['settings/', 'Setup']]) {
+for (const [suffix, title] of [['submissions/', 'Decks'], ['analysis/', 'Analysis'], ['members/', 'People'], ['settings/', 'Setup']]) {
   test(`${title} page adopts one team heading, selected tab and common loading/root failure states`, () => {
     const html = pageHtml(suffix)
     assert.equal((html.match(/<h1\b/g) || []).length, 1)
     assert.match(html, new RegExp(`aria-current="page"[^>]*>${title}</a>`))
-    assert.match(html, /trieval-width-wide/)
+    assert.match(html, /trieval-width-standard/)
     assert.match(pageHtml(suffix, { cohortLoading: true }), /role="status"/)
     const failed = pageHtml(suffix, { cohort: null, cohortError: 'Access unavailable' })
     assert.ok(failed.includes('Access unavailable') && failed.includes('Try again'))
     assert.doesNotMatch(failed, /aria-label="Team navigation"/)
   })
 }
+for (const canManage of [true, false]) test(`a team opens on its leaderboard for managers and on its decks for everyone else: ${canManage}`, async t => {
+  const replaced = [], router = { replace: href => replaced.push(href) }, value = context({ cohort: { ...cohort, can_manage: canManage } })
+  const fixture = hookCommandFixture('app/user/teams/[id]/page.tsx', 'default', {}, { ...pageOverrides(value), 'next/navigation': { useRouter: () => router } })
+  t.after(() => fixture.unmount())
+  await fixture.settle()
+  assert.deepEqual(replaced, [`/user/teams/team-1/${canManage ? 'leaderboard' : 'submissions'}`])
+  assert.match(pageHtml(''), /role="status"/)
+  const failed = pageHtml('', { cohort: null, cohortError: 'Access unavailable' })
+  assert.ok(failed.includes('Access unavailable') && failed.includes('Try again'))
+})
 for (const suffix of ['analysis/', 'members/', 'settings/']) {
   test(`${suffix} keeps manager-only content gated by can_manage`, () => {
     const html = pageHtml(suffix, { cohort: { ...cohort, can_manage: false, access_role: 'super_admin' } })
     assert.match(html, /data-state="forbidden"/)
-    assert.doesNotMatch(html, /Export CSV|Send invite|data-settings-tab/)
+    assert.doesNotMatch(html, /Export|Send invites|data-setup-team/)
   })
 }
-for (const suffix of ['', 'submissions/']) {
-  test(`${suffix || 'overview/'} renders unknown, failed, true-empty and stale submission reads distinctly`, () => {
-    const unknown = pageHtml(suffix, { submissionsReady: false })
-    assert.ok(unknown.includes('Loading submissions'))
-    assert.doesNotMatch(unknown, /No submissions yet|All (team )?materials/)
-    const failed = pageHtml(suffix, { submissionsReady: false, submissionsError: 'Offline' })
-    assert.ok(failed.includes('Offline') && failed.includes('Try again'))
-    assert.doesNotMatch(failed, /No submissions yet|All (team )?materials/)
-    assert.ok(pageHtml(suffix).includes('No submissions yet'))
-    const stale = pageHtml(suffix, { submissions: [deck], submissionsError: 'Offline' })
-    assert.ok(stale.includes('may be out of date') && stale.includes('Sample submission'))
-    assert.doesNotMatch(stale, /All (team )?materials/)
-    assert.ok(pageHtml(suffix, { submissions: [deck], submissionsLoading: true }).includes('Refreshing submissions'))
-  })
-}
+test('decks page renders unknown, failed, true-empty and stale reads distinctly', () => {
+  const unknown = pageHtml('submissions/', { submissionsReady: false })
+  assert.match(unknown, /aria-label="Loading decks"/)
+  assert.doesNotMatch(unknown, /No decks yet|Showing \d/)
+  const failed = pageHtml('submissions/', { submissionsReady: false, submissionsError: 'Offline' })
+  assert.ok(failed.includes('Offline') && failed.includes('Try again'))
+  assert.doesNotMatch(failed, /No decks yet|Showing \d/)
+  assert.ok(pageHtml('submissions/').includes('No decks yet'))
+  const stale = pageHtml('submissions/', { submissions: [deck], submissionsError: 'Offline' })
+  assert.ok(stale.includes('may be out of date') && stale.includes('Sample submission'))
+  assert.match(pageHtml('submissions/', { submissions: [deck], submissionsLoading: true }), /aria-label="Refreshing decks"/)
+  const listed = pageHtml('submissions/', { submissions: [deck, { ...deck, deck_id: 'deck-2', team_name: 'Failed deck', status: 'failed', average_score: null }] })
+  assert.match(listed, /<caption[^>]*>Decks in this team<\/caption>/); assert.match(listed, />Failed</); assert.match(listed, /Showing 2 of 2/)
+  assert.ok(listed.includes('href="/user/teams/team-1/submissions/deck-2"'))
+})
 test('analysis failure never manufactures zero metrics; valid empty analytics and trend-table values remain visible', t => {
   const failed = pageHtml('analysis/', { analytics: null, analyticsReady: false, analyticsError: 'Offline' })
   assert.ok(failed.includes('Offline'))
-  assert.doesNotMatch(failed, /Mean score|No completed reports|Score spread/)
+  assert.doesNotMatch(failed, /Average score|No completed reports|Score spread/)
   const unknown = pageHtml('analysis/', { analytics: null, analyticsReady: false })
   assert.ok(unknown.includes('Loading analysis'))
   assert.doesNotMatch(unknown, /No completed reports/)
@@ -423,19 +441,19 @@ test('analysis failure never manufactures zero metrics; valid empty analytics an
 })
 test('people reads surface partial failures independently and invitation fields remain visibly labeled', () => {
   const html = pageHtml('members/', { membersReady: false, membersError: 'Roster denied', invitationsReady: true })
-  assert.ok(html.includes('Roster denied') && html.includes('No pending invitations'))
-  assert.doesNotMatch(html, /No members yet|Active team roster/)
+  assert.ok(html.includes('Roster denied') && html.includes('No one is waiting to join'))
+  assert.doesNotMatch(html, /No members yet/)
   const opposite = pageHtml('members/', { invitationsReady: false, invitationsError: 'Invites denied' })
   assert.ok(opposite.includes('No members yet') && opposite.includes('Invites denied'))
-  assert.doesNotMatch(opposite, /No pending invitations/)
-  for (const label of ['Email addresses', 'Team role', 'Search members']) assert.ok(html.includes(label))
+  assert.doesNotMatch(opposite, /No one is waiting to join/)
+  for (const label of ['Invite by email', 'Role here']) assert.ok(html.includes(label))
   const role = html.match(/<select\b.*?<\/select>/s)[0]
   assert.match(role, /value="entrepreneur"/)
   assert.match(role, /value="evaluator"/)
   assert.doesNotMatch(role, /team_admin/)
 })
-test('settings uses the existing workflow panel contract, with no second tab set', () => {
-  assert.match(pageHtml('settings/'), /data-settings-tab="workflow" data-hide-tabs="true"/)
+test('setup renders the one-panel team setup for the open team', () => {
+  assert.match(pageHtml('settings/'), /data-setup-team="team-1"/)
 })
 
 const event = () => ({ preventDefault: noop })
@@ -452,26 +470,26 @@ function memberCommand(request, changes = {}) {
 test('invitation command preserves deduplication, payload roles, partial-result accounting and forced refresh', async t => {
   const fixture = memberCommand(async () => response({ results: [{ status: 'sent' }, { status: 'role_mismatch' }] })); t.after(() => fixture.unmount())
   let tree = fixture.render()
-  changeField(tree, 'Email addresses', ' PERSON@EXAMPLE.COM; person@example.com, second@example.com ')
-  changeField(tree, 'Team role', 'evaluator')
+  changeField(tree, 'Invite by email', ' PERSON@EXAMPLE.COM; person@example.com, second@example.com ')
+  changeField(tree, 'Role here', 'entrepreneur')
   tree = fixture.render()
   await nodes(tree).find(node => node.type === 'form').props.onSubmit(event())
   const [url, init] = fixture.calls[0]
   assert.equal(url, '/api/cohorts/team-1/invitations')
   assert.equal(init.method, 'POST')
-  assert.deepEqual(JSON.parse(init.body), { emails: ['person@example.com', 'second@example.com'], role: 'evaluator' })
+  assert.deepEqual(JSON.parse(init.body), { emails: ['person@example.com', 'second@example.com'], role: 'entrepreneur' })
   assert.deepEqual(fixture.calls[1], ['reload', true])
   assert.deepEqual(fixture.notices, [['success', '1 invitation processed'], ['error', '1 invitation need attention']])
-  const field = nodes(fixture.render()).find(node => node.props.label === 'Email addresses')
+  const field = nodes(fixture.render()).find(node => node.props.label === 'Invite by email')
   assert.equal(field.props.children({ id: 'fixture' }).props.value, '')
 })
 test('failed invitation preserves entered values, records inline error, and never refreshes as success', async t => {
   const fixture = memberCommand(async () => response({ error: 'Denied' }, 403)); t.after(() => fixture.unmount())
-  changeField(fixture.render(), 'Email addresses', 'person@example.com')
+  changeField(fixture.render(), 'Invite by email', 'person@example.com')
   await nodes(fixture.render()).find(node => node.type === 'form').props.onSubmit(event())
   const tree = fixture.render()
-  assert.ok(nodes(tree).some(node => node.props.kind === 'error' && node.props.description === 'Denied'))
-  assert.equal(nodes(tree).find(node => node.props.label === 'Email addresses').props.children({ id: 'fixture' }).props.value, 'person@example.com')
+  assert.ok(nodes(tree).some(node => node.props.role === 'alert' && node.props.children === 'Denied'))
+  assert.equal(nodes(tree).find(node => node.props.label === 'Invite by email').props.children({ id: 'fixture' }).props.value, 'person@example.com')
   assert.equal(fixture.calls.length, 1)
 })
 test('a non-manager people command does not initiate protected roster reads', async t => {
@@ -479,74 +497,77 @@ test('a non-manager people command does not initiate protected roster reads', as
   await fixture.settle()
   assert.deepEqual(fixture.calls, [])
 })
-test('member search preserves name/email/organization/role matching and distinguishes no-match from empty roster', t => {
-  const fixture = memberCommand(unexpected, { members: [{ member_id: 'person-1', role: 'entrepreneur', profiles: { full_name: 'Alex', email: 'alex@example.com', organization: 'Example organization' } }] }); t.after(() => fixture.unmount())
+test('member search (shown once the roster is long) matches name, email, organization and role, and tells no-match from empty', t => {
+  const person = (id, changes = {}) => ({ member_id: id, role: 'evaluator', joined_at: '2026-01-02', profiles: { full_name: 'Person ' + id, email: id + '@roster.test', organization: 'Roster' }, ...changes })
+  const members = [person('alex', { role: 'entrepreneur', profiles: { full_name: 'Alex', email: 'alex@example.com', organization: 'Example organization' } }), ...['a', 'b', 'c', 'd', 'e', 'f'].map(id => person(id))]
+  const fixture = memberCommand(unexpected, { members }); t.after(() => fixture.unmount())
+  const search = () => nodes(fixture.render()).find(node => node.type?.name === 'SearchBox')
+  const text = () => nodes(fixture.render()).filter(node => node.type === 'p').map(node => node.props.children).join(' ')
   for (const query of ['ALEX', 'example.com', 'organization', 'entrepreneur']) {
-    changeField(fixture.render(), 'Search members', query)
-    assert.ok(!nodes(fixture.render()).some(node => ['empty', 'no-matches'].includes(node.props.kind)))
+    search().props.onChange(query)
+    assert.ok(nodes(fixture.render()).some(node => node.type === 'table')); assert.doesNotMatch(text(), /No members/)
   }
-  changeField(fixture.render(), 'Search members', 'no such person')
-  assert.ok(nodes(fixture.render()).some(node => node.props.kind === 'no-matches'))
+  search().props.onChange('no such person')
+  assert.match(text(), /No members match this search/)
+  // A short roster needs no search box.
+  const short = memberCommand(unexpected, { members: members.slice(0, 2) }); t.after(() => short.unmount())
+  assert.ok(!nodes(short.render()).some(node => node.type?.name === 'SearchBox'))
+})
+test('removing a member asks first, then deletes and reloads the roster', async t => {
+  const members = [{ member_id: 'person-1', role: 'evaluator', joined_at: '2026-01-02', profiles: { full_name: 'Alex', email: 'alex@example.com' } }]
+  let answer = false
+  stubGlobal(t, 'window', { confirm: () => answer })
+  const fixture = memberCommand(async () => response({ success: true }), { members }); t.after(() => fixture.unmount())
+  const remove = () => nodes(fixture.render()).find(node => node.type?.name === 'Button' && node.props.children === 'Remove')
+  await remove().props.onClick(); assert.deepEqual(fixture.calls, [])
+  answer = true
+  remove().props.onClick(); await new Promise(resolve => setImmediate(resolve))
+  assert.equal(fixture.calls[0][0], '/api/cohorts/team-1/members/person-1'); assert.equal(fixture.calls[0][1].method, 'DELETE')
+  assert.deepEqual(fixture.calls[1], ['reload', true]); assert.deepEqual(fixture.notices, [['success', 'Alex removed']])
 })
 
 function userCreationCommand(request) {
-  const calls = [], notices = [], router = { replace: noop }
+  const calls = [], notices = [], pushes = [], router = { replace: noop, push: href => pushes.push(href) }
   const auth = { loading: false, user: { id: 'user-1' } }
-  const fixture = hookCommandFixture('app/user/teams/page.tsx', 'default', {}, {
+  const fixture = hookCommandFixture('app/user/teams/new/page.tsx', 'default', {}, {
     '@/components/layout/auth-provider': { useAuth: () => auth },
     'next/navigation': { useRouter: () => router },
-    '@/lib/workspace/user-team-cohorts-client': { fetchUserTeamCohorts: async () => { calls.push(['list']); return [] } },
     '@/lib/api-client': { authFetch: async (url, init) => { calls.push([url, init]); return request(url, init) } },
     sonner: { toast: { success: message => notices.push(message), error: message => notices.push(message) } },
   })
-  return { ...fixture, calls, notices }
+  return { ...fixture, calls, notices, pushes }
 }
-async function openCreation(fixture) {
-  const tree = await fixture.settle()
-  nodes(tree).find(node => node.type?.name === 'Button' && node.props.onClick).props.onClick()
-  return nodes(fixture.render()).find(node => node.type?.name === 'CreateTeamDialog')
-}
-test('personal creation keeps its other-program contract, trims inputs, closes and reloads after success', async t => {
+const submitNewTeam = fixture => nodes(fixture.render()).find(node => node.type === 'form').props.onSubmit(event())
+test('new team sends a trimmed name, the chosen scoring and an end-of-day closing date, then opens its Setup', async t => {
   const fixture = userCreationCommand(async () => response({ cohort })); t.after(() => fixture.unmount())
-  let dialog = await openCreation(fixture)
-  dialog.props.onNameChange(' New team '); dialog.props.onDescriptionChange(' Description ')
-  dialog = nodes(fixture.render()).find(node => node.type?.name === 'CreateTeamDialog')
-  await dialog.props.onSubmit(event())
-  const [url, init] = fixture.calls[1]
-  assert.equal(url, '/api/cohorts')
-  assert.equal(init.method, 'POST')
-  assert.deepEqual(JSON.parse(init.body), { name: 'New team', description: 'Description', program_type: 'other' })
-  assert.deepEqual(fixture.calls[2], ['list'])
-  assert.ok(!nodes(fixture.render()).some(node => node.type?.name === 'CreateTeamDialog'))
-  assert.deepEqual(fixture.notices, ['Team created'])
+  changeField(fixture.render(), 'Team name', ' New team '); changeField(fixture.render(), 'Closes', '2027-01-16')
+  nodes(fixture.render()).find(node => node.type?.name === 'ModeSwitch').props.onChange('hybrid')
+  await submitNewTeam(fixture)
+  const [url, init] = fixture.calls[0]
+  assert.equal(url, '/api/cohorts'); assert.equal(init.method, 'POST')
+  assert.deepEqual(JSON.parse(init.body), { name: 'New team', program_type: 'other', evaluation_mode_policy: 'locked', locked_evaluation_mode: 'hybrid', submission_closes_at: new Date('2027-01-16T23:59:00').toISOString() })
+  assert.deepEqual(fixture.pushes, ['/user/teams/team-1/settings']); assert.deepEqual(fixture.notices, ['Team created'])
 })
-test('personal creation failure keeps values/error in the dialog; blank names make no request', async t => {
+test('new team failure keeps the name and shows the error; a blank name makes no request', async t => {
   const fixture = userCreationCommand(async () => response({ error: 'Denied' }, 403)); t.after(() => fixture.unmount())
-  let dialog = await openCreation(fixture)
-  await dialog.props.onSubmit(event())
-  assert.equal(fixture.calls.length, 1)
-  dialog.props.onNameChange(' Team ')
-  dialog = nodes(fixture.render()).find(node => node.type?.name === 'CreateTeamDialog')
-  await dialog.props.onSubmit(event())
-  dialog = nodes(fixture.render()).find(node => node.type?.name === 'CreateTeamDialog')
-  assert.equal(dialog.props.error, 'Denied')
-  assert.equal(dialog.props.name, ' Team ')
-  assert.equal(dialog.props.busy, false)
-  assert.deepEqual(JSON.parse(fixture.calls[1][1].body), { name: 'Team', description: null, program_type: 'other' })
+  await submitNewTeam(fixture)
+  assert.equal(fixture.calls.length, 0)
+  changeField(fixture.render(), 'Team name', ' Team ')
+  await submitNewTeam(fixture)
+  const field = nodes(fixture.render()).find(node => node.type?.name === 'Field' && node.props.label === 'Team name')
+  assert.equal(field.props.error, 'Denied'); assert.equal(field.props.children({ id: 'fixture' }).props.value, ' Team ')
+  assert.deepEqual(JSON.parse(fixture.calls[0][1].body), { name: 'Team', program_type: 'other', evaluation_mode_policy: 'locked', locked_evaluation_mode: 'ai', submission_closes_at: null })
+  assert.deepEqual(fixture.pushes, [])
 })
-test('pending personal creation guards the owner close command until the request settles', async t => {
+test('a pending new team request is not sent twice', async t => {
   const pending = deferred()
   const fixture = userCreationCommand(() => pending.promise); t.after(() => fixture.unmount())
-  let dialog = await openCreation(fixture)
-  dialog.props.onNameChange('Team')
-  dialog = nodes(fixture.render()).find(node => node.type?.name === 'CreateTeamDialog')
-  const request = dialog.props.onSubmit(event())
-  dialog = nodes(fixture.render()).find(node => node.type?.name === 'CreateTeamDialog')
-  assert.equal(dialog.props.busy, true)
-  dialog.props.onClose()
-  assert.ok(nodes(fixture.render()).some(node => node.type?.name === 'CreateTeamDialog'))
+  changeField(fixture.render(), 'Team name', 'Team')
+  const request = submitNewTeam(fixture)
+  await submitNewTeam(fixture)
+  assert.equal(fixture.calls.length, 1)
   pending.resolve(response({ cohort })); await request
-  assert.ok(!nodes(fixture.render()).some(node => node.type?.name === 'CreateTeamDialog'))
+  assert.deepEqual(fixture.pushes, ['/user/teams/team-1/settings'])
 })
 
 function stubGlobal(t, name, value) {

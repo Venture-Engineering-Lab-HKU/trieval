@@ -7,7 +7,7 @@ const evaluationSteps = [
   ['Write the report', 'Opinions, actions and evidence'],
 ] as const
 
-function activeStepIndex(currentStep: string | null | undefined, messages: string[]) {
+export function activeStepIndex(currentStep: string | null | undefined, messages: string[]) {
   const signal = [currentStep || '', ...messages].join(' ').toLowerCase()
   if (/report|writ/.test(signal)) return 3
   if (/review|judge|scor/.test(signal)) return 2

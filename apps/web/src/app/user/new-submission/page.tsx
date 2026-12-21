@@ -4,35 +4,25 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { AlertTriangle, CheckCircle2, RotateCcw } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
-import { Field } from '@/components/ui/field'
-import { NativeSelect } from '@/components/ui/native-select'
-import { SubmissionJudgeCard } from '@/components/submissions/submission-judge-card'
-import { SubmissionCreationProgress } from '@/components/submissions/submission-creation-progress'
-import { ReportDisplayFieldPicker } from '@/components/evaluation/report-display-field-picker'
-import { useReportDisplayPreferences } from '@/components/evaluation/use-report-display-preferences'
+import { ArrowRight, Plus } from 'lucide-react'
 import { useAuth } from '@/components/layout/auth-provider'
+import { PageFrame } from '@/components/layout/page-frame'
+import { Button } from '@/components/ui/button'
+import { NativeSelect } from '@/components/ui/native-select'
+import { ProgressBar } from '@/components/ui/score'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Textarea } from '@/components/ui/textarea'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { createUploadAttempt } from '@/lib/workspace/uploads'
-import { PageLoader } from '@/components/layout/page-loader'
-import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
-import { formatEvaluationMode } from '@/lib/workspace/branches'
 import { resolveFileContentType } from '@/lib/workspace/materials'
-import {
-  SubmissionFormSection,
-  SubmissionOptionCards,
-  SubmissionWizardPage,
-  SubmissionWizardPanel,
-  SubmissionWizardSidebar,
-  SubmissionWizardFooter,
-  SubmissionWizardSurface,
-} from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
+import { evaluationModeLabel, JudgeNames, JudgePickerDialog, ModeSwitch, runDone, runFailed, ScoringOption, ScoringRunList, type ScoringRun } from '@/components/submissions/new-submission-parts'
 import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
-import { SUBMISSION_SCORING_TEXT, submissionScoring } from '@/lib/workspace/submissions/scoring-method'
+
+// New submission on one page (owner-approved redesign, 21 December 2026): add
+// decks, check who scores them, press one button. The button creates each
+// submission and starts its scoring; progress then shows per deck.
 
 type JudgeOption = {
   reviewer_id: string
@@ -50,14 +40,6 @@ type JudgeOption = {
   persona_type?: string | null
 }
 
-type EvaluationJobEvent = {
-  event_id: string
-  step: string
-  status: 'pending' | 'running' | 'completed' | 'failed'
-  message: string
-  created_at: string
-}
-
 type EvaluationJobPayload = {
   job_id: string
   status: 'queued' | 'running' | 'completed' | 'failed' | 'partial'
@@ -65,7 +47,7 @@ type EvaluationJobPayload = {
   error_message?: string | null
 }
 
-type Phase = 'form' | 'setup' | 'progress'
+type Phase = 'form' | 'queued' | 'progress'
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 
 type TeamContext = {
@@ -120,10 +102,13 @@ export default function UserNewSubmissionPage() {
 
   const [phase, setPhase] = useState<Phase>('form')
 
-  // Form state
+  // What is being submitted
   const [shelfItems, setShelfItems] = useState<ShelfItem[]>([])
+  const [names, setNames] = useState<Record<string, string>>({})
   const [shelfPreparing, setShelfPreparing] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+
+  // Where it goes and who scores it
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
   const [teamContextsLoading, setTeamContextsLoading] = useState(true)
   const [teamContextsError, setTeamContextsError] = useState<string | null>(null)
@@ -131,52 +116,50 @@ export default function UserNewSubmissionPage() {
   const [profileError, setProfileError] = useState(false)
   const [profiles, setProfiles] = useState<EvaluationProfileOption[]>([DEFAULT_PROFILE_OPTION])
   const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
-
-  // IDs from created submission(s)
-  const [branchIds, setBranchIds] = useState<string[]>([])
-  const [submissionId, setSubmissionId] = useState<string | null>(null)
-
-  // Form — evaluation type
   const [evaluationType, setEvaluationType] = useState<'ai' | 'human' | 'hybrid'>('ai')
-
-  // Setup state
   const [judges, setJudges] = useState<JudgeOption[]>([])
   const [reviewerState, setReviewerState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
   const [reviewerReload, setReviewerReload] = useState(0)
-  const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
-  const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
+  // Null until the person changes the panel: the template's own judges apply.
+  const [customJudgeIds, setCustomJudgeIds] = useState<string[] | null>(null)
+  const [judgeDialogOpen, setJudgeDialogOpen] = useState(false)
   const [evaluationNotes, setEvaluationNotes] = useState('')
-  const [starting, setStarting] = useState(false)
-  const { visibleOutputFields, toggleOutputField } = useReportDisplayPreferences()
 
-  // Progress state
-  const [activeJobId, setActiveJobId] = useState<string | null>(null)
-  const [activeJob, setActiveJob] = useState<EvaluationJobPayload | null>(null)
-  const [jobEvents, setJobEvents] = useState<EvaluationJobEvent[]>([])
-  const [retryingJob, setRetryingJob] = useState(false)
-  const [resumedTitle, setResumedTitle] = useState('')
-  const activeJobStatus = activeJob?.status
+  // Scoring progress, one entry per deck
+  const [runs, setRuns] = useState<ScoringRun[]>([])
+  const [retryingId, setRetryingId] = useState<string | null>(null)
+
   const selectedTeam = teamContexts.find((team) => team.team_id === selectedTeamId) || null
+  const independent = selectedTeamId === 'independent'
   const lockedMode = selectedTeam?.evaluation_mode_policy === 'locked'
     ? selectedTeam.locked_evaluation_mode
     : null
+  const requestedMode = lockedMode || evaluationType
   const selectedProfile = useMemo(
     () => profiles.find((profile) => profile.profile_id === selectedProfileId) || profiles[0] || DEFAULT_PROFILE_OPTION,
     [profiles, selectedProfileId]
   )
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
-  const usesDefaultPitchTemplate = selectedTeamId === 'independent' && selectedProfile.profile_id === SYSTEM_PROFILE_ID
-  // The default template runs the tested Jev questions (scoring-config.ts): 10 judges, 4 parts, one panel score.
-  const jevPanelTemplate = usesDefaultPitchTemplate
-  const scoring = submissionScoring({ independent: selectedTeamId === 'independent', defaultTemplate: usesDefaultPitchTemplate, manual: judgeSelection === 'manual', judgeIds: selectedJudgeIds })
-  const independentJudgePool = useMemo(() => {
-    if (selectedTeamId !== 'independent' || selectedProfileJudgeIds.length === 0) return judges
+  // The default template runs the tested panel: its judges are sent by id.
+  const usesDefaultPitchTemplate = independent && selectedProfile.profile_id === SYSTEM_PROFILE_ID
+  const judgePool = useMemo(() => {
+    if (!independent || selectedProfileJudgeIds.length === 0) return judges
     const candidateIds = new Set(selectedProfileJudgeIds)
     return judges.filter((judge) => candidateIds.has(judge.reviewer_id))
-  }, [judges, selectedProfileJudgeIds, selectedTeamId])
+  }, [judges, selectedProfileJudgeIds, independent])
+  // A template that names its judges sends them by id, as does a panel the person changed.
+  const templateSendsJudges = usesDefaultPitchTemplate || (selectedProfile.judge_selection === 'manual' && selectedProfileJudgeIds.length > 0)
+  const judgeSelection: 'random' | 'manual' = independent && (templateSendsJudges || customJudgeIds) ? 'manual' : 'random'
+  const selectedJudgeIds = useMemo(() => {
+    const available = new Set(judgePool.map((judge) => judge.reviewer_id))
+    if (customJudgeIds) return customJudgeIds.filter((id) => available.has(id))
+    return judgeSelection === 'manual' ? judgePool.map((judge) => judge.reviewer_id) : []
+  }, [customJudgeIds, judgePool, judgeSelection])
+  const panelJudges = judgeSelection === 'manual' ? judgePool.filter((judge) => selectedJudgeIds.includes(judge.reviewer_id)) : judgePool
+  const itemName = (item: ShelfItem) => names[item.id]?.trim() || getShelfItemName(item)
 
   useEffect(() => {
-    if (phase !== 'setup' || !userId) return
+    if (phase !== 'form' || !userId || teamContextsLoading || requestedMode === 'human') return
     let cancelled = false
     setReviewerState('loading')
     const reviewerUrl = selectedTeamId !== 'independent'
@@ -189,14 +172,8 @@ export default function UserNewSubmissionPage() {
       .then((payload) => {
         if (!Array.isArray(payload.data)) throw new Error('Invalid reviewer response')
         if (cancelled) return
+        setJudges(payload.data as JudgeOption[])
         setReviewerState('ready')
-        const nextJudges = payload.data as JudgeOption[]
-        setJudges(nextJudges)
-        const availableIds = new Set(nextJudges.map((judge) => judge.reviewer_id))
-        setSelectedJudgeIds((currentIds) => currentIds.filter((id) => availableIds.has(id)))
-        if (usesDefaultPitchTemplate) {
-          setJudgeSelection('manual')
-        }
       })
       .catch(() => {
         if (cancelled) return
@@ -204,32 +181,37 @@ export default function UserNewSubmissionPage() {
         setReviewerState('unavailable')
       })
     return () => { cancelled = true }
-  }, [phase, selectedProfileId, selectedTeamId, userId, reviewerReload, usesDefaultPitchTemplate])
+  }, [phase, selectedProfileId, selectedTeamId, userId, reviewerReload, teamContextsLoading, requestedMode])
 
+  // Poll every deck that is still being scored.
+  const pendingJobs = runs.filter((run) => run.jobId && !runDone(run) && !runFailed(run)).map((run) => run.jobId).join(',')
   useEffect(() => {
-    if (!activeJobId || !activeJobStatus) return
-    if (activeJobStatus === 'completed' || activeJobStatus === 'failed' || activeJobStatus === 'partial') return
+    if (!pendingJobs) return
     let cancelled = false
-
+    const jobIds = pendingJobs.split(',')
     const tick = async () => {
-      try {
-        const res = await authFetch(`/api/user/evaluation-jobs/${activeJobId}`)
-        if (!res.ok || cancelled) return
-        const payload = await res.json()
-        setActiveJob(payload.job || null)
-        setJobEvents(payload.events || [])
-      } catch {
-        // silently continue polling
-      }
+      await Promise.all(jobIds.map(async (jobId) => {
+        try {
+          const res = await authFetch(`/api/user/evaluation-jobs/${jobId}`)
+          if (!res.ok || cancelled) return
+          const payload = await res.json() as { job?: EvaluationJobPayload | null; events?: Array<{ message: string }> }
+          const job = payload.job
+          if (!job || cancelled) return
+          setRuns((current) => current.map((run) => run.jobId === jobId
+            ? { ...run, status: job.status, currentStep: job.current_step, messages: (payload.events || []).map((event) => event.message), error: job.error_message || null }
+            : run))
+        } catch {
+          // keep polling
+        }
+      }))
     }
-
-    tick()
+    void tick()
     const interval = window.setInterval(tick, 2500)
     return () => {
       cancelled = true
       window.clearInterval(interval)
     }
-  }, [activeJobId, activeJobStatus])
+  }, [pendingJobs])
 
   useEffect(() => {
     if (authLoading) return
@@ -258,32 +240,21 @@ export default function UserNewSubmissionPage() {
       })
       .catch(() => {
         setTeamContexts([])
-        setTeamContextsError('Teams could not be loaded. You can still create an independent submission.')
+        setTeamContextsError('Your teams could not be loaded. You can still score a deck of your own.')
       })
       .finally(() => setTeamContextsLoading(false))
   }, [authLoading, router, userId])
 
+  // A reload of the progress address picks the tracked deck up again.
   useEffect(() => {
     if (!userId) return
     const params = new URLSearchParams(window.location.search)
     const jobId = params.get('job_id')
     if (!jobId) return
-
-    const branchId = params.get('branch_id')
-    const restoredSubmissionId = params.get('submission_id')
-    const title = params.get('title')?.trim() || 'Submission'
-    setActiveJobId(jobId)
-    setActiveJob({ job_id: jobId, status: 'queued', current_step: 'preparing' })
-    setJobEvents([{
-      event_id: `resume-${jobId}`,
-      step: 'preparing',
-      status: 'running',
-      message: 'Restoring evaluation progress',
-      created_at: new Date().toISOString(),
+    setRuns([{
+      deckId: params.get('branch_id') || jobId, name: params.get('title')?.trim() || 'Submission',
+      submissionId: params.get('submission_id'), jobId, status: 'queued', currentStep: 'preparing', messages: [], error: null,
     }])
-    setBranchIds(branchId ? [branchId] : [])
-    setSubmissionId(restoredSubmissionId)
-    setResumedTitle(title)
     setPhase('progress')
   }, [userId])
 
@@ -303,44 +274,69 @@ export default function UserNewSubmissionPage() {
   }, [authLoading, userId])
 
   useEffect(() => {
-    if (lockedMode) {
-      setEvaluationType(lockedMode)
-    }
-    setSelectedJudgeIds([])
-  }, [lockedMode, selectedTeamId])
+    if (lockedMode) setEvaluationType(lockedMode)
+  }, [lockedMode])
 
-  useEffect(() => {
-    if (selectedTeamId !== 'independent') return
-
-    if (usesDefaultPitchTemplate) {
-      setJudgeSelection('manual')
-      setSelectedJudgeIds([])
-      return
-    }
-
-    if (selectedProfile.judge_selection === 'manual' && selectedProfileJudgeIds.length > 0) {
-      setJudgeSelection('manual')
-      setSelectedJudgeIds([])
-      return
-    }
-
-    setJudgeSelection('random')
-    setSelectedJudgeIds([])
-  }, [selectedProfile.judge_selection, selectedProfileJudgeIds, selectedTeamId, usesDefaultPitchTemplate])
+  // A different team or template brings its own judges.
+  useEffect(() => { setCustomJudgeIds(null) }, [selectedTeamId, selectedProfileId])
 
   const completedShelfItems = useRef(new Map<string, { submissionId: string; deckId: string }>())
   const submissionInFlight = useRef(false)
 
+  const startScoring = async (decks: Array<{ deckId: string; name: string; submissionId: string | null }>) => {
+    const body = {
+      mode: 'standard',
+      evaluation_depth: 'detailed',
+      reviewer_selection: judgeSelection,
+      judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+      avoid_previous_judges: false,
+      user_notes: evaluationNotes.trim() || null,
+      evaluation_profile_id: independent ? selectedProfile.profile_id : null,
+    }
+    type EvalResult = { ok: boolean; job_id?: string; status?: EvaluationJobPayload['status']; error?: string }
+    // Every deck starts at once; one failing to start does not stop the others.
+    const results = await Promise.allSettled(decks.map((deck) =>
+      authFetch(`/api/user/versions/${deck.deckId}/evaluate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }).then((res) => res.json().catch(() => ({})).then((payload: Record<string, unknown>) => ({ ok: res.ok, ...payload }) as EvalResult))
+    ))
+    const nextRuns: ScoringRun[] = decks.map((deck, index) => {
+      const result = results[index]
+      const started = result.status === 'fulfilled' && result.value.ok && result.value.job_id ? result.value : null
+      return {
+        ...deck,
+        jobId: started?.job_id || null,
+        status: started ? started.status || 'queued' : 'failed',
+        currentStep: started ? 'preparing' : null,
+        messages: [],
+        error: started ? null : (result.status === 'fulfilled' && result.value.error) || 'Scoring could not start for this deck.',
+      }
+    })
+    const first = nextRuns.find((run) => run.jobId)
+    if (!first) throw new Error(nextRuns[0]?.error || 'Could not start scoring')
+    setRuns(nextRuns)
+    setPhase('progress')
+    const params = new URLSearchParams({ job_id: first.jobId!, title: first.name, branch_id: first.deckId })
+    if (first.submissionId) params.set('submission_id', first.submissionId)
+    router.replace(`/user/new-submission?${params.toString()}`, { scroll: false })
+  }
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (shelfItems.length === 0) { toast.error('Add at least one file or link'); return }
+    if (shelfItems.length === 0) { toast.error('Add at least one deck'); return }
+    if (requestedMode !== 'human' && judgeSelection === 'manual' && selectedJudgeIds.length < 3) {
+      toast.error(reviewerState === 'ready' ? 'Choose at least 3 judges' : 'The judges are not loaded yet')
+      return
+    }
     if (submissionInFlight.current) return
     submissionInFlight.current = true
     setSubmitting(true)
+    const created: Array<{ deckId: string; name: string; submissionId: string | null }> = []
     let firstSubmissionId: string | null = null
     const collectedBranchIds: string[] = []
     let activeUploads: ReturnType<typeof createUploadAttempt> | undefined
-    const requestedMode = lockedMode || evaluationType
 
     try {
       for (const item of shelfItems) {
@@ -354,7 +350,7 @@ export default function UserNewSubmissionPage() {
         activeUploads = uploads
         const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
         const common = {
-          team_name: getShelfItemName(item),
+          team_name: itemName(item),
           branch_name: 'Initial version',
           cohort_id: cohortId,
           requested_evaluation_mode: requestedMode,
@@ -475,29 +471,29 @@ export default function UserNewSubmissionPage() {
         }
       }
 
-      setSubmissionId(firstSubmissionId)
-      setBranchIds(collectedBranchIds)
-      if (requestedMode === 'human' && collectedBranchIds.length > 0) {
-        const assignmentIds: string[] = []
-        for (const deckId of collectedBranchIds) {
+      for (const item of shelfItems) {
+        const done = completedShelfItems.current.get(item.id)
+        if (done) created.push({ deckId: done.deckId, name: itemName(item), submissionId: done.submissionId })
+      }
+      if (created.length === 0 || collectedBranchIds.length === 0) throw new Error('Could not create submission')
+
+      if (requestedMode === 'human') {
+        for (const deck of created) {
           const res = await authFetch('/api/human-assignments/self', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ deck_id: deckId, panel_name: 'Self review' }),
+            body: JSON.stringify({ deck_id: deck.deckId, panel_name: 'Self review' }),
           })
           const payload = await res.json().catch(() => ({}))
           if (!res.ok || !payload.assignment_id) {
             throw new Error(payload.error || 'Could not start human review')
           }
-          assignmentIds.push(payload.assignment_id)
         }
-        if (assignmentIds.length > 1) {
-          toast.success(`Created ${assignmentIds.length} human reviews.`)
-        }
-        setPhase('setup')
+        setRuns(created.map((deck) => ({ ...deck, jobId: null, status: 'queued', currentStep: null, messages: [], error: null })))
+        setPhase('queued')
         return
       }
-      setPhase('setup')
+      await startScoring(created)
     } catch (error) {
       let failure = error
       try { await activeUploads?.fail(error) } catch (cleanupError) { failure = cleanupError }
@@ -508,584 +504,177 @@ export default function UserNewSubmissionPage() {
     }
   }
 
-  const toggleJudge = (id: string) => {
-    if (selectedJudgeIds.includes(id)) {
-      setSelectedJudgeIds(selectedJudgeIds.filter((j) => j !== id))
-    } else {
-      setSelectedJudgeIds([...selectedJudgeIds, id])
-    }
-  }
-
-  const handleStartEvaluation = async () => {
-    if (branchIds.length === 0) { toast.error('No version found'); return }
-    const effectiveJudgeSelection = judgeSelection
-    if (effectiveJudgeSelection === 'manual' && selectedJudgeIds.length < 3) {
-      toast.error('Choose at least 3 judges')
-      return
-    }
-
-    setStarting(true)
+  const handleRetry = async (run: ScoringRun) => {
+    if (!run.jobId) return
+    setRetryingId(run.jobId)
     try {
-      const body = {
-        mode: 'standard',
-        evaluation_depth: 'detailed',
-        reviewer_selection: effectiveJudgeSelection,
-        judge_ids: effectiveJudgeSelection === 'manual' ? selectedJudgeIds : [],
-        avoid_previous_judges: false,
-        user_notes: evaluationNotes.trim() || null,
-        evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
-      }
-
-      // Fire all deck evaluations in parallel
-      const results = await Promise.allSettled(
-        branchIds.map((id) =>
-          authFetch(`/api/user/versions/${id}/evaluate`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-          }).then((res) => res.json().then((p: Record<string, unknown>) => ({ ok: res.ok, ...p })))
-        )
-      )
-
-      type EvalResult = { ok: boolean; job_id: string; status: EvaluationJobPayload['status']; error?: string }
-      const successes = results
-        .filter((r): r is PromiseFulfilledResult<EvalResult> => r.status === 'fulfilled' && (r.value as EvalResult).ok)
-        .map((r) => r.value)
-
-      if (successes.length === 0) {
-        const first = results[0]
-        const msg = first.status === 'fulfilled'
-          ? ((first.value as EvalResult).error || 'Could not start evaluation')
-          : 'Could not start evaluation'
-        throw new Error(msg)
-      }
-
-      if (successes.length < branchIds.length) {
-        toast.warning(`${successes.length} of ${branchIds.length} evaluations started — some failed`)
-      }
-
-      const first = successes[0]
-      const progressTitle = getShelfItemName(shelfItems[0]) || 'Submission'
-      setActiveJobId(first.job_id)
-      setActiveJob({ job_id: first.job_id, status: first.status || 'queued', current_step: 'preparing' })
-      setJobEvents([{
-        event_id: `local-${first.job_id}`,
-        step: 'preparing',
-        status: 'running',
-        message: branchIds.length > 1
-          ? `Starting ${successes.length} evaluation${successes.length > 1 ? 's' : ''} in parallel`
-          : 'Preparing your evaluation',
-        created_at: new Date().toISOString(),
-      }])
-      setResumedTitle(progressTitle)
-      setPhase('progress')
-      const params = new URLSearchParams({ job_id: first.job_id, title: progressTitle })
-      if (submissionId) params.set('submission_id', submissionId)
-      if (branchIds[0]) params.set('branch_id', branchIds[0])
-      router.replace(`/user/new-submission?${params.toString()}`, { scroll: false })
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Could not start evaluation')
-    } finally {
-      setStarting(false)
-    }
-  }
-
-  const handleRetry = async () => {
-    if (!activeJobId) return
-    setRetryingJob(true)
-    try {
-      const res = await authFetch(`/api/user/evaluation-jobs/${activeJobId}/retry`, { method: 'POST' })
+      const res = await authFetch(`/api/user/evaluation-jobs/${run.jobId}/retry`, { method: 'POST' })
       const payload = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(payload.error || 'Could not retry')
-      setActiveJob({ job_id: activeJobId, status: 'queued', current_step: 'preparing' })
-      setJobEvents([{
-        event_id: `retry-${activeJobId}`,
-        step: 'preparing',
-        status: 'running',
-        message: 'Preparing your evaluation',
-        created_at: new Date().toISOString(),
-      }])
+      setRuns((current) => current.map((item) => item.jobId === run.jobId ? { ...item, status: 'queued', currentStep: 'preparing', messages: [], error: null } : item))
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not retry')
     } finally {
-      setRetryingJob(false)
+      setRetryingId(null)
     }
   }
 
-  const goToSubmission = () => {
-    if (branchIds.length > 1) {
-      router.push('/user/submissions')
-      return
-    }
-    if (submissionId) {
-      router.push(`/user/submissions/${submissionId}`)
-    } else {
-      router.push('/user/submissions')
-    }
+  const toggleJudge = (id: string) => {
+    setCustomJudgeIds(selectedJudgeIds.includes(id) ? selectedJudgeIds.filter((judgeId) => judgeId !== id) : [...selectedJudgeIds, id])
   }
 
-  const renderManualJudgePicker = (availableJudges: JudgeOption[], description: string, emptyMessage: string) => (
-    <section className="min-w-0">
-      <div className="flex min-w-0 flex-wrap items-end justify-between gap-2">
-        <div className="min-w-0"><h3 className="text-[1.0625rem] font-extrabold leading-[1.375rem]">Judges</h3><p className="mt-1 text-sm font-semibold text-muted-foreground">{description}</p></div>
-        <span className="shrink-0 text-sm font-extrabold text-muted-foreground">
-          {selectedJudgeIds.length} of {availableJudges.length} selected
-        </span>
-      </div>
-      <div className="mt-3 grid gap-2 @sm:grid-cols-2">
-        {reviewerState === 'loading' ? (
-          <p role="status" className="col-span-full text-sm text-muted-foreground">Loading reviewers…</p>
-        ) : reviewerState === 'unavailable' ? (
-          <div role="alert" className="col-span-full space-y-3 rounded-[var(--radius-control)] border border-border p-4">
-            <p className="text-sm text-destructive">Reviewers could not be loaded.</p>
-            <Button type="button" variant="outline" onClick={() => setReviewerReload((value) => value + 1)}>Retry reviewers</Button>
-          </div>
-        ) : availableJudges.length === 0 ? (
-          <p className="col-span-full rounded-[var(--radius-control)] bg-muted/40 p-4 text-sm text-muted-foreground">{emptyMessage}</p>
-        ) : availableJudges.map((judge) => (
-          <SubmissionJudgeCard
-            key={judge.reviewer_id}
-            judge={judge}
-            selected={selectedJudgeIds.includes(judge.reviewer_id)}
-            disabled={false}
-            compact
-            onToggle={() => toggleJudge(judge.reviewer_id)}
-            showCustomBadge
-          />
-        ))}
-      </div>
-    </section>
+  if (!authLoading && !user) return null
+  const loading = authLoading || teamContextsLoading
+  const deckCount = shelfItems.length
+  const decksLabel = `${deckCount} ${deckCount === 1 ? 'deck' : 'decks'}`
+  const header = (title: string, detail: string) => (
+    <header>
+      <h1 className="break-words text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">{title}</h1>
+      <p className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">{detail}</p>
+    </header>
   )
 
-  if (authLoading) return <PageLoader label="Opening form" />
-  if (!user) return null
-  if (teamContextsLoading) {
+  // ─── Sent to people: nothing runs now ──────────────────────────────────────
+  if (phase === 'queued') {
     return (
-      <PageLoadingSkeleton label="Preparing submission form" maxWidthClassName="max-w-[1720px]" statCount={0} actionCount={0}>
-        <SkeletonPanel rows={4} />
-      </PageLoadingSkeleton>
+      <PageFrame width="standard" contentClassName="space-y-6">
+        {header(`${runs.length === 1 ? 'Deck' : `${runs.length} decks`} sent for review`, 'People will score them. You will see each report on Submissions when it is ready.')}
+        <ul aria-label="Decks sent for review" className="min-w-0 rounded-[1.25rem] border border-border bg-card px-6 py-1.5">
+          {runs.map((run) => (
+            <li key={run.deckId} className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-border py-4.5 last:border-b-0">
+              <strong className="min-w-0 break-words text-base font-extrabold">{run.name}</strong>
+              <span className="text-[0.8125rem] font-bold text-muted-foreground">Waiting for a reviewer</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button asChild variant="outline" className="h-10 font-bold"><a href="/user/new-submission"><Plus className="size-4" />Score more decks</a></Button>
+          <Button asChild variant="outline" className="h-10 font-bold"><Link href="/user/submissions"><ArrowRight className="size-4" />All submissions</Link></Button>
+        </div>
+      </PageFrame>
     )
   }
 
-  // ─── PHASE: FORM ────────────────────────────────────────────────────────────
-  if (phase === 'form') {
+  // ─── Scoring: one row per deck ─────────────────────────────────────────────
+  if (phase === 'progress') {
+    const ready = runs.filter(runDone).length
+    const stopped = runs.filter(runFailed).length
+    const finished = ready + stopped === runs.length
     return (
-      <SubmissionWizardPage
-        sidebar={
-          <SubmissionWizardSidebar
-            eyebrow="New submission"
-            title="Add the material you want judged"
-            description="Upload documents, images, or videos; paste a supported link; or try an example. Each item becomes its own submission."
-            currentStep={1}
-            stepCount={3}
-            compactOnMobile
-            backHref="/user/submissions"
-            steps={[
-              { label: 'Add material', detail: 'Upload files, import a shared Google Drive file, paste a link, or choose an example.' },
-              { label: 'Set up evaluation', detail: 'Choose a template, evaluation type, and judge panel.' },
-              { label: 'Report', detail: 'Follow progress and open the completed report.' },
-            ]}
-          />
-        }
-      >
-        <SubmissionWizardSurface
-          eyebrow="Submission material"
-          title="Create the submission"
-          variant="plain"
-        >
-          <form className="grid gap-4" onSubmit={handleSubmit} aria-busy={submitting}>
-            {teamContextsError ? (
-              <div className="flex items-start gap-3 rounded-[var(--radius-control)] border border-border bg-muted/40 p-4 text-sm text-muted-foreground" role="alert">
-                <AlertTriangle className="mt-0.5 size-5 shrink-0" />
-                <p>{teamContextsError}</p>
-              </div>
-            ) : null}
-            <div className="grid min-w-0 items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_25rem]">
-              <SubmissionWizardPanel title="Material" meta="Each item becomes its own submission" className="@4xl:min-h-[42.5rem]">
-                <PitchInputShelf
-                  items={shelfItems}
-                  onChange={setShelfItems}
-                  onExtractingChange={setShelfPreparing}
-                  enableGoogleDrive
-                />
-                {shelfItems.length > 0 ? <p className="text-xs font-semibold text-muted-foreground">{shelfItems.length} material {shelfItems.length === 1 ? 'item' : 'items'} added</p> : null}
-              </SubmissionWizardPanel>
-              <SubmissionWizardPanel title="Settings" className="@4xl:sticky @4xl:top-6 @4xl:min-h-[42.5rem]">
-                <div className="space-y-6">
-                <div className="space-y-3">
-                  <Field label="Team (optional)">
-                    {(control) => <NativeSelect {...control} value={selectedTeamId} onChange={(event) => setSelectedTeamId(event.target.value)}>
-                      <option value="independent">No team — submit independently</option>
-                      {teamContexts.map((team) => <option key={team.team_id} value={team.team_id}>{team.name}</option>)}
-                    </NativeSelect>}
-                  </Field>
-                  {selectedTeam ? <p className="text-xs font-medium text-muted-foreground">{selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode ? `Locked to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)} evaluation.` : 'You can choose AI, human, or hybrid evaluation.'}</p> : null}
-                  {!selectedTeam ? <p className="text-xs font-semibold text-muted-foreground">You can choose AI, human or hybrid review. A team can lock this.</p> : null}
-                </div>
-                <SubmissionFormSection title="Evaluation type" description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by your team.` : 'Who reviews the material.'}>
-                  <SubmissionOptionCards
-                    label="Evaluation type"
-                    value={evaluationType}
-                    onChange={(mode) => { if (!lockedMode) setEvaluationType(mode) }}
-                    compactMobile
-                    columnsClassName="grid-cols-1"
-                    options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
-                      value: item,
-                      label: item === 'ai' ? 'AI judges' : item === 'human' ? 'Human review' : 'Hybrid',
-                      description: item === 'ai' ? 'A panel of AI judges scores in minutes.' : item === 'human' ? 'Queue it for human reviewers.' : 'AI scores first, then human reviewers.',
-                    }))}
-                  />
-                </SubmissionFormSection>
-                <section className="border-t border-border pt-5">
-                  <h3 className="text-sm font-extrabold">What happens next</h3>
-                  <ol className="mt-3 grid gap-3 text-xs font-semibold text-muted-foreground">
-                    {[['Choose the profile and judges', 'Independent submissions pick a profile; team submissions use the team’s.'], ['Get your report', 'Each judge’s scores, concerns and actions, plus an action plan.']].map(([item, detail], index) => <li key={item} className="flex gap-2.5"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{index + 2}</span><span><strong className="block text-sm font-extrabold text-foreground">{item}</strong><span className="mt-0.5 block">{detail}</span></span></li>)}
-                  </ol>
-                </section>
-                </div>
-              </SubmissionWizardPanel>
-            </div>
-
-            <SubmissionWizardFooter status={`${shelfItems.length} ${shelfItems.length === 1 ? 'submission' : 'submissions'}${shelfPreparing ? ' · preparing material' : ''}`}>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => router.push('/user/submissions')}
-                className="max-w-full whitespace-normal"
-              >
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                disabled={submitting || shelfPreparing}
-                className="min-w-0 max-w-full whitespace-normal"
-              >
-                {submitting ? 'Uploading...' : shelfPreparing ? 'Preparing...' : (
-                  'Continue to evaluation setup'
-                )}
-              </Button>
-            </SubmissionWizardFooter>
-          </form>
-        </SubmissionWizardSurface>
-      </SubmissionWizardPage>
+      <PageFrame width="standard" contentClassName="space-y-6">
+        {header(finished ? (stopped ? 'Scoring finished' : runs.length === 1 ? 'Report ready' : 'Reports ready') : `Scoring ${runs.length === 1 ? 'your deck' : `${runs.length} decks`}`,
+          finished ? 'Every report is also on Submissions.' : 'You can leave this page. Scoring carries on, and reports show up on Home.')}
+        <section className="min-w-0 rounded-[1.25rem] border border-border bg-card px-6 py-5.5">
+          <p role="status" className="mb-3.5 text-[1.625rem] font-black leading-[1.1] tracking-[-0.035em]">{ready} of {runs.length} {runs.length === 1 ? 'report' : 'reports'} ready{stopped ? <span className="ml-3 text-sm font-bold tracking-normal text-destructive">{stopped} failed</span> : null}</p>
+          <ProgressBar value={ready} max={runs.length} label={`${ready} of ${runs.length} reports ready`} />
+        </section>
+        <ScoringRunList runs={runs} retryingId={retryingId} onRetry={(run) => { void handleRetry(run) }} />
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button asChild variant="outline" className="h-10 font-bold"><a href="/user/new-submission"><Plus className="size-4" />Score more decks</a></Button>
+          {selectedTeam?.can_manage
+            ? <Button asChild variant="outline" className="h-10 font-bold"><Link href={`/user/teams/${selectedTeam.team_id}/leaderboard`}><ArrowRight className="size-4" />Go to leaderboard</Link></Button>
+            : <Button asChild variant="outline" className="h-10 font-bold"><Link href="/user/submissions"><ArrowRight className="size-4" />All submissions</Link></Button>}
+        </div>
+      </PageFrame>
     )
   }
 
-  // ─── PHASE: SETUP (human review — no AI runs) ──────────────────────────────
-  if (phase === 'setup' && evaluationType === 'human') {
-    return (
-      <SubmissionWizardPage
-        sidebar={
-          <SubmissionWizardSidebar
-            eyebrow="Submitted for human review"
-            title="Your material is in the queue"
-            description="Human reviewers will be assigned to evaluate the submitted material. You will be notified when their assessment is ready."
-            currentStep={3}
-            stepCount={3}
-            tone="green"
-            steps={[
-              { label: 'Add material', detail: 'Material received' },
-              { label: 'Set up evaluation', detail: 'Human review selected' },
-              { label: 'Review', detail: 'In the queue' },
-            ]}
-          />
-        }
-      >
-        <SubmissionWizardSurface
-          eyebrow="Submitted"
-          title="Submission received"
-          description="Your material has been submitted for human review. There is nothing else you need to do right now."
-        >
-          <div className="grid min-h-[32rem] gap-5 @4xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
-            <div className="flex min-w-0 flex-col justify-center p-4 sm:p-8">
-              <div className="grid size-14 place-items-center rounded-full bg-success-surface"><CheckCircle2 className="size-7 text-success" /></div>
-              <h3 className="mt-5 text-2xl font-bold">Submission received</h3>
-              <p className="mt-2 max-w-xl text-base font-medium leading-6 text-muted-foreground">Your material is in the human review queue. There is nothing else to do right now. We&apos;ll let you know when the reviewers&apos; assessment is ready.</p>
-              <ol className="mt-8 divide-y divide-border">{[
-                ['Submitted', 'Your material has been received and queued', 'Done'],
-                ['Assignment', 'The program team assigns a reviewer panel', 'Next'],
-                ['Review', 'Reviewers evaluate the material with the active rubric', 'Waiting'],
-                ['Report ready', 'Scores and feedback appear on your submission page', 'Waiting'],
-              ].map(([label, detail, status], index) => <li key={label} className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 py-3"><span className={`grid size-7 place-items-center rounded-full text-xs font-bold ${index === 0 ? 'bg-primary text-primary-foreground' : index === 1 ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground'}`}>{index + 1}</span><span><strong className="block text-sm">{label}</strong><span className="block text-xs font-medium text-muted-foreground">{detail}</span></span><strong className="text-xs">{status}</strong></li>)}</ol>
-            </div>
-            <aside className="min-w-0 rounded-[var(--radius-panel)] border border-border p-5"><div className="flex items-center justify-between"><h3 className="text-lg font-bold">Submissions</h3><span className="text-xs font-semibold text-muted-foreground">{shelfItems.length} {shelfItems.length === 1 ? 'submission' : 'submissions'}</span></div><ul className="mt-4 divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="flex items-center gap-3 py-3"><span className="grid size-9 place-items-center rounded-[var(--radius-control)] bg-muted text-[0.65rem] font-bold">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0 flex-1"><strong className="block truncate text-xs">{getShelfItemName(item)}</strong><span className="mt-0.5 block text-xs font-medium text-muted-foreground">Ready for review</span></span><span className="text-xs font-semibold text-muted-foreground">In queue</span></li>)}</ul></aside>
-          </div>
-          <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><span className="text-xs font-semibold text-muted-foreground">Human review · usually takes a few days</span><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => router.push('/user/submissions')}>Back to submissions</Button><Button type="button" onClick={goToSubmission}>Go to submission</Button></div></footer>
-        </SubmissionWizardSurface>
-      </SubmissionWizardPage>
-    )
-  }
-
-  // ─── PHASE: SETUP ───────────────────────────────────────────────────────────
-  if (phase === 'setup') {
-    return (
-      <SubmissionWizardPage
-        sidebar={
-          <SubmissionWizardSidebar
-            eyebrow="New submission"
-            title="Choose who judges it"
-            description="Independent submissions choose the reusable review setup here; team submissions use the team profile."
-            currentStep={2}
-            stepCount={3}
-            steps={[
-              { label: 'Add material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
-              {
-                label: 'Set up evaluation',
-                detail: jevPanelTemplate
-                  ? 'Jev reads the deck once; each judge scores it from their own questions.'
-                  : 'Jev reads the deck once; each judge scores it from questions written for your rubric and judges.',
-              },
-              {
-                label: 'Report',
-                detail: jevPanelTemplate
-                  ? 'You get a panel score, each judge\u2019s score on four parts, strengths, concerns and fixes.'
-                  : 'You get a panel score, each judge\u2019s score on your criteria, strengths, concerns and fixes.',
-              },
-            ]}
-          />
-        }
-      >
-        <SubmissionWizardSurface
-          eyebrow="Judge panel"
-          title="Set up evaluation"
-          description={`Evaluating ${shelfItems.length} submission${shelfItems.length !== 1 ? 's' : ''}`}
-          variant="plain"
-        >
-          <div className="grid min-w-0 items-start gap-5 @4xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
-            <SubmissionWizardPanel title="Judge panel" meta={usesDefaultPitchTemplate ? 'Pitch Deck template' : selectedProfile.name}>
-            <div className="min-w-0 space-y-6">
-            {scoring ? <p data-scoring={scoring} className={`rounded-[var(--radius-control)] px-3 py-2 text-sm font-bold ${scoring === 'panel' ? 'bg-success-surface' : 'bg-neutral-surface'}`}>{SUBMISSION_SCORING_TEXT[scoring]}</p> : null}
-            {selectedTeamId === 'independent' ? (
-              <>
-                {profileError ? <p role="alert" className="rounded-[var(--radius-control)] border border-border p-4 text-sm text-destructive">Evaluation profiles could not be loaded. Venture Pitch Review remains available.</p> : null}
-                <section className="min-w-0">
-                    <Field label="Evaluation profile">
-                      {(control) => <NativeSelect {...control}
-                        value={selectedProfileId}
-                        onChange={(event) => setSelectedProfileId(event.target.value)}
-                      >
-                        {profiles.map((profile) => (
-                          <option key={profile.profile_id} value={profile.profile_id}>
-                            {profile.name}
-                          </option>
-                        ))}
-                      </NativeSelect>}
-                    </Field>
-                    <p className="mt-3 text-sm font-semibold leading-5 text-muted-foreground">
-                      {jevPanelTemplate
-                        ? 'Four parts (Novelty, Market, Solution, Team), scored by each judge from their own questions, then one panel score.'
-                        : selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
-                    </p>
-                    <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-3">
-                      <p className="text-xs font-semibold text-muted-foreground">
-                        {selectedProfileJudgeIds.length > 0
-                          ? `Profile pool: ${selectedProfileJudgeIds.length} judge${selectedProfileJudgeIds.length === 1 ? '' : 's'} available for this submission.`
-                          : 'No fixed profile pool; use the available evaluator pool.'}
-                      </p>
-                      <Button asChild variant="link" className="h-auto min-h-0 p-0 font-extrabold">
-                        <Link href="/user/evaluation-profiles">Manage profiles</Link>
-                      </Button>
-                    </div>
-                </section>
-
-                {usesDefaultPitchTemplate ? (
-                  renderManualJudgePicker(
-                    independentJudgePool,
-                    'Select at least 3 judges. Add more when you want a broader range of opinions.',
-                    'The default judges are not available right now. Try loading them again.'
-                  )
-                ) : (
-                  <>
-                    <SubmissionFormSection
-                      title="Judge selection"
-                      description={selectedProfileJudgeIds.length > 0
-                        ? 'Use the judge panel saved in this profile or choose at least three judges yourself.'
-                        : 'Use the available evaluator pool or choose at least three reviewers.'}
-                    >
-                      <SubmissionOptionCards
-                        label="Judge selection"
-                        value={judgeSelection}
-                        onChange={setJudgeSelection}
-                        columnsClassName="md:grid-cols-2"
-                        options={[
-                          {
-                            value: 'random',
-                            label: selectedProfileJudgeIds.length > 0 ? 'Use profile judge panel' : 'Use available judge panel',
-                            description: selectedProfileJudgeIds.length > 0
-                              ? 'Apply the judge configuration saved in this profile.'
-                              : 'Let the active evaluation setup choose the panel.',
-                          },
-                          {
-                            value: 'manual',
-                            label: 'Choose judges',
-                            description: selectedProfileJudgeIds.length > 0
-                              ? 'Pick at least 3 judges from the profile pool.'
-                              : 'Pick at least 3 judges from the available panel.',
-                          },
-                        ]}
-                      />
-                    </SubmissionFormSection>
-
-                    {judgeSelection === 'manual' ? renderManualJudgePicker(
-                      independentJudgePool,
-                      selectedProfileJudgeIds.length > 0
-                        ? 'Pick at least three judges from the selected profile.'
-                        : 'Pick at least three judges from the available panel.',
-                      selectedProfileJudgeIds.length > 0
-                        ? 'This profile does not have any available judges right now. Update the profile or choose another profile.'
-                        : 'Judges are not available right now. Use the configured panel or try again.'
-                    ) : null}
-                  </>
-                )}
-              </>
-            ) : (
-              <>
-                <SubmissionFormSection
-                  title="Judge selection"
-                  description="Choose whether the system should balance the panel automatically or let you pick the reviewers."
-                >
-                  <SubmissionOptionCards
-                    label="Judge selection"
-                    value={judgeSelection}
-                    onChange={setJudgeSelection}
-                    columnsClassName="md:grid-cols-2"
-                    options={[
-                      {
-                        value: 'random',
-                        label: 'Use configured judge panel',
-                        description: 'Apply the judge configuration saved for this team.',
-                      },
-                      {
-                        value: 'manual',
-                        label: 'Choose judges',
-                        description: 'Pick at least 3 judges from the panel.',
-                      },
-                    ]}
-                  />
-                </SubmissionFormSection>
-
-                {judgeSelection === 'manual' ? renderManualJudgePicker(
-                  judges,
-                  'Pick at least three judges from the available panel.',
-                  'Judges are not available right now. Use auto-select or try again.'
-                ) : null}
-              </>
-            )}
-
-            </div>
-            </SubmissionWizardPanel>
-
-            <SubmissionWizardPanel title="Submitting" meta={`${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}`}>
-              <ul className="divide-y divide-border">{shelfItems.map(item => <li key={item.id} className="flex min-w-0 items-center gap-3 py-3 first:pt-0"><span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF'}</span><span className="min-w-0"><strong className="block break-words text-sm font-extrabold">{getShelfItemName(item)}</strong><span className="mt-0.5 block break-words text-xs font-semibold text-muted-foreground">{item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.file.type || 'Uploaded file'}</span></span></li>)}</ul>
-              <div className="mt-5 border-t border-border pt-5">
-                <Field id="evaluationNotes" label="Context notes (optional)" hint="Read by the judges beside the deck, never as part of it.">
-                  {(control) => <Textarea {...control}
-                    value={evaluationNotes}
-                    onChange={(e) => setEvaluationNotes(e.target.value)}
-                    placeholder="Anything the judges should know about this material"
-                    rows={5}
-                  />}
-                </Field>
-              </div>
-              <ReportDisplayFieldPicker
-                visibleFields={visibleOutputFields}
-                onToggle={toggleOutputField}
-                className="mt-5 border-t border-border pt-5"
-              />
-            </SubmissionWizardPanel>
-          </div>
-
-          <div className="mt-5">
-            <SubmissionWizardFooter status={judgeSelection === 'manual' && selectedJudgeIds.length < 3
-              ? `${selectedJudgeIds.length} judges selected · choose ${3 - selectedJudgeIds.length} more to continue`
-              : `${judgeSelection === 'manual' ? selectedJudgeIds.length : independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${jevPanelTemplate ? ' on 4 parts' : ''}`}>
-              <Button type="button" variant="outline" onClick={() => setPhase('form')}>Back</Button>
-              <Button type="button" variant="outline" onClick={goToSubmission}>Skip for now</Button>
-              <Button
-                type="button"
-                onClick={handleStartEvaluation}
-                disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length < 3)}
-              >
-                {starting ? 'Starting...' : 'Start evaluation'}
-              </Button>
-            </SubmissionWizardFooter>
-          </div>
-        </SubmissionWizardSurface>
-      </SubmissionWizardPage>
-    )
-  }
-
-  // ─── PHASE: PROGRESS ────────────────────────────────────────────────────────
-  const done = activeJob?.status === 'completed' || activeJob?.status === 'partial'
-  const failed = activeJob?.status === 'failed'
-  const progressItems = shelfItems.length > 0
-    ? shelfItems.map((item) => ({ id: item.id, name: getShelfItemName(item), label: item.kind === 'url' ? 'Linked video' : item.kind === 'drive' ? 'Google Drive' : item.kind === 'example' ? 'Example material' : item.kind === 'video-file' ? item.file.type || 'Uploaded video' : item.kind === 'image-file' ? item.file.type || 'Uploaded image' : item.file.type || 'Uploaded file', kind: item.kind === 'video-file' || item.kind === 'url' ? 'MP4' : item.kind === 'image-file' ? 'IMG' : 'PDF' }))
-    : [{ id: 'resumed-submission', name: resumedTitle || 'Submission', label: 'Submitted material', kind: 'PDF' }]
+  // ─── The form ──────────────────────────────────────────────────────────────
+  const judgeCount = panelJudges.length
+  const whoScores = requestedMode === 'human' ? 'people will score them' : reviewerState === 'ready' && judgeCount ? `${judgeCount} AI ${judgeCount === 1 ? 'judge' : 'judges'}${requestedMode === 'hybrid' ? ', then people' : ''}` : 'AI judges'
+  const status = deckCount === 0 ? 'Add a deck to start.' : `${decksLabel} · ${whoScores}${shelfPreparing ? ' · preparing files' : ''}`
+  const judgesBlock = reviewerState === 'loading' ? <div role="status" aria-label="Loading judges" className="space-y-2"><Skeleton className="h-4 w-48" /><Skeleton className="h-6 w-64 rounded-full" /></div>
+    : reviewerState === 'unavailable' ? (
+      <div role="alert" className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-muted-foreground">Could not load the judges.</p>
+        <Button type="button" variant="outline" size="sm" className="h-9 font-bold" onClick={() => setReviewerReload((value) => value + 1)}>Try again</Button>
+      </div>
+    ) : judgeSelection === 'manual' && judgePool.length === 0 ? (
+      <div role="alert" className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-muted-foreground">This template&apos;s judges are not available right now.</p>
+        <Button type="button" variant="outline" size="sm" className="h-9 font-bold" onClick={() => setReviewerReload((value) => value + 1)}>Try again</Button>
+      </div>
+    ) : null
 
   return (
-    <SubmissionWizardPage
-      sidebar={
-        <SubmissionWizardSidebar
-          eyebrow="New submission"
-          title={
-            failed
-              ? 'Evaluation could not complete.'
-              : done
-                ? 'Your report is ready.'
-                : 'Your report is being prepared'
-          }
-          description={
-            failed
-              ? activeJob?.error_message || 'Something went wrong. You can retry below.'
-              : done
-                ? branchIds.length > 1
-                  ? 'The first report is ready. Open Submissions to follow every evaluation.'
-                  : 'The panel has finished scoring. View your full report on the submission page.'
-                : 'You can wait here or follow evaluation progress from Submissions.'
-          }
-          currentStep={3}
-          stepCount={3}
-          tone={done ? 'green' : 'dark'}
-          steps={[
-            { label: 'Add material', detail: 'Material received and prepared.' },
-            { label: 'Set up evaluation', detail: 'Template and judge panel configured.' },
-            { label: 'Report', detail: jobEvents.at(-1)?.message || 'The evaluation report is being prepared.' },
-          ]}
-        />
-      }
-    >
-      <SubmissionWizardSurface
-        eyebrow={failed ? 'Failed' : done ? 'Complete' : 'Running'}
-        title={done ? 'Report ready' : failed ? 'Evaluation stopped' : activeJob?.current_step?.replace(/_/g, ' ') || 'Preparing'}
-        description={failed ? 'Retry the evaluation or return to the submission page.' : 'Track the live progress of the evaluation run.'}
-        variant="plain"
-      >
-        <div className="grid min-w-0 items-stretch gap-5 @4xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
-          <SubmissionWizardPanel title="" className="min-h-[31.875rem] [&>header]:hidden [&>div]:pt-6">
-            <SubmissionCreationProgress job={activeJob} events={jobEvents} title={progressItems[0]?.name || 'Submission'} />
-          </SubmissionWizardPanel>
-          <SubmissionWizardPanel title="Submissions" meta={`${progressItems.length} submission${progressItems.length === 1 ? '' : 's'}`} className="min-h-[31.875rem]">
-            <ul className="divide-y divide-border">{progressItems.map((item, index) => <li key={item.id} className="flex min-w-0 items-center gap-3 py-3 first:pt-0"><span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-neutral-surface text-[0.625rem] font-extrabold text-foreground">{item.kind}</span><span className="min-w-0 flex-1"><strong className="block break-words text-sm font-extrabold">{item.name}</strong><span className="mt-0.5 block text-xs font-semibold text-muted-foreground">{item.label}</span></span><span className="shrink-0 text-xs font-extrabold text-muted-foreground">{index === 0 && !done && !failed ? 'Evaluating' : done ? 'Ready' : failed ? 'Needs attention' : 'Queued'}</span></li>)}</ul>
-          </SubmissionWizardPanel>
-        </div>
-        <div className="mt-5"><SubmissionWizardFooter status={done ? 'Your report is ready' : failed ? 'Evaluation needs attention' : 'About 4 minutes for the first report'}>
-            {failed ? (
-              <>
-                <Button type="button" onClick={handleRetry} disabled={retryingJob}>
-                  <RotateCcw className="size-4" />
-                  {retryingJob ? 'Retrying...' : 'Try again'}
-                </Button>
-                <Button type="button" variant="outline" onClick={goToSubmission}>
-                  View submission
-                </Button>
-              </>
-            ) : done ? (
-              <><Button type="button" variant="outline" onClick={() => router.push('/user/submissions')}>Back to submissions</Button><Button type="button" onClick={goToSubmission}>{branchIds.length > 1 ? 'View submissions' : 'View report'}</Button></>
+    <PageFrame width="standard" contentClassName="space-y-6">
+      {header('New submission', 'Add your decks, check who scores them, press one button.')}
+      <form className="grid gap-5" onSubmit={handleSubmit} aria-busy={submitting}>
+        <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(20rem,2fr)]">
+          <div className="min-w-0">
+            <PitchInputShelf layout="open" items={shelfItems} onChange={setShelfItems} onExtractingChange={setShelfPreparing} enableGoogleDrive
+              names={names} onNameChange={(id, value) => setNames((current) => ({ ...current, [id]: value }))} />
+          </div>
+
+          <section aria-labelledby="how-to-score" className="min-w-0 rounded-[1.25rem] border border-border bg-card px-6 pb-2 pt-5.5">
+            <h2 id="how-to-score" className="mb-0.5 text-lg font-black leading-6 tracking-[-0.02em]">How to score</h2>
+            {loading ? (
+              <div role="status" aria-label="Loading your teams" className="space-y-4 py-4.5"><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-3/4" /><Skeleton className="h-20 w-full" /></div>
             ) : (
-              <><Button type="button" variant="outline" onClick={() => router.push('/user/submissions')}>Back to submissions</Button><Button type="button" onClick={goToSubmission}>Go to submission</Button></>
+              <>
+                <ScoringOption title="Add to">
+                  <NativeSelect aria-label="Add to" value={selectedTeamId} onChange={(event) => setSelectedTeamId(event.target.value)} className="font-semibold">
+                    <option value="independent">Just me, no team</option>
+                    {teamContexts.map((team) => <option key={team.team_id} value={team.team_id}>{team.name}</option>)}
+                  </NativeSelect>
+                  {teamContextsError ? <p role="alert" className="text-xs font-semibold text-muted-foreground">{teamContextsError}</p> : null}
+                </ScoringOption>
+
+                <ScoringOption title="Who scores" last={requestedMode === 'human'}>
+                  {lockedMode
+                    ? <p className="text-sm font-semibold">{evaluationModeLabel(lockedMode)} <span className="text-muted-foreground">· set by the team</span></p>
+                    : <ModeSwitch value={evaluationType} onChange={setEvaluationType} />}
+                  {requestedMode === 'human' ? <p className="text-xs font-semibold text-muted-foreground">No AI judges run. People score each deck when they are assigned.</p> : null}
+                </ScoringOption>
+
+                {requestedMode === 'human' ? null : independent ? (
+                  <ScoringOption title="Judges">
+                    <NativeSelect aria-label="Template" value={selectedProfileId} onChange={(event) => setSelectedProfileId(event.target.value)} className="font-semibold">
+                      {profiles.map((profile) => <option key={profile.profile_id} value={profile.profile_id}>{profile.profile_id === SYSTEM_PROFILE_ID ? 'Pitch deck' : profile.name} template</option>)}
+                    </NativeSelect>
+                    {profileError ? <p role="alert" className="text-xs font-semibold text-muted-foreground">Your templates could not be loaded. The Pitch deck template still works.</p> : null}
+                    {judgesBlock || (
+                      <>
+                        <div className="flex flex-wrap items-center justify-between gap-2.5">
+                          <span className="text-sm font-semibold">{judgeCount ? `${judgeCount} ${judgeCount === 1 ? 'judge' : 'judges'}` : 'Judges picked by the template'}</span>
+                          {judgePool.length >= 3 ? <Button type="button" variant="outline" size="sm" className="h-9 px-4 font-bold" onClick={() => { if (!customJudgeIds) setCustomJudgeIds(judgePool.map((judge) => judge.reviewer_id)); setJudgeDialogOpen(true) }}>Change</Button> : null}
+                        </div>
+                        <JudgeNames names={panelJudges.map((judge) => judge.name)} />
+                        {judgeSelection === 'manual' && selectedJudgeIds.length < 3 ? <p role="alert" className="text-xs font-bold text-destructive">Choose at least 3 judges.</p> : null}
+                      </>
+                    )}
+                  </ScoringOption>
+                ) : (
+                  <ScoringOption title="Judges">
+                    {judgesBlock || (
+                      <>
+                        {judgeCount ? <span className="text-sm font-semibold">{judgeCount} {judgeCount === 1 ? 'judge' : 'judges'}</span> : null}
+                        <JudgeNames names={panelJudges.map((judge) => judge.name)} />
+                      </>
+                    )}
+                    <p className="text-xs font-semibold text-muted-foreground">Set by the team, so every deck is scored the same way.</p>
+                  </ScoringOption>
+                )}
+
+                {requestedMode === 'human' ? null : (
+                  <ScoringOption title="Note for the judges" last>
+                    <Textarea aria-label="Note for the judges" value={evaluationNotes} onChange={(event) => setEvaluationNotes(event.target.value)} rows={2} placeholder="Anything the judges should know. Optional." />
+                  </ScoringOption>
+                )}
+              </>
             )}
-          </SubmissionWizardFooter></div>
-      </SubmissionWizardSurface>
-    </SubmissionWizardPage>
+          </section>
+        </div>
+
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[1.25rem] border border-border bg-card py-4 pl-6 pr-5">
+          <span role="status" className="text-sm font-bold leading-5">{status}</span>
+          <Button type="submit" disabled={loading || submitting || shelfPreparing || deckCount === 0} className="h-12 rounded-[0.875rem] px-6.5 text-base">
+            {submitting ? (requestedMode === 'human' ? 'Sending' : 'Starting') : shelfPreparing ? 'Preparing files' : requestedMode === 'human' ? `Send ${deckCount ? decksLabel : 'decks'} for review` : `Score ${deckCount ? decksLabel : 'decks'}`}
+          </Button>
+        </div>
+      </form>
+
+      {judgeDialogOpen ? <JudgePickerDialog judges={judgePool} selectedIds={selectedJudgeIds} onToggle={toggleJudge} onClose={() => setJudgeDialogOpen(false)} /> : null}
+    </PageFrame>
   )
 }

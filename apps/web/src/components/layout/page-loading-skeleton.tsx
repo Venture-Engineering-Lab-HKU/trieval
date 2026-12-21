@@ -26,35 +26,21 @@ export function PageLoadingSkeleton({
       aria-busy="true"
     >
       <span className="sr-only">{label}</span>
-      <PageFrame width={width} maxWidthClassName={maxWidthClassName}>
-        <header aria-hidden="true" className="trieval-page-header">
-          <div className="grid min-w-0 gap-4">
-            <div className="min-w-0 space-y-2.5">
-              <Skeleton className="h-2.5 w-20 rounded-full" />
-              <Skeleton className="h-9 w-full max-w-[360px]" />
-              <Skeleton className="h-4 w-full max-w-[520px]" />
-            </div>
-
-            {statCount > 0 ? (
-              <div className={cn('grid min-w-0 gap-2', statCount === 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : statCount === 2 ? 'grid-cols-2' : 'sm:grid-cols-3')}>
-                {Array.from({ length: statCount }).map((_, index) => (
-                  <div key={index} className="rounded-[var(--radius-control)] bg-muted px-3 py-2.5">
-                    <Skeleton className="h-2.5 w-16 rounded-full" />
-                    <Skeleton className="mt-2 h-5 w-10" />
-                  </div>
-                ))}
-              </div>
-            ) : null}
-
-            {actionCount > 0 ? (
-              <div className="flex flex-wrap gap-2 xl:justify-end">
-                {Array.from({ length: actionCount }).map((_, index) => (
-                  <Skeleton key={index} className="h-10 w-28 rounded-full" />
-                ))}
-              </div>
-            ) : null}
+      <PageFrame width={width} maxWidthClassName={maxWidthClassName} contentClassName="space-y-6">
+        {/* Plain title lines: the same place the real title takes. */}
+        <header aria-hidden="true" className="flex min-w-0 flex-wrap items-end justify-between gap-4">
+          <div className="min-w-0 flex-1 space-y-2.5">
+            <Skeleton className="h-3 w-16" />
+            <Skeleton className="h-9 w-full max-w-[22.5rem]" />
+            <Skeleton className="h-3.5 w-full max-w-[20rem]" />
           </div>
+          {actionCount > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {Array.from({ length: actionCount }).map((_, index) => <Skeleton key={index} className="h-10 w-36" />)}
+            </div>
+          ) : null}
         </header>
+        {statCount > 0 ? <Skeleton aria-hidden="true" className="h-11 w-full max-w-md" /> : null}
 
         {children}
       </PageFrame>

@@ -25,9 +25,10 @@ export function AuthPageShell({
           TriEval
         </Link>
 
-        <div className="absolute left-12 top-[5.375rem]"><EvidencePreview variant="auth" /></div>
+        {/* In the flow, not absolute: on short screens the picture is clipped instead of covering the headline. */}
+        <div className="-ml-2 mt-[1.375rem] min-h-0 flex-1 overflow-hidden"><EvidencePreview variant="auth" /></div>
 
-        <div className="mt-auto">
+        <div className="mt-6">
           <h2 className="max-w-[32.5rem] text-[3.375rem] font-black leading-[3.5rem] tracking-[-0.045em]">{title}</h2>
           <p className="mt-[1.125rem] max-w-[26.25rem] text-[1.0625rem] font-semibold leading-[1.625rem] text-background/65">{description}</p>
         </div>

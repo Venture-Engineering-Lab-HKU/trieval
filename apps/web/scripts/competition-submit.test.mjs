@@ -158,11 +158,11 @@ test('the founder page shows the deadline, the form and a replace form for a ret
   const { FounderSubmitForm } = loadWebSource('components/teams/founder-submit-form.tsx', { '@/lib/supabase': { supabase: {} } })
   const competition = { name: 'Spring Challenge', description: 'Pitch by Friday.', opensAt: null, closesAt: '2099-01-20T10:00:00Z', tracks: ['Health', 'Climate'], state: 'open' }
   const fresh = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: null, initialData: { competition, entry: null } }))
-  for (const part of ['Spring Challenge', 'Deadline', 'Submit your deck', 'Startup name', 'Your name', 'Email', 'Pick a track', 'Climate', 'Pitch deck (PDF, up to 40 MB)', 'Submit deck', 'The latest one counts.']) assert.ok(fresh.includes(part), part)
+  for (const part of ['Spring Challenge', 'Pitch by Friday.', 'Open · closes', 'Startup name', 'Your name', 'Email', 'Pick a track', 'Climate', 'Pitch deck', 'One PDF, up to 40 MB', 'Send deck', 'you get a private link']) assert.ok(fresh.includes(part), part)
   const back = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: 'x'.repeat(32), initialData: { competition, entry: { startupName: 'Nimbus Rx', founderName: 'Ana', track: 'Health', submittedAt: '2026-12-17T10:00:00Z', versions: 2 } } }))
-  for (const part of ['Replace your deck', 'value="Nimbus Rx"', 'blank keeps the one you gave', '2 decks sent', 'Replace deck']) assert.ok(back.includes(part), part)
+  for (const part of ['Replace your deck', 'value="Nimbus Rx"', 'blank keeps yours', '2 decks sent', 'The latest counts.', 'Replace deck']) assert.ok(back.includes(part), part)
   const closed = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: null, initialData: { competition: { ...competition, state: 'closed' }, entry: null } }))
-  assert.match(closed, /Submissions are closed\./)
+  assert.match(closed, /This team has stopped taking decks\./); assert.match(closed, />Closed</)
   assert.doesNotMatch(closed, /<form/)
 })
 

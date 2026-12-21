@@ -2,110 +2,98 @@
 
 import { useId, type ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, Upload } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export function DashboardStat({ label, value, suffix, tone = 'default' }: {
-  label: string
-  value: ReactNode
-  suffix?: string
-  tone?: 'default' | 'success'
-}) {
+// Home's building blocks. They show what the page's reads hold; none of them
+// fetch or decide access.
+
+export function HomePanel({ children, className, labelledBy }: { children: ReactNode; className?: string; labelledBy?: string }) {
+  return <section aria-labelledby={labelledBy} className={cn('min-w-0 rounded-[1.25rem] border border-border bg-card', className)}>{children}</section>
+}
+
+export function HomeSectionHeading({ id, title, href, linkLabel }: { id: string; title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="flex min-h-[5.875rem] min-w-0 flex-col justify-center px-[1.375rem] py-4">
-      <dt className="text-[0.8125rem] font-bold leading-[1.125rem] text-muted-foreground">{label}</dt>
-      <dd className={cn('mt-0.5 flex min-w-0 items-baseline gap-1.5 text-[1.75rem] font-black leading-[2.125rem] tracking-[-0.03em]', tone === 'success' && 'text-success')}>
-        <span className="break-words">{value}</span>
-        {suffix ? <span className="text-[0.8125rem] font-bold text-muted-foreground">{suffix}</span> : null}
-      </dd>
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <h2 id={id} className="text-lg font-extrabold leading-6 tracking-[-0.01em]">{title}</h2>
+      {href && linkLabel ? <Link href={href} className="text-[0.8125rem] font-bold underline underline-offset-[3px] hover:text-primary-foreground">{linkLabel}</Link> : null}
     </div>
   )
 }
 
-export function DashboardChartPanel({ title, children }: { title: string; children: ReactNode }) {
+export function HomeBigStat({ value, label }: { value: ReactNode; label: string }) {
   return (
-    <section className="flex min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card px-[1.375rem] pb-5 pt-[1.125rem] xl:min-h-0">
-      <h2 className="text-base font-extrabold leading-[1.375rem]">{title}</h2>
-      <div className="mt-[1.125rem] min-h-[17rem] flex-1 xl:min-h-0">{children}</div>
-    </section>
-  )
-}
-
-export function DashboardVerticalBars({ rows }: { rows: Array<{ key: string; label: string; value: number }> }) {
-  if (!rows.length) return <p className="text-xs text-muted-foreground">No scored submissions yet.</p>
-  return (
-    <div className="grid h-full min-h-[17rem] grid-cols-[1.25rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_1.25rem] gap-x-2 xl:min-h-0" role="img" aria-label="Average score by month">
-      <div aria-hidden="true" className="relative row-start-1 text-[0.6875rem] font-semibold text-muted-foreground">
-        <span className="absolute -top-1 right-0">10</span>
-        <span className="absolute right-0 top-1/2 -translate-y-1/2">5</span>
-        <span className="absolute -bottom-1 right-0">0</span>
-      </div>
-      <div className="relative col-start-2 row-start-1">
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 border-t border-border" />
-        <span aria-hidden="true" className="absolute inset-x-0 top-1/2 border-t border-border" />
-        <div className="absolute inset-0 flex items-end gap-3">
-          {rows.map((row, index) => (
-            <div key={row.key} className="flex h-full min-w-0 flex-1 items-end justify-center">
-              <span className="sr-only">{row.label}: {row.value.toFixed(1)}</span>
-              <span aria-hidden="true" className={cn('w-[36%] min-w-5 max-w-9 rounded-t-[0.25rem]', index === rows.length - 1 ? 'bg-foreground' : 'bg-input')} style={{ height: `${Math.max(3, Math.min(100, row.value * 10))}%` }} />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div aria-hidden="true" className="col-start-2 row-start-2 flex gap-3 border-t border-border pt-1.5">
-        {rows.map(row => <span key={row.key} className="min-w-0 flex-1 text-center text-xs font-semibold leading-none text-muted-foreground">{row.label}</span>)}
-      </div>
+    <div className="min-w-[6.875rem] flex-1 border-l border-border px-5.5">
+      <dd className="text-[2.5rem] font-black leading-none tracking-[-0.05em] tabular-nums">{value}</dd>
+      <dt className="mt-2 text-[0.8125rem] font-semibold leading-4 text-muted-foreground">{label}</dt>
     </div>
   )
 }
 
-export function DashboardHorizontalBars({ rows }: { rows: Array<{ label: string; value: number }> }) {
-  const max = Math.max(1, ...rows.map(row => row.value))
-  if (!rows.length) return <p className="text-xs text-muted-foreground">No submission activity yet.</p>
+/** One place to start scoring: the whole card opens New submission. */
+export function ScoreDeckCard() {
   return (
-    <dl className="grid h-full content-around gap-4 py-1">
-      {rows.map(row => (
-        <div key={row.label} className="grid grid-cols-[7.5rem_minmax(0,1fr)_2rem] items-center gap-3.5">
-          <dt className="break-words text-sm font-bold">{row.label}</dt>
-          <dd className="h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-foreground" style={{ width: `${Math.max(4, (row.value / max) * 100)}%` }} /></dd>
-          <dd className="text-right text-sm font-extrabold">{row.value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
-export function DashboardWorkItem({ title, detail, href, status, tone = 'default' }: {
-  title: string
-  detail: string
-  href: string
-  status: string
-  tone?: 'default' | 'success' | 'danger'
-}) {
-  const id = useId()
-  return (
-    <Link href={href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-detail ${id}-status`}
-      className="group grid min-h-[3.25rem] min-w-0 grid-cols-[minmax(0,1fr)_auto_2rem] items-center gap-3 rounded-[0.875rem] px-3 py-2 text-foreground outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-      <span className="min-w-0">
-        <strong id={`${id}-title`} className="block break-words text-[0.9375rem] font-bold leading-5">{title}</strong>
-        <span id={`${id}-detail`} className="sr-only">{detail}</span>
-      </span>
-      <span id={`${id}-status`} className={cn('text-[0.8125rem] font-bold', tone === 'success' ? 'text-success' : tone === 'danger' ? 'text-destructive' : 'text-muted-foreground')}>{status}</span>
-      <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+    <Link href="/user/new-submission" className="group flex min-w-0 flex-col items-start gap-3 rounded-3xl border-2 border-dashed border-foreground/40 bg-muted/60 px-6.5 py-6 outline-none transition-colors hover:border-foreground/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+      <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground"><Upload className="size-[1.375rem]" /></span>
+      <span className="text-[1.375rem] font-black leading-7 tracking-[-0.03em]">Score a deck</span>
+      <span className="text-sm font-semibold leading-5 text-muted-foreground">Add a pitch deck and the AI judges read it in about a minute.</span>
+      <span className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-primary px-4.5 text-sm font-extrabold text-primary-foreground transition-transform group-hover:scale-[1.03]">Choose files</span>
     </Link>
   )
 }
 
-export function DashboardNavigationCard({ title, description, href, icon }: {
-  title: string; description: string; href: string; icon: ReactNode
+export function NeedsRow({ count, title, detail, action, tone = 'default' }: {
+  count: number
+  title: string
+  detail: string
+  action: ReactNode
+  tone?: 'default' | 'danger'
+}) {
+  return (
+    <li className="flex min-w-0 items-center gap-3.5 border-b border-border py-3.5 last:border-b-0">
+      <span className={cn('w-8 shrink-0 text-[1.75rem] font-black leading-none tracking-[-0.05em] tabular-nums', tone === 'danger' && 'text-destructive')}>{count}</span>
+      <span className="min-w-0 flex-1">
+        <strong className="block break-words text-sm font-bold leading-5">{title}</strong>
+        <span className="mt-0.5 block break-words text-xs font-semibold leading-4 text-muted-foreground">{detail}</span>
+      </span>
+      {action}
+    </li>
+  )
+}
+
+export function LeadingRow({ rank, name, score }: { rank: number; name: string; score: ReactNode }) {
+  return (
+    <li className="flex min-w-0 items-center gap-4 border-t border-border py-2.5">
+      <span className="w-5 shrink-0 text-sm font-black tabular-nums">{rank}</span>
+      <span className="min-w-0 flex-1 break-words text-[0.9375rem] font-bold leading-5">{name}</span>
+      {score}
+    </li>
+  )
+}
+
+/** A whole-row link: title, a middle fact, a right fact and an arrow. */
+export function HomeRowLink({ href, lead, title, detail, middle, right }: {
+  href: string
+  lead?: ReactNode
+  title: ReactNode
+  detail?: string
+  middle?: ReactNode
+  right?: ReactNode
 }) {
   const id = useId()
   return (
-    <Link href={href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}
-      className="group block min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4 text-card-foreground outline-none transition hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-      <span aria-hidden="true" className="flex items-center justify-between gap-4"><span className="grid size-10 place-items-center rounded-full bg-secondary">{icon}</span><ArrowUpRight className="size-4" /></span>
-      <h3 id={`${id}-title`} className="mt-3 break-words text-sm font-bold">{title}</h3>
-      <p id={`${id}-description`} className="mt-1 break-words text-xs leading-5 text-muted-foreground">{description}</p>
+    <Link href={href} aria-labelledby={`${id}-title`}
+      className={cn('group grid min-w-0 items-center gap-x-4 border-b border-border py-4 text-foreground outline-none last:border-b-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', lead ? 'grid-cols-[auto_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]')}>
+      {lead}
+      <span className="flex min-w-0 flex-wrap items-center gap-x-4.5 gap-y-1">
+        <span className="min-w-0 flex-[2_1_16rem]">
+          <span id={`${id}-title`} className="flex min-w-0 flex-wrap items-center gap-2.5 text-[0.9375rem] font-extrabold leading-5">{title}</span>
+          {detail ? <span className="mt-1 block break-words text-sm leading-5 text-muted-foreground">{detail}</span> : null}
+        </span>
+        {middle ? <span className="min-w-0 flex-[1.5_1_12rem] text-[0.8125rem] font-bold">{middle}</span> : null}
+        {right ? <span className="w-30 shrink-0 text-[0.8125rem] font-semibold text-muted-foreground">{right}</span> : null}
+      </span>
+      <ArrowRight aria-hidden="true" className="size-[1.0625rem] shrink-0 transition-transform group-hover:translate-x-0.5" />
     </Link>
   )
 }

@@ -55,10 +55,12 @@ export function SystemEvaluationSettingsScreen({
   const save = (label: string, onClick: () => void) => <SettingsSaveButton saving={saving} label={label} onClick={onClick}
     icon={saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} />
   return <SettingsPageShell>
-    <SettingsHero eyebrow="Super Admin" title="System defaults"
-      description="Manage the default rubric, evaluation prompts, and global guidance that users inherit when they start a new evaluation or create custom copies."
+    <SettingsHero eyebrow="Admin" title="System"
+      description="Defaults for every new account and team: the default scoring parts, the judges every template picks from, and the standing guidance."
       actions={<>
         <Button asChild variant="outline"><Link href="/user/evaluation-profiles"><PanelsTopLeft className="size-4" />Templates</Link></Button>
+        <Button asChild variant="outline"><Link href="/admin/judges">Judges</Link></Button>
+        <Button asChild variant="outline"><Link href="/admin/submissions">All submissions</Link></Button>
         <Button type="button" variant="outline" onClick={onReset} disabled={saving}><RotateCcw className="size-4" />Reset to defaults</Button>
       </>} />
     <SettingsWorkspace sidebar={<SettingsSidebar>

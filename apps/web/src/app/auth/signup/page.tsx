@@ -147,7 +147,7 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<PageLoader label="Opening account creation" />}>
+    <Suspense fallback={<PageLoader variant="screen" label="Opening account creation" />}>
       <SignupForm />
     </Suspense>
   )

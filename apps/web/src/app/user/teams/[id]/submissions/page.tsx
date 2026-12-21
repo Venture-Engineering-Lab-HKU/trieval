@@ -2,24 +2,41 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import { FilePlus2, Search } from 'lucide-react'
-import { TeamSubmissionRow } from '@/components/teams/workspace/team-submission-row'
+import { ArrowRight, Plus } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { StatStrip } from '@/components/ui/stat-strip'
-import { Input } from '@/components/ui/input'
-import { ContentState } from '@/components/layout/content-state'
+import { ScorePill } from '@/components/ui/score'
+import { Skeleton } from '@/components/ui/skeleton'
+import { CopySubmitLinkButton } from '@/components/teams/workspace/copy-submit-link-button'
+import { formatVersionName } from '@/lib/versions/version-format'
 import {
   ExportCsvButton,
-  Panel,
   TeamDataError,
   TeamDetailShell,
   TeamNotFound,
   TeamPageSkeleton,
+  deckMaterialLabel,
+  deckTeamName,
+  formatDate,
+  type DeckRow,
 } from '../_components/team-detail-ui'
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
+
+type DeckFilter = 'all' | 'scored' | 'scoring' | 'failed'
+const FILTERS: Array<{ value: DeckFilter; label: string }> = [{ value: 'all', label: 'All' }, { value: 'scored', label: 'Scored' }, { value: 'scoring', label: 'Scoring' }, { value: 'failed', label: 'Failed' }]
+
+function deckState(deck: DeckRow): 'scored' | 'scoring' | 'failed' | 'waiting' {
+  if (deck.status === 'failed') return 'failed'
+  if (deck.status === 'completed' || typeof deck.average_score === 'number') return 'scored'
+  if (deck.status === 'assigned' || deck.status === 'evaluating') return 'scoring'
+  return 'waiting'
+}
 
 export default function TeamSubmissionsPage() {
   const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<DeckFilter>('all')
   const {
     cohort,
     cohortLoading,
@@ -36,87 +53,100 @@ export default function TeamSubmissionsPage() {
     void loadSubmissions()
   }, [loadSubmissions])
 
-  const summary = useMemo(() => {
-    const reportReady = submissions.filter((submission) => (
-      submission.status === 'completed' || typeof submission.average_score === 'number'
-    )).length
-    const inProgress = submissions.filter((submission) => (
-      submission.status === 'assigned' || submission.status === 'evaluating'
-    )).length
-    const failed = submissions.filter((submission) => submission.status === 'failed').length
-    return { total: submissions.length, reportReady, inProgress, failed }
+  const counts = useMemo(() => {
+    const result: Record<DeckFilter, number> = { all: submissions.length, scored: 0, scoring: 0, failed: 0 }
+    for (const submission of submissions) { const state = deckState(submission); if (state !== 'waiting') result[state] += 1 }
+    return result
   }, [submissions])
-  const filteredSubmissions = useMemo(() => {
+  const visible = useMemo(() => {
     const normalized = query.trim().toLowerCase()
-    if (!normalized) return submissions
-    return submissions.filter(submission => (
-      [submission.team_name, submission.branch_name, submission.status, submission.requested_evaluation_mode]
-        .some(value => value?.toLowerCase().includes(normalized))
+    return submissions.filter(submission => (filter === 'all' || deckState(submission) === filter) && (
+      !normalized || [deckTeamName(submission), submission.branch_name, submission.status].some(value => value?.toLowerCase().includes(normalized))
     ))
-  }, [query, submissions])
+  }, [filter, query, submissions])
 
-  if (cohortLoading) return <TeamPageSkeleton label="Loading team submissions" />
+  if (cohortLoading) return <TeamPageSkeleton label="Loading team decks" />
   if (!cohort) return <TeamNotFound message={cohortError ?? undefined} onRetry={() => void loadCohort(true)} />
+
+  const addHref = `/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`
+  const canAdd = cohort.can_manage || cohort.access_role === 'entrepreneur'
+  const th = 'border-b border-border px-3 py-2.5 text-left text-xs font-bold leading-4 text-muted-foreground'
+  const td = 'px-3 py-3.5 align-middle text-sm'
 
   return (
     <TeamDetailShell
       cohort={cohort}
       active="submissions"
       actions={
-        <div className="grid gap-2 sm:flex sm:flex-wrap">
+        <>
           {cohort.can_manage ? <ExportCsvButton cohortId={cohort.cohort_id} /> : null}
-          <Button asChild>
-            <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
-              <FilePlus2 className="size-4" />
-              New submission
-            </Link>
-          </Button>
-        </div>
+          {canAdd ? <Button asChild variant="outline" className="h-10 font-bold"><Link href={addHref}><Plus className="size-4" />Add decks</Link></Button> : null}
+          {cohort.can_manage && cohort.submit_token ? <CopySubmitLinkButton token={cohort.submit_token} variant="default" size="md" /> : null}
+        </>
       }
     >
-      {submissionsReady && !submissionsError ? <StatStrip items={[
-        { label: 'Submissions', value: summary.total, detail: 'all materials' },
-        { label: 'In progress', value: summary.inProgress, detail: 'assigned or evaluating' },
-        { label: 'Reports ready', value: summary.reportReady },
-        { label: 'Needs attention', value: summary.failed, detail: 'failed evaluations', tone: summary.failed ? 'danger' : 'default' },
-      ]} /> : null}
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <PillFilter label="Show decks" value={filter} onChange={setFilter} options={FILTERS.map(option => submissionsReady && !submissionsError ? { ...option, count: counts[option.value] } : option)} />
+        <SearchBox label="Search startups" placeholder="Search startups" value={query} onChange={setQuery} />
+      </div>
 
-      {submissionsLoading && submissionsReady ? <ContentState kind="loading" description="Refreshing submissions…" /> : null}
-
+      {submissionsLoading && submissionsReady ? <div role="status" aria-label="Refreshing decks" className="h-0.5 overflow-hidden rounded-[2px] bg-muted"><div className="h-full w-2/5 animate-pulse bg-primary-foreground motion-reduce:animate-none" /></div> : null}
       {submissionsError ? (
-        <TeamDataError message={submissions.length ? `${submissionsError}. Previously loaded submissions may be out of date.` : submissionsError} onRetry={() => void loadSubmissions(true)} />
+        <TeamDataError message={submissions.length ? `${submissionsError}. Previously loaded decks may be out of date.` : submissionsError} onRetry={() => void loadSubmissions(true)} />
       ) : null}
 
-      <Panel title="All submissions" actions={(
-        <div className="relative w-[17.5rem] max-w-full">
-          <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={event => setQuery(event.target.value)} aria-label="Search submissions" placeholder="Search submissions" className="h-10 pl-10" />
-        </div>
-      )}>
-        {submissionsError && submissions.length === 0 ? null : !submissionsReady ? (
-          <ContentState kind="loading" description="Loading submissions…" />
-        ) : submissions.length === 0 ? (
-          <ContentState
-            kind="empty"
-            title="No submissions yet"
-            description="Start a submission to evaluate a document, image, video, or other supported material."
-            action={
-              <Button asChild>
-                <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
-                  <FilePlus2 className="size-4" />
-                  New submission
-                </Link>
-              </Button>
-            }
-          />
-          ) : filteredSubmissions.length === 0 ? (
-            <ContentState kind="no-matches" description="No submissions match this search." />
+      {submissionsError && submissions.length === 0 ? null : (
+        <section aria-label="Decks" className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card px-3 py-1.5">
+          {!submissionsReady ? (
+            <div role="status" aria-label="Loading decks" className="px-3">
+              {Array.from({ length: 5 }, (_, index) => <div key={index} className="flex items-center gap-6 border-b border-border py-4.5 last:border-b-0"><Skeleton className="h-3.5 flex-[3]" /><Skeleton className="h-3.5 flex-1" /><Skeleton className="h-3.5 flex-[2]" /></div>)}
+            </div>
+          ) : submissions.length === 0 ? (
+            <div className="flex flex-col items-start gap-3 px-3 py-4.5">
+              <p className="text-sm font-bold leading-5">No decks yet</p>
+              <p className="text-sm font-semibold leading-5 text-muted-foreground">{cohort.can_manage ? 'Send founders the submit link to get started, or add decks yourself.' : 'Decks added to this team show up here.'}</p>
+              {cohort.can_manage && cohort.submit_token ? <CopySubmitLinkButton token={cohort.submit_token} variant="default" size="md" /> : canAdd ? <Button asChild className="h-10"><Link href={addHref}><Plus className="size-4" />Add decks</Link></Button> : null}
+            </div>
+          ) : visible.length === 0 ? (
+            <p className="px-3 py-4.5 text-sm font-semibold text-muted-foreground">No decks match this search or filter.</p>
           ) : (
-          <div className="grid gap-3">
-            {filteredSubmissions.map(submission => <TeamSubmissionRow key={submission.deck_id} cohortId={cohort.cohort_id} submission={submission} />)}
-          </div>
-        )}
-      </Panel>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[40rem] border-separate border-spacing-0">
+                <caption className="sr-only">Decks in this team</caption>
+                <thead><tr><th scope="col" className={th}>Startup</th><th scope="col" className={th}>Scored by</th><th scope="col" className={th}>Submitted</th><th scope="col" className={th}>Status</th><th scope="col" className={th}><span className="sr-only">Open</span></th></tr></thead>
+                <tbody>
+                  {visible.map((submission, index) => {
+                    const edge = index === visible.length - 1 ? '' : 'border-b border-border'
+                    const state = deckState(submission)
+                    const name = deckTeamName(submission)
+                    return (
+                      <tr key={submission.deck_id}>
+                        <th scope="row" className={`${td} ${edge} text-left`}>
+                          <span className="block break-words font-bold leading-5">{name}</span>
+                          <span className="mt-0.5 block text-xs font-semibold text-muted-foreground">{deckMaterialLabel(submission)} · {formatVersionName(submission.branch_name, submission.branch_order)}</span>
+                        </th>
+                        <td className={`${td} ${edge}`}>{submission.requested_evaluation_mode === 'human' ? 'People' : submission.requested_evaluation_mode === 'hybrid' ? 'AI, then people' : 'AI judges'}</td>
+                        <td className={`${td} ${edge} whitespace-nowrap`}><time dateTime={submission.created_at}>{formatDate(submission.created_at)}</time></td>
+                        <td className={`${td} ${edge}`}>
+                          {state === 'scored' && typeof submission.average_score === 'number' ? <span className="flex items-center gap-2.5"><ScorePill score={submission.average_score > 10 ? submission.average_score / 10 : submission.average_score} /><span className="text-[0.8125rem] font-semibold text-muted-foreground">Scored</span></span>
+                            : state === 'scored' ? <span className="text-[0.8125rem] font-bold">Report ready</span>
+                            : state === 'failed' ? <span className="flex flex-wrap items-center gap-2.5"><Badge variant="danger" className="font-extrabold">Failed</Badge><span className="text-[0.8125rem] font-semibold text-muted-foreground">Open to retry</span></span>
+                            : state === 'scoring' ? <span className="text-[0.8125rem] font-bold">Scoring now</span>
+                            : <span className="text-[0.8125rem] font-semibold text-muted-foreground">Not scored yet</span>}
+                        </td>
+                        <td className={`${td} ${edge} text-right`}>
+                          <Link href={`/user/teams/${cohort.cohort_id}/submissions/${submission.deck_id}`} aria-label={`Open ${name}`} className="inline-grid size-11 place-items-center rounded-[var(--radius-control)] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"><ArrowRight className="size-[1.0625rem]" /></Link>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
+      {submissionsReady && submissions.length ? <p className="text-[0.8125rem] font-semibold text-muted-foreground">Showing {visible.length} of {submissions.length}</p> : null}
     </TeamDetailShell>
   )
 }

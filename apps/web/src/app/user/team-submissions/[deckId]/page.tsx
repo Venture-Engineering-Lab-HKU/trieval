@@ -7,7 +7,7 @@ import { useAuth } from '@/components/layout/auth-provider'
 
 export default function UserTeamSubmissionPage({ params }: { params: Promise<{ deckId: string }> }) {
   const { deckId } = use(params)
-  const { user } = useAuth()
+  const { user, profile } = useAuth()
   const { checking, authorized } = useRequireRole(['user', 'team_admin', 'admin', 'super_admin'])
   return (
     <TeamSubmissionDetailScreen
@@ -16,6 +16,7 @@ export default function UserTeamSubmissionPage({ params }: { params: Promise<{ d
       authorized={authorized}
       actorId={user?.id}
       context={{ kind: 'standalone' }}
+      showRawData={profile?.role === 'super_admin'}
     />
   )
 }

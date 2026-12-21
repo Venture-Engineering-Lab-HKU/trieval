@@ -1,6 +1,7 @@
 'use client'
 
-import { TeamSettingsPanel } from '@/components/teams/team-settings-panel'
+import { TeamSetupPanel } from '@/components/teams/settings/team-setup-screen'
+import { teamWorkspaceClient } from '@/lib/workspace/team-workspace/browser-client'
 import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 import {
   TeamDetailShell,
@@ -23,11 +24,12 @@ export default function TeamSettingsPage() {
 
   return (
     <TeamDetailShell cohort={cohort} active="settings">
-      <TeamSettingsPanel
+      <TeamSetupPanel
+        key={cohort.cohort_id}
         cohort={cohort}
         onCohortUpdate={updateCohort}
-        activeTab="workflow"
-        hideTabs
+        onLinkSaved={(saved) => setCohort((current) => current ? { ...current, ...saved } : current)}
+        loadMembers={() => teamWorkspaceClient.readMembers(cohort.cohort_id)}
       />
     </TeamDetailShell>
   )

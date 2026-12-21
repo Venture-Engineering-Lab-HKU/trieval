@@ -24,6 +24,9 @@ export type TeamRow = {
   member_count?: number | null
   evaluation_mode_policy?: string | null
   locked_evaluation_mode?: string | null
+  submission_opens_at?: string | null
+  submission_closes_at?: string | null
+  created_at?: string | null
 }
 
 export type TeamContext = {

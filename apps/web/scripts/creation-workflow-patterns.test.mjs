@@ -210,12 +210,22 @@ async function addAndCreate(context, items) {
   await submit(tree)
   return await context.fixture.settle()
 }
-function selectJudgeIds(context, tree, judgeIds) {
-  for (const judgeId of judgeIds) {
-    nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === judgeId).props.onToggle()
-    tree = context.fixture.render()
-  }
-  return tree
+// The one-page New submission (user): the picker dialog, the per-deck runs and plain text.
+const runs = tree => find(tree, 'ScoringRunList')?.props.runs
+const onForm = tree => Boolean(find(tree, 'PitchInputShelf'))
+function setJudges(context, judgeIds) {
+  action(context.fixture.render(), 'Change')
+  const picker = () => find(context.fixture.render(), 'JudgePickerDialog')
+  for (const id of picker().props.selectedIds.filter(id => !judgeIds.includes(id))) picker().props.onToggle(id)
+  for (const id of judgeIds.filter(id => !picker().props.selectedIds.includes(id))) picker().props.onToggle(id)
+  assert.deepEqual(picker().props.selectedIds, judgeIds)
+  picker().props.onClose()
+  return context.fixture.render()
+}
+function control(tree, label) {
+  const node = nodes(tree).find(node => node.props['aria-label'] === label && typeof node.props.onChange === 'function')
+  assert.ok(node, 'Missing control: ' + label)
+  return node
 }
 const example = (id = 'i1', contentType = 'pdf') => ({ id, kind: 'example', name: 'Example ' + id, fileUrl: '/examples/' + id + '.' + (contentType === 'image' ? 'png' : contentType === 'video' ? 'mp4' : 'pdf'), contentType })
 
@@ -237,7 +247,9 @@ for (const role of ['user', 'admin']) test(role + ' gate blocks the form before 
   for (const loading of [false, true]) {
     const c = routeFixture(role, role === 'user' ? { authenticated: false, authLoading: loading } : { authorized: false, checking: loading })
     const tree = await c.fixture.settle()
-    if (loading) assert.equal(find(tree, 'PageLoader')?.props.label, 'Opening form')
+    // The user page shows its shape while the account loads; the admin page keeps its loader.
+    if (loading && role === 'user') assert.ok(nodes(tree).some(node => node.props['aria-label'] === 'Loading your teams'))
+    else if (loading) assert.equal(find(tree, 'PageLoader')?.props.label, 'Opening form')
     else assert.equal(tree, null)
     assert.equal(c.calls.length, 0)
     assert.equal(c.uploads.length, 0)
@@ -256,7 +268,9 @@ for (const role of ['user', 'admin']) for (const kind of ['pdf-file', 'image-fil
   const material = kind === 'example' ? example() : kind === 'url' ? { kind, id: 'i1', url: 'https://video.invalid/v', provider: 'direct' } : { kind, id: 'i1', file: file(kind === 'pdf-file' ? 'Pitch.pdf' : kind === 'image-file' ? 'Image.png' : 'Video.mp4', kind === 'pdf-file' ? 'application/pdf' : kind === 'image-file' ? 'image/png' : 'video/mp4'), ...(kind === 'video-file' ? { audioBlob: new Blob(['audio']) } : {}) }
   const c = routeFixture(role)
   const tree = await addAndCreate(c, [material])
-  assert.equal(find(tree, 'SubmissionWizardSurface')?.props.title, 'Set up evaluation')
+  // The user page creates and starts scoring in one step; the admin wizard moves to setup.
+  if (role === 'user') assert.deepEqual(runs(tree).map(run => [run.deckId, run.jobId, run.status]), [['b1', 'job1', 'queued']])
+  else assert.equal(find(tree, 'SubmissionWizardSurface')?.props.title, 'Set up evaluation')
   const creation = c.calls.find(call => call.url === '/api/user/submissions' || call.url === '/api/user/submissions/video')
   assert.equal(creation.options.method, 'POST')
   assert.equal(creation.body.cohort_id, null)
@@ -305,14 +319,14 @@ test('personal Drive source requires a ready PDF/image import and keeps its stor
 for (const status of ['importing', 'error']) test('personal Drive ' + status + ' cannot create a record', async () => {
   const c = routeFixture('user')
   const tree = await addAndCreate(c, [{ kind: 'drive', id: 'drive1', url: 'https://drive.google.com/file/d/id', status }])
-  assert.equal(find(tree, 'SubmissionWizardSurface')?.props.title, 'Create the submission')
+  assert.ok(onForm(tree))
   assert.equal(c.calls.filter(call => call.options).length, 0)
 })
 for (const role of ['user', 'admin']) test(role + ' storage failure aborts intake and releases the form lock', async () => {
   const c = routeFixture(role, { uploadError: () => ({ message: 'Storage denied' }) })
   const tree = await addAndCreate(c, [{ kind: 'pdf-file', id: 'i1', file: file() }, example('i2')])
   assert.equal(c.calls.filter(call => call.options).length, 0)
-  assert.equal(find(tree, 'SubmissionWizardSurface')?.props.title, 'Create the submission')
+  if (role === 'user') assert.ok(onForm(tree)); else assert.equal(find(tree, 'SubmissionWizardSurface')?.props.title, 'Create the submission')
   assert.equal(nodes(tree).find(node => node.props.type === 'submit').props.disabled, false)
   assert.ok(c.events.some(([kind, message]) => kind === 'error' && message === 'Storage denied'))
 })
@@ -323,33 +337,53 @@ for (const role of ['user', 'admin']) test(role + ' optional audio upload failur
   assert.equal(body.audio_storage_path, null)
   assert.equal(body.audio_storage_bucket, null)
 })
-for (const role of ['user', 'admin']) test(role + ' default evaluation uses the selected panel and full-quality output', async () => {
-  const c = routeFixture(role)
+test('admin default evaluation uses the selected panel and full-quality output', async () => {
+  const c = routeFixture('admin')
   let tree = await addAndCreate(c, [example()])
-  if (role === 'user') {
-    tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
-  }
   field(tree, 'Context notes (optional)').props.onChange({ target: { value: '  Evidence context  ' } })
   tree = c.fixture.render()
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
-  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: role === 'user' ? defaultJudges.slice(0, 3).map(item => item.reviewer_id) : ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context', ...(role === 'user' ? { evaluation_profile_id: 'venture-pitch-review' } : {}) })
+  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: ['J101', 'J102', 'J103'], avoid_previous_judges: false, user_notes: 'Evidence context' })
   assert.equal(find(tree, 'SubmissionCreationProgress').props.job.status, 'queued')
 })
-test('personal default pitch template presents ten judges with none preselected and requires three', async () => {
+test('user default evaluation sends the template panel, the note and full-quality output in one step', async () => {
   const c = routeFixture('user')
-  const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /0 of 10 selected/)
-  assert.match(find(tree, 'SubmissionWizardFooter').props.status, /choose 3 more to continue/)
-  assert.equal(nodes(tree).filter(node => node.type?.name === 'SubmissionJudgeCard').length, 10)
-  assert.equal(nodes(tree).find(node => text(node) === 'Start evaluation').props.disabled, true)
-  assert.ok(find(tree, 'ReportDisplayFieldPicker'))
-  assert.equal(nodes(tree).some(node => node.type?.name === 'OptionCards' && node.props.label === 'Judge selection'), false)
-  assert.doesNotMatch(text(tree), /Evaluation depth|Fast review|Detailed review/)
-  // The form says which scoring the submission gets.
-  assert.match(text(tree), /Jev panel score · ranks on team leaderboards/)
-  assert.match(text(tree), /Four parts \(Novelty, Market, Solution, Team\)/)
+  let tree = await c.fixture.settle()
+  find(tree, 'PitchInputShelf').props.onChange([example()])
+  control(c.fixture.render(), 'Note for the judges').props.onChange({ target: { value: '  Evidence context  ' } })
+  await submit(c.fixture.render())
+  tree = await c.fixture.settle()
+  const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
+  assert.deepEqual(body, { mode: 'standard', evaluation_depth: 'detailed', reviewer_selection: 'manual', judge_ids: defaultJudges.map(item => item.reviewer_id), avoid_previous_judges: false, user_notes: 'Evidence context', evaluation_profile_id: 'venture-pitch-review' })
+  assert.equal(c.calls.find(call => /\/evaluate$/.test(call.url)).url, '/api/user/versions/b1/evaluate')
+  assert.deepEqual(runs(tree).map(run => [run.name, run.submissionId, run.status]), [['Example i1', 's1', 'queued']])
+  assert.deepEqual(c.events.filter(([kind]) => kind === 'replace').map(([, url]) => url), ['/user/new-submission?job_id=job1&title=Example+i1&branch_id=b1&submission_id=s1'])
+})
+test('the default template puts its ten judges on the panel; fewer than three blocks scoring before anything is created', async () => {
+  const c = routeFixture('user')
+  let tree = await c.fixture.settle()
+  assert.match(text(tree), /10 judges/)
+  assert.doesNotMatch(text(tree), /Evaluation depth|Fast review|Detailed review|GPT/)
+  find(tree, 'PitchInputShelf').props.onChange([example()])
+  tree = setJudges(c, ['J101', 'J102'])
+  assert.match(text(tree), /Choose at least 3 judges\./)
+  await submit(tree)
+  assert.equal(c.calls.filter(call => call.options).length, 0)
+  assert.ok(c.events.some(([kind, message]) => kind === 'error' && message === 'Choose at least 3 judges'))
+  tree = setJudges(c, ['J101', 'J102', 'J110'])
+  await submit(tree); await c.fixture.settle()
+  assert.deepEqual(c.calls.find(call => /\/evaluate$/.test(call.url)).body.judge_ids, ['J101', 'J102', 'J110'])
+})
+test('a startup name typed over the file name is the name the submission is created with', async () => {
+  const c = routeFixture('user')
+  const tree = await c.fixture.settle()
+  find(tree, 'PitchInputShelf').props.onChange([example()])
+  find(c.fixture.render(), 'PitchInputShelf').props.onNameChange('i1', '  Kiln ceramics  ')
+  await submit(c.fixture.render())
+  assert.equal(c.calls.find(call => call.url === '/api/user/submissions').body.team_name, 'Kiln ceramics')
+  assert.equal(runs(await c.fixture.settle())[0].name, 'Kiln ceramics')
 })
 
 test('custom templates and custom judges say they get a Jev panel score on their own questions', () => {
@@ -361,21 +395,28 @@ test('custom templates and custom judges say they get a Jev panel score on their
   assert.equal(submissionScoring({ independent: false, defaultTemplate: false, manual: true, judgeIds: ['custom:x', 'J101', 'J102'] }), 'template')
 })
 
-test('a custom template says it is scored on its own criteria', async () => {
-  const c = routeFixture('user', { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] })
-  const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /Jev panel score on this template\u2019s criteria and judges/)
+const customProfile = { profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }
+async function withCustomTemplate(c) {
+  let tree = await c.fixture.settle()
+  control(tree, 'Template').props.onChange({ target: { value: 'custom-profile' } })
+  tree = await c.fixture.settle()
+  find(tree, 'PitchInputShelf').props.onChange([example()])
+  return c.fixture.render()
+}
+test('a custom template scores with its own judges unless the person changes the panel', async () => {
+  const c = routeFixture('user', { profiles: [customProfile] })
+  const tree = await withCustomTemplate(c)
+  assert.ok(c.calls.some(call => call.url === '/api/user/reviewers?profile_id=custom-profile'))
   assert.doesNotMatch(text(tree), /GPT/)
+  await submit(tree); await c.fixture.settle()
+  const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
+  assert.equal(body.reviewer_selection, 'random'); assert.deepEqual(body.judge_ids, []); assert.equal(body.evaluation_profile_id, 'custom-profile')
 })
-for (const role of ['user', 'admin']) test(role + ' manual evaluation requires at least three reviewers and accepts more', async () => {
-  const c = routeFixture(role, role === 'user'
-    ? { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] }
-    : { cohorts: [{ cohort_id: 't1', name: 'Program', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }] })
-  if (role === 'admin') {
-    const form = await c.fixture.settle()
-    field(form, 'Team (optional)').props.onChange({ target: { value: 't1' } })
-    await c.fixture.settle()
-  }
+test('admin manual evaluation requires at least three reviewers and accepts more', async () => {
+  const c = routeFixture('admin', { cohorts: [{ cohort_id: 't1', name: 'Program', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }] })
+  const form = await c.fixture.settle()
+  field(form, 'Team (optional)').props.onChange({ target: { value: 't1' } })
+  await c.fixture.settle()
   let tree = await addAndCreate(c, [example()])
   options(tree, 'Judge selection').onChange('manual')
   tree = await c.fixture.settle()
@@ -390,12 +431,21 @@ for (const role of ['user', 'admin']) test(role + ' manual evaluation requires a
   await action(tree, 'Start evaluation')
   assert.deepEqual(c.calls.find(call => /\/evaluate$/.test(call.url)).body.judge_ids, ['j1', 'j2', 'j3', 'j4'])
 })
-for (const role of ['user', 'admin']) for (const failure of ['HTTP', 'network', 'malformed']) test(role + ' reviewer ' + failure + ' read is distinct from empty and can retry', async () => {
+test('user changed panel requires at least three judges and accepts more', async () => {
+  const c = routeFixture('user', { profiles: [customProfile] })
+  await withCustomTemplate(c)
+  let tree = setJudges(c, ['j1', 'j2'])
+  await submit(tree)
+  assert.equal(c.calls.filter(call => call.options).length, 0)
+  tree = setJudges(c, ['j1', 'j2', 'j3', 'j4'])
+  await submit(tree); await c.fixture.settle()
+  const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
+  assert.equal(body.reviewer_selection, 'manual'); assert.deepEqual(body.judge_ids, ['j1', 'j2', 'j3', 'j4'])
+})
+for (const failure of ['HTTP', 'network', 'malformed']) test('admin reviewer ' + failure + ' read is distinct from empty and can retry', async () => {
   let reads = 0
-  const c = routeFixture(role, {
-    ...(role === 'user'
-      ? { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] }
-      : { cohorts: [{ cohort_id: 't1', name: 'Program', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }] }),
+  const c = routeFixture('admin', {
+    cohorts: [{ cohort_id: 't1', name: 'Program', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }],
     fetch: url => {
       if (!url.startsWith('/api/user/reviewers')) return
       if (++reads > 1) return response({ data: [] })
@@ -403,11 +453,9 @@ for (const role of ['user', 'admin']) for (const failure of ['HTTP', 'network', 
       return response(failure === 'malformed' ? {} : { error: 'Denied' }, failure !== 'HTTP')
     },
   })
-  if (role === 'admin') {
-    const form = await c.fixture.settle()
-    field(form, 'Team (optional)').props.onChange({ target: { value: 't1' } })
-    await c.fixture.settle()
-  }
+  const form = await c.fixture.settle()
+  field(form, 'Team (optional)').props.onChange({ target: { value: 't1' } })
+  await c.fixture.settle()
   let tree = await addAndCreate(c, [example()])
   options(tree, 'Judge selection').onChange('manual')
   tree = await c.fixture.settle()
@@ -418,14 +466,33 @@ for (const role of ['user', 'admin']) for (const failure of ['HTTP', 'network', 
   assert.equal(reads, 2)
   assert.equal(nodes(tree).filter(node => node.type?.name === 'SubmissionJudgeCard').length, 0)
 })
-for (const role of ['user', 'admin']) test(role + ' partial batch evaluation tracks first successful job without claiming all reports complete', async () => {
-  const c = routeFixture(role, { fetch: (url, options) => {
+for (const failure of ['HTTP', 'network', 'malformed']) test('user judges ' + failure + ' read is distinct from empty, blocks scoring and can retry', async () => {
+  let reads = 0
+  const c = routeFixture('user', { fetch: url => {
+    if (!url.startsWith('/api/user/reviewers')) return
+    if (++reads > 1) return response({ data: [] })
+    if (failure === 'network') return Promise.reject(new Error('Offline'))
+    return response(failure === 'malformed' ? {} : { error: 'Denied' }, failure !== 'HTTP')
+  } })
+  let tree = await c.fixture.settle()
+  assert.match(text(tree), /Could not load the judges\./)
+  find(tree, 'PitchInputShelf').props.onChange([example()])
+  await submit(c.fixture.render())
+  assert.equal(c.calls.filter(call => call.options).length, 0)
+  assert.ok(c.events.some(([kind, message]) => kind === 'error' && message === 'The judges are not loaded yet'))
+  action(c.fixture.render(), 'Try again')
+  tree = await c.fixture.settle()
+  assert.doesNotMatch(text(tree), /Could not load the judges\./)
+  assert.match(text(tree), /judges are not available right now/)
+  assert.equal(reads, 2)
+})
+test('admin partial batch evaluation tracks first successful job without claiming all reports complete', async () => {
+  const c = routeFixture('admin', { fetch: (url, options) => {
     if (/\/b1\/evaluate$/.test(url)) return response({ error: 'First failed' }, false)
     if (/\/b2\/evaluate$/.test(url)) return response({ job_id: 'job2' })
     if (url === '/api/user/evaluation-jobs/job2' && !options) return response({ job: { job_id: 'job2', status: 'partial', current_step: 'complete' }, events: [] })
   } })
   let tree = await addAndCreate(c, [example('i1'), example('i2')])
-  if (role === 'user') tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   assert.equal(c.calls.filter(call => /\/evaluate$/.test(call.url)).length, 2)
@@ -433,22 +500,43 @@ for (const role of ['user', 'admin']) test(role + ' partial batch evaluation tra
   assert.match(find(tree, 'SubmissionWizardSidebar').props.description, /first report.*every evaluation/i)
   assert.ok(c.events.some(([kind]) => kind === 'warning'))
 })
-for (const role of ['user', 'admin']) test(role + ' all evaluations failed stays in setup and allows a deliberate retry', async () => {
-  const c = routeFixture(role, { fetch: url => /\/evaluate$/.test(url) ? response({ error: 'Queue denied' }, false) : undefined })
+test('user partial batch shows every deck: the one that could not start and the one that finished', async () => {
+  const c = routeFixture('user', { fetch: (url, options) => {
+    if (/\/b1\/evaluate$/.test(url)) return response({ error: 'First failed' }, false)
+    if (/\/b2\/evaluate$/.test(url)) return response({ job_id: 'job2' })
+    if (url === '/api/user/evaluation-jobs/job2' && !options) return response({ job: { job_id: 'job2', status: 'partial', current_step: 'complete' }, events: [] })
+  } })
+  const tree = await addAndCreate(c, [example('i1'), example('i2')])
+  assert.equal(c.calls.filter(call => /\/evaluate$/.test(call.url)).length, 2)
+  assert.deepEqual(runs(tree).map(run => [run.deckId, run.jobId, run.status, run.error]), [['b1', null, 'failed', 'First failed'], ['b2', 'job2', 'partial', null]])
+  assert.match(text(tree), /1 of 2 reports ready/); assert.match(text(tree), /1 failed/)
+  assert.ok(!c.calls.some(call => call.url === '/api/user/evaluation-jobs/job1'))
+})
+test('admin all evaluations failed stays in setup and allows a deliberate retry', async () => {
+  const c = routeFixture('admin', { fetch: url => /\/evaluate$/.test(url) ? response({ error: 'Queue denied' }, false) : undefined })
   let tree = await addAndCreate(c, [example()])
-  if (role === 'user') tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
   await action(tree, 'Start evaluation')
   tree = await c.fixture.settle()
   assert.equal(find(tree, 'SubmissionWizardSurface').props.title, 'Set up evaluation')
   assert.equal(nodes(tree).find(node => text(node) === 'Start evaluation').props.disabled, false)
   assert.ok(c.events.some(([kind, message]) => kind === 'error' && /Queue denied/.test(message)))
 })
+test('user all evaluations failed stays on the form; a deliberate retry scores the same submission, not a copy', async () => {
+  const c = routeFixture('user', { fetch: url => /\/evaluate$/.test(url) ? response({ error: 'Queue denied' }, false) : undefined })
+  let tree = await addAndCreate(c, [example()])
+  assert.ok(onForm(tree))
+  assert.equal(nodes(tree).find(node => node.props.type === 'submit').props.disabled, false)
+  assert.ok(c.events.some(([kind, message]) => kind === 'error' && /Queue denied/.test(message)))
+  await submit(tree); await c.fixture.settle()
+  assert.equal(c.calls.filter(call => call.url === '/api/user/submissions').length, 1)
+  assert.deepEqual(c.calls.filter(call => /\/evaluate$/.test(call.url)).map(call => call.url), ['/api/user/versions/b1/evaluate', '/api/user/versions/b1/evaluate'])
+})
 test('personal locked-human team retains self-review creation and shows the submitted receipt', async () => {
   const c = routeFixture('user', { teams: [{ team_id: 't1', name: 'Managed team', can_manage: true, evaluation_mode_policy: 'locked', locked_evaluation_mode: 'human' }] })
   const tree = await addAndCreate(c, [example()])
   assert.equal(c.calls.find(call => call.url === '/api/user/submissions').body.requested_evaluation_mode, 'human')
   assert.deepEqual(c.calls.find(call => call.url === '/api/human-assignments/self').body, { deck_id: 'b1', panel_name: 'Self review' })
-  assert.equal(find(tree, 'SubmissionWizardSurface').props.title, 'Submission received')
+  assert.match(text(tree), /Deck sent for review/); assert.match(text(tree), /Waiting for a reviewer/)
   assert.equal(c.events.filter(([kind]) => kind === 'push').length, 0)
   assert.equal(c.calls.filter(call => /\/evaluate$/.test(call.url)).length, 0)
 })
@@ -464,23 +552,20 @@ test('admin locked-human team retains acknowledgement and does not self-assign',
   assert.equal(c.calls.find(call => call.url === '/api/user/submissions').body.cohort_id, 't1')
   assert.equal(c.calls.filter(call => call.url === '/api/human-assignments/self').length, 0)
 })
-test('personal profile defaults retain custom ID prefix and reviewer URL scope', async () => {
-  const c = routeFixture('user', { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'manual', default_system_judge_ids: ['j1'], default_custom_judge_ids: ['j2', 'custom:j3'], source_type: 'custom' }], fetch: url => url.startsWith('/api/user/reviewers') ? response({ data: [judge('j1'), judge('custom:j2'), judge('custom:j3')] }) : undefined })
-  let tree = await addAndCreate(c, [example()])
-  field(tree, 'Evaluation profile').props.onChange({ target: { value: 'custom-profile' } })
-  tree = await c.fixture.settle()
-  assert.equal(options(tree, 'Judge selection').value, 'manual')
+test('personal template defaults retain custom ID prefix and reviewer URL scope', async () => {
+  const c = routeFixture('user', { profiles: [{ ...customProfile, judge_selection: 'manual', default_system_judge_ids: ['j1'], default_custom_judge_ids: ['j2', 'custom:j3'] }], fetch: url => url.startsWith('/api/user/reviewers') ? response({ data: [judge('j1'), judge('custom:j2'), judge('custom:j3'), judge('not-in-template')] }) : undefined })
+  const tree = await withCustomTemplate(c)
   assert.ok(c.calls.some(call => call.url === '/api/user/reviewers?profile_id=custom-profile'))
-  tree = selectJudgeIds(c, tree, ['j1', 'custom:j2', 'custom:j3'])
-  await action(tree, 'Start evaluation')
+  assert.match(text(tree), /3 judges/)
+  await submit(tree); await c.fixture.settle()
   const body = c.calls.find(call => /\/evaluate$/.test(call.url)).body
+  assert.equal(body.reviewer_selection, 'manual')
   assert.deepEqual(body.judge_ids, ['j1', 'custom:j2', 'custom:j3'])
   assert.equal(body.evaluation_profile_id, 'custom-profile')
 })
-test('personal profile failure announces Venture Pitch Review fallback', async () => {
+test('personal template failure announces the Pitch deck fallback', async () => {
   const c = routeFixture('user', { fetch: url => url === '/api/user/evaluation-profiles' ? response({}, false) : undefined })
-  const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /profiles could not be loaded.*Venture Pitch Review remains available/)
+  assert.match(text(await c.fixture.settle()), /Your templates could not be loaded\. The Pitch deck template still works\./)
 })
 test('admin cohort failure announces optional unassigned fallback', async () => {
   const c = routeFixture('admin', { fetch: url => url === '/api/cohorts?status=active' ? response({}, false) : undefined })
@@ -489,11 +574,10 @@ test('admin cohort failure announces optional unassigned fallback', async () => 
 for (const role of ['user', 'admin']) test(role + ' failed tracked job retry preserves POST endpoint and does not retry automatically', async () => {
   const c = routeFixture(role, { fetch: (url, options) => !options && url.startsWith('/api/user/evaluation-jobs/') ? response({ job: { job_id: 'job1', status: 'failed', error_message: 'Worker failed' }, events: [] }) : undefined })
   let tree = await addAndCreate(c, [example()])
-  if (role === 'user') tree = selectJudgeIds(c, tree, defaultJudges.slice(0, 3).map(({ reviewer_id }) => reviewer_id))
-  await action(tree, 'Start evaluation')
-  tree = await c.fixture.settle()
+  if (role === 'admin') { await action(tree, 'Start evaluation'); tree = await c.fixture.settle() }
   assert.equal(c.calls.filter(call => /\/retry$/.test(call.url)).length, 0)
-  await action(tree, 'Try again')
+  if (role === 'user') { assert.equal(runs(tree)[0].status, 'failed'); assert.equal(runs(tree)[0].error, 'Worker failed'); await find(tree, 'ScoringRunList').props.onRetry(runs(tree)[0]) }
+  else await action(tree, 'Try again')
   const call = c.calls.find(call => /\/retry$/.test(call.url))
   assert.equal(call.url, '/api/user/evaluation-jobs/job1/retry')
   assert.equal(call.options.method, 'POST')
@@ -874,7 +958,7 @@ test('material examples keep duplicate suppression and original source URL', asy
   tree = await c.settle()
   assert.equal(c.items().length, 1)
   assert.equal(c.items()[0].fileUrl, '/examples/example-pitch-1.pdf')
-  const added = nodes(tree).find(node => node.props.onClick && text(node) === '✓ Added')
+  const added = nodes(tree).find(node => node.props.onClick && text(node) === 'Added')
   assert.equal(added.props.disabled, true)
   added.props.onClick()
   assert.equal(c.items().length, 1)

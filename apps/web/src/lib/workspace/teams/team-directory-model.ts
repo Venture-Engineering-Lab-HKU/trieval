@@ -4,9 +4,9 @@ export type TeamDirectoryFilter = 'all' | 'manager' | 'member'
 
 export function teamDirectoryRole(team: UserTeamCohortRow) {
   if (team.can_manage) return 'Manager'
-  if (team.access_role === 'evaluator') return 'Evaluator'
+  if (team.access_role === 'evaluator') return 'Judge'
   if (team.access_role === 'entrepreneur') return 'Submitter'
-  return 'Team member'
+  return 'Member'
 }
 
 export function summarizeTeamDirectory(teams: UserTeamCohortRow[]) {

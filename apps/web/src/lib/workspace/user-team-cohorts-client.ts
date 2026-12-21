@@ -10,6 +10,8 @@ export type UserTeamCohortRow = {
   evaluation_mode_policy?: string | null
   locked_evaluation_mode?: string | null
   status?: string | null
+  submission_opens_at?: string | null
+  submission_closes_at?: string | null
   access_role?: 'super_admin' | 'team_admin' | 'entrepreneur' | 'evaluator' | 'member'
   can_manage?: boolean
 }

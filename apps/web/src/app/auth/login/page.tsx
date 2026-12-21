@@ -55,7 +55,7 @@ export default function LoginPage() {
   }
 
   if (loading || (user && profile?.role)) {
-    return <PageLoader label={user ? 'Opening workspace' : 'Opening sign in'} />
+    return <PageLoader variant="screen" label={user ? 'Opening workspace' : 'Opening sign in'} />
   }
 
   return (

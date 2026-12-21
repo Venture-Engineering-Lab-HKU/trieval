@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/layout/page-loader'
 import { supabase } from '@/lib/supabase'
 import type { AppRole } from '@/lib/auth'
 import { UserDirectoryScreen } from '@/components/admin/users/user-directory-screen'
@@ -95,10 +94,9 @@ export default function AdminUsersPage() {
     user: users.filter((u) => u.role === 'user').length,
   }
 
-  if (checking) return <PageLoader label="Opening users" />
-  if (!authorized) return null
+  if (!checking && !authorized) return null
 
-  return <UserDirectoryScreen users={users} filtered={filtered} counts={counts} readState={readState}
+  return <UserDirectoryScreen users={users} filtered={filtered} counts={counts} readState={checking ? 'loading' : readState}
     search={search} roleFilter={roleFilter} updatingId={updatingId} onSearchChange={setSearch}
     onRoleFilterChange={setRoleFilter} onRefresh={fetchUsers} onRoleChange={handleRoleChange} />
 }

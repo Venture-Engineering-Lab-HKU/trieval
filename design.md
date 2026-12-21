@@ -1,5 +1,84 @@
 # TriEval web design: preservation and approval contract
 
+## Owner-approved redesign — 21 December 2026 (owner's UI/UX thread)
+
+The owner reviewed four rounds of mockups (the "Trieval redesign mockups"
+canvas, 25 screens) and a ten-flowchart workflow page, approved both, and asked
+for the build ("Okay, you can start working on this"). This supersedes earlier
+entries where they differ, for the authenticated workspace and the founder
+submit page. Public landing and sign-in pages are unchanged.
+
+Decisions the owner made on the way:
+
+- **One kind of account.** A person's role comes from the place: they manage a
+  team they created, judge in a team they were invited to, and their own decks
+  need no team. No account types to pick.
+- **Teams, one level.** The word is "Teams" (not "Competitions"). A team has one
+  purpose: one set of decks, one set of judges, one leaderboard. The next round
+  is a duplicate of the team.
+- **Admin is a switch on an account.** Admins keep the same menu and get one
+  extra group (Users, All teams, System).
+- **No tinted background and no dark green band.** Pure white page, neutral
+  greys, lime for the main action, heavy black headings.
+- **No full-screen spinner inside the app.** The menu and title stay and grey
+  shapes hold the place of content; a refresh keeps old content with a thin line.
+
+What was built:
+
+- **Menu:** Home, Teams, Submissions, Reviews (only once the person has been
+  asked to judge), Settings; an Admin group for system admins. Everyone lands on
+  Home. The account row shows the name, the email and a log-out button.
+- **Home:** greeting; the managed team closing soonest (decks in, scored, top
+  score, leading three, Open leaderboard, Copy submit link); "Score a deck";
+  "Needs you" (failed decks, decks waiting for your score, review requests, days
+  left); other teams; latest reports. The Ask Scout button and the two charts
+  left Home.
+- **New submission:** one page. Drop decks (or paste a link, or try an example),
+  edit each startup name, check "How to score" (add to a team or just you, who
+  scores, template and judges, a note), press one button. The button creates
+  each submission and starts its scoring; progress is one row per deck.
+- **Teams:** a table of teams with your role; a New team page (name, closing
+  date, who scores). A team has four tabs: Leaderboard (stats, track, shortlist,
+  export, the lime shortlist line, not ranked yet), Decks, People (invite, members
+  with Remove, waiting to join), Setup (name, submit link, dates, tracks, who
+  scores, template, Duplicate team). The Overview tab is gone: a team opens on
+  its leaderboard for managers and on its decks for everyone else. Analysis and
+  the rubric study keep their addresses; Analysis is linked from the leaderboard.
+- **Templates:** a plain list under Settings, and an editor with three tabs:
+  Scoring parts (name, what it judges, each part's name, check, signals and
+  weight), Judges (ready-made judges to add, and each judge on the panel:
+  name, lens, background, how they judge, strictness, risk tolerance, extra
+  instructions), Questions (the questions Trieval wrote on save, read-only).
+  The Instructions tab, rubric name and note, rejection reasons, and a judge's
+  title, organisation, years, experience level and focus areas are no longer
+  shown: the question-panel scoring does not read them. Scout stays in the
+  editor only.
+- **Settings:** one panel: your details, password, templates.
+- **Founder submit page, own Submissions, Reviews, admin Users:** restyled to
+  the same language. Admin Users has an Admin switch per person.
+
+Not built, because nothing behind it exists yet: deck and scored counts on the
+Teams list; resend or cancel for an invitation; a judge's own view of one team;
+"who can sign up" and a research-tools switch on System; admin "All teams" and
+System keep their earlier layouts. Report pages were left for a later round by
+the owner's choice. Checked in a browser with test data at 1440 and 390 pixels.
+
+## UI/UX fixes — 21 December 2026 (owner's UI/UX thread)
+
+The owner opened a thread to fix confusing, research-heavy screens and watch the
+fixes on localhost. Small fixes only, same look: the sign-in picture no longer
+covers its headline on laptop-height screens and the landing headline no longer
+runs into the example card; team pages wait for sign-in before loading, so a
+refreshed or shared team link no longer fails with "Authentication session
+changed during request"; the Rubric tab (names-hidden study) shows for system
+admins only (its URL still works); "Ai review" reads "AI review" and "Flexible
+review" reads "Submitter picks review type"; the team report drops its
+Average score / Pass rate / Best version strip when it would only show dashes
+(panel reports); Raw data is for system admins; plainer words on Analysis,
+the leaderboard's not-ranked reasons and Settings memberships; Settings gets
+space under its title and loses a doubled line. Checked in a browser with test
+data at 1440 pixels.
+
 ## Submission scoring line and context notes — 17 December 2026 (owner's checklist item 8)
 
 New submission's Judge panel now opens with one line saying which scoring the

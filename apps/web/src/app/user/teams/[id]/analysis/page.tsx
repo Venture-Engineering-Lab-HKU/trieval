@@ -66,10 +66,10 @@ export default function TeamAnalysisPage() {
       {analytics ? (
         <>
           {!analyticsError ? <StatStrip items={[
-            { label: 'Mean score', value: formatScore(analytics?.averageScore), detail: `out of ${scoreScaleMax}` },
-            { label: 'Reports in sample', value: analytics?.totalReports ?? 0, detail: analytics.coverage ? `of ${analytics.coverage.reportsAvailable} available` : 'latest reports' },
-            { label: 'Recommended', value: formatPercent(analytics?.recommendedRate), detail: 'decision rate' },
-            { label: 'Evaluators', value: analytics?.evaluatorCount ?? 0, detail: 'on this team' },
+            { label: 'Average score', value: formatScore(analytics?.averageScore), detail: `out of ${scoreScaleMax}` },
+            { label: 'Reports', value: analytics?.totalReports ?? 0, detail: analytics.coverage ? `of ${analytics.coverage.reportsAvailable}` : undefined },
+            { label: 'Recommended', value: formatPercent(analytics?.recommendedRate), detail: 'of reports' },
+            { label: 'Reviewers', value: analytics?.evaluatorCount ?? 0, detail: 'on this team' },
           ]} /> : null}
 
           <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
@@ -84,7 +84,7 @@ export default function TeamAnalysisPage() {
                 <div className="flex min-h-0 flex-1 flex-col">
                   <DeferredChart load={loadScoreTrend} chartProps={{ data: analytics.scoreTrend, scoreScaleMax }} label="Score trend" className="flex-1 p-0" />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-                    <p className="text-xs font-semibold text-muted-foreground">Uses the latest {analytics.coverage?.reportLimit ?? 200} reports. Score scales are not normalised.</p>
+                    <p className="text-xs font-semibold text-muted-foreground">Latest {analytics.coverage?.reportLimit ?? 200} reports.</p>
                   <details className="min-w-0">
                     <summary className="cursor-pointer rounded-sm text-right text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label="View score trend data">View data</summary>
                     <div className="mt-4 overflow-x-auto">
@@ -101,10 +101,10 @@ export default function TeamAnalysisPage() {
             </Panel>
 
             <div className="grid min-w-0 content-start gap-4 xl:grid-rows-[auto_1fr]">
-              <Panel title="Evaluation health">
+              <Panel title="How scores vary">
                 <StatStrip className="min-h-0 grid-cols-2 lg:grid-cols-2 [&>div]:p-3" items={[
-                  { label: 'Score spread', value: formatScore(analytics?.scoreStdDev, 2), detail: 'standard deviation' },
-                  { label: 'Pass rate', value: formatPercent(analytics?.passRate), detail: 'across reports' },
+                  { label: 'Score spread', value: formatScore(analytics?.scoreStdDev, 2), detail: 'points, typical gap from average' },
+                  { label: 'Pass rate', value: formatPercent(analytics?.passRate), detail: 'of reports'},
                 ]} />
               </Panel>
               <Panel title="Recent reports" className="h-full">

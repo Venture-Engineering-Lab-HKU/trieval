@@ -16,7 +16,7 @@ export default function HomePage() {
       ? ROLE_HOME_ROUTE[profile.active_role]
       : profile?.role ? ROLE_HOME_ROUTE[profile.role] : null
 
-  if (loading) return <PageLoader label="Opening TriEval" />
+  if (loading) return <PageLoader variant="screen" label="Opening TriEval" />
   const signedIn = Boolean(user && dashboardHref)
 
   return (
@@ -24,7 +24,7 @@ export default function HomePage() {
       <div className="relative z-10 flex min-w-0 flex-col px-6 py-7 sm:px-10 lg:px-0 lg:pb-11 lg:pl-14 lg:pt-9">
         <header><Link href="/" className="text-[1.875rem] font-black leading-none tracking-[-0.01em]">TriEval</Link></header>
         <div className="flex flex-1 flex-col justify-center py-12 lg:py-0">
-          <h1 id="landing-title" className="trieval-display text-[clamp(3.6rem,9vw,7.25rem)] lg:text-[7.25rem] lg:leading-[6.625rem] lg:tracking-[-0.055em]">
+          <h1 id="landing-title" className="trieval-display text-[clamp(3.6rem,9vw,7.25rem)] lg:text-[min(7.25rem,6.4vw,11.5svh)] lg:leading-[0.92] lg:tracking-[-0.055em]">
             Every score.<br />Backed by<br />evidence.
           </h1>
           <p className="mt-[1.875rem] max-w-[32.5rem] text-lg font-semibold leading-[1.875rem] text-muted-foreground lg:text-xl">Evaluate documents, images, and video with your rubric. Bring automated and human reviews together.</p>

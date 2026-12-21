@@ -35,9 +35,9 @@ export function ExportCsvButton({ cohortId }: { cohortId: string }) {
   }
 
   return (
-    <Button type="button" variant="outline" onClick={exportCsv} disabled={exporting}>
+    <Button type="button" variant="outline" className="h-10 font-bold" onClick={exportCsv} disabled={exporting}>
       <Download className="size-4" />
-      {exporting ? 'Exporting...' : 'Export CSV'}
+      {exporting ? 'Exporting' : 'Export'}
     </Button>
   )
 }

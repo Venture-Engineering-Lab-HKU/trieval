@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/ui/field'
 import { Dialog } from '@/components/ui/dialog'
-import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, ShieldCheck, UploadCloud, X } from 'lucide-react'
+import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, ShieldCheck, Upload, UploadCloud, X } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { isGoogleDriveLink, parseGoogleDriveFolderId } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
@@ -58,6 +58,11 @@ type PitchInputShelfProps = {
   onChange: (items: ShelfItem[]) => void
   onExtractingChange?: (extracting: boolean) => void
   enableGoogleDrive?: boolean
+  /** `open` is New submission's one-page layout: a large drop area, then one row per deck. */
+  layout?: 'tabs' | 'open'
+  /** Startup names typed over the file names, by item id (open layout). */
+  names?: Record<string, string>
+  onNameChange?: (id: string, name: string) => void
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -155,12 +160,17 @@ function ShelfItemCard({
   onRemove,
   onPreview,
   onRedact,
+  name,
+  onNameChange,
 }: {
   item: ShelfItem
   extraction?: ExtractionState
   onRemove: () => void
   onPreview: () => void
   onRedact?: () => void
+  /** When given, the row shows an editable startup name instead of the type badge. */
+  name?: string
+  onNameChange?: (name: string) => void
 }) {
   const isExtracting =
     extraction && (
@@ -244,20 +254,20 @@ function ShelfItemCard({
         <Film className="size-4 text-success" />
       )
     label = item.name
-    sub = item.fileUrl
+    sub = onNameChange ? 'Example deck' : item.fileUrl
     badgeLabel = item.contentType === 'image' ? 'Image example' : 'Example'
     badgeClass = 'bg-warning/20 text-warning-foreground'
   }
 
   return (
     <div
-      className="flex min-w-0 flex-wrap items-center gap-3 border-b border-border py-3 last:border-b-0"
+      className={cn('flex min-w-0 flex-wrap items-center gap-3 border-b border-border last:border-b-0', onNameChange ? 'py-4' : 'py-3')}
     >
       <div className="grid size-[2.875rem] shrink-0 place-items-center rounded-[var(--radius-control)] bg-neutral-surface text-subtle-foreground">
         {icon}
       </div>
 
-      <div className="min-w-0 flex-1">
+      <div className={cn('min-w-0', onNameChange ? 'flex-[1.2_1_11rem]' : 'flex-1')}>
         <p className="break-words text-sm font-semibold text-foreground">{label}</p>
         <p className="break-words text-xs font-semibold text-muted-foreground">{sub}</p>
 
@@ -307,9 +317,16 @@ function ShelfItemCard({
         </Button>
       ) : null}
 
-      <span className={cn('hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:inline-flex', badgeClass)}>
-        {badgeLabel}
-      </span>
+      {onNameChange ? (
+        <label className="grid min-w-0 flex-[1_1_12.5rem] gap-1.5">
+          <span className="text-xs font-bold text-muted-foreground">Startup name</span>
+          <Input value={name ?? ''} onChange={(event) => onNameChange(event.target.value)} className="h-11 font-semibold" />
+        </label>
+      ) : (
+        <span className={cn('hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:inline-flex', badgeClass)}>
+          {badgeLabel}
+        </span>
+      )}
 
       <Button variant="ghost"
         type="button"
@@ -341,7 +358,11 @@ export function PitchInputShelf({
   onChange,
   onExtractingChange,
   enableGoogleDrive = false,
+  layout = 'tabs',
+  names,
+  onNameChange,
 }: PitchInputShelfProps) {
+  const [openSource, setOpenSource] = useState<'none' | 'link' | 'example'>('none')
   const [activeTab, setActiveTab] = useState<'upload' | 'links' | 'example'>('upload')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [previewName, setPreviewName] = useState<string>('')
@@ -635,110 +656,22 @@ export function PitchInputShelf({
     setRedactionItemId(null)
   }
 
-  return (
-    <>
-      {driveBrowserUrl ? (
-        <GoogleDriveBrowser
-          initialUrl={driveBrowserUrl}
-          onClose={() => setDriveBrowserUrl(null)}
-          onConfirm={handleDriveBrowserConfirm}
-        />
-      ) : null}
-
-      {redactionItem ? (
-        <PdfRedactionDialog
-          sourceFile={redactionItem.sourceFile || redactionItem.file}
-          initialTerms={redactionItem.redaction?.terms}
-          onApply={applyPdfRedactions}
-          onClose={() => setRedactionItemId(null)}
-        />
-      ) : null}
-
-      {/* Preview modality, Escape and focus restoration share the dialog owner. */}
-      {previewUrl && (
-        <Dialog label={`Preview ${previewName}`} onClose={closePreview} closeOnBackdrop size="large"
-          className="flex h-[min(46rem,calc(100dvh-2rem))] flex-col overflow-hidden">
-          <header className="flex min-w-0 items-center justify-between gap-3 border-b border-border p-4">
-            <h2 className="min-w-0 break-words text-base font-semibold">{previewName}</h2>
-            <Button type="button" variant="ghost" size="icon" onClick={closePreview} aria-label="Close preview">
-              <X className="size-4" aria-hidden="true" />
-            </Button>
-          </header>
-          <div className="min-h-0 flex flex-1 overflow-hidden bg-muted/40 p-4">{previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
-            <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
-            </div>
-          ) : <iframe src={previewUrl} className="h-full min-h-0 w-full flex-1 rounded-[var(--radius-control)] bg-card" title={previewName} />}</div>
-          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Scroll the document here, or hide the preview to keep editing.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={closePreview}>Hide preview</Button>{previewExampleFileUrl ? <Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewExampleFileUrl); if (example) handleAddExample(example); closePreview() }}>Use this example</Button> : null}</div></footer>
-        </Dialog>
-      )}
-
-      <div className="min-w-0">
-        {/* Tab bar */}
-        <div role="group" aria-label="Material source" className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-1 rounded-[var(--radius-navigation)] bg-muted p-1">
-          {(['upload', 'links', 'example'] as const).map((tab) => (
-            <Button
-              key={tab}
-              type="button"
-              variant="ghost"
-              onClick={() => setActiveTab(tab)}
-              aria-pressed={activeTab === tab}
-              className={cn(
-                'min-h-[2.375rem] min-w-[6.5rem] flex-none rounded-[0.6875rem] px-4 py-2 text-sm font-bold transition-[background-color,color,box-shadow] duration-150',
-                activeTab === tab
-                  ? 'bg-card text-foreground shadow-[inset_0_0_0_1.5px_var(--foreground)]'
-                  : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
-              )}
-            >
-              {tab === 'upload'
-                ? 'Upload'
-                : tab === 'links'
-                  ? enableGoogleDrive ? 'Drive and links' : 'Links'
-                  : 'Examples'}
-            </Button>
-          ))}
-        </div>
-
-        {/* Tab content */}
-        <div className="pt-4">
-
-          {/* ── Upload tab ── */}
-          {activeTab === 'upload' && (
-            <>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept={SUBMISSION_UPLOAD_ACCEPT}
-                multiple
-                className="hidden"
-                onChange={(e) => {
-                  if (e.target.files?.length) {
-                    handleFiles(e.target.files)
-                    e.target.value = ''
-                  }
-                }}
-              />
-              <Button variant="outline"
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                onDrop={handleDrop}
-                onDragOver={(e) => e.preventDefault()}
-                className="h-auto min-h-[9.375rem] w-full flex-col items-center justify-center gap-3 whitespace-normal rounded-[1.125rem] border-dashed border-foreground/25 bg-muted/40 p-5 text-center hover:scale-100"
-              >
-                <div className="grid size-12 shrink-0 place-items-center rounded-[var(--radius-navigation)] bg-neutral-surface">
-                  <UploadCloud className="size-5 text-subtle-foreground" />
-                </div>
-                <div className="min-w-0">
-                  <p className="break-words text-sm font-extrabold text-foreground">Choose files or drag them here</p>
-                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM · add several at once</p>
-                </div>
-              </Button>
-            </>
-          )}
-
-          {/* ── Links tab ── */}
-          {activeTab === 'links' && (
+  const fileInput = (
+    <input
+      ref={fileInputRef}
+      type="file"
+      accept={SUBMISSION_UPLOAD_ACCEPT}
+      multiple
+      className="hidden"
+      onChange={(e) => {
+        if (e.target.files?.length) {
+          handleFiles(e.target.files)
+          e.target.value = ''
+        }
+      }}
+    />
+  )
+  const linkForm = (
             <div className="grid gap-3 rounded-[1.125rem] border border-border bg-muted/30 p-4">
               <Field label={enableGoogleDrive ? 'Google Drive or video URL' : 'Video URL'}>
                 {(control) => <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -759,10 +692,8 @@ export function PitchInputShelf({
                 </p>
               ) : null}
             </div>
-          )}
-
-          {/* ── Example tab ── */}
-          {activeTab === 'example' && (
+  )
+  const exampleList = (
             <div className="divide-y divide-border">
               {EXAMPLE_ITEMS.map((example) => {
                 const isAdded = items.some(
@@ -807,18 +738,180 @@ export function PitchInputShelf({
                         className={cn(
                           'min-h-11 max-w-full whitespace-normal break-words px-3 py-2 text-sm font-semibold',
                           isAdded
-                            ? 'cursor-default bg-success text-primary-foreground'
+                            ? 'cursor-default border-transparent bg-secondary text-foreground disabled:opacity-100'
                             : 'bg-success-surface text-success hover:bg-primary'
                         )}
                       >
-                        {isAdded ? '✓ Added' : 'Add'}
+                        {isAdded ? 'Added' : 'Add'}
                       </Button>
                     </div>
                   </div>
                 )
               })}
             </div>
+  )
+  const dialogs = (
+    <>
+      {driveBrowserUrl ? (
+        <GoogleDriveBrowser
+          initialUrl={driveBrowserUrl}
+          onClose={() => setDriveBrowserUrl(null)}
+          onConfirm={handleDriveBrowserConfirm}
+        />
+      ) : null}
+
+      {redactionItem ? (
+        <PdfRedactionDialog
+          sourceFile={redactionItem.sourceFile || redactionItem.file}
+          initialTerms={redactionItem.redaction?.terms}
+          onApply={applyPdfRedactions}
+          onClose={() => setRedactionItemId(null)}
+        />
+      ) : null}
+
+      {/* Preview modality, Escape and focus restoration share the dialog owner. */}
+      {previewUrl && (
+        <Dialog label={`Preview ${previewName}`} onClose={closePreview} closeOnBackdrop size="large"
+          className="flex h-[min(46rem,calc(100dvh-2rem))] flex-col overflow-hidden">
+          <header className="flex min-w-0 items-center justify-between gap-3 border-b border-border p-4">
+            <h2 className="min-w-0 break-words text-base font-semibold">{previewName}</h2>
+            <Button type="button" variant="ghost" size="icon" onClick={closePreview} aria-label="Close preview">
+              <X className="size-4" aria-hidden="true" />
+            </Button>
+          </header>
+          <div className="min-h-0 flex flex-1 overflow-hidden bg-muted/40 p-4">{previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
+            <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
+            </div>
+          ) : <iframe src={previewUrl} className="h-full min-h-0 w-full flex-1 rounded-[var(--radius-control)] bg-card" title={previewName} />}</div>
+          <footer className="flex items-center justify-between gap-3 border-t border-border p-4"><p className="text-xs font-semibold text-muted-foreground">Scroll the document here, or hide the preview to keep editing.</p><div className="flex gap-2"><Button type="button" variant="outline" onClick={closePreview}>Hide preview</Button>{previewExampleFileUrl ? <Button type="button" onClick={() => { const example = EXAMPLE_ITEMS.find(item => item.fileUrl === previewExampleFileUrl); if (example) handleAddExample(example); closePreview() }}>Use this example</Button> : null}</div></footer>
+        </Dialog>
+      )}
+    </>
+  )
+
+  if (layout === 'open') {
+    const sourceButtons = (
+      <>
+        <Button type="button" variant="outline" className="h-11 font-bold" aria-expanded={openSource === 'link'} onClick={() => setOpenSource(openSource === 'link' ? 'none' : 'link')}><Link2 className="size-4" />Paste a link</Button>
+        <Button type="button" variant="outline" className="h-11 font-bold" aria-expanded={openSource === 'example'} onClick={() => setOpenSource(openSource === 'example' ? 'none' : 'example')}>Try an example</Button>
+      </>
+    )
+    const sourcePanel = openSource === 'none' ? null : <div className="w-full min-w-0 text-left">{openSource === 'link' ? linkForm : exampleList}</div>
+    return (
+      <>
+        {dialogs}
+        {fileInput}
+        {items.length === 0 ? (
+          <section aria-label="Add decks" onDrop={handleDrop} onDragOver={(e) => e.preventDefault()}
+            className="flex min-h-[28.75rem] min-w-0 flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-foreground/40 bg-muted/60 px-7 py-10 text-center">
+            <span aria-hidden="true" className="grid size-[4.5rem] place-items-center rounded-full bg-primary text-primary-foreground"><Upload className="size-8" /></span>
+            <h2 className="mt-1 text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">Drop your pitch decks here</h2>
+            <p className="max-w-[26.25rem] text-[0.9375rem] font-semibold leading-6 text-muted-foreground">PDF, image or video. Add as many as you like; each one gets its own report.</p>
+            <div className="mt-1.5 flex flex-wrap justify-center gap-2">
+              <Button type="button" className="h-11" onClick={() => fileInputRef.current?.click()}>Choose files</Button>
+              {sourceButtons}
+            </div>
+            {sourcePanel ? <div className="mt-2 w-full max-w-xl">{sourcePanel}</div> : null}
+          </section>
+        ) : (
+          <div className="grid min-w-0 gap-4">
+            <section aria-labelledby="shelf-decks-heading" className="min-w-0 rounded-[1.25rem] border border-border bg-card px-6 pb-1.5 pt-5.5">
+              <h2 id="shelf-decks-heading" className="text-lg font-black leading-6 tracking-[-0.02em]">{items.length} {items.length === 1 ? 'deck' : 'decks'} ready</h2>
+              {items.map((item) => (
+                <ShelfItemCard
+                  key={item.id}
+                  item={item}
+                  extraction={extractionStates[item.id]}
+                  onRemove={() => removeItem(item.id)}
+                  onPreview={() => previewShelfItem(item)}
+                  onRedact={item.kind === 'pdf-file' ? () => setRedactionItemId(item.id) : undefined}
+                  name={names?.[item.id] ?? getShelfItemName(item)}
+                  onNameChange={onNameChange ? (value) => onNameChange(item.id, value) : undefined}
+                />
+              ))}
+            </section>
+            <section aria-label="Add more decks" onDrop={handleDrop} onDragOver={(e) => e.preventDefault()}
+              className="flex min-w-0 flex-col gap-3.5 rounded-[1.125rem] border-2 border-dashed border-foreground/40 bg-muted/60 px-5 py-4">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3.5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Upload className="size-[1.125rem]" /></span>
+                  <strong className="text-[0.9375rem] font-extrabold">Drop more decks here</strong>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button type="button" variant="outline" className="h-11 font-bold" onClick={() => fileInputRef.current?.click()}>Choose files</Button>
+                  {sourceButtons}
+                </div>
+              </div>
+              {sourcePanel}
+            </section>
+          </div>
+        )}
+      </>
+    )
+  }
+
+  return (
+    <>
+      {dialogs}
+
+      <div className="min-w-0">
+        {/* Tab bar */}
+        <div role="group" aria-label="Material source" className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-1 rounded-[var(--radius-navigation)] bg-muted p-1">
+          {(['upload', 'links', 'example'] as const).map((tab) => (
+            <Button
+              key={tab}
+              type="button"
+              variant="ghost"
+              onClick={() => setActiveTab(tab)}
+              aria-pressed={activeTab === tab}
+              className={cn(
+                'min-h-[2.375rem] min-w-[6.5rem] flex-none rounded-[0.6875rem] px-4 py-2 text-sm font-bold transition-[background-color,color,box-shadow] duration-150',
+                activeTab === tab
+                  ? 'bg-card text-foreground shadow-[inset_0_0_0_1.5px_var(--foreground)]'
+                  : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
+              )}
+            >
+              {tab === 'upload'
+                ? 'Upload'
+                : tab === 'links'
+                  ? enableGoogleDrive ? 'Drive and links' : 'Links'
+                  : 'Examples'}
+            </Button>
+          ))}
+        </div>
+
+        {/* Tab content */}
+        <div className="pt-4">
+
+          {/* ── Upload tab ── */}
+          {activeTab === 'upload' && (
+            <>
+              {fileInput}
+              <Button variant="outline"
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                onDrop={handleDrop}
+                onDragOver={(e) => e.preventDefault()}
+                className="h-auto min-h-[9.375rem] w-full flex-col items-center justify-center gap-3 whitespace-normal rounded-[1.125rem] border-dashed border-foreground/25 bg-muted/40 p-5 text-center hover:scale-100"
+              >
+                <div className="grid size-12 shrink-0 place-items-center rounded-[var(--radius-navigation)] bg-neutral-surface">
+                  <UploadCloud className="size-5 text-subtle-foreground" />
+                </div>
+                <div className="min-w-0">
+                  <p className="break-words text-sm font-extrabold text-foreground">Choose files or drag them here</p>
+                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM · add several at once</p>
+                </div>
+              </Button>
+            </>
           )}
+
+          {/* ── Links tab ── */}
+          {activeTab === 'links' && linkForm}
+
+          {/* ── Example tab ── */}
+          {activeTab === 'example' && exampleList}
         </div>
         {items.length > 0 && (
           <div className="mt-4 border-t border-border">

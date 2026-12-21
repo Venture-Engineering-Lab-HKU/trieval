@@ -8,9 +8,9 @@ import {
   Home,
   Inbox,
   LayoutGrid,
+  User,
   PanelsTopLeft,
   Settings,
-  ShieldCheck,
   SlidersHorizontal,
   Star,
   Users,
@@ -19,22 +19,22 @@ import {
 import type { NavigationItem } from '@/lib/workspace/navigation/model'
 
 const navigationIcons: Record<string, LucideIcon> = {
-  '/user': LayoutGrid,
+  '/user': Home,
   '/user/submissions': FileText,
   '/user/teams': Users,
   '/user/reviews': ClipboardList,
   '/user/human-review': Inbox,
   '/user/evaluation-profiles': PanelsTopLeft,
-  '/user/settings': Settings,
+  '/user/settings': SlidersHorizontal,
   '/admin/submissions': FileText,
-  '/admin/teams': Users,
+  '/admin/teams': LayoutGrid,
   '/admin/human-assignments': Inbox,
-  '/admin/users': ShieldCheck,
+  '/admin/users': User,
   '/admin/comparison-groups': ClipboardCheck,
   '/admin/analytics': BarChart3,
   '/admin/shortlist': Star,
   '/admin/judges': Users,
-  '/admin/settings/evaluation': SlidersHorizontal,
+  '/admin/settings/evaluation': Settings,
   '/admin/experiments': Beaker,
   '/admin/quality-lab/fact-judges': Gauge,
   '/admin/gemini-pdf-lab': Beaker,
@@ -42,8 +42,8 @@ const navigationIcons: Record<string, LucideIcon> = {
 
 export const bottomNavigationIcons = {
   '/user': Home,
+  '/user/teams': Users,
   '/user/submissions': FileText,
-  '/user/reviews': ClipboardCheck,
 }
 
 export function navigationIconFor(href: string): LucideIcon {

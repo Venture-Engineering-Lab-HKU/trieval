@@ -11,13 +11,14 @@ import { TeamSubmissionWorkspace } from './team-submission-workspace'
 import { useTeamSubmissionDetail } from '@/lib/workspace/submissions/client/use-team-submission-detail'
 import { teamSubmissionBackHref, type TeamSubmissionContext } from '@/lib/workspace/submissions/team-submission-detail'
 
-export function TeamSubmissionDetailScreen({ deckId, checking, authorized, context, actorId, onStartupRenamed }: {
+export function TeamSubmissionDetailScreen({ deckId, checking, authorized, context, actorId, onStartupRenamed, showRawData }: {
   deckId: string
   checking: boolean
   authorized: boolean
   context: TeamSubmissionContext
   actorId?: string
   onStartupRenamed?: () => void
+  showRawData?: boolean
 }) {
   const controller = useTeamSubmissionDetail({ deckId, authorized, context, onStartupRenamed })
   const backHref = teamSubmissionBackHref(context)
@@ -45,7 +46,7 @@ export function TeamSubmissionDetailScreen({ deckId, checking, authorized, conte
     <PageFrame width="wide">
       {context.kind === 'team' ? (
         <ScopedTeamSubmissionHeader controller={controller} backHref={backHref} canManageSubmission={context.canManage} />
-      ) : <StandaloneTeamSubmissionHeader controller={controller} backHref={backHref} />}
+      ) : <StandaloneTeamSubmissionHeader controller={controller} backHref={backHref} showRawData={showRawData} />}
       {workspace}
     </PageFrame>
   )
