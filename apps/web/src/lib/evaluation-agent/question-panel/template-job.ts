@@ -24,9 +24,21 @@ import {
 export const QUESTION_SET_KEY = 'question_set'
 export const TEMPLATE_SPEC_KEY = 'question_set_spec'
 
-/** A template's purpose as its questions are written from it: purpose, then description. */
-export function templatePurpose(profile: { purpose?: string | null; description?: string | null } | null | undefined): string {
-  return profile ? [profile.purpose, profile.description].filter(Boolean).join(' ') : ''
+/**
+ * A template's purpose as its questions are written from it: purpose, then
+ * description, then its rubric's description (often the only place that says
+ * what stage the submissions are at, such as ideas with no team or traction).
+ */
+export function templatePurpose(
+  profile: { purpose?: string | null; description?: string | null } | null | undefined,
+  rubricDescription?: string | null,
+): string {
+  const parts = profile ? [profile.purpose, profile.description, rubricDescription] : [rubricDescription]
+  const seen = new Set<string>()
+  return parts
+    .map((part) => (typeof part === 'string' ? part.replace(/\s+/g, ' ').trim() : ''))
+    .filter((part) => part && !seen.has(part.toLowerCase()) && seen.add(part.toLowerCase()))
+    .join(' ')
 }
 
 /** The spec of the panel a job scores with: the rubric's criteria, its judges and the template's purpose. */
@@ -139,7 +151,7 @@ export async function prepareTemplateQuestions(input: {
   if (!template || !template.judgeIds.length) return 'skipped'
   const judges = await loadTemplateJudges(input.db, input.ownerUserId, template.judgeIds)
   if (!judges.length) return 'skipped'
-  const spec = templateSpecFor({ metrics: template.metrics, judges, purpose: templatePurpose(template.profile) })
+  const spec = templateSpecFor({ metrics: template.metrics, judges, purpose: templatePurpose(template.profile, template.rubricDescription) })
   const bank = await questionBankForSpec({ db: input.db, spec, writer: input.writer })
   return bank === DEFAULT_QUESTION_BANK ? 'default' : 'written'
 }

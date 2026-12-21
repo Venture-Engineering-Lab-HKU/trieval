@@ -172,7 +172,7 @@ async function profileSettings(input: {
     input.profile.rubric_version_id
       ? input.db
           .from('evaluation_rubric_versions')
-          .select('metrics, rejection_reasons')
+          .select('metrics, rejection_reasons, description')
           .eq('rubric_version_id', input.profile.rubric_version_id)
           .neq('status', 'archived')
           .maybeSingle()
@@ -190,7 +190,7 @@ async function profileSettings(input: {
   if (rubricResult.error) throw new Error(rubricResult.error.message)
   if (promptResult.error) throw new Error(promptResult.error.message)
 
-  const rubric = rubricResult.data as { metrics?: unknown; rejection_reasons?: unknown } | null
+  const rubric = rubricResult.data as { metrics?: unknown; rejection_reasons?: unknown; description?: unknown } | null
   const prompt = promptResult.data as {
     prompt_template?: string | null
     visual_prompt_template?: string | null
@@ -208,6 +208,7 @@ async function profileSettings(input: {
     rejection_reasons: Array.isArray(rubric?.rejection_reasons)
       ? rubric.rejection_reasons as string[]
       : input.fallback.rejection_reasons || [],
+    rubric_description: Array.isArray(rubric?.metrics) && typeof rubric?.description === 'string' ? rubric.description : null,
   }
 }
 
@@ -219,13 +220,18 @@ export async function readTemplateForQuestions(input: {
   db: SupabaseClient
   ownerUserId: string
   profileId: string
-}): Promise<{ profile: EvaluationProfileSummary; metrics: EvaluationMetric[]; judgeIds: string[] } | null> {
+}): Promise<{ profile: EvaluationProfileSummary; metrics: EvaluationMetric[]; rubricDescription: string | null; judgeIds: string[] } | null> {
   if (input.profileId === SYSTEM_EVALUATION_PROFILE_ID) return null
   const profile = await readProfile({ db: input.db, profileId: input.profileId, ownerUserId: input.ownerUserId })
   if (!profile || profile.source_type === 'system') return null
   const settings = await profileSettings({ db: input.db, profile, fallback: getDefaultSettings() as EffectiveEvaluationSettings })
   const customIds = profile.default_custom_judge_ids.map((id) => id.startsWith('custom:') ? id : `custom:${id}`)
-  return { profile, metrics: settings.evaluation_metrics, judgeIds: [...profile.default_system_judge_ids, ...customIds] }
+  return {
+    profile,
+    metrics: settings.evaluation_metrics,
+    rubricDescription: settings.rubric_description ?? null,
+    judgeIds: [...profile.default_system_judge_ids, ...customIds],
+  }
 }
 
 export async function resolveEvaluationProfileRuntime(input: {

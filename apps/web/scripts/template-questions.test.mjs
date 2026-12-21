@@ -201,3 +201,45 @@ test('the product calls no GPT or OpenAI model anywhere', () => {
   const manifest = JSON.parse(readFileSync(path.resolve('package.json'), 'utf8'))
   assert.equal(manifest.dependencies.openai, undefined)
 })
+
+test('a spec read back from a job snapshot (keys reordered, as JSONB does) reuses the questions written on save', async () => {
+  const { calls, writer } = scriptedWriter()
+  const { store, cache } = memoryCache()
+  const saved = spec(CITYU, [judge('custom:a', 'Ada Lovelace'), judge('custom:b', 'Ben Okafor'), judge('custom:c', 'Chen Wei')])
+  const first = await templates.buildTemplateBank(saved, { cache, writer })
+  const reorder = (value) => Array.isArray(value) ? value.map(reorder)
+    : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).reverse().map(([key, item]) => [key, reorder(item)])) : value
+  const fromJob = reorder(JSON.parse(JSON.stringify(saved)))
+  assert.notEqual(JSON.stringify(fromJob), JSON.stringify(saved))
+  const written = { ...calls }
+  const second = await templates.buildTemplateBank(fromJob, { cache, writer })
+  assert.deepEqual(calls, written, 'no question is written again')
+  assert.equal(second.version, first.version)
+  assert.equal(store.size, 4)
+  assert.equal(templates.stableJson({ b: 1, a: { d: 2, c: [{ f: 1, e: 2 }] } }), '{"a":{"c":[{"e":2,"f":1}],"d":2},"b":1}')
+})
+
+test('question rules fit the stage, spread the field and read people from the material', () => {
+  const criteriaPrompt = templates.buildCriteriaPrompt(spec(CITYU, [judge('custom:a', 'Ada')], 'Very early ideas with no prototype, team or traction.'))
+  assert.match(criteriaPrompt, /Very early ideas with no prototype, team or traction\./)
+  assert.match(criteriaPrompt, /Fit the stage and kind of submission/)
+  assert.match(criteriaPrompt, /Never ask for what such submissions cannot have yet/)
+  assert.match(criteriaPrompt, /a typical submission lands in the middle and only the strongest reach the best level/)
+  assert.match(criteriaPrompt, /Never ask whether something is merely there when nearly every submission will have it/)
+  assert.match(criteriaPrompt, /first-hand detail about the users or the problem/)
+  assert.equal(templates.TEMPLATE_BANK_CONFIG.promptVersion, 'template-questions-v2')
+})
+
+test('a template purpose carries its rubric description, once', () => {
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||= 'https://project.example.invalid'
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||= 'template-questions-fixture'
+  const { templatePurpose } = loadWebSource('lib/evaluation-agent/question-panel/template-job.ts')
+  assert.equal(templatePurpose({ purpose: 'Judge ideas.', description: 'judge ideas.' }, ' Very early  ideas, no team. '), 'Judge ideas. Very early ideas, no team.')
+  assert.equal(templatePurpose(null, 'Only the rubric'), 'Only the rubric')
+  assert.equal(templatePurpose({ purpose: null, description: 'Described' }), 'Described')
+  const runner = readFileSync(path.join(process.cwd(), 'src/lib/evaluation-agent/job-runner.ts'), 'utf8')
+  assert.match(runner, /templatePurpose\(profileRuntime\?\.profile, profileRuntime \? settings\.rubric_description : null\)/)
+  const profiles = readFileSync(path.join(process.cwd(), 'src/lib/profiles/evaluation-profiles.ts'), 'utf8')
+  assert.match(profiles, /select\('metrics, rejection_reasons, description'\)/)
+  assert.match(profiles, /rubricDescription: settings\.rubric_description \?\? null/)
+})
