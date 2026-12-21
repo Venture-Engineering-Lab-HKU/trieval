@@ -29,10 +29,10 @@ export function NavigationList({ controller, mobile = false, collapsed = false }
 }) {
   const { model, prefetchRoute, closeMenu } = controller
   return (
-    <nav aria-label={model.context === 'admin' ? 'Administration' : 'Workspace navigation'} className="flex min-h-0 flex-1 flex-col gap-5">
+    <nav aria-label="Workspace navigation" className="flex min-h-0 flex-1 flex-col gap-4">
       {model.groups.map(group => (
-        <div key={group.id} className={cn('min-w-0', model.context === 'personal' && group.id === 'configure' && 'mt-auto')} data-group={group.id}>
-          <p className={cn('mb-2 px-3 text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-muted-foreground', (model.context === 'personal' || collapsed) && 'sr-only')}>{group.label}</p>
+        <div key={group.id} className={cn('min-w-0', group.id === 'configure' && 'mt-auto', group.id === 'admin' && 'border-t border-foreground/10 pt-4')} data-group={group.id}>
+          <p className={cn('mb-2 px-3 text-xs font-bold text-muted-foreground', (group.id === 'work' || group.id === 'configure' || collapsed) && 'sr-only')}>{group.label}</p>
           <ul className="grid gap-1">
             {group.items.map(item => {
               const Icon = navigationIconFor(item.href)

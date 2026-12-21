@@ -1,95 +1,252 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ContentState } from '@/components/layout/content-state'
+import { ProgressBar, ScorePill, ScoreRing } from '@/components/ui/score'
+import { Skeleton } from '@/components/ui/skeleton'
 import { PageFrame } from '@/components/layout/page-frame'
-import { PageHeader } from '@/components/layout/page-header'
-import { DataList, DataListItem, DataListItems } from '@/components/ui/data-list'
-import { dashboardSourceLabels, type DashboardData, type DashboardRead, type DashboardReads, type DashboardSource } from '@/lib/workspace/dashboard/dashboard-contracts'
-import { dashboardScore, dashboardScoreSeries, dashboardStatusSeries, dashboardSubmissionDetail, formatDate, modeLabel, reviewActionLabel, teamNameFromReview, type summarizeDashboard } from '@/lib/workspace/dashboard/dashboard-model'
-import { DashboardChartPanel, DashboardHorizontalBars, DashboardStat, DashboardVerticalBars, DashboardWorkItem } from './dashboard-cards'
+import { dashboardSourceLabels, type DashboardData, type DashboardRead, type DashboardReads, type DashboardSource, type TeamRow } from '@/lib/workspace/dashboard/dashboard-contracts'
+import { dashboardScore, dashboardSubmissionDetail, greetingFor, teamNameFromReview, teamWindow, timeAgo, type summarizeDashboard } from '@/lib/workspace/dashboard/dashboard-model'
+import type { TeamSpotlightRead } from '@/lib/workspace/dashboard/client/use-team-spotlight'
+import { CopySubmitLinkButton, HomeBigStat, HomePanel, HomeRowLink, HomeSectionHeading, LeadingRow, NeedsRow, ScoreDeckCard } from './dashboard-cards'
+
+// Home (owner-approved redesign, 21 December 2026): the team you manage that
+// needs you most, one place to score a deck, what needs you, then your other
+// teams and latest reports. Every number comes from a ready read; a read that
+// is loading or failed says so instead of showing zero.
 
 type Props = {
   data: DashboardData
   reads: DashboardReads
   stats: ReturnType<typeof summarizeDashboard>
   onRetrySource: (source: DashboardSource) => void
-  onAskScout: () => void
-  scout: ReactNode
+  /** First name for the greeting; empty while the account loads. */
+  name: string
+  /** Null until the browser has mounted, so the date never differs from the server's. */
+  now: Date | null
+  spotlightTeam: TeamRow | null
+  spotlight: TeamSpotlightRead
+  onRetrySpotlight: () => void
 }
 
-function ReadFeedback({ source, read, onRetry, children }: {
-  source: DashboardSource; read: DashboardRead<unknown>; onRetry: (source: DashboardSource) => void; children?: ReactNode
-}) {
-  if (read.state === 'ready') return children
+function Unavailable({ source, onRetry }: { source: DashboardSource; onRetry: (source: DashboardSource) => void }) {
   const label = dashboardSourceLabels[source]
-  if (read.state === 'not-requested') return <p className="break-words text-xs leading-5 text-muted-foreground">Recent team activity is available to team administrators.</p>
-  return <ContentState kind={read.state} title={`${label} ${read.state === 'loading' ? 'loading' : 'unavailable'}`}
-    description={read.state === 'loading' ? `Loading ${label.toLowerCase()}.` : read.error || `Could not load ${label.toLowerCase()}.`}
-    action={read.state === 'unavailable' ? <Button type="button" variant="outline" size="sm" onClick={() => onRetry(source)} aria-label={`Try again: ${label}`}>Try again</Button> : undefined} />
+  return (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-3 py-3.5">
+      <p className="text-sm font-semibold text-muted-foreground">Could not load {label.toLowerCase()}.</p>
+      <Button type="button" variant="outline" size="sm" className="h-9" onClick={() => onRetry(source)} aria-label={`Try again: ${label}`}>Try again</Button>
+    </div>
+  )
 }
 
-function countValue(read: DashboardRead<unknown>, value: number) {
-  return read.state === 'ready' ? value : read.state === 'loading' ? 'Loading' : 'Unavailable'
+const loadingOrFailed = (read: DashboardRead<unknown>) => read.state === 'loading' || read.state === 'unavailable'
+
+function SpotlightSkeleton({ team }: { team: TeamRow | null }) {
+  return (
+    <HomePanel className="flex flex-col gap-6 rounded-3xl p-7">
+      <div role="status" aria-label="Loading your team" className="flex flex-col gap-6">
+        <Skeleton className="h-6 w-40 rounded-full" />
+        {team ? <h2 className="break-words text-[2rem] font-black leading-9 tracking-[-0.04em]">{team.name}</h2> : <Skeleton className="h-8 w-3/5" />}
+        <div className="flex gap-10"><Skeleton className="h-11 w-20" /><Skeleton className="h-11 w-20" /><Skeleton className="h-11 w-20" /></div>
+        <Skeleton className="h-1.5 w-full rounded-[2px]" />
+        <Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-full" />
+        <Skeleton className="h-11 w-44" />
+      </div>
+    </HomePanel>
+  )
 }
 
-export function DashboardWorkspaceScreen({ data, reads, stats, onRetrySource, onAskScout, scout }: Props) {
-  const scoreRows = dashboardScoreSeries(data)
-  const statusRows = dashboardStatusSeries(data)
-  const averageScore = scoreRows.length ? scoreRows.reduce((sum, row) => sum + row.value, 0) / scoreRows.length : null
-  const teamsReady = reads.managedTeams.state === 'ready' && reads.memberships.state === 'ready'
-  const hasTeamAccess = data.managedTeams.length > 0 || data.memberships.length > 0
-  const recentTeamActivity = data.analytics?.recentActivity.slice(0, 3) || []
-  const visibleReviews = data.reviews.slice(0, 3)
-  const visibleRequests = data.pendingRequests.slice(0, Math.max(0, 3 - visibleReviews.length))
+function Spotlight({ team, spotlight, now, onRetry }: { team: TeamRow; spotlight: TeamSpotlightRead; now: Date; onRetry: () => void }) {
+  const href = `/user/teams/${team.cohort_id}`
+  if (spotlight.state === 'loading' || spotlight.state === 'idle') return <SpotlightSkeleton team={team} />
+
+  const window = teamWindow(spotlight.state === 'ready' ? spotlight.value.cohort : team, now)
+  const heading = (
+    <>
+      <div className="flex flex-wrap justify-between gap-2.5">
+        <Badge variant={window.state === 'open' ? 'default' : 'neutral'} className="font-extrabold">{window.label}</Badge>
+        <Badge variant="neutral" className="font-extrabold">You manage this team</Badge>
+      </div>
+      <h2 id="home-spotlight" className="break-words text-[2rem] font-black leading-9 tracking-[-0.04em]">{team.name}</h2>
+    </>
+  )
+
+  if (spotlight.state === 'unavailable') {
+    return (
+      <HomePanel labelledBy="home-spotlight" className="flex flex-col gap-5.5 rounded-3xl p-7">
+        {heading}
+        <p role="alert" className="text-sm font-semibold text-muted-foreground">Could not load this team&apos;s leaderboard.</p>
+        <div className="mt-auto flex flex-wrap gap-2">
+          <Button type="button" variant="outline" className="h-11 font-bold" onClick={onRetry}>Try again</Button>
+          <Button asChild variant="outline" className="h-11 font-bold"><Link href={href}>Open team</Link></Button>
+        </div>
+      </HomePanel>
+    )
+  }
+
+  const { cohort, leaderboard } = spotlight.value
+  const scored = leaderboard.rows.length
+  const decks = scored + leaderboard.notRanked.length
+  const top = leaderboard.rows[0]?.panelScore ?? null
+  const link = cohort.submit_token
+    ? <CopySubmitLinkButton token={cohort.submit_token} />
+    : <Button asChild variant="outline" className="h-11 font-bold"><Link href={href}>Set up the submit link</Link></Button>
 
   return (
-    <PageFrame width="wide" className="xl:h-[100dvh] xl:overflow-hidden" contentClassName="space-y-4 xl:grid xl:h-full xl:grid-rows-[auto_auto_minmax(0,1fr)_13.375rem] xl:gap-4 xl:space-y-0">
-      <PageHeader variant="plain" title="Workspace" actions={<Button type="button" variant="outline" onClick={onAskScout} className="h-10 rounded-xl px-3.5 text-sm font-bold"><MessageCircle className="size-4" />Ask Scout</Button>} />
+    <HomePanel labelledBy="home-spotlight" className="flex flex-col gap-5.5 rounded-3xl p-7">
+      {heading}
+      {decks === 0 ? (
+        <>
+          <p className="text-[0.9375rem] font-semibold leading-6 text-muted-foreground">No decks yet. Send founders the submit link to get started.</p>
+          <div className="mt-auto flex flex-wrap gap-2">{link}<Button asChild variant="outline" className="h-11 font-bold"><Link href={href}>Open team</Link></Button></div>
+        </>
+      ) : (
+        <>
+          <div className="overflow-hidden">
+            <dl className="-ml-[1.4375rem] flex flex-wrap gap-y-4">
+              <HomeBigStat value={decks} label={decks === 1 ? 'deck in' : 'decks in'} />
+              <HomeBigStat value={scored} label="scored" />
+              <HomeBigStat value={top === null ? '–' : top.toFixed(1)} label="top score" />
+            </dl>
+          </div>
+          <ProgressBar value={scored} max={decks} label={`${scored} of ${decks} decks scored`} />
+          {leaderboard.rows.length ? (
+            <div>
+              <p className="mb-1 text-xs font-bold text-muted-foreground">Leading now</p>
+              <ol aria-label="Leading startups">
+                {leaderboard.rows.slice(0, 3).map(row => <LeadingRow key={row.startupId} rank={row.rank} name={row.startup} score={<ScorePill score={row.panelScore} />} />)}
+              </ol>
+            </div>
+          ) : null}
+          <div className="mt-auto flex flex-wrap gap-2">
+            <Button asChild className="h-11"><Link href={`${href}/leaderboard`}><ArrowRight className="size-4" />Open leaderboard</Link></Button>
+            {link}
+          </div>
+        </>
+      )}
+    </HomePanel>
+  )
+}
 
-      <dl className="grid min-w-0 grid-cols-2 divide-x divide-y divide-border overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card sm:grid-cols-4 sm:divide-y-0">
-        <DashboardStat label="Average score" value={reads.submissions.state === 'ready' ? averageScore === null ? '—' : averageScore.toFixed(1) : countValue(reads.submissions, 0)} suffix={averageScore === null ? undefined : 'avg'} />
-        <DashboardStat label="Reports ready" value={countValue(reads.submissions, stats.reports)} />
-        <DashboardStat label="Reviews due" value={countValue(reads.reviews, stats.openReviews)} />
-        <DashboardStat label="Teams" value={teamsReady ? data.managedTeams.length + data.memberships.length : reads.managedTeams.state === 'loading' || reads.memberships.state === 'loading' ? 'Loading' : 'Unavailable'} />
-      </dl>
+function StartTeamCard() {
+  return (
+    <HomePanel labelledBy="home-spotlight" className="flex flex-col items-start gap-4 rounded-3xl p-7">
+      <Badge variant="neutral" className="font-extrabold">Teams</Badge>
+      <h2 id="home-spotlight" className="text-[2rem] font-black leading-9 tracking-[-0.04em]">Run a competition</h2>
+      <p className="max-w-prose text-[0.9375rem] font-semibold leading-6 text-muted-foreground">Create a team and share one link. Founders send their decks, every deck is scored, and you get a leaderboard.</p>
+      <Button asChild className="mt-auto h-11"><Link href="/user/teams/new">New team</Link></Button>
+    </HomePanel>
+  )
+}
 
-      {reads.submissions.state === 'ready' ? <div className="grid min-h-[22rem] min-w-0 gap-4 lg:grid-cols-2 xl:min-h-0">
-        <DashboardChartPanel title="Average score by month"><DashboardVerticalBars rows={scoreRows} /></DashboardChartPanel>
-        <DashboardChartPanel title="Submission status"><DashboardHorizontalBars rows={statusRows} /></DashboardChartPanel>
-      </div> : <DashboardChartPanel title="Submission insights"><ReadFeedback source="submissions" read={reads.submissions} onRetry={onRetrySource} /></DashboardChartPanel>}
+function NeedsYou({ data, reads, stats, spotlightTeam, spotlight, now, onRetrySource }: Pick<Props, 'data' | 'reads' | 'stats' | 'spotlightTeam' | 'spotlight' | 'onRetrySource'> & { now: Date }) {
+  const open = (href: string, label = 'Open') => <Button asChild variant="outline" size="sm" className="h-9 px-4 font-bold"><Link href={href}>{label}</Link></Button>
+  const rows: ReactNode[] = []
+  const failed = data.submissions.filter(submission => submission.latest_status === 'failed')
+  if (failed.length) rows.push(<NeedsRow key="failed" tone="danger" count={failed.length} title={failed.length === 1 ? 'Deck failed to score' : 'Decks failed to score'} detail={failed[0].title} action={open(`/user/submissions/${failed[0].submission_id}`)} />)
+  if (spotlightTeam && spotlight.state === 'ready') {
+    const teamFailed = spotlight.value.leaderboard.notRanked.filter(row => row.reason === 'failed')
+    if (teamFailed.length) rows.push(<NeedsRow key="team-failed" tone="danger" count={teamFailed.length} title={teamFailed.length === 1 ? 'Deck failed in your team' : 'Decks failed in your team'} detail={teamFailed[0].startup} action={open(`/user/teams/${spotlightTeam.cohort_id}/leaderboard`)} />)
+  }
+  const openReviews = data.reviews.filter(review => review.status !== 'completed')
+  if (stats.openReviews > 0) rows.push(<NeedsRow key="reviews" count={stats.openReviews} title={stats.openReviews === 1 ? 'Deck waiting for your score' : 'Decks waiting for your score'} detail={openReviews[0] ? teamNameFromReview(openReviews[0]) : 'You were asked to judge'} action={open('/user/reviews', 'Start')} />)
+  if (data.pendingRequests.length) rows.push(<NeedsRow key="requests" count={data.pendingRequests.length} title={data.pendingRequests.length === 1 ? 'Review request waiting' : 'Review requests waiting'} detail="Someone asked for a human review" action={open('/user/human-review')} />)
+  if (spotlightTeam && spotlight.state === 'ready') {
+    const window = teamWindow(spotlight.value.cohort, now)
+    const token = spotlight.value.cohort.submit_token
+    if (window.daysLeft !== null && window.daysLeft <= 7) rows.push(<NeedsRow key="closing" count={window.daysLeft} title={window.daysLeft === 1 ? 'Day until submissions close' : 'Days until submissions close'} detail={spotlightTeam.name} action={token ? <CopySubmitLinkButton token={token} label="Copy link" size="sm" /> : open(`/user/teams/${spotlightTeam.cohort_id}`)} />)
+  }
+  const failedReads = (['submissions', 'reviews', 'pendingRequests'] as const).filter(source => reads[source].state === 'unavailable')
+  const loading = (['submissions', 'reviews', 'pendingRequests'] as const).some(source => reads[source].state === 'loading')
 
-      <div className="grid min-w-0 gap-4 lg:grid-cols-2 xl:min-h-0">
-        <DataList className="min-h-56 xl:min-h-0">
-          <div className="flex min-h-12 items-center justify-between gap-4 px-[1.375rem] pt-1"><h2 className="text-base font-extrabold">Needs you</h2><Button asChild variant="link" size="sm" className="h-auto p-0 text-xs font-bold text-primary-foreground"><Link href="/user/reviews">All reviews</Link></Button></div>
-          <ReadFeedback source="reviews" read={reads.reviews} onRetry={onRetrySource}>
-            {data.reviews.length ? <DataListItems label="Assigned reviews">{visibleReviews.map(review => <DataListItem key={review.assignment_id}><DashboardWorkItem href={`/user/reviews/${review.assignment_id}`} title={teamNameFromReview(review)} detail={`${review.panel_name || 'Human panel'} / ${formatDate(review.assigned_at)}`} status={reviewActionLabel(review.status)} /></DataListItem>)}</DataListItems>
-              : <ContentState kind="empty" title="No review assignments" description="Assigned reviews will appear here." />}
-          </ReadFeedback>
-          <ReadFeedback source="pendingRequests" read={reads.pendingRequests} onRetry={onRetrySource}>
-            {visibleRequests.map(request => <div key={request.request_id} className="px-2.5"><DashboardWorkItem href="/user/human-review" title={request.panel_name || 'Review request'} detail={formatDate(request.requested_at)} status={request.status} /></div>)}
-          </ReadFeedback>
-        </DataList>
+  return (
+    <HomePanel labelledBy="home-needs" className="px-5.5 pb-1.5 pt-5">
+      <h2 id="home-needs" className="mb-0.5 text-base font-extrabold leading-5">Needs you</h2>
+      {rows.length ? <ul>{rows}</ul> : null}
+      {loading ? <div role="status" aria-label="Loading what needs you" className="space-y-3 py-3.5"><Skeleton className="h-9 w-full" /><Skeleton className="h-9 w-full" /></div> : null}
+      {failedReads.map(source => <Unavailable key={source} source={source} onRetry={onRetrySource} />)}
+      {!rows.length && !loading && !failedReads.length ? <p className="py-3.5 text-sm font-semibold text-muted-foreground">Nothing needs you right now.</p> : null}
+    </HomePanel>
+  )
+}
 
-        <DataList className="min-h-56 xl:min-h-0">
-          <div className="flex min-h-12 items-center justify-between gap-4 px-[1.375rem] pt-1"><h2 className="text-base font-extrabold">Latest results</h2><Button asChild variant="link" size="sm" className="h-auto p-0 text-xs font-bold text-primary-foreground"><Link href="/user/submissions">All submissions</Link></Button></div>
-          {reads.submissions.state === 'ready' ? data.submissions.length ? <DataListItems label="Recent submissions">{data.submissions.slice(0, 3).map(submission => <DataListItem key={submission.submission_id}><DashboardWorkItem href={`/user/submissions/${submission.submission_id}`} title={submission.title} detail={dashboardSubmissionDetail(submission)} status={submission.latest_score === null ? 'Not scored' : dashboardScore(submission.latest_score).toFixed(1)} tone={submission.latest_score === null ? 'default' : 'success'} /></DataListItem>)}</DataListItems>
-            : <ContentState kind="empty" title="No submissions yet" description="Add material to begin an evaluation." action={<Button asChild size="sm"><Link href="/user/new-submission">New submission</Link></Button>} /> : null}
-          <ReadFeedback source="analytics" read={reads.analytics} onRetry={onRetrySource}>
-            {recentTeamActivity.length ? <DataListItems label="Recent team activity">{recentTeamActivity.map(item => <DataListItem key={item.deck_id}><DashboardWorkItem href={`/user/team-submissions/${item.deck_id}`} title={item.team_name} detail={`${item.version || 'Version'} · ${formatDate(item.created_at)}`} status={item.status} /></DataListItem>)}</DataListItems> : null}
-          </ReadFeedback>
-        </DataList>
+function ListSkeleton({ label, rows = 3 }: { label: string; rows?: number }) {
+  return (
+    <div role="status" aria-label={label}>
+      {Array.from({ length: rows }, (_, index) => (
+        <div key={index} className="flex items-center justify-between gap-4 border-b border-border py-4.5 last:border-b-0">
+          <div className="flex-1 space-y-2"><Skeleton className="h-3.5 w-2/5" /><Skeleton className="h-2.5 w-3/5" /></div>
+          <Skeleton className="h-9 w-24" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function DashboardWorkspaceScreen({ data, reads, stats, onRetrySource, name, now, spotlightTeam, spotlight, onRetrySpotlight }: Props) {
+  const teamsLoading = reads.managedTeams.state === 'loading'
+  const otherManaged = data.managedTeams.filter(team => team.cohort_id !== spotlightTeam?.cohort_id)
+  const managedIds = new Set(data.managedTeams.map(team => team.cohort_id))
+  const joined = data.memberships.filter(team => !managedIds.has(team.team_id))
+  const otherTeams = [
+    ...otherManaged.map(team => ({ id: team.cohort_id, name: team.name, role: 'Manager' as const, window: now ? teamWindow(team, now) : null, people: team.member_count ?? null })),
+    ...joined.map(team => ({ id: team.team_id, name: team.name, role: 'Member' as const, window: null, people: null })),
+  ]
+  const showOtherTeams = otherTeams.length > 0 || loadingOrFailed(reads.managedTeams) || loadingOrFailed(reads.memberships)
+
+  return (
+    <PageFrame width="standard" contentClassName="space-y-6">
+      <header>
+        {now ? <p className="text-[0.8125rem] font-bold leading-4 text-muted-foreground">{now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p> : <Skeleton className="h-4 w-36" />}
+        <h1 className="mt-2.5 break-words text-[2rem] font-black leading-[1.08] tracking-[-0.04em] sm:text-[2.5rem]">{now ? `${greetingFor(now)}${name ? `, ${name}` : ''}` : 'Home'}</h1>
+      </header>
+
+      <div className="grid min-w-0 items-stretch gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
+        {teamsLoading || !now ? <SpotlightSkeleton team={null} />
+          : reads.managedTeams.state === 'unavailable' ? <HomePanel className="rounded-3xl px-7 py-4"><Unavailable source="managedTeams" onRetry={onRetrySource} /></HomePanel>
+          : spotlightTeam ? <Spotlight team={spotlightTeam} spotlight={spotlight} now={now} onRetry={onRetrySpotlight} />
+          : <StartTeamCard />}
+        <div className="grid min-w-0 content-start gap-5">
+          <ScoreDeckCard />
+          {now ? <NeedsYou data={data} reads={reads} stats={stats} spotlightTeam={spotlightTeam} spotlight={spotlight} now={now} onRetrySource={onRetrySource} /> : null}
+        </div>
       </div>
 
-      <section className="sr-only" aria-label="Team access status">
-        <h2>Teams</h2><h2>Team operations</h2>
-        <ReadFeedback source="managedTeams" read={reads.managedTeams} onRetry={onRetrySource}><ul aria-label="Managed teams">{data.managedTeams.map(team => <li key={team.cohort_id}><Link href={`/user/teams/${team.cohort_id}`}>{team.name}</Link> · {team.member_count ?? '—'} members / {modeLabel(team)}</li>)}</ul></ReadFeedback>
-        <ReadFeedback source="memberships" read={reads.memberships} onRetry={onRetrySource}>{!data.managedTeams.length ? <ul aria-label="Team memberships">{data.memberships.slice(0, 3).map(team => <li key={team.team_id}><Link href="/user/new-submission">{team.name}</Link> · {modeLabel(team)}</li>)}</ul> : null}</ReadFeedback>
-        {teamsReady && !hasTeamAccess ? <span>No team context yet</span> : null}
-        {reads.analytics.state === 'ready' && recentTeamActivity.length === 0 ? <span>No recent completed activity</span> : null}
+      {showOtherTeams ? (
+        <section aria-labelledby="home-teams" className="space-y-3.5">
+          <HomeSectionHeading id="home-teams" title={spotlightTeam ? 'Your other teams' : 'Your teams'} href="/user/teams" linkLabel="All teams" />
+          <HomePanel className="px-6 py-1.5">
+            {reads.managedTeams.state === 'loading' || reads.memberships.state === 'loading' ? <ListSkeleton label="Loading your teams" rows={2} /> : null}
+            {otherTeams.slice(0, 4).map(team => (
+              <HomeRowLink key={`${team.role}:${team.id}`} href={`/user/teams/${team.id}`}
+                title={<><span className="break-words">{team.name}</span><Badge variant={team.role === 'Manager' ? 'secondary' : 'neutral'} className="font-extrabold">{team.role}</Badge></>}
+                middle={team.window ? team.window.label : undefined}
+                right={team.people === null ? undefined : `${team.people} ${team.people === 1 ? 'person' : 'people'}`} />
+            ))}
+            {reads.managedTeams.state === 'unavailable' && spotlightTeam ? <Unavailable source="managedTeams" onRetry={onRetrySource} /> : null}
+            {reads.memberships.state === 'unavailable' ? <Unavailable source="memberships" onRetry={onRetrySource} /> : null}
+          </HomePanel>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="home-reports" className="space-y-3.5">
+        <HomeSectionHeading id="home-reports" title="Latest reports" href="/user/submissions" linkLabel="All submissions" />
+        <HomePanel className="px-6 py-1.5">
+          {reads.submissions.state === 'loading' ? <ListSkeleton label="Loading your reports" />
+            : reads.submissions.state === 'unavailable' ? <Unavailable source="submissions" onRetry={onRetrySource} />
+            : data.submissions.length ? data.submissions.slice(0, 4).map(submission => (
+              <HomeRowLink key={submission.submission_id} href={`/user/submissions/${submission.submission_id}`}
+                lead={submission.latest_score === null
+                  ? <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full border-[0.3125rem] border-neutral-surface text-base font-black text-muted-foreground">–</span>
+                  : <ScoreRing score={dashboardScore(submission.latest_score)} label="Panel score" />}
+                title={<span className="break-words">{submission.title}</span>}
+                detail={dashboardSubmissionDetail(submission)}
+                right={now ? timeAgo(submission.updated_at, now) : undefined} />
+            ))
+            : <p className="py-4.5 text-sm font-semibold text-muted-foreground">No reports yet. Score a deck to get your first one.</p>}
+        </HomePanel>
       </section>
-      {scout}
     </PageFrame>
   )
 }

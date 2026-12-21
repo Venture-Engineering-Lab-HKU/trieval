@@ -13,8 +13,8 @@ export interface Profile {
 }
 
 export const ROLE_HOME_ROUTE: Record<AppRole, string> = {
-  super_admin: '/admin/submissions',
-  admin: '/admin/submissions',
+  super_admin: '/user',
+  admin: '/user',
   user: '/user',
   team_admin: '/user',
   evaluator: '/user',

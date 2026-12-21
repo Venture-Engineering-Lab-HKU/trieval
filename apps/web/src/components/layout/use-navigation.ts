@@ -32,7 +32,7 @@ export function useNavigation(client: NavigationClient = navigationClient) {
   }, [menuOpen])
 
   useEffect(() => {
-    if (publicRoute || loading || !userId || !profile || platform) {
+    if (publicRoute || loading || !userId || !profile) {
       setCapability({ userId, visible: false, unavailable: false })
       return
     }
@@ -44,7 +44,7 @@ export function useNavigation(client: NavigationClient = navigationClient) {
       if (mounted) setCapability({ userId, visible: false, unavailable: true })
     })
     return () => { mounted = false }
-  }, [client, publicRoute, loading, userId, profile, platform, capabilityRevision])
+  }, [client, publicRoute, loading, userId, profile, capabilityRevision])
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const handleSignOut = async () => {
@@ -66,6 +66,7 @@ export function useNavigation(client: NavigationClient = navigationClient) {
     signedIn: Boolean(user),
     signingOut,
     userLabel: user?.email || profile?.full_name || 'Account',
+    userName: profile?.full_name?.trim() || 'Account',
     profileError,
     refreshProfile,
     capabilityUnavailable: capability.userId === userId && capability.unavailable,

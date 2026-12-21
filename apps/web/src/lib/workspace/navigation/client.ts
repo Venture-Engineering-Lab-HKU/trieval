@@ -16,14 +16,15 @@ export function createNavigationClient(request: Request, signOut: () => Promise<
   return {
     async readReviewCapability() {
       const responses = await Promise.all([
-        request('/api/cohorts?status=active'),
+        request('/api/user/review-assignments?limit=1'),
         request('/api/human-assignment-requests?status=pending'),
       ])
-      const [cohorts, requests] = await Promise.all([
-        readEvidence(responses[0], 'cohorts'),
+      const [assignments, requests] = await Promise.all([
+        readEvidence(responses[0], 'data'),
         readEvidence(responses[1], 'data'),
       ])
-      return { visible: cohorts.count > 0 || requests.count > 0, unavailable: cohorts.unavailable || requests.unavailable }
+      // Reviews shows once the person has been asked to judge (or has a request waiting).
+      return { visible: assignments.count > 0 || requests.count > 0, unavailable: assignments.unavailable || requests.unavailable }
     },
     signOut,
   }

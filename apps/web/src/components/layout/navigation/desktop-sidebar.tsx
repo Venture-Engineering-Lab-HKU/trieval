@@ -2,8 +2,7 @@ import Link from 'next/link'
 import { LogOut, PanelLeftClose, PanelLeftOpen, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { NavigationController } from '../use-navigation'
-import { NavigationList, NavigationNotice, navigationLinkVariants } from './navigation-list'
-import { accountInitials } from './navigation-icons'
+import { NavigationList, NavigationNotice } from './navigation-list'
 import { cn } from '@/lib/utils'
 
 export function DesktopSidebar({ controller, collapsed = false, onCollapsedChange }: {
@@ -11,7 +10,7 @@ export function DesktopSidebar({ controller, collapsed = false, onCollapsedChang
   collapsed?: boolean
   onCollapsedChange?: (collapsed: boolean) => void
 }) {
-  const { model, userLabel, handleSignOut, signingOut, prefetchRoute } = controller
+  const { model, userLabel, userName, handleSignOut, signingOut, prefetchRoute } = controller
   if (!model.items.length) return null
 
   return (
@@ -19,7 +18,7 @@ export function DesktopSidebar({ controller, collapsed = false, onCollapsedChang
       aria-label="Application navigation"
       data-collapsed={collapsed}
       className={cn(
-        'fixed inset-y-0 left-0 z-[var(--layer-header)] hidden min-h-0 flex-col gap-1.5 overflow-visible border-r border-foreground/10 bg-card px-4 py-5 transition-[width] duration-200 [transition-timing-function:ease] xl:flex',
+        'fixed inset-y-0 left-0 z-[var(--layer-header)] hidden min-h-0 flex-col gap-1.5 overflow-visible border-r border-foreground/10 bg-sidebar px-4 py-5 transition-[width] duration-200 [transition-timing-function:ease] xl:flex',
         collapsed ? 'w-[var(--navigation-rail-collapsed-width)]' : 'w-[var(--navigation-rail-width)]'
       )}
     >
@@ -55,28 +54,25 @@ export function DesktopSidebar({ controller, collapsed = false, onCollapsedChang
         {collapsed ? null : <div className="mt-3"><NavigationNotice controller={controller} /></div>}
       </div>
 
-      <div className="grid gap-0.5 pt-2">
+      <div className={cn('mt-2 flex min-h-14 min-w-0 items-center gap-2 border-t border-foreground/10 pt-3', collapsed ? 'justify-center' : 'pl-2')}>
+        {collapsed ? null : (
+          <span className="grid min-w-0 flex-1 leading-tight">
+            <strong className="truncate text-[0.8125rem] font-bold">{userName}</strong>
+            <span className="truncate text-xs font-semibold text-muted-foreground">{userLabel}</span>
+          </span>
+        )}
         <Button
           type="button"
           variant="ghost"
+          size="icon"
           onClick={() => { void handleSignOut() }}
           disabled={signingOut}
-          aria-label={collapsed ? 'Log out' : undefined}
+          aria-label={signingOut ? 'Logging out' : 'Log out'}
           data-tooltip={collapsed ? 'Log out' : undefined}
-          className={cn(navigationLinkVariants({ collapsed }), collapsed && 'trieval-navigation-tip')}
+          className={cn('size-11 shrink-0 rounded-[var(--radius-control)]', collapsed && 'trieval-navigation-tip')}
         >
-          <LogOut aria-hidden="true" className="size-[1.125rem] shrink-0 stroke-[1.8]" />
-          {collapsed ? null : <span>{signingOut ? 'Logging out…' : 'Log out'}</span>}
+          <LogOut aria-hidden="true" className="size-[1.125rem] stroke-[1.8]" />
         </Button>
-        <div className={cn('mt-2 flex min-h-13 min-w-0 items-center gap-3 border-t border-foreground/10 pt-2.5', collapsed ? 'trieval-navigation-tip justify-center' : 'px-1.5')} data-tooltip={collapsed ? userLabel : undefined}>
-          <span className="inline-flex size-[2.125rem] shrink-0 items-center justify-center rounded-full bg-muted text-[0.6875rem] font-extrabold" aria-hidden="true">{accountInitials(userLabel)}</span>
-          {collapsed ? null : (
-            <span className="grid min-w-0 leading-tight">
-              <strong className="text-[0.8125rem]">Account</strong>
-              <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[0.6875rem] text-muted-foreground">{userLabel}</span>
-            </span>
-          )}
-        </div>
       </div>
     </aside>
   )

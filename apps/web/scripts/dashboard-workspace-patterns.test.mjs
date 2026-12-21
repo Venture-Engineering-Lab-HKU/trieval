@@ -36,7 +36,15 @@ const samples = { submissions: () => submission(), reviews: () => review(), mana
 const value = source => source === 'analytics' ? { recentActivity: [activity()] } : [samples[source]()]
 const envelope = (source, rows = value(source)) => source === 'analytics' ? rows : { [endpoints[source][1]]: rows }
 function readyReads(patch = {}) { return { ...Object.fromEntries(sources.map(source => [source, { state: 'ready', value: value(source), error: null }])), ...patch } }
-function screenProps(reads = readyReads(), patch = {}) { const data = model.dashboardDataFromReads(reads); return { data, reads, stats: model.summarizeDashboard(data), onRetrySource: noop, onAskScout: noop, scout: null, ...patch } }
+const NOW = new Date(2026, 9, 2, 9, 0, 0)
+const leaderRow = (id, patch = {}) => ({ rank: 1, tied: false, startupId: id, startup: 'Startup ' + id, track: null, deckId: 'deck-' + id, reportId: 'report-' + id, panelScore: 7.9, backers: 7, judges: 10, parts: {}, lowestJudge: 5, highestJudge: 9, scoredAt: '2026-10-01T12:00:00Z', founderName: null, founderEmail: null, ...patch })
+const spotlightValue = (patch = {}) => ({ cohort: { cohort_id: 'c1', name: 'Team c1', submit_token: 'link-token', submission_closes_at: new Date(NOW.getTime() + 3 * 86400000 - 60000).toISOString(), ...patch.cohort }, leaderboard: { parts: [], rows: [leaderRow('a'), leaderRow('b', { rank: 2, panelScore: 6.4 })], notRanked: [{ startupId: 'n', startup: 'Failed startup', track: null, deckId: 'deck-n', reason: 'failed', submittedAt: '2026-10-01T12:00:00Z', founderName: null, founderEmail: null }], tracks: [], ...patch.leaderboard } })
+function screenProps(reads = readyReads(), patch = {}) {
+  const data = model.dashboardDataFromReads(reads)
+  const spotlightTeam = reads.managedTeams.state === 'ready' ? model.pickSpotlightTeam(data.managedTeams, NOW) : null
+  return { data, reads, stats: model.summarizeDashboard(data), onRetrySource: noop, name: 'Dana', now: NOW, spotlightTeam,
+    spotlight: spotlightTeam ? { state: 'ready', value: spotlightValue() } : { state: 'idle', value: null }, onRetrySpotlight: noop, ...patch }
+}
 function associations(html) {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id)
   assert.equal(new Set(ids).size, ids.length)
@@ -48,69 +56,95 @@ function nodes(value) {
   return [value, ...['children', 'actions', 'action'].flatMap(key => nodes(value.props[key]))]
 }
 
-test('dashboard common frame, hierarchy, lists and compact actions preserve navigation and facts', () => {
+const HOME_SOURCES = ['submissions', 'reviews', 'managedTeams', 'memberships', 'pendingRequests']
+test('home leads with the managed team, one place to score a deck, what needs you, then teams and reports', () => {
   const html = render(Screen, screenProps())
   associations(html); assert.equal((html.match(/<h1\b/g) || []).length, 1); assert.doesNotMatch(html, /<main|<a[^>]*><button|<button[^>]*><a/)
-  for (const title of ['Needs you', 'Latest results', 'Teams', 'Team operations']) assert.ok(html.includes('>' + title + '</h2>'))
-  for (const href of ['/user/submissions', '/user/reviews', '/user/teams/c1', '/user/human-review', '/user/submissions/s1', '/user/reviews/r1', '/user/team-submissions/d1']) assert.ok(html.includes('href="' + href + '"'), href)
-  for (const label of ['Recent submissions', 'Assigned reviews', 'Managed teams', 'Recent team activity']) assert.ok(html.includes('<ul aria-label="' + label + '"'))
-  assert.match(html, /3 members \/ Locked to HYBRID/); assert.match(html, /Pitch panel \/ /); assert.match(html, /Start review/); assert.match(html, /Not scored/)
-  assert.match(html, /Reports ready/); assert.doesNotMatch(html, /Member team m1/)
+  assert.match(html, /Good morning, Dana/)
+  for (const title of ['Team c1', 'Needs you', 'Latest reports']) assert.ok(html.includes('>' + title + '</h2>'), title)
+  for (const href of ['/user/new-submission', '/user/teams/c1/leaderboard', '/user/reviews', '/user/human-review', '/user/submissions/s1', '/user/submissions', '/user/teams']) assert.ok(html.includes('href="' + href + '"'), href)
+  assert.match(html, /Open · closes in 3 days/); assert.match(html, /You manage this team/); assert.match(html, /Copy submit link/)
+  assert.match(html, /aria-label="2 of 3 decks scored"/); assert.match(html, /Startup a/); assert.match(html, />7\.9</)
+  assert.doesNotMatch(html, /Ask Scout|Average score by month|Submission status/)
 })
-for (const source of sources) for (const state of ['loading', 'unavailable']) test('independent source has truthful count/state and recovery without suppressing unrelated sections: ' + source + '/' + state, () => {
+for (const source of HOME_SOURCES) for (const state of ['loading', 'unavailable']) test('a source that is loading or failed says so and never shows a false empty or zero: ' + source + '/' + state, () => {
   const reads = readyReads({ [source]: { state, value: null, error: 'Fixture source unavailable' } })
   const html = render(Screen, screenProps(reads)); associations(html)
-  assert.ok(html.includes(contracts.dashboardSourceLabels[source] + ' ' + state)); assert.ok(html.includes('data-state="' + state + '"'))
   assert.equal(html.includes('Try again: ' + contracts.dashboardSourceLabels[source]), state === 'unavailable')
-  assert.doesNotMatch(html, /No submissions yet|No review assignments|No team context yet|No recent completed activity/)
-  for (const other of ['submissions', 'reviews', 'managedTeams', 'analytics'].filter(other => other !== source)) assert.ok(html.includes(other === 'submissions' ? 'Pitch s1' : other === 'reviews' ? 'Review pitch r1' : other === 'managedTeams' ? 'Team c1' : 'Activity pitch d1'))
-  if (source === 'submissions' || source === 'reviews' || source === 'managedTeams') assert.ok(html.includes(state === 'loading' ? '>Loading<' : '>Unavailable<'))
+  if (state === 'loading') assert.match(html, /role="status"/)
+  assert.doesNotMatch(html, /No reports yet|Nothing needs you right now/)
+  if (source !== 'submissions') assert.ok(html.includes('Pitch s1'))
+  if (source !== 'managedTeams') assert.ok(html.includes('Team c1'))
+  if (source === 'managedTeams') assert.doesNotMatch(html, /Run a competition/)
 })
-test('successful empty sources show distinct empty sections and real zero counts, not unavailable', () => {
+test('successful empty sources show the first steps, not unavailable or loading', () => {
   const reads = readyReads(Object.fromEntries(sources.map(source => [source, { state: 'ready', value: source === 'analytics' ? { recentActivity: [] } : [], error: null }])))
   const html = render(Screen, screenProps(reads))
-  for (const label of ['No submissions yet', 'No review assignments', 'No team context yet', 'No recent completed activity']) assert.ok(html.includes(label))
-  assert.doesNotMatch(html, /Try again|Unavailable|Loading/); assert.match(html, />0</)
+  for (const label of ['Run a competition', 'Nothing needs you right now', 'No reports yet', 'Score a deck']) assert.ok(html.includes(label), label)
+  assert.ok(html.includes('href="/user/teams/new"')); assert.doesNotMatch(html, /Try again|role="status"|Your other teams|Your teams/)
 })
-test('each rendered recovery control forwards only its own source; Scout action is independent', () => {
+test('each recovery control forwards only its own source', () => {
   const retried = [], reads = readyReads(Object.fromEntries(sources.map(source => [source, { state: 'unavailable', value: null, error: null }])))
-  const tree = Screen(screenProps(reads, { onRetrySource: source => retried.push(source), onAskScout: () => retried.push('scout') }))
-  for (const feedback of nodes(tree).filter(node => node.type?.name === 'ReadFeedback')) {
-    const interior = feedback.type(feedback.props)
-    assert.equal(interior.props.action.props['aria-label'], 'Try again: ' + contracts.dashboardSourceLabels[feedback.props.source])
-    interior.props.action.props.onClick()
+  const tree = Screen(screenProps(reads, { onRetrySource: source => retried.push(source) }))
+  const top = nodes(tree), needs = top.filter(node => node.type?.name === 'NeedsYou').flatMap(node => nodes(node.type(node.props)))
+  for (const feedback of [...top, ...needs].filter(node => node.type?.name === 'Unavailable')) {
+    const button = nodes(feedback.type(feedback.props)).find(node => node.props.onClick)
+    assert.equal(button.props['aria-label'], 'Try again: ' + contracts.dashboardSourceLabels[feedback.props.source]); button.props.onClick()
   }
-  assert.deepEqual(retried, ['submissions', 'reviews', 'pendingRequests', 'analytics', 'managedTeams', 'memberships'])
-  nodes(tree).find(node => node.type?.name === 'Button' && node.props.onClick)?.props.onClick()
-  assert.deepEqual(retried, ['submissions', 'reviews', 'pendingRequests', 'analytics', 'managedTeams', 'memberships', 'scout'])
+  assert.deepEqual([...new Set(retried)].sort(), [...HOME_SOURCES].sort())
 })
-test('all pending sources present named loading counts and source states, not a false zero/empty workspace', () => {
-  const html = render(Screen, screenProps(contracts.initialDashboardReads(true)))
-  assert.equal((html.match(/data-state="loading"/g) || []).length, 6)
-  assert.doesNotMatch(html, /No submissions yet|No review assignments|No team context yet|No recent completed activity|>0<|Try again/)
-  assert.match(html, /Ask Scout/)
+test('all pending sources show the page shape, not a false empty workspace', () => {
+  const html = render(Screen, screenProps(contracts.initialDashboardReads(false)))
+  assert.ok((html.match(/role="status"/g) || []).length >= 3)
+  assert.doesNotMatch(html, /No reports yet|Nothing needs you right now|Run a competition|Try again/); assert.match(html, /Score a deck/)
 })
-test('non-admin analytics is explicitly not requested rather than empty or forbidden; no retry or recent-activity link', () => {
-  const html = render(Screen, screenProps(readyReads({ analytics: { state: 'not-requested', value: null, error: null } })))
-  assert.match(html, /Recent team activity is available to team administrators/); assert.doesNotMatch(html, /No recent completed activity|Try again|Activity pitch d1/)
+test('before the browser mounts the page shows no date or greeting from the server', () => {
+  const html = render(Screen, screenProps(contracts.initialDashboardReads(false), { now: null, name: '' }))
+  assert.match(html, /<h1[^>]*>Home<\/h1>/); assert.doesNotMatch(html, /Good (morning|afternoon|evening)/)
 })
-for (const managedState of ['loading', 'unavailable', 'ready']) for (const memberState of ['loading', 'unavailable', 'ready']) test('team source failures remain independent, manager preference applies only to available rows: ' + managedState + '/' + memberState, () => {
-  const reads = readyReads({ managedTeams: { state: managedState, value: managedState === 'ready' ? [team()] : null, error: null }, memberships: { state: memberState, value: memberState === 'ready' ? [membership()] : null, error: null } })
+for (const state of ['loading', 'unavailable', 'no-decks', 'no-link']) test('the featured team is truthful in every state: ' + state, () => {
+  const retried = []
+  const spotlight = state === 'loading' || state === 'unavailable' ? { state, value: null }
+    : { state: 'ready', value: spotlightValue(state === 'no-decks' ? { leaderboard: { rows: [], notRanked: [] } } : { cohort: { submit_token: null } }) }
+  const html = render(Screen, screenProps(readyReads(), { spotlight, onRetrySpotlight: () => retried.push('spotlight') }))
+  assert.match(html, /Team c1/)
+  if (state === 'loading') { assert.match(html, /aria-label="Loading your team"/); assert.doesNotMatch(html, /decks in|Open leaderboard/) }
+  if (state === 'unavailable') { assert.match(html, /Could not load this team&#x27;s leaderboard/); assert.doesNotMatch(html, /decks in/) }
+  if (state === 'no-decks') { assert.match(html, /No decks yet/); assert.doesNotMatch(html, /decks in|Leading now/) }
+  if (state === 'no-link') { assert.match(html, /Set up the submit link/); assert.doesNotMatch(html, /Copy submit link/) }
+})
+test('needs you counts failed decks, open reviews, waiting requests and the days left, each with one action', () => {
+  const reads = readyReads({ submissions: { state: 'ready', value: [submission('ok'), submission('bad', { latest_status: 'failed' })], error: null }, reviews: { state: 'ready', value: [review('done', { status: 'completed' }), review('open')], error: null } })
   const html = render(Screen, screenProps(reads))
-  assert.equal(html.includes('Team c1'), managedState === 'ready')
-  assert.equal(html.includes('Member team m1'), managedState !== 'ready' && memberState === 'ready')
-  assert.doesNotMatch(html, /No team context yet/)
+  for (const label of ['Deck failed to score', 'Pitch bad', 'Deck failed in your team', 'Failed startup', 'Deck waiting for your score', 'Review pitch open', 'Review request waiting', 'Days until submissions close', 'Copy link']) assert.ok(html.includes(label), label)
+  assert.ok(html.includes('href="/user/submissions/bad"')); assert.doesNotMatch(html, /Nothing needs you right now|Review pitch done/)
 })
-test('membership-only navigation and modes keep original New submission target and three-item cap', () => {
-  const reads = readyReads({ managedTeams: { state: 'ready', value: [], error: null }, memberships: { state: 'ready', value: ['one', 'two', 'three', 'four'].map(id => membership(id)), error: null } })
-  const html = render(Screen, screenProps(reads)); assert.match(html, /Member team one/); assert.doesNotMatch(html, /Member team four/)
-  assert.match(html, /Flexible evaluation/); assert.match(html, /<ul aria-label="Team memberships"/); assert.match(html, /href="\/user\/new-submission"/)
-})
-test('received order, latest listed branch, one-decimal score and original four-item previews remain', () => {
-  const reads = readyReads({ submissions: { state: 'ready', value: ['z', 'a', 'b', 'c', 'hidden'].map(id => submission(id, { latest_score: 0, branches: [branch('higher', { branch_order: 3 }), branch('last', { branch_order: 1 })] })), error: null }, reviews: { state: 'ready', value: ['z', 'a', 'b', 'c', 'hidden', 'sixth'].map(id => review(id)), error: null } })
+test('other teams list managers then members once each, without the featured team, capped at four', () => {
+  const reads = readyReads({ managedTeams: { state: 'ready', value: [team('c1'), team('c2')], error: null }, memberships: { state: 'ready', value: [membership('c2'), ...['one', 'two', 'three', 'four'].map(id => membership(id))], error: null } })
   const html = render(Screen, screenProps(reads))
-  assert.match(html, /Latest version: Version last/); assert.doesNotMatch(html, /Latest version: Version higher|Pitch hidden|Review pitch hidden/); assert.match(html, />0\.0</)
-  assert.ok(html.indexOf('/user/submissions/z') < html.indexOf('/user/submissions/a')); assert.ok(html.indexOf('/user/reviews/z') < html.indexOf('/user/reviews/a'))
+  const list = html.slice(html.indexOf('Your other teams'), html.indexOf('Latest reports'))
+  assert.match(list, /Team c2/); assert.match(list, /Manager/); assert.match(list, /Member team one/); assert.match(list, /3 people/)
+  assert.doesNotMatch(list, /Team c1|Member team c2|Member team four/); assert.ok(list.includes('href="/user/teams/one"'))
+})
+test('received order, latest listed branch, one-decimal score and four-item report preview remain', () => {
+  const reads = readyReads({ submissions: { state: 'ready', value: ['z', 'a', 'b', 'c', 'hidden'].map(id => submission(id, { latest_score: 0, branches: [branch('higher', { branch_order: 3 }), branch('last', { branch_order: 1 })] })), error: null } })
+  const html = render(Screen, screenProps(reads))
+  assert.match(html, /Latest version: Version last/); assert.doesNotMatch(html, /Latest version: Version higher|Pitch hidden/); assert.match(html, />0\.0</)
+  assert.ok(html.indexOf('/user/submissions/z') < html.indexOf('/user/submissions/a'))
+})
+test('team window, featured team, greeting and time-ago projections', () => {
+  const at = days => new Date(NOW.getTime() + days * 86400000).toISOString()
+  assert.deepEqual(model.teamWindow({}, NOW), { state: 'open', label: 'Open', daysLeft: null })
+  assert.equal(model.teamWindow({ submission_closes_at: at(-1) }, NOW).label, 'Closed')
+  assert.equal(model.teamWindow({ submission_closes_at: at(0.2) }, NOW).label, 'Open · closes today')
+  assert.equal(model.teamWindow({ submission_closes_at: at(2.5) }, NOW).label, 'Open · closes in 3 days')
+  assert.equal(model.teamWindow({ submission_opens_at: at(2), submission_closes_at: at(9) }, NOW).state, 'not-open')
+  assert.equal(model.pickSpotlightTeam([], NOW), null)
+  const teams = [team('closed', { submission_closes_at: at(-3) }), team('open'), team('later', { submission_closes_at: at(9) }), team('soon', { submission_closes_at: at(2) })]
+  assert.equal(model.pickSpotlightTeam(teams, NOW).cohort_id, 'soon'); assert.equal(model.pickSpotlightTeam(teams.slice(0, 2), NOW).cohort_id, 'open'); assert.equal(model.pickSpotlightTeam(teams.slice(0, 1), NOW).cohort_id, 'closed')
+  assert.equal(model.greetingFor(new Date(2026, 0, 1, 8)), 'Good morning'); assert.equal(model.greetingFor(new Date(2026, 0, 1, 13)), 'Good afternoon'); assert.equal(model.greetingFor(new Date(2026, 0, 1, 20)), 'Good evening')
+  assert.equal(model.firstName('  Dana Lee '), 'Dana'); assert.equal(model.firstName(null), '')
+  assert.equal(model.timeAgo(at(-0.001), NOW), '1 min ago'); assert.equal(model.timeAgo(at(-0.25), NOW), '6 hours ago'); assert.equal(model.timeAgo(at(-2), NOW), '2 days ago'); assert.equal(model.timeAgo(null, NOW), '')
 })
 for (const status of ['completed', 'evaluating', 'pending', 'failed', 'legacy']) test('review action fallback preserves status semantics: ' + status, () => {
   assert.equal(model.reviewActionLabel(status), status === 'completed' ? 'View review' : status === 'evaluating' ? 'Continue' : 'Start review')
@@ -131,9 +165,10 @@ test('assistant preserves existing context keys, preview limits and manager/memb
   assert.deepEqual(context.teams.map(row => row.role), ['manager', 'manager', 'manager', 'member', 'member', 'member'])
   assert.equal(context.teams[0].href, '/user/teams/c0'); assert.equal(context.teams[3].href, '/user/new-submission')
 })
-test('unique named cards, definition associations, complete long text and decorative hidden icons', () => {
-  const html = renderToStaticMarkup(React.createElement('div', {}, ...[0, 1].map(i => React.createElement(Cards.DashboardWorkItem, { key: i, title: 'Very long title '.repeat(40), detail: 'Detail '.repeat(40), href: '/user/reviews/r' + i, status: 'VeryLongStatus'.repeat(40) })), React.createElement(Cards.DashboardNavigationCard, { title: 'Navigation', description: 'Description', href: '/user/teams', icon: React.createElement('svg') })))
+test('unique named rows, complete long text and decorative hidden icons', () => {
+  const html = renderToStaticMarkup(React.createElement('div', {}, ...[0, 1].map(i => React.createElement(Cards.HomeRowLink, { key: i, title: 'Very long title '.repeat(40), detail: 'Detail '.repeat(40), href: '/user/submissions/r' + i, right: 'VeryLongStatus'.repeat(40) })), React.createElement(Cards.ScoreDeckCard)))
   associations(html); assert.match(html, /aria-hidden="true"/); assert.ok(html.includes('VeryLongStatus'.repeat(40))); assert.doesNotMatch(html, /truncate|<button/)
+  assert.ok(html.includes('href="/user/new-submission"'))
 })
 
 function readers(fetch) { return loadWebSource('lib/workspace/dashboard/dashboard-read.ts', { '@/lib/api-client': { authFetch: fetch } }).dashboardReaders }
@@ -180,7 +215,7 @@ for (const source of sources) test('actual transport cache: explicit recovery ev
 
 test.afterEach(() => { for (const fixture of mounted.splice(0)) fixture.unmount() })
 function command(config = {}) {
-  const calls = [], auth = config.auth ?? { loading: false, user: { id: 'actor-a' }, profile: { role: 'admin', roles: ['admin'] } }, redirects = []
+  const calls = [], spotlightIds = [], auth = config.auth ?? { loading: false, user: { id: 'actor-a' }, profile: { role: 'admin', roles: ['admin'] } }, redirects = []
   const table = Object.fromEntries(sources.map(source => [source, async fresh => { calls.push({ source, fresh, actor: auth.user?.id }); return config.read?.(source, fresh, calls.length) ?? value(source) }]))
   const router = { replace: href => redirects.push(href) }
   const fixture = hookCommandFixture('app/user/page.tsx', 'default', undefined, {
@@ -188,58 +223,59 @@ function command(config = {}) {
     // Scout is composed but never run in command fixtures. Fail any unexpected
     // transport call instead of instantiating the live Supabase environment.
     '@/lib/api-client': { authFetch: () => { throw new Error('Unexpected command-fixture HTTP') } },
+    '@/lib/workspace/dashboard/client/use-team-spotlight': { useTeamSpotlight: teamId => { spotlightIds.push(teamId); return { read: { state: 'idle', value: null }, retry: noop } } },
   })
-  mounted.push(fixture); return { fixture, auth, calls, redirects, config, props: () => fixture.render()?.props }
+  mounted.push(fixture); return { fixture, auth, calls, spotlightIds, redirects, config, props: () => fixture.render()?.props }
 }
+// Home requests five sources; team activity (analytics) is no longer on the page.
+const requested = sources.filter(source => source !== 'analytics')
 for (const loading of [true, false]) test('anonymous/hydrating actor performs no data IO and keeps existing login boundary: ' + loading, async () => {
   const c = command({ auth: { loading, user: null, profile: null } }); const tree = await c.fixture.settle()
-  assert.equal(c.calls.length, 0); assert.deepEqual(c.redirects, loading ? [] : ['/auth/login']); if (loading) assert.equal(tree.props.label, 'Opening workspace'); else assert.equal(tree, null)
+  assert.equal(c.calls.length, 0); assert.deepEqual(c.redirects, loading ? [] : ['/auth/login'])
+  if (loading) assert.ok(requested.every(source => tree.props.reads[source].state === 'loading')); else assert.equal(tree, null)
 })
-for (const profile of [null, { role: 'user', roles: ['user'] }, { role: 'entrepreneur', roles: ['entrepreneur'] }, { role: 'evaluator', roles: ['evaluator'] }, { role: 'team_admin', roles: ['team_admin'] }, { role: 'admin', roles: ['admin'] }, { role: 'super_admin', roles: ['super_admin'] }, { role: 'user', roles: ['user', 'admin'] }, { role: 'user', roles: ['team_admin'] }, { role: 'admin', roles: ['admin'], active_role: 'user', is_active: false }]) test('analytics uses original primary-or-any-role admin-tier predicate: ' + JSON.stringify(profile), async () => {
+for (const profile of [null, { role: 'user', roles: ['user'] }, { role: 'team_admin', roles: ['team_admin'] }, { role: 'super_admin', roles: ['super_admin'] }]) test('home reads the same five sources for every role and never team analytics: ' + JSON.stringify(profile), async () => {
   const c = command({ auth: { loading: false, user: { id: 'actor-a' }, profile } }); await c.fixture.settle()
-  const admin = profile && ['team_admin', 'admin', 'super_admin'].some(role => profile.role === role || profile.roles.includes(role))
-  assert.deepEqual(c.calls.map(call => call.source), sources.filter(source => source !== 'analytics' || admin))
-  assert.equal(c.props().reads.analytics.state, admin ? 'ready' : 'not-requested'); assert.ok(c.calls.every(call => call.fresh === false))
-  assert.equal(c.props().scout.props.visibleState.readAvailability.sources.analytics, admin ? 'ready' : 'not-requested')
-  if (!admin) { c.props().onRetrySource('analytics'); await c.fixture.settle(); assert.equal(c.calls.length, 5) }
+  assert.deepEqual(c.calls.map(call => call.source), requested); assert.equal(c.props().reads.analytics.state, 'not-requested'); assert.ok(c.calls.every(call => call.fresh === false))
+  c.props().onRetrySource('analytics'); await c.fixture.settle(); assert.equal(c.calls.length, 5)
+  assert.equal(c.props().spotlightTeam.cohort_id, 'c1'); assert.equal(c.spotlightIds.at(-1), 'c1')
 })
-for (const source of sources) test('one indefinitely pending source does not delay any of the other five: ' + source, async () => {
+for (const source of requested) test('one indefinitely pending source does not delay any of the others: ' + source, async () => {
   const pending = deferred(), c = command({ read: requested => requested === source ? pending.promise : undefined }); await c.fixture.settle()
-  assert.equal(c.calls.length, 6); assert.equal(c.props().reads[source].state, 'loading')
-  for (const other of sources.filter(other => other !== source)) assert.equal(c.props().reads[other].state, 'ready')
-  assert.equal(c.props().scout.props.visibleState.readAvailability.sources[source], 'loading')
+  assert.equal(c.calls.length, 5); assert.equal(c.props().reads[source].state, 'loading')
+  for (const other of requested.filter(other => other !== source)) assert.equal(c.props().reads[other].state, 'ready')
   pending.resolve(value(source)); await tick(); await c.fixture.settle(); assert.equal(c.props().reads[source].state, 'ready')
 })
-for (const source of sources) test('one failed source remains isolated; source-only fresh retry preserves other ready values: ' + source, async () => {
+for (const source of requested) test('one failed source remains isolated; source-only fresh retry preserves other ready values: ' + source, async () => {
   let fail = true
   const c = command({ read: requested => requested === source && fail ? Promise.reject(new Error('Fixture private error')) : undefined }); await c.fixture.settle()
   assert.equal(c.props().reads[source].state, 'unavailable'); assert.doesNotMatch(c.props().reads[source].error, /private/)
-  const others = sources.filter(other => other !== source).map(other => c.props().reads[other])
+  const others = requested.filter(other => other !== source).map(other => c.props().reads[other])
   fail = false; c.props().onRetrySource(source); await c.fixture.settle(); assert.equal(c.props().reads[source].state, 'ready')
-  assert.equal(c.calls.length, 7); assert.deepEqual(c.calls[6], { source, fresh: true, actor: 'actor-a' })
-  assert.deepEqual(sources.filter(other => other !== source).map(other => c.props().reads[other]), others)
+  assert.equal(c.calls.length, 6); assert.deepEqual(c.calls[5], { source, fresh: true, actor: 'actor-a' })
+  assert.deepEqual(requested.filter(other => other !== source).map(other => c.props().reads[other]), others)
 })
-for (const source of sources) for (const failure of [true, false]) test('new actor masks ready data immediately and ignores obsolete source completion: ' + source + '/' + failure, async () => {
-  const pending = deferred(), c = command({ read: (requested, _fresh, index) => requested === source && index <= 6 ? pending.promise : undefined }); await c.fixture.settle()
+for (const source of requested) for (const failure of [true, false]) test('new actor masks ready data immediately and ignores obsolete source completion: ' + source + '/' + failure, async () => {
+  const pending = deferred(), c = command({ read: (wanted, _fresh, index) => wanted === source && index <= 5 ? pending.promise : undefined }); await c.fixture.settle()
   c.auth.user = { id: 'actor-b' }; const beforeEffects = c.props()
-  assert.ok(sources.every(other => beforeEffects.reads[other].state === 'loading')); assert.deepEqual(beforeEffects.data.submissions, [])
-  assert.equal(beforeEffects.scout.props.open, false); await c.fixture.settle(); assert.ok(sources.every(other => c.props().reads[other].state === 'ready'))
-  if (failure) pending.reject(new Error('Old actor')); else pending.resolve(source === 'analytics' ? { recentActivity: [] } : [])
-  await tick(); await c.fixture.settle(); assert.deepEqual(c.props().reads[source].value, value(source)); assert.equal(c.calls.length, 12)
+  assert.ok(requested.every(other => beforeEffects.reads[other].state === 'loading')); assert.deepEqual(beforeEffects.data.submissions, []); assert.equal(beforeEffects.spotlightTeam, null)
+  await c.fixture.settle(); assert.ok(requested.every(other => c.props().reads[other].state === 'ready'))
+  if (failure) pending.reject(new Error('Old actor')); else pending.resolve([])
+  await tick(); await c.fixture.settle(); assert.deepEqual(c.props().reads[source].value, value(source)); assert.equal(c.calls.length, 10)
 })
-for (const source of sources) for (const failure of [true, false]) test('overlapping source retries allow only newest completion, not old success/error: ' + source + '/' + failure, async () => {
-  const pending = deferred(), c = command({ read: (requested, fresh, index) => requested === source && fresh && index === 7 ? pending.promise : undefined }); await c.fixture.settle()
+for (const source of requested) for (const failure of [true, false]) test('overlapping source retries allow only newest completion, not old success/error: ' + source + '/' + failure, async () => {
+  const pending = deferred(), c = command({ read: (wanted, fresh, index) => wanted === source && fresh && index === 6 ? pending.promise : undefined }); await c.fixture.settle()
   c.props().onRetrySource(source); await c.fixture.settle(); assert.equal(c.props().reads[source].state, 'loading'); assert.equal(c.props().reads[source].value, null)
   c.props().onRetrySource(source); await c.fixture.settle(); assert.equal(c.props().reads[source].state, 'ready')
-  if (failure) pending.reject(new Error('Obsolete retry')); else pending.resolve(source === 'analytics' ? { recentActivity: [] } : [])
-  await tick(); await c.fixture.settle(); assert.deepEqual(c.props().reads[source].value, value(source)); assert.equal(c.calls.length, 8)
+  if (failure) pending.reject(new Error('Obsolete retry')); else pending.resolve([])
+  await tick(); await c.fixture.settle(); assert.deepEqual(c.props().reads[source].value, value(source)); assert.equal(c.calls.length, 7)
 })
-for (const cleanup of ['unmount', 'signout', 'loading']) for (const source of sources) for (const failure of [true, false]) test('cleanup/hydration prevents stale read callbacks and late source writes: ' + cleanup + '/' + source + '/' + failure, async () => {
-  const pending = deferred(), c = command({ read: requested => requested === source ? pending.promise : undefined }); await c.fixture.settle(); const retry = c.props().onRetrySource
+for (const cleanup of ['unmount', 'signout', 'loading']) for (const source of requested) for (const failure of [true, false]) test('cleanup/hydration prevents stale read callbacks and late source writes: ' + cleanup + '/' + source + '/' + failure, async () => {
+  const pending = deferred(), c = command({ read: wanted => wanted === source ? pending.promise : undefined }); await c.fixture.settle(); const retry = c.props().onRetrySource
   if (cleanup === 'unmount') c.fixture.unmount(); else { if (cleanup === 'signout') c.auth.user = null; else c.auth.loading = true; await c.fixture.settle() }
-  retry(source); assert.equal(c.calls.length, 6)
+  retry(source); assert.equal(c.calls.length, 5)
   if (failure) pending.reject(new Error('Late source')); else pending.resolve(value(source))
-  await tick(); if (cleanup === 'unmount') assert.equal(c.props().reads[source].state, 'loading'); else assert.equal(c.props()?.reads, undefined)
+  await tick(); if (cleanup === 'signout') assert.equal(c.props()?.reads, undefined); else assert.equal(c.props().reads[source].state, 'loading')
 })
 test('simultaneous retries of different sources do not invalidate one another or any successful source', async () => {
   const submissions = deferred(), reviews = deferred(), c = command({ read: (source, fresh) => fresh ? source === 'submissions' ? submissions.promise : source === 'reviews' ? reviews.promise : undefined : undefined }); await c.fixture.settle()
@@ -248,28 +284,21 @@ test('simultaneous retries of different sources do not invalidate one another or
   reviews.resolve([review('new-review')]); await tick(); await c.fixture.settle(); assert.equal(c.props().reads.reviews.value[0].assignment_id, 'new-review'); assert.equal(c.props().reads.submissions.state, 'loading')
   submissions.resolve([submission('new-submission')]); await tick(); await c.fixture.settle(); assert.equal(c.props().reads.submissions.value[0].submission_id, 'new-submission'); assert.equal(c.props().reads.reviews.value[0].assignment_id, 'new-review')
 })
-test('same-actor object changes keep reads and conversation, but admin-tier changes immediately mask and remount both', async () => {
-  const c = command(); await c.fixture.settle(); c.props().onAskScout(); await c.fixture.settle(); const key = c.props().scout.key
-  assert.equal(c.props().scout.props.open, true); c.auth.user = { id: 'actor-a', email: 'updated@example.test' }; await c.fixture.settle(); assert.equal(c.calls.length, 6); assert.equal(c.props().scout.key, key); assert.equal(c.props().scout.props.open, true)
-  c.auth.profile = { role: 'user', roles: ['user'] }; assert.equal(c.props().reads.analytics.state, 'not-requested'); assert.equal(c.props().scout.props.open, false); assert.notEqual(c.props().scout.key, key)
-  await c.fixture.settle(); assert.equal(c.calls.length, 11); assert.equal(c.props().data.analytics, null)
+test('same-actor object and role changes keep the reads; nothing is fetched again', async () => {
+  const c = command(); await c.fixture.settle()
+  c.auth.user = { id: 'actor-a', email: 'updated@example.test' }; await c.fixture.settle(); assert.equal(c.calls.length, 5)
+  c.auth.profile = { role: 'user', roles: ['user'] }; await c.fixture.settle(); assert.equal(c.calls.length, 5); assert.ok(requested.every(source => c.props().reads[source].state === 'ready'))
 })
-for (const pause of ['signout', 'loading']) test('same actor reactivation forgets old reads and conversation before replacement effects: ' + pause, async () => {
-  const pending = deferred(), c = command({ read: (_source, _fresh, index) => index > 6 ? pending.promise : undefined }); await c.fixture.settle(); c.props().onAskScout(); await c.fixture.settle(); const key = c.props().scout.key
+for (const pause of ['signout', 'loading']) test('same actor reactivation forgets old reads before replacement effects: ' + pause, async () => {
+  const pending = deferred(), c = command({ read: (_source, _fresh, index) => index > 5 ? pending.promise : undefined }); await c.fixture.settle()
   if (pause === 'signout') c.auth.user = null; else c.auth.loading = true
   await c.fixture.settle(); c.auth.user = { id: 'actor-a' }; c.auth.loading = false
-  assert.ok(sources.every(source => c.props().reads[source].state === 'loading')); assert.equal(c.props().scout.props.open, false); assert.notEqual(c.props().scout.key, key)
-  await c.fixture.settle(); assert.equal(c.calls.length, 12); pending.reject(new Error('Paused')); await tick(); await c.fixture.settle(); assert.ok(sources.every(source => c.props().reads[source].state === 'unavailable'))
+  assert.ok(requested.every(source => c.props().reads[source].state === 'loading'))
+  await c.fixture.settle(); assert.equal(c.calls.length, 10); pending.reject(new Error('Paused')); await tick(); await c.fixture.settle(); assert.ok(requested.every(source => c.props().reads[source].state === 'unavailable'))
 })
 test('actor A to B to A before replacement effects cannot re-expose actor A stored ready data', async () => {
   const c = command(); await c.fixture.settle(); c.auth.user = { id: 'actor-b' }; c.props(); c.auth.user = { id: 'actor-a' }
-  assert.ok(sources.every(source => c.props().reads[source].state === 'loading')); assert.deepEqual(c.props().data.submissions, [])
-})
-test('scout close/open callbacks remain local, read-only, and availability supplements rather than replaces existing context', async () => {
-  const c = command(); await c.fixture.settle(); assert.equal(c.props().scout.props.open, false); c.props().onAskScout(); await c.fixture.settle(); assert.equal(c.props().scout.props.open, true)
-  c.props().scout.props.onClose(); await c.fixture.settle(); assert.equal(c.props().scout.props.open, false); assert.equal(c.calls.length, 6)
-  const context = c.props().scout.props.visibleState; assert.deepEqual(Object.keys(context), ['counts', 'recentSubmissions', 'assignedReviews', 'teams', 'readAvailability'])
-  assert.match(context.readAvailability.note, /placeholders, not known zeros/); assert.ok(sources.every(source => context.readAvailability.sources[source] === 'ready'))
+  assert.ok(requested.every(source => c.props().reads[source].state === 'loading')); assert.deepEqual(c.props().data.submissions, [])
 })
 test('actual Scout command keeps endpoint, history, help surface, no attachments/tools, and forwards availability metadata', async () => {
   const calls = [], visibleState = { counts: { submissions: 0 }, readAvailability: { sources: { submissions: 'unavailable' } } }
@@ -299,5 +328,5 @@ test('dashboard pane queries, wrapping content, theme tokens and focus controls 
   const compiler = await compile('@theme { --container-sm: 24rem; --container-lg: 32rem; --container-3xl: 48rem; --container-5xl: 64rem; --color-primary: #163300; --color-ring: #163300; --color-card: #ffffff; --color-border: #eeeeee; --radius-panel: 1rem; } @tailwind utilities;')
   const css = compiler.build(candidates)
   for (const token of ['card', 'border', 'ring']) assert.ok(css.includes('var(--color-' + token + ')'))
-  assert.ok(css.includes('minmax(0,1fr)')); assert.ok(source.includes('13.375rem'))
+  assert.ok(css.includes('minmax(0,1fr)')); assert.ok(source.includes('2.5rem'))
 })

@@ -1,27 +1,25 @@
 import { isPublicAuthRoute, type Profile } from '@/lib/auth'
 import { NAVIGATION_CONFIG } from './config'
 
-export type NavigationGroupId = 'work' | 'configure' | 'operations' | 'assessment' | 'configuration' | 'research' | 'diagnostics'
+export type NavigationGroupId = 'work' | 'configure' | 'admin' | 'assessment' | 'research' | 'diagnostics'
 export type NavigationItem = { href: string; label: string; group: NavigationGroupId; matches?: readonly string[]; lab?: true }
 export type NavigationGroup = { id: NavigationGroupId; label: string; items: NavigationItem[] }
 export type NavigationActor = { userId: string | null; profile: Profile | null }
 
-// Five destinations per role. Templates (custom judges) sit under Settings
-// (for platform admins too, linked from System defaults);
-// admins reach competitions (leaderboard, submit link) through /user/teams.
+// One menu for everyone (owner-approved workflow, 21 December 2026): Home,
+// Teams, Submissions, Reviews, Settings. Reviews appears only once the person
+// has been asked to judge. A platform admin is the same account with one extra
+// group: Users, All teams, System. Templates sit under Settings.
 // Lab items stay out of the menu unless NAVIGATION_CONFIG.showLabs is on.
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { href: '/user', label: 'Workspace', group: 'work' },
-  { href: '/user/submissions', label: 'Submissions', group: 'work', matches: ['/user/team-submissions', '/user/new-submission'] },
+  { href: '/user', label: 'Home', group: 'work' },
   { href: '/user/teams', label: 'Teams', group: 'work' },
-  { href: '/user/reviews', label: 'My reviews', group: 'work' },
-  { href: '/user/human-review', label: 'Review requests', group: 'work' },
+  { href: '/user/submissions', label: 'Submissions', group: 'work', matches: ['/user/team-submissions', '/user/new-submission', '/admin/new-submission', '/admin/upload', '/admin/upload-video'] },
+  { href: '/user/reviews', label: 'Reviews', group: 'work', matches: ['/user/human-review'] },
   { href: '/user/settings', label: 'Settings', group: 'configure', matches: ['/user/evaluation-profiles'] },
-  { href: '/admin/submissions', label: 'Submissions', group: 'operations', matches: ['/admin/decks', '/admin/new-submission', '/admin/upload', '/admin/upload-video'] },
-  { href: '/user/teams', label: 'Teams', group: 'operations', matches: ['/admin/teams'] },
-  { href: '/admin/users', label: 'Users', group: 'operations' },
-  { href: '/admin/judges', label: 'Judges', group: 'configuration' },
-  { href: '/admin/settings/evaluation', label: 'Settings', group: 'configuration', matches: ['/user/evaluation-profiles'] },
+  { href: '/admin/users', label: 'Users', group: 'admin' },
+  { href: '/admin/teams', label: 'All teams', group: 'admin' },
+  { href: '/admin/settings/evaluation', label: 'System', group: 'admin', matches: ['/admin/settings', '/admin/judges', '/admin/submissions', '/admin/decks'] },
   { href: '/admin/human-assignments', label: 'Human review', group: 'assessment', lab: true },
   { href: '/admin/comparison-groups', label: 'Review groups', group: 'assessment', lab: true },
   { href: '/admin/analytics', label: 'Analytics', group: 'assessment', lab: true },
@@ -32,12 +30,12 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
 ]
 
 const GROUP_LABELS: Record<NavigationGroupId, string> = {
-  work: 'Work', configure: 'Configure', operations: 'Operations', assessment: 'Assessment',
-  configuration: 'Configuration', research: 'Research', diagnostics: 'Diagnostics',
+  work: 'Work', configure: 'Configure', admin: 'Admin', assessment: 'Assessment',
+  research: 'Research', diagnostics: 'Diagnostics',
 }
 const PERSONAL_GROUPS: NavigationGroupId[] = ['work', 'configure']
-const ADMIN_GROUPS: NavigationGroupId[] = ['operations', 'configuration', 'assessment', 'research', 'diagnostics']
-const BOTTOM_HREFS = ['/user', '/user/submissions', '/user/reviews']
+const ADMIN_GROUPS: NavigationGroupId[] = ['work', 'admin', 'assessment', 'research', 'diagnostics', 'configure']
+const BOTTOM_HREFS = ['/user', '/user/teams', '/user/submissions']
 
 // Navigation visibility deliberately preserves the old platform-admin check.
 // isAdminTier includes team_admin and would widen this UI boundary.
@@ -67,22 +65,25 @@ export function hasContextualActions(pathname: string) {
     || pathname.startsWith('/user/reviews/')
 }
 
-export function navigationModel(pathname: string, actor: NavigationActor, showReviewRequests = false, showLabs: boolean = NAVIGATION_CONFIG.showLabs) {
+export function navigationModel(pathname: string, actor: NavigationActor, showReviews = false, showLabs: boolean = NAVIGATION_CONFIG.showLabs) {
   const publicRoute = isPublicShellRoute(pathname)
   const knownActor = Boolean(actor.userId && actor.profile)
   const platform = isPlatformNavigationActor(actor.profile)
+  // The Admin group's pages are for system admins only.
+  const systemAdmin = Boolean(actor.profile && (actor.profile.role === 'super_admin' || actor.profile.roles.includes('super_admin')))
   const context = publicRoute ? 'public' : !knownActor ? 'unknown' : platform ? 'admin' : 'personal'
   const groupIds = context === 'admin' ? ADMIN_GROUPS : context === 'personal' ? PERSONAL_GROUPS : []
   const groups: NavigationGroup[] = groupIds.map(id => ({
     id,
     label: GROUP_LABELS[id],
     items: NAVIGATION_ITEMS.filter(item => item.group === id
-      && (item.href !== '/user/human-review' || showReviewRequests)
+      && (id !== 'admin' || systemAdmin)
+      && (item.href !== '/user/reviews' || showReviews || atOrBelow(pathname, '/user/reviews') || atOrBelow(pathname, '/user/human-review'))
       && (!item.lab || showLabs)),
   })).filter(group => group.items.length > 0)
   const items = groups.flatMap(group => group.items)
   const activeItem = items.find(item => isNavigationItemActive(pathname, item)) || null
-  const bottomItems = context === 'personal' ? BOTTOM_HREFS.map(href => items.find(item => item.href === href)!) : []
+  const bottomItems = knownActor && !publicRoute ? BOTTOM_HREFS.map(href => items.find(item => item.href === href)!) : []
   return {
     context,
     publicRoute,
@@ -91,8 +92,8 @@ export function navigationModel(pathname: string, actor: NavigationActor, showRe
     activeItem,
     bottomItems,
     moreActive: Boolean(activeItem && !BOTTOM_HREFS.includes(activeItem.href)),
-    hasBottomNavigation: context === 'personal' && atOrBelow(pathname, '/user') && !hasContextualActions(pathname),
-    creationHref: context === 'admin' ? '/admin/new-submission' : context === 'personal' ? '/user/new-submission' : null,
+    hasBottomNavigation: knownActor && !publicRoute && atOrBelow(pathname, '/user') && !hasContextualActions(pathname),
+    creationHref: knownActor && !publicRoute ? '/user/new-submission' : null,
   }
 }
 
