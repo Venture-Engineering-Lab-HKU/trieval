@@ -62,7 +62,7 @@ const card = loadWebSource('components/settings/metric-card.tsx').MetricCard
 const weights = loadWebSource('components/settings/weight-validator.tsx').WeightValidator
 const prompt = loadWebSource('components/settings/prompt-editor.tsx').PromptEditor
 const accountProps = (patch = {}) => ({ email: 'fixture@example.invalid', named: true, fullName: 'Name', organization: 'Organization', password: '', saving: false,
-  teams: [], teamsState: 'ready', onFullNameChange: noop, onOrganizationChange: noop, onPasswordChange: noop, onSaveProfile: noop, onUpdatePassword: noop, onRetryTeams: noop, ...patch })
+  templates: [], templatesState: 'ready', onFullNameChange: noop, onOrganizationChange: noop, onPasswordChange: noop, onSaveProfile: noop, onUpdatePassword: noop, onRetryTemplates: noop, ...patch })
 const systemProps = (patch = {}) => ({ tab: 'rubric', metrics: [metric()], promptTemplate: '{{criteria_list}}', guidancePrompt: 'Evidence first', saving: false,
   rubricGroups: [group()], activeRubricGroupId: 'g1', judgePool: [judge()], reviewerEngine: 'legacy', groupsState: 'ready',
   onTabChange: noop, onMetricsChange: noop, onPromptChange: noop, onGuidanceChange: noop, onGroupsChange: noop, onActiveGroupChange: noop,
@@ -73,20 +73,22 @@ const workflowProps = (patch = {}) => ({ saving: false, savingProfile: false, ev
   setEvaluationModePolicy: noop, setLockedEvaluationMode: noop, setSubmissionOpensAt: noop, setSubmissionClosesAt: noop, setSelectedProfileId: noop,
   saveWorkflow: noop, saveTeamProfile: noop, ...patch })
 
-for (const state of ['loading', 'unavailable', 'empty', 'populated']) test('account membership state is explicit: ' + state, () => {
-  const html = render(account, accountProps({ teamsState: ['empty', 'populated'].includes(state) ? 'ready' : state,
-    teams: state === 'populated' ? [{ team_id: 't1', name: 'Team', evaluation_mode_policy: 'locked', locked_evaluation_mode: 'human' }] : [] }))
+for (const state of ['loading', 'unavailable', 'empty', 'populated']) test('account templates state is explicit: ' + state, () => {
+  const html = render(account, accountProps({ templatesState: ['empty', 'populated'].includes(state) ? 'ready' : state,
+    templates: state === 'populated' ? [{ id: 'system', name: 'Pitch deck', system: true, parts: 4, judges: 10 }, { id: 't1', name: 'Climate tech pitch', system: false, parts: 5, judges: 3 }] : [] }))
   assert.equal((html.match(/<h1\b/g) || []).length, 1)
   assertLabeled(html)
-  assert.equal(html.includes('You are not a member'), state === 'empty')
-  assert.equal(html.includes('Retry memberships'), state === 'unavailable')
-  assert.equal(html.includes('Loading team memberships'), state === 'loading')
-  assert.equal(html.includes('Human review for every submission'), state === 'populated')
-  assert.match(html, /@3xl:grid-cols-2/)
+  assert.equal(html.includes('You use the default Pitch deck template'), state === 'empty')
+  assert.equal(html.includes('Could not load your templates.') && html.includes('Try again'), state === 'unavailable')
+  assert.equal(html.includes('aria-label="Loading templates"'), state === 'loading')
+  assert.equal(html.includes('Yours · 5 scoring parts · 3 judges') && html.includes('Made by Trieval · 4 scoring parts · 10 judges'), state === 'populated')
+  assert.match(html, /trieval-width-standard/); assert.match(html, /href="\/user\/evaluation-profiles"/)
+  // While the account itself loads, the page keeps its shape.
+  assert.match(render(account, accountProps({ loading: true })), /aria-label="Loading your details"/)
 })
 for (const saving of [false, true]) for (const password of ['', 'new-password']) test('account shared saving/password guard: saving=' + saving + ', present=' + !!password, () => {
   const tree = account(accountProps({ saving, password }))
-  assert.equal(button(tree, saving ? 'Saving...' : 'Save profile').disabled, saving)
+  assert.equal(button(tree, saving ? 'Saving' : 'Save details').disabled, saving)
   const actions = nodes(tree).filter(node => node.type?.name === 'Button')
   assert.equal(actions[1].props.disabled, saving || !password)
   const html = render(account, accountProps({ saving, password }))
@@ -97,9 +99,9 @@ for (const saving of [false, true]) for (const password of ['', 'new-password'])
 test('account view forwards raw drafts and callbacks without SDK or read policy', () => {
   const events = []
   const tree = account(accountProps({ onFullNameChange: value => events.push(value), onOrganizationChange: value => events.push(value), onPasswordChange: value => events.push(value),
-    onSaveProfile: () => events.push('profile'), onUpdatePassword: () => events.push('password'), onRetryTeams: () => events.push('retry'), teamsState: 'unavailable' }))
-  for (const label of ['Display name', 'Organization', 'New password']) field(tree, label).props.onChange({ target: { value: '  Raw  ' } })
-  button(tree, 'Save profile').onClick(); button(tree, 'Update password').onClick(); button(tree, 'Retry memberships').onClick()
+    onSaveProfile: () => events.push('profile'), onUpdatePassword: () => events.push('password'), onRetryTemplates: () => events.push('retry'), templatesState: 'unavailable' }))
+  for (const label of ['Name', 'Organisation', 'New password']) field(tree, label).props.onChange({ target: { value: '  Raw  ' } })
+  button(tree, 'Save details').onClick(); button(tree, 'Update password').onClick(); button(tree, 'Try again').onClick()
   assert.deepEqual(events, ['  Raw  ', '  Raw  ', '  Raw  ', 'profile', 'password', 'retry'])
   assert.equal(field(tree, 'Email').props.disabled, true)
 })
@@ -378,8 +380,8 @@ function accountFixture(config = {}) {
     '@/hooks/use-require-role': { useRequireRole: roles => { assert.deepEqual(roles, ['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin']); return { checking: !!config.checking, authorized: config.authorized !== false } } },
     '@/components/layout/auth-provider': { useAuth: () => ({ user, profile, refreshProfile: async () => { refreshed++ } }) },
     '@/lib/api-client': { authFetch: async (url, options) => {
-      calls.push({ url, options }); assert.equal(url, '/api/user/team-contexts'); assert.equal(options, undefined)
-      return config.fetch ? config.fetch(url) : response({ teams: [] })
+      calls.push({ url, options }); assert.equal(url, '/api/user/evaluation-profiles'); assert.equal(options, undefined)
+      return config.fetch ? config.fetch(url) : response({ profiles: [] })
     } },
     '@/lib/supabase': { supabase: {
       from: table => { assert.equal(table, 'profiles'); return { update: value => ({ eq: async (key, id) => { updates.push({ value, key, id }); return { error: config.profileError || null } } }) } },
@@ -434,32 +436,37 @@ test('password SDK failure retains raw password and releases shared saving flag'
   assert.equal(props.password, 'keep-password'); assert.equal(props.saving, false)
   assert.ok(c.notices.some(([, message]) => message === 'Denied password'))
 })
-for (const failure of ['HTTP', 'network', 'malformed']) test('membership ' + failure + ' is not empty and retry does not reset drafts or mutate', async () => {
+const template = (id, patch = {}) => ({ profile_id: id, name: 'Template ' + id, source_type: 'custom', rubric_version_id: 'r1', default_system_judge_ids: ['J101', 'J102'], default_custom_judge_ids: ['c1'], ...patch })
+for (const failure of ['HTTP', 'network', 'malformed']) test('templates ' + failure + ' is not empty and retry does not reset drafts or mutate', async () => {
   let attempts = 0
   const c = accountFixture({ fetch: () => {
-    if (++attempts > 1) return response({ teams: [] })
+    if (++attempts > 1) return response({ profiles: [] })
     if (failure === 'network') return Promise.reject(new Error('Offline'))
-    return response(failure === 'malformed' ? { teams: {} } : {}, failure !== 'HTTP')
+    return response(failure === 'malformed' ? { profiles: {} } : {}, failure !== 'HTTP')
   } })
   let props = find(await c.fixture.settle(), 'AccountSettingsScreen').props
-  assert.equal(props.teamsState, 'unavailable')
+  assert.equal(props.templatesState, 'unavailable')
   props.onFullNameChange('Keep'); props.onPasswordChange('keep-password')
-  props.onRetryTeams(); props = find(await c.fixture.settle(), 'AccountSettingsScreen').props
-  assert.equal(props.teamsState, 'ready'); assert.deepEqual(props.teams, [])
+  props.onRetryTemplates(); props = find(await c.fixture.settle(), 'AccountSettingsScreen').props
+  assert.equal(props.templatesState, 'ready'); assert.deepEqual(props.templates, [])
   assert.equal(props.fullName, 'Keep'); assert.equal(props.password, 'keep-password')
   assert.equal(attempts, 2); assert.equal(c.updates.length + c.passwords.length, 0)
 })
-for (const failure of [false, true]) test('membership refresh ignores obsolete ' + (failure ? 'failure' : 'success'), async () => {
+test('templates are listed with their scoring parts and judges from the saved template data', async () => {
+  const c = accountFixture({ fetch: () => response({ profiles: [template('system', { source_type: 'system', name: 'Pitch deck' }), template('mine')], rubrics: [{ rubric_version_id: 'r1', metrics: [{}, {}, {}] }], systemJudges: Array.from({ length: 10 }, (_, index) => ({ judge_id: 'J' + index })) }) })
+  const props = find(await c.fixture.settle(), 'AccountSettingsScreen').props
+  assert.deepEqual(props.templates, [{ id: 'system', name: 'Pitch deck', system: true, parts: 3, judges: 10 }, { id: 'mine', name: 'Template mine', system: false, parts: 3, judges: 3 }])
+})
+for (const failure of [false, true]) test('templates refresh ignores obsolete ' + (failure ? 'failure' : 'success'), async () => {
   const pending = deferred()
   let attempts = 0
-  const c = accountFixture({ fetch: () => ++attempts === 1 ? pending.promise : response({ teams: [{ team_id: 'new', name: 'New', evaluation_mode_policy: 'entrepreneur_choice', locked_evaluation_mode: null }] }) })
-  await c.fixture.settle()
-  c.profile.full_name = 'Updated auth profile'
+  const c = accountFixture({ fetch: () => ++attempts === 1 ? pending.promise : response({ profiles: [template('new')] }) })
+  find(await c.fixture.settle(), 'AccountSettingsScreen').props.onRetryTemplates()
   let props = find(await c.fixture.settle(), 'AccountSettingsScreen').props
-  assert.equal(props.teams[0].team_id, 'new')
-  if (failure) pending.reject(new Error('Old failed')); else pending.resolve(response({ teams: [] }))
+  assert.equal(props.templates[0].id, 'new')
+  if (failure) pending.reject(new Error('Old failed')); else pending.resolve(response({ profiles: [] }))
   await tick(); props = find(await c.fixture.settle(), 'AccountSettingsScreen').props
-  assert.equal(props.teamsState, 'ready'); assert.equal(props.teams[0].team_id, 'new')
+  assert.equal(props.templatesState, 'ready'); assert.equal(props.templates[0].id, 'new')
 })
 
 function systemFixture(config = {}) {

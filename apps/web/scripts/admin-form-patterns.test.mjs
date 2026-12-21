@@ -84,31 +84,48 @@ for (const state of ['loading', 'unavailable', 'empty', 'no-matches', 'populated
   const props = directoryProps({ readState: ['loading', 'unavailable'].includes(state) ? state : 'ready', users: state === 'empty' ? [] : [user()], filtered: ['empty', 'no-matches'].includes(state) ? [] : [user()] })
   const html = render(directory, props)
   labeled(html); assert.equal((html.match(/<h1\b/g) || []).length, 1)
-  assert.equal(html.includes('data-state="loading"'), state === 'loading'); assert.equal(html.includes('Retry users'), state === 'unavailable')
-  assert.equal(html.includes('data-state="empty"'), state === 'empty'); assert.equal(html.includes('data-state="no-matches"'), state === 'no-matches')
+  assert.equal(html.includes('aria-label="Loading users"'), state === 'loading'); assert.equal(html.includes('Try again'), state === 'unavailable')
+  assert.equal(html.includes('role="alert"'), state === 'unavailable')
+  assert.equal(html.includes('No one has an account yet.'), state === 'empty'); assert.equal(html.includes('No users match this search or filter.'), state === 'no-matches')
   assert.equal(html.includes('<table'), state === 'populated'); assert.match(html, /aria-label="Filter users by role"/)
-  assert.doesNotMatch(html.replace(/<style>[\s\S]*?<\/style>/g, ''), /#[a-f0-9]{6}|<main/) // Inherited loader's animation stylesheet is outside this presentation.
+  // Counts are shown only for a finished read; a failed or pending read never shows a zero.
+  assert.equal(/people have an account|person has an account/.test(html), !['loading', 'unavailable'].includes(state))
+  assert.doesNotMatch(html, /#[a-f0-9]{6}|<main/)
 })
-for (const role of ['super_admin', 'admin', 'user', 'team_admin', 'evaluator', 'entrepreneur']) test('directory displays role but permits only three server-supported changes: ' + role, () => {
+for (const role of ['super_admin', 'admin', 'user', 'team_admin', 'evaluator', 'entrepreneur']) test('directory shows admin as a switch on the account, and names any other role: ' + role, () => {
   const row = user({ role }), html = render(directory, directoryProps({ users: [row], filtered: [row] }))
   labeled(html); assert.match(html, /scope="row"/); assert.match(html, /<caption/); assert.match(html, /role="region"[^>]*tabindex="0"/)
-  const options = [...html.matchAll(/<option value="([^"]+)"([^>]*)>/g)]
-  assert.deepEqual(options.filter(([, , attributes]) => !attributes.includes('disabled')).map(([, value]) => value), ['super_admin', 'admin', 'user'])
-  assert.equal(options.length, ['super_admin', 'admin', 'user'].includes(role) ? 3 : 4)
+  const toggle = html.match(/<button[^>]*role="switch"[^>]*>/)[0]
+  assert.equal(toggle.includes('aria-checked="true"'), role === 'super_admin'); assert.match(toggle, /aria-label="Admin: Example User"/)
+  const other = { admin: 'Program lead', team_admin: 'Team manager', evaluator: 'Judge', entrepreneur: 'Submitter' }[role]
+  for (const label of ['Program lead', 'Team manager', 'Judge', 'Submitter']) assert.equal(html.includes('>' + label + '<'), label === other)
+  assert.doesNotMatch(html, /<select\b/)
 })
-test('directory forwards raw search, filters, refresh and role mutation without owning IO', () => {
-  const events = [], props = directoryProps({ onSearchChange: value => events.push(value), onRoleFilterChange: value => events.push(value), onRefresh: () => events.push('refresh'), onRoleChange: (...args) => events.push(args) })
-  const tree = directory(props), search = field(tree, 'Search users')
-  search.props.children[1].props.onChange({ target: { value: '  Raw  ' } })
-  const filters = nodes(tree).filter(node => node.type?.name === 'Button' && node.props['aria-pressed'] !== undefined)
-  for (const filter of filters) filter.props.onClick()
-  button(tree, 'Refresh').onClick()
-  field(tree, 'Change role for Example User').props.onChange({ target: { value: 'admin' } })
-  assert.deepEqual(events, ['  Raw  ', 'all', 'super_admin', 'admin', 'user', 'refresh', ['u1', 'admin']])
+test('directory forwards raw search, filters, retry and the admin switch (after a confirmation) without owning IO', t => {
+  const events = [], asked = []
+  let answer = false
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window')
+  Object.defineProperty(globalThis, 'window', { configurable: true, writable: true, value: { confirm: question => { asked.push(question); return answer } } })
+  t.after(() => { if (previous) Object.defineProperty(globalThis, 'window', previous); else delete globalThis.window })
+  const callbacks = { onSearchChange: value => events.push(value), onRoleFilterChange: value => events.push(value), onRefresh: () => events.push('refresh'), onRoleChange: (...args) => events.push(args) }
+  const tree = directory(directoryProps(callbacks))
+  nodes(tree).find(node => node.type?.name === 'SearchBox').props.onChange('  Raw  ')
+  const filter = nodes(tree).find(node => node.type?.name === 'PillFilter')
+  assert.deepEqual(filter.props.options.map(option => option.value), ['all', 'super_admin']); filter.props.onChange('super_admin')
+  const toggle = () => nodes(directory(directoryProps(callbacks))).find(node => node.type?.name === 'Toggle')
+  toggle().props.onChange(true)
+  assert.deepEqual(events, ['  Raw  ', 'super_admin'])
+  answer = true; toggle().props.onChange(true)
+  assert.match(asked[1], /Make Example User an admin\?/)
+  const admin = user({ role: 'super_admin' })
+  nodes(directory(directoryProps({ ...callbacks, users: [admin], filtered: [admin] }))).find(node => node.type?.name === 'Toggle').props.onChange(false)
+  assert.match(asked[2], /Stop Example User being an admin\?/)
+  button(directory(directoryProps({ ...callbacks, readState: 'unavailable' })), 'Try again').onClick()
+  assert.deepEqual(events, ['  Raw  ', 'super_admin', ['u1', 'super_admin'], ['u1', 'user'], 'refresh'])
 })
 for (const updating of [null, 'u1', 'other']) test('directory retains per-row busy lock: ' + updating, () => {
   const tree = directory(directoryProps({ updatingId: updating }))
-  assert.equal(field(tree, 'Change role for Example User').props.disabled, updating === 'u1')
+  assert.equal(nodes(tree).find(node => node.type?.name === 'Toggle').props.disabled, updating === 'u1')
 })
 for (const leadsState of ['loading', 'ready', 'unavailable']) for (const archived of [false, true]) test('team metadata independent lead read and archived guard: ' + leadsState + '/' + archived, () => {
   const props = metadataProps({ leadsState, archived }), tree = metadata(props), html = render(metadata, props)
