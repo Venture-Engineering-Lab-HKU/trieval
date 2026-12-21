@@ -1,11 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, ChevronLeft, ChevronRight, Plus, Search } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { PageFrame } from '@/components/layout/page-frame'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { ScorePill } from '@/components/ui/score'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatBranchStatus } from '@/lib/workspace/branches'
@@ -13,7 +12,8 @@ import { displayScore10 } from '@/lib/workspace/submissions/directory-model'
 import type { PersonalSubmissionRow } from '@/lib/workspace/submissions/personal-directory-contracts'
 import type { DirectoryReadState } from '@/lib/workspace/submissions/directory-contracts'
 import type { OwnSubmissionStatusFilter } from '@/lib/workspace/submissions/personal-directory-model'
-import { cn } from '@/lib/utils'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
 
 // Your own decks (owner-approved redesign, 21 December 2026): one table.
 
@@ -70,18 +70,8 @@ export function PersonalSubmissionDirectoryScreen({
       </header>
 
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Show submissions" className="flex flex-wrap gap-1.5">
-          {filters.map(option => (
-            <button key={option.value} type="button" aria-pressed={statusFilter === option.value} onClick={() => onStatusChange(option.value)}
-              className={cn('h-9 rounded-full px-3.5 text-[0.8125rem] font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', statusFilter === option.value ? 'bg-foreground text-background' : 'bg-muted text-foreground hover:bg-neutral-surface')}>
-              {option.label} {readState === 'ready' ? <span className="opacity-75">{filterCounts[option.value]}</span> : null}
-            </button>
-          ))}
-        </div>
-        <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-          <Search aria-hidden="true" className="size-4 shrink-0" />
-          <Input type="search" value={query} onChange={event => onQueryChange(event.target.value)} aria-label="Search submissions" placeholder="Search your decks" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-        </div>
+        <PillFilter label="Show submissions" value={statusFilter} onChange={onStatusChange} options={filters.map(option => readState === 'ready' ? { ...option, count: filterCounts[option.value] } : option)} />
+        <SearchBox label="Search submissions" placeholder="Search your decks" value={query} onChange={onQueryChange} />
       </div>
 
       <h2 className="sr-only">Your submissions</h2>

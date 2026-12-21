@@ -3,18 +3,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, Plus, Search } from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
 import { PageFrame } from '@/components/layout/page-frame'
 import { TeamDataError } from '@/components/teams/workspace/team-workspace-ui'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/components/layout/auth-provider'
 import { fetchUserTeamCohorts, type UserTeamCohortRow } from '@/lib/workspace/user-team-cohorts-client'
 import { teamWindow } from '@/lib/workspace/dashboard/dashboard-model'
 import { filterTeamDirectory, summarizeTeamDirectory, teamDirectoryRole, type TeamDirectoryFilter } from '@/lib/workspace/teams/team-directory-model'
-import { cn } from '@/lib/utils'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
 
 
 export default function UserTeamsPage() {
@@ -72,18 +72,8 @@ export default function UserTeamsPage() {
       {loadError ? <TeamDataError message={cohorts.length ? `${loadError}. Previously loaded teams may be out of date.` : loadError} onRetry={() => void load()} /> : null}
 
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Show teams" className="flex flex-wrap gap-1.5">
-          {filters.map(option => (
-            <button key={option.value} type="button" aria-pressed={filter === option.value} onClick={() => setFilter(option.value)}
-              className={cn('h-9 rounded-full px-3.5 text-[0.8125rem] font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', filter === option.value ? 'bg-foreground text-background' : 'bg-muted text-foreground hover:bg-neutral-surface')}>
-              {option.label} {pending || loadError ? null : <span className="opacity-75">{option.count}</span>}
-            </button>
-          ))}
-        </div>
-        <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-          <Search aria-hidden="true" className="size-4 shrink-0" />
-          <Input type="search" value={query} onChange={event => setQuery(event.target.value)} aria-label="Search teams" placeholder="Search teams" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-        </div>
+        <PillFilter label="Show teams" value={filter} onChange={setFilter} options={filters.map(option => pending || loadError ? { value: option.value, label: option.label } : option)} />
+        <SearchBox label="Search teams" placeholder="Search teams" value={query} onChange={setQuery} />
       </div>
 
       {loadError && cohorts.length === 0 ? null : (

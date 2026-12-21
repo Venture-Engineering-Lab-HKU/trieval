@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { Button } from '@/components/ui/button'
@@ -19,6 +18,7 @@ import {
   roleLabel,
 } from '../_components/team-detail-ui'
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
+import { SearchBox } from '@/components/ui/search-box'
 
 function parseEmails(value: string) {
   return value
@@ -152,10 +152,7 @@ export default function TeamMembersPage() {
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <h2 id="team-members" className="text-lg font-extrabold leading-6 tracking-[-0.01em]">Members {membersReady && !membersError ? <span className="font-bold text-muted-foreground">{members.length}</span> : null}</h2>
           {members.length > 6 ? (
-            <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-              <Search aria-hidden="true" className="size-4" />
-              <Input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search members" placeholder="Search members" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-            </div>
+            <SearchBox label="Search members" placeholder="Search members" value={query} onChange={setQuery} />
           ) : null}
         </div>
         {membersError ? <TeamDataError message={members.length ? `${membersError}. Previously loaded people may be out of date.` : membersError} onRetry={() => void loadMembers(true)} /> : null}

@@ -2,10 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ChevronRight, Plus, Search } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PageFrame } from '@/components/layout/page-frame'
 import { useProfileEditor } from '@/lib/profiles/client/use-profile-editor'
@@ -17,6 +16,8 @@ import { READ_ONLY_SCOUT_TOOLS, draftToAssistantState } from '@/lib/profiles/edi
 import { ProfileEditorDialogs } from './profile-editor-dialogs'
 import { TemplateJudgesTab, TemplatePartsTab, TemplateQuestionsTab } from './template-editor-view'
 import { filterProfileDirectory } from '@/lib/profiles/profile-directory-model'
+import { SearchBox } from '@/components/ui/search-box'
+import { UnderlineTabs } from '@/components/ui/underline-tabs'
 
 // Templates (owner-approved redesign, 21 December 2026): a plain list, then an
 // editor with three tabs. The editor controller keeps every read and command.
@@ -131,10 +132,7 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
           <Button type="button" className="h-10" onClick={() => setCreateModalOpen(true)}><Plus className="size-4" />New template</Button>
         </header>
         {profiles.length > 6 ? (
-          <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-            <Search aria-hidden="true" className="size-4 shrink-0" />
-            <Input type="search" value={profileSearch} onChange={event => setProfileSearch(event.target.value)} aria-label="Search templates" placeholder="Search templates" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-          </div>
+          <SearchBox label="Search templates" placeholder="Search templates" value={profileSearch} onChange={setProfileSearch} />
         ) : null}
         <ul aria-label="Templates" className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card px-6 py-1">
           {directoryProfiles.length === 0 ? <li className="py-4.5 text-sm font-semibold text-muted-foreground">No templates match this search.</li> : directoryProfiles.map(profile => (
@@ -159,7 +157,7 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
             <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
               <Link href="/user/settings" className={crumb}>Settings</Link>
               <ChevronRight aria-hidden="true" className="size-3.5 text-muted-foreground" />
-              <button type="button" onClick={() => setWorkspaceOpen(false)} className={cn(crumb, 'outline-none focus-visible:ring-2 focus-visible:ring-ring')}>Templates</button>
+              <Button type="button" variant="link" onClick={() => setWorkspaceOpen(false)} className={cn(crumb, 'h-auto p-0 hover:no-underline')}>Templates</Button>
             </div>
             <h1 className="break-words text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">{draft.name || 'New template'}</h1>
             <p className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">
@@ -178,14 +176,7 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
             )}
           </div>
         </header>
-        <nav aria-label="Template" className="!mt-4 flex max-w-full min-w-0 flex-wrap gap-x-7 border-b border-border">
-          {tabs.map(tab => (
-            <button key={tab.key} type="button" data-profile-tab={tab.key} aria-current={active === tab.key ? 'page' : undefined} onClick={tab.open}
-              className={cn('-mb-px inline-flex h-11 shrink-0 items-center border-b-[3px] border-transparent px-0.5 text-[0.9375rem] font-semibold text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring', active === tab.key && 'border-foreground font-extrabold text-foreground')}>
-              {tab.label}
-            </button>
-          ))}
-        </nav>
+        <UnderlineTabs label="Template" className="!mt-4" tabs={tabs.map(tab => ({ value: tab.key, label: tab.label }))} value={active} onChange={(key) => tabs.find(tab => tab.key === key)?.open()} />
 
         {active === 'parts' ? <TemplatePartsTab draft={draft} totalWeight={totalWeight} lockedSystem={lockedSystem} setDraft={setDraft} updateMetric={updateMetric} addMetric={addMetric} removeMetric={removeMetric} /> : null}
         {active === 'judges' ? <TemplateJudgesTab payload={payload} draft={draft} lockedSystem={lockedSystem} addBlankJudge={addBlankJudge} addTemplateJudge={addTemplateJudge} updateJudge={updateJudge} removeJudge={removeJudge} /> : null}

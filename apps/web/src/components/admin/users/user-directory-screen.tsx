@@ -1,13 +1,13 @@
 'use client'
 
-import { Search } from 'lucide-react'
 import { PageFrame } from '@/components/layout/page-frame'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { AppRole } from '@/lib/auth'
 import type { AdminDirectoryUser } from '@/lib/profiles/admin-directory-contracts'
-import { cn } from '@/lib/utils'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
+import { Toggle } from '@/components/ui/toggle'
 
 // Admin: everyone with an account (owner-approved redesign, 21 December 2026).
 // Admin is a switch on an account, not a different kind of account: on is the
@@ -49,18 +49,8 @@ export function UserDirectoryScreen({ users, filtered, counts, readState, search
       </header>
 
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Filter users by role" className="flex flex-wrap gap-1.5">
-          {filters.map(option => (
-            <button key={option.value} type="button" aria-pressed={roleFilter === option.value} onClick={() => onRoleFilterChange(option.value)}
-              className={cn('h-9 rounded-full px-3.5 text-[0.8125rem] font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', roleFilter === option.value ? 'bg-foreground text-background' : 'bg-muted text-foreground hover:bg-neutral-surface')}>
-              {option.label} {ready ? <span className="opacity-75">{option.count}</span> : null}
-            </button>
-          ))}
-        </div>
-        <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-          <Search aria-hidden="true" className="size-4 shrink-0" />
-          <Input type="search" value={search} onChange={event => onSearchChange(event.target.value)} aria-label="Search users" placeholder="Search by name or email" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-        </div>
+        <PillFilter label="Filter users by role" value={roleFilter} onChange={onRoleFilterChange} options={filters.map(option => ready ? option : { value: option.value, label: option.label })} />
+        <SearchBox label="Search users" placeholder="Search by name or email" value={search} onChange={onSearchChange} />
       </div>
 
       {readState === 'unavailable' ? (
@@ -94,10 +84,7 @@ export function UserDirectoryScreen({ users, filtered, counts, readState, search
                         <td className={`${td} ${edge} break-words`}>{user.organization ?? '–'}</td>
                         <td className={`${td} ${edge} whitespace-nowrap`}>{new Date(user.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</td>
                         <td className={`${td} ${edge}`}>
-                          <button type="button" role="switch" aria-checked={admin} aria-label={`Admin: ${name}`} disabled={busy} onClick={() => toggleAdmin(user)}
-                            className={cn('relative h-[1.625rem] w-11 shrink-0 rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50', admin ? 'bg-foreground' : 'bg-neutral-surface')}>
-                            <span aria-hidden="true" className={cn('absolute top-[0.1875rem] size-5 rounded-full bg-card transition-[left]', admin ? 'left-[1.3125rem]' : 'left-[0.1875rem]')} />
-                          </button>
+                          <Toggle checked={admin} label={`Admin: ${name}`} disabled={busy} onChange={() => toggleAdmin(user)} />
                         </td>
                       </tr>
                     )

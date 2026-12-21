@@ -9,6 +9,7 @@ import { ProgressBar } from '@/components/ui/score'
 import { SubmissionJudgeCard } from '@/components/submissions/submission-judge-card'
 import { activeStepIndex } from '@/components/submissions/submission-creation-progress'
 import { cn } from '@/lib/utils'
+import { ChoiceSwitch } from '@/components/ui/choice-switch'
 
 // Presentation for the one-page New submission (owner-approved redesign,
 // 21 December 2026). The page owns uploads, commands and polling.
@@ -26,17 +27,10 @@ export function ScoringOption({ title, children, last = false }: { title: string
   )
 }
 
+const MODE_OPTIONS = (['ai', 'human', 'hybrid'] as const).map(mode => ({ value: mode, label: MODE_LABELS[mode] }))
+
 export function ModeSwitch({ value, onChange }: { value: EvaluationMode; onChange: (mode: EvaluationMode) => void }) {
-  return (
-    <div role="group" aria-label="Who scores" className="inline-flex max-w-full flex-wrap gap-1 justify-self-start rounded-[0.875rem] bg-muted p-1">
-      {(['ai', 'human', 'hybrid'] as const).map((mode) => (
-        <button key={mode} type="button" aria-pressed={value === mode} onClick={() => onChange(mode)}
-          className={cn('h-10 rounded-[0.625rem] px-4 text-sm font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', value === mode ? 'bg-foreground text-background' : 'text-foreground hover:bg-card')}>
-          {MODE_LABELS[mode]}
-        </button>
-      ))}
-    </div>
-  )
+  return <ChoiceSwitch label="Who scores" options={MODE_OPTIONS} value={value} onChange={onChange} />
 }
 
 /** The first few judge names, then how many more. */

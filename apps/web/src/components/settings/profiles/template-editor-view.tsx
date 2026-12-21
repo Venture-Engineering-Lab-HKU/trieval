@@ -15,6 +15,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
+import { ChoiceSwitch } from '@/components/ui/choice-switch'
 
 // The template editor's three tabs (owner-approved redesign, 21 December
 // 2026): scoring parts, judges, and the questions Trieval wrote on save.
@@ -96,18 +97,15 @@ export function TemplatePartsTab({ draft, totalWeight, lockedSystem, setDraft, u
 
 type JudgesProps = Pick<ProfileEditorController, 'lockedSystem' | 'addBlankJudge' | 'addTemplateJudge' | 'updateJudge' | 'removeJudge'> & { draft: ProfileDraft; payload: ProfilesPayload }
 
+const SCALE = ['1', '2', '3', '4', '5'] as const
+
 function Scale({ label, value, onChange, low, high }: { label: string; value: string; onChange: (value: string) => void; low: string; high: string }) {
   return (
     <fieldset className="min-w-[min(17.5rem,100%)] flex-1">
       <legend className={smallLabel}>{label}</legend>
       <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
         <span className="text-xs font-semibold text-muted-foreground">{low}</span>
-        <div className="inline-flex gap-1 rounded-[0.875rem] bg-muted p-1">
-          {[1, 2, 3, 4, 5].map(option => (
-            <button key={option} type="button" aria-pressed={Number(value) === option} aria-label={`${label} ${option} of 5`} onClick={() => onChange(String(option))}
-              className={cn('h-10 w-11 rounded-[0.625rem] text-sm font-extrabold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', Number(value) === option ? 'bg-foreground text-background' : 'hover:bg-card')}>{option}</button>
-          ))}
-        </div>
+        <ChoiceSwitch label={label} compact value={value || null} onChange={onChange} options={SCALE.map(option => ({ value: option, label: option, ariaLabel: `${label} ${option} of 5` }))} />
         <span className="text-xs font-semibold text-muted-foreground">{high}</span>
       </div>
     </fieldset>
@@ -161,13 +159,13 @@ export function TemplateJudgesTab({ payload, draft, lockedSystem, addBlankJudge,
             const index = onPanel.get(judge.judge_id)
             const on = lockedSystem || index !== undefined
             return (
-              <button key={judge.judge_id} type="button" aria-pressed={on} disabled={lockedSystem}
+              <Button key={judge.judge_id} type="button" variant="ghost" aria-pressed={on} disabled={lockedSystem}
                 onClick={() => { if (index !== undefined) removeJudge(index); else addTemplateJudge(judge) }}
-                className={cn('flex min-w-0 flex-col items-start gap-1 rounded-2xl border px-4 py-3.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-default', on ? 'border-transparent bg-secondary' : 'border-input bg-card hover:bg-muted')}>
+                className={cn('h-auto min-w-0 flex-col items-start justify-start gap-1 whitespace-normal rounded-2xl border px-4 py-3.5 text-left disabled:opacity-100', on ? 'border-transparent bg-secondary hover:bg-secondary' : 'border-input bg-card hover:bg-muted')}>
                 <span className="break-words text-[0.9375rem] font-extrabold leading-5">{judge.name || 'Judge'}</span>
                 <span className={cn('break-words text-[0.8125rem] font-semibold leading-[1.3]', !on && 'text-muted-foreground')}>{judge.role_label || judge.title || 'Ready-made judge'}</span>
                 <span className="mt-2 text-xs font-extrabold leading-none">{on ? 'On the panel' : 'Add'}</span>
-              </button>
+              </Button>
             )
           })}
         </div>

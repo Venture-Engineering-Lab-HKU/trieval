@@ -2,15 +2,13 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, Plus, Search } from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { ScorePill } from '@/components/ui/score'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CopySubmitLinkButton } from '@/components/teams/workspace/copy-submit-link-button'
 import { formatVersionName } from '@/lib/versions/version-format'
-import { cn } from '@/lib/utils'
 import {
   ExportCsvButton,
   TeamDataError,
@@ -23,6 +21,8 @@ import {
   type DeckRow,
 } from '../_components/team-detail-ui'
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
 
 type DeckFilter = 'all' | 'scored' | 'scoring' | 'failed'
 const FILTERS: Array<{ value: DeckFilter; label: string }> = [{ value: 'all', label: 'All' }, { value: 'scored', label: 'Scored' }, { value: 'scoring', label: 'Scoring' }, { value: 'failed', label: 'Failed' }]
@@ -86,18 +86,8 @@ export default function TeamSubmissionsPage() {
       }
     >
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Show decks" className="flex flex-wrap gap-1.5">
-          {FILTERS.map(option => (
-            <button key={option.value} type="button" aria-pressed={filter === option.value} onClick={() => setFilter(option.value)}
-              className={cn('h-9 rounded-full px-3.5 text-[0.8125rem] font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', filter === option.value ? 'bg-foreground text-background' : 'bg-muted text-foreground hover:bg-neutral-surface')}>
-              {option.label} {submissionsReady && !submissionsError ? <span className="opacity-75">{counts[option.value]}</span> : null}
-            </button>
-          ))}
-        </div>
-        <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-          <Search aria-hidden="true" className="size-4 shrink-0" />
-          <Input value={query} onChange={event => setQuery(event.target.value)} aria-label="Search startups" placeholder="Search startups" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-        </div>
+        <PillFilter label="Show decks" value={filter} onChange={setFilter} options={FILTERS.map(option => submissionsReady && !submissionsError ? { ...option, count: counts[option.value] } : option)} />
+        <SearchBox label="Search startups" placeholder="Search startups" value={query} onChange={setQuery} />
       </div>
 
       {submissionsLoading && submissionsReady ? <div role="status" aria-label="Refreshing decks" className="h-0.5 overflow-hidden rounded-[2px] bg-muted"><div className="h-full w-2/5 animate-pulse bg-primary-foreground motion-reduce:animate-none" /></div> : null}

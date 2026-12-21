@@ -17,6 +17,7 @@ import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts
 import { teamProfilePayload } from '@/lib/workspace/team-settings/save-contracts'
 import type { CohortDetail, Member } from '@/lib/workspace/team-workspace/contracts'
 import { cn } from '@/lib/utils'
+import { ChoiceSwitch } from '@/components/ui/choice-switch'
 
 // Team Setup on one panel (owner-approved redesign, 21 December 2026): name,
 // submit link, dates, tracks, who scores, template, and "next round". The
@@ -199,15 +200,8 @@ export function TeamSetupPanel({ cohort, onCohortUpdate, onLinkSaved, loadMember
         </SetupRow>
 
         <SetupRow title="Who scores" description="AI judges score in about a minute.">
-          <div role="group" aria-label="Who scores" className="inline-flex max-w-full flex-wrap gap-1 self-start rounded-[0.875rem] bg-muted p-1">
-            {WHO_SCORES.map(option => (
-              <button key={option.value} type="button" aria-pressed={whoScores === option.value}
-                onClick={() => { if (option.value === 'choice') setEvaluationModePolicy('entrepreneur_choice'); else { setEvaluationModePolicy('locked'); setLockedEvaluationMode(option.value) } }}
-                className={cn('h-10 rounded-[0.625rem] px-4 text-sm font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', whoScores === option.value ? 'bg-foreground text-background' : 'text-foreground hover:bg-card')}>
-                {option.label}
-              </button>
-            ))}
-          </div>
+          <ChoiceSwitch label="Who scores" options={WHO_SCORES} value={whoScores}
+            onChange={(value) => { if (value === 'choice') setEvaluationModePolicy('entrepreneur_choice'); else { setEvaluationModePolicy('locked'); setLockedEvaluationMode(value) } }} />
         </SetupRow>
 
         <SetupRow title="Template" description="The scoring parts and judges every deck gets.">

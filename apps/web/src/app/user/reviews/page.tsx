@@ -3,15 +3,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Search } from 'lucide-react'
 import { useAuth } from '@/components/layout/auth-provider'
 import { PageFrame } from '@/components/layout/page-frame'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { authFetch } from '@/lib/api-client'
 import { filterPersonalReviews, personalReviewTeamName, summarizePersonalReviews, type PersonalReviewFilter } from '@/lib/workspace/reviews/personal-review-model'
 import { cn } from '@/lib/utils'
+import { PillFilter } from '@/components/ui/pill-filter'
+import { SearchBox } from '@/components/ui/search-box'
 
 type EvaluatorAssignment = {
   assignment_id: string
@@ -94,19 +94,9 @@ export default function EvaluatorPage() {
       </header>
 
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Show reviews" className="flex flex-wrap gap-1.5">
-          {filters.map(option => (
-            <button key={option.value} type="button" aria-pressed={filter === option.value} onClick={() => setFilter(option.value)}
-              className={cn('h-9 rounded-full px-3.5 text-[0.8125rem] font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', filter === option.value ? 'bg-foreground text-background' : 'bg-muted text-foreground hover:bg-neutral-surface')}>
-              {option.label} {pending || loadError ? null : <span className="opacity-75">{option.count}</span>}
-            </button>
-          ))}
-        </div>
+        <PillFilter label="Show reviews" value={filter} onChange={setFilter} options={filters.map(option => pending || loadError ? { value: option.value, label: option.label } : option)} />
         {assignments.length > 6 ? (
-          <div className="flex h-10 w-full max-w-70 items-center gap-2 rounded-[var(--radius-control)] border border-input bg-card px-3 text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-            <Search aria-hidden="true" className="size-4 shrink-0" />
-            <Input type="search" value={query} onChange={event => setQuery(event.target.value)} aria-label="Search assigned reviews" placeholder="Search reviews" className="h-9 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-          </div>
+          <SearchBox label="Search assigned reviews" placeholder="Search reviews" value={query} onChange={setQuery} />
         ) : null}
       </div>
 
