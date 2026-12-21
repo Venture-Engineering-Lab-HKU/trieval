@@ -227,13 +227,6 @@ function control(tree, label) {
   assert.ok(node, 'Missing control: ' + label)
   return node
 }
-function selectJudgeIds(context, tree, judgeIds) {
-  for (const judgeId of judgeIds) {
-    nodes(tree).find(node => node.type?.name === 'SubmissionJudgeCard' && node.props.judge.reviewer_id === judgeId).props.onToggle()
-    tree = context.fixture.render()
-  }
-  return tree
-}
 const example = (id = 'i1', contentType = 'pdf') => ({ id, kind: 'example', name: 'Example ' + id, fileUrl: '/examples/' + id + '.' + (contentType === 'image' ? 'png' : contentType === 'video' ? 'mp4' : 'pdf'), contentType })
 
 for (const role of ['user', 'admin']) test(role + ' creation ignores a duplicate submit before the busy state rerenders', async () => {
