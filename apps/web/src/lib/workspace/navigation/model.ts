@@ -6,7 +6,8 @@ export type NavigationItem = { href: string; label: string; group: NavigationGro
 export type NavigationGroup = { id: NavigationGroupId; label: string; items: NavigationItem[] }
 export type NavigationActor = { userId: string | null; profile: Profile | null }
 
-// Five destinations per role. Templates (custom judges) sit under Settings;
+// Five destinations per role. Templates (custom judges) sit under Settings
+// (for platform admins too, linked from System defaults);
 // admins reach competitions (leaderboard, submit link) through /user/teams.
 // Lab items stay out of the menu unless NAVIGATION_CONFIG.showLabs is on.
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
@@ -20,7 +21,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: '/user/teams', label: 'Teams', group: 'operations', matches: ['/admin/teams'] },
   { href: '/admin/users', label: 'Users', group: 'operations' },
   { href: '/admin/judges', label: 'Judges', group: 'configuration' },
-  { href: '/admin/settings/evaluation', label: 'Settings', group: 'configuration' },
+  { href: '/admin/settings/evaluation', label: 'Settings', group: 'configuration', matches: ['/user/evaluation-profiles'] },
   { href: '/admin/human-assignments', label: 'Human review', group: 'assessment', lab: true },
   { href: '/admin/comparison-groups', label: 'Review groups', group: 'assessment', lab: true },
   { href: '/admin/analytics', label: 'Analytics', group: 'assessment', lab: true },

@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
     appDocumentPreloading: false,
   },
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
-  serverExternalPackages: ['@google/genai', '@napi-rs/canvas', 'groq-sdk', 'openai', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
-  // Runtime imports, including Scout's groq-sdk, pdf-parse-fork, and pdf-parse
+  serverExternalPackages: ['@google/genai', '@napi-rs/canvas', 'groq-sdk', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
+  // Runtime imports, including groq-sdk (Whisper), pdf-parse-fork, and pdf-parse
   // with pdfjs-dist and @napi-rs/canvas (the Jev question panel renders slide
   // images with them), must remain traceable so Next/Vercel includes them with
   // their serverless routes.
