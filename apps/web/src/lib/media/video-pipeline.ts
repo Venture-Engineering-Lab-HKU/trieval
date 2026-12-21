@@ -23,7 +23,6 @@ export type PipelineResult = {
 type RunPipelineOptions = {
   force?: boolean
   model?: string
-  whisperProvider?: 'groq' | 'openai'
 }
 
 type VideoAssetRow = {
@@ -56,8 +55,7 @@ type CachedAnalysisRow = {
 
 async function getSpeechTranscript(
   asset: VideoAssetRow,
-  dbClient: SupabaseClient,
-  opts: RunPipelineOptions
+  dbClient: SupabaseClient
 ): Promise<VideoTranscript | null> {
   const provider = detectVideoProvider(asset.normalized_source_url)
 
@@ -84,9 +82,7 @@ async function getSpeechTranscript(
 
     if (signedUrlData?.signedUrl) {
       try {
-        return await transcribeFromUrl(signedUrlData.signedUrl, {
-          provider: opts.whisperProvider,
-        })
+        return await transcribeFromUrl(signedUrlData.signedUrl)
       } catch (err) {
         console.warn('[video-pipeline] Whisper transcription failed, continuing without transcript:', err)
         return null
@@ -109,6 +105,7 @@ function buildEvidenceTextWithTranscript(
 
   const providerLabel: Record<string, string> = {
     'groq-whisper': 'Groq Whisper (whisper-large-v3-turbo)',
+    // Older transcripts only; new ones are Groq Whisper.
     'openai-whisper': 'OpenAI Whisper (whisper-1)',
     'youtube-captions': 'YouTube Captions',
     'loom-native': 'Loom Auto-Transcript',
@@ -223,7 +220,7 @@ export async function runVideoPipeline(
       transcript = loomInfo.transcript
     } else {
       // For YouTube and direct uploads, fetch transcript independently
-      transcript = await getSpeechTranscript(videoAsset, dbClient, opts)
+      transcript = await getSpeechTranscript(videoAsset, dbClient)
     }
 
     // ── Gemini visual analysis (+ synthesis if we have a transcript) ───────

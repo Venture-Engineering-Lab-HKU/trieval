@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { readFileSync } from 'node:fs'
 import { loadWebSource } from './test-support/load-web-source.mjs'
 import { hookCommandFixture } from './test-support/hook-command-fixture.mjs'
 
@@ -313,13 +314,9 @@ const projectUrl = 'https://project.supabase.co'
 const materialUrl = `${projectUrl}/storage/v1/object/public/pitch-decks/owner/pitch.pdf`
 const signedUrl = `${projectUrl}/storage/v1/object/sign/pitch-decks/owner/pitch.pdf?token=offline`
 function materialEnvironment(t) {
-  const project = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.OPENAI_API_KEY
+  const project = process.env.NEXT_PUBLIC_SUPABASE_URL
   process.env.NEXT_PUBLIC_SUPABASE_URL = projectUrl
-  delete process.env.OPENAI_API_KEY
-  t.after(() => {
-    if (project === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL; else process.env.NEXT_PUBLIC_SUPABASE_URL = project
-    if (key === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = key
-  })
+  t.after(() => { if (project === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL; else process.env.NEXT_PUBLIC_SUPABASE_URL = project })
 }
 function materialDatabase() {
   return { storage: { from: bucket => { assert.equal(bucket, 'pitch-decks'); return { createSignedUrl: async (path, seconds) => { assert.equal(path, 'owner/pitch.pdf'); assert.equal(seconds, 60); return { data: { signedUrl }, error: null } } } } } }
@@ -339,7 +336,6 @@ test('original PDF text is extracted after claim without invoking a vision provi
   })
   const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts', {
     'pdf-parse-fork': { __esModule: true, default: async (_bytes, options) => { assert.equal(options.max, 60); return { text: context.description } } },
-    openai: { __esModule: true, default: class { constructor() { throw Error('unexpected vision provider') } } },
   })
   const source = await prepareResearchSource(materialDatabase(), { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
   assert.equal(source.sourceText, context.description); assert.equal(reads, 1)
@@ -353,20 +349,18 @@ test('oversized saved material fails within the download bound and never reaches
   const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts')
   await assert.rejects(prepareResearchSource(materialDatabase(), { context, material: { url: materialUrl, contentType: 'pdf' } }), /20 MB/)
 })
-test('scanned existing pitches use the configured image reader rather than demand a new evaluation', async t => {
-  materialEnvironment(t); process.env.OPENAI_API_KEY = 'offline-model-key'
+test('scanned existing pitches use their saved text, or ask for readable text; no image model is called', async t => {
+  materialEnvironment(t)
   t.mock.method(globalThis, 'fetch', async () => new Response('%PDF-scanned fixture', { headers: { 'Content-Type': 'application/pdf' } }))
-  let visionReads = 0
   const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts', {
     'pdf-parse-fork': { __esModule: true, default: async () => ({ text: '' }) },
-    openai: { __esModule: true, default: class { responses = { create: async body => {
-      visionReads++; assert.equal(body.store, false); assert.equal(body.input[0].content[0].type, 'input_file')
-      assert.match(body.instructions, /Do not score, evaluate/)
-      return { output_text: JSON.stringify(context), status: 'completed' }
-    } } } },
   })
-  const prepared = await prepareResearchSource(materialDatabase(), { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } })
-  assert.deepEqual(prepared.context, context); assert.equal(visionReads, 1)
+  const sourceText = 'Clinic New builds scheduling software for independent clinics and their front desks.'
+  const prepared = await prepareResearchSource(materialDatabase(), { context, sourceText, material: { url: materialUrl, contentType: 'pdf' } })
+  assert.deepEqual(prepared, { context, sourceText })
+  await assert.rejects(prepareResearchSource(materialDatabase(), { context: contracts.emptyStartupContext(), material: { url: materialUrl, contentType: 'pdf' } }), /no readable text/)
+  const source = readFileSync(new URL('../src/lib/workspace/submissions/growth/material-context.ts', import.meta.url), 'utf8')
+  assert.doesNotMatch(source, /openai|gpt|OPENAI_API_KEY/i)
 })
 test('discovery claims its quota before reading an original file, independent of evaluation existence', async () => {
   const { NextRequest } = await import('next/server.js')

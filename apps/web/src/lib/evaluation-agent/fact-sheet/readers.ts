@@ -1,5 +1,4 @@
 import type Anthropic from '@anthropic-ai/sdk'
-import type OpenAI from 'openai'
 
 import { FACT_SHEET_LAB_CONFIG } from './config'
 import { parseJsonObject, withSchemaInstruction } from './prompt'
@@ -86,19 +85,6 @@ function getAnthropic(): Promise<Anthropic> {
   return anthropicClient
 }
 
-let deepSeekClient: Promise<OpenAI> | null = null
-
-function getDeepSeek(): Promise<OpenAI> {
-  if (!deepSeekClient) {
-    deepSeekClient = import('openai').then(({ default: OpenAIClient }) => new OpenAIClient({
-      apiKey: apiKey(DEEPSEEK.apiKeyEnv),
-      baseURL: DEEPSEEK.baseUrl,
-      maxRetries: 0,
-    }))
-  }
-  return deepSeekClient
-}
-
 export const claudeReader: FactReader = {
   id: 'claude',
   name: CLAUDE.name,
@@ -135,25 +121,40 @@ export const deepSeekReader: FactReader = {
   envKey: DEEPSEEK.apiKeyEnv,
   configured: () => Boolean(apiKey(DEEPSEEK.apiKeyEnv)),
   async read({ prompt, schema, timeoutMs }) {
-    const client = await getDeepSeek()
-    let response: OpenAI.Chat.Completions.ChatCompletion
+    const key = apiKey(DEEPSEEK.apiKeyEnv)
+    if (!key) throw new FactReaderError(`${DEEPSEEK.apiKeyEnv} is not set`, false)
+    type Completion = {
+      choices?: Array<{ finish_reason?: string; message?: { content?: string | null } }>
+      usage?: { prompt_tokens?: number; completion_tokens?: number }
+    }
+    let completion: Completion
     try {
       // DeepSeek has JSON mode but no schema enforcement, so the schema goes in the prompt.
-      response = await client.chat.completions.create({
-        model: DEEPSEEK.model,
-        messages: [{ role: 'user', content: withSchemaInstruction(prompt, schema) }],
-        response_format: { type: 'json_object' },
-        reasoning_effort: DEEPSEEK.reasoningEffort,
-      }, { timeout: timeoutMs })
+      const response = await fetch(`${DEEPSEEK.baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: DEEPSEEK.model,
+          messages: [{ role: 'user', content: withSchemaInstruction(prompt, schema) }],
+          response_format: { type: 'json_object' },
+          reasoning_effort: DEEPSEEK.reasoningEffort,
+        }),
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+      if (!response.ok) {
+        const detail = await response.text().catch(() => '')
+        throw Object.assign(new Error(detail || response.statusText), { status: response.status, headers: response.headers })
+      }
+      completion = await response.json() as Completion
     } catch (error) {
       throw toReaderError('DeepSeek', error)
     }
-    const choice = response.choices[0]
+    const choice = completion.choices?.[0]
     if (choice?.finish_reason === 'length') throw new FactReaderError('DeepSeek ran out of output tokens', true)
     return {
       value: parseJsonObject(choice?.message?.content ?? ''),
-      usage: response.usage
-        ? { inputTokens: response.usage.prompt_tokens, outputTokens: response.usage.completion_tokens }
+      usage: completion.usage
+        ? { inputTokens: Number(completion.usage.prompt_tokens) || 0, outputTokens: Number(completion.usage.completion_tokens) || 0 }
         : null,
     }
   },

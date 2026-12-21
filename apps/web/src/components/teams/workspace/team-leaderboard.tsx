@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PITCH_DECK_SCORING_CONFIG } from '@/lib/evaluation-agent/scoring-config'
-import { LEADERBOARD_PARTS, type LeaderboardRow, type NotRankedReason, type NotRankedRow } from '@/lib/workspace/leaderboard/contracts'
+import { LEADERBOARD_PARTS, type LeaderboardPart, type LeaderboardRow, type NotRankedReason, type NotRankedRow } from '@/lib/workspace/leaderboard/contracts'
 import { isShortlisted } from '@/lib/workspace/leaderboard/shortlist'
 import { Panel, StatePill } from './team-workspace-ui'
 
@@ -63,7 +63,7 @@ const REASONS: Record<NotRankedReason, { label: string; tone: 'neutral' | 'warn'
 const cell = 'px-3 py-2.5 align-middle'
 const head = 'px-3 py-2 text-left text-[0.6875rem] font-bold uppercase tracking-wide text-muted-foreground'
 
-export function LeaderboardTable({ cohortId, rows, shortlistSize = 0 }: { cohortId: string; rows: LeaderboardRow[]; shortlistSize?: number }) {
+export function LeaderboardTable({ cohortId, rows, shortlistSize = 0, parts = LEADERBOARD_PARTS }: { cohortId: string; rows: LeaderboardRow[]; shortlistSize?: number; parts?: readonly LeaderboardPart[] }) {
   const shortlisted = rows.filter((row) => isShortlisted(row, shortlistSize)).length
   return (
     <div className="overflow-x-auto">
@@ -75,7 +75,7 @@ export function LeaderboardTable({ cohortId, rows, shortlistSize = 0 }: { cohort
             <th scope="col" className={head}>Startup</th>
             <th scope="col" className={head}>Score</th>
             <th scope="col" className={head}>Would back</th>
-            {LEADERBOARD_PARTS.map((part) => <th key={part.id} scope="col" className={cn(head, 'text-center')}>{part.label}</th>)}
+            {parts.map((part) => <th key={part.id} scope="col" className={cn(head, 'text-center')}>{part.label}</th>)}
             <th scope="col" className={head}>Judges</th>
             <th scope="col" className={cn(head, 'w-10')}><span className="sr-only">Report</span></th>
           </tr>
@@ -94,7 +94,7 @@ export function LeaderboardTable({ cohortId, rows, shortlistSize = 0 }: { cohort
               </th>
               <td className={cell}><ScoreRing score={row.panelScore} /></td>
               <td className={cell}><Backers backers={row.backers} judges={row.judges} /></td>
-              {LEADERBOARD_PARTS.map((part) => <td key={part.id} className={cn(cell, 'text-center')}><PartScore value={row.parts[part.id]} /></td>)}
+              {parts.map((part) => <td key={part.id} className={cn(cell, 'text-center')}><PartScore value={row.parts[part.id] ?? null} /></td>)}
               <td className={cn(cell, 'whitespace-nowrap text-sm font-semibold tabular-nums text-muted-foreground')}>
                 {row.lowestJudge !== null && row.highestJudge !== null ? `${one(row.lowestJudge)}–${one(row.highestJudge)}` : '–'}
               </td>
@@ -106,7 +106,7 @@ export function LeaderboardTable({ cohortId, rows, shortlistSize = 0 }: { cohort
             </tr>
             {shortlisted > 0 && index === shortlisted - 1 && index < rows.length - 1 ? (
               <tr aria-hidden="true">
-                <td colSpan={LEADERBOARD_PARTS.length + 6} className="p-0">
+                <td colSpan={parts.length + 6} className="p-0">
                   <div className="flex items-center gap-2 py-1 text-[0.6875rem] font-bold uppercase tracking-wide text-success">
                     <span className="h-0.5 flex-1 bg-primary" />Shortlist line · top {shortlisted}<span className="h-0.5 flex-1 bg-primary" />
                   </div>

@@ -579,17 +579,13 @@ test('input guards: too little text, missing keys, truncation and embedded instr
 })
 
 function sdkDoubles() {
-  const calls = { anthropic: [], openai: [] }
-  const responses = { anthropic: null, openai: null }
+  const calls = { anthropic: [] }
+  const responses = { anthropic: null }
   class FakeAnthropic {
     constructor(options) { calls.anthropic.push({ options }); this.messages = { create: async (body, requestOptions) => { calls.anthropic.push({ body, requestOptions }); return responses.anthropic(body) } } }
   }
-  class FakeOpenAI {
-    constructor(options) { calls.openai.push({ options }); this.chat = { completions: { create: async (body, requestOptions) => { calls.openai.push({ body, requestOptions }); return responses.openai(body) } } } }
-  }
   const readers = loadWebSource('lib/evaluation-agent/fact-sheet/readers.ts', {
     '@anthropic-ai/sdk': { __esModule: true, default: FakeAnthropic },
-    openai: { __esModule: true, default: FakeOpenAI },
   })
   return { calls, responses, readers }
 }
@@ -626,25 +622,37 @@ test('Claude reader asks the public API for schema-bound JSON with the configure
 
 test('DeepSeek reader uses JSON mode with the schema in the prompt and the configured model and effort', async (t) => {
   const previous = process.env.DEEPSEEK_API_KEY
+  const originalFetch = globalThis.fetch
   process.env.DEEPSEEK_API_KEY = 'ds-key'
-  t.after(() => { if (previous === undefined) delete process.env.DEEPSEEK_API_KEY; else process.env.DEEPSEEK_API_KEY = previous })
-  const { calls, responses, readers } = sdkDoubles()
+  t.after(() => {
+    globalThis.fetch = originalFetch
+    if (previous === undefined) delete process.env.DEEPSEEK_API_KEY; else process.env.DEEPSEEK_API_KEY = previous
+  })
+  const { readers } = sdkDoubles()
   const schema = prompt.sectionSchema('novelty')
-  responses.openai = () => ({ choices: [{ finish_reason: 'stop', message: { content: '```json\n{"n1":{"option":"B","quote":"x"}}\n```' } }], usage: { prompt_tokens: 700, completion_tokens: 60 } })
+  const requests = []
+  let reply = () => new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: '```json\n{"n1":{"option":"B","quote":"x"}}\n```' } }], usage: { prompt_tokens: 700, completion_tokens: 60 } }), { status: 200 })
+  globalThis.fetch = async (url, init) => { requests.push({ url, init }); return reply() }
   const response = await readers.deepSeekReader.read({ prompt: 'PROMPT', schema, timeoutMs: 999 })
   assert.deepEqual(response.value, { n1: { option: 'B', quote: 'x' } })
   assert.deepEqual(response.usage, { inputTokens: 700, outputTokens: 60 })
   const deepseek = LAB.readers.deepseek
-  assert.deepEqual(calls.openai[0].options, { apiKey: 'ds-key', baseURL: deepseek.baseUrl, maxRetries: 0 })
-  const body = calls.openai[1].body
+  // Plain fetch to DeepSeek's own API: no OpenAI SDK.
+  assert.equal(requests[0].url, `${deepseek.baseUrl}/chat/completions`)
+  assert.equal(requests[0].init.headers.Authorization, 'Bearer ds-key')
+  const body = JSON.parse(requests[0].init.body)
   assert.equal(body.model, deepseek.model)
   assert.deepEqual(body.response_format, { type: 'json_object' })
   assert.equal(body.reasoning_effort, deepseek.reasoningEffort)
   assert.equal(body.messages[0].content, prompt.withSchemaInstruction('PROMPT', schema))
-  assert.deepEqual(calls.openai[1].requestOptions, { timeout: 999 })
+  assert.ok(requests[0].init.signal)
 
-  responses.openai = () => ({ choices: [{ finish_reason: 'length', message: { content: '{"n1":' } }] })
-  await assert.rejects(readers.deepSeekReader.read({ prompt: 'P', schema, timeoutMs: 1 }), (error) => error.retryable === true && /output tokens/.test(error.message))
+  reply = () => new Response(JSON.stringify({ choices: [{ finish_reason: 'length', message: { content: '{"n1":' } }] }), { status: 200 })
+  await assert.rejects(readers.deepSeekReader.read({ prompt: 'P', schema, timeoutMs: 1000 }), (error) => error.retryable === true && /output tokens/.test(error.message))
+  reply = () => new Response('slow down', { status: 429, headers: { 'retry-after': '2' } })
+  await assert.rejects(readers.deepSeekReader.read({ prompt: 'P', schema, timeoutMs: 1000 }), (error) => error.retryable === true && error.retryAfterMs === 2000 && /HTTP 429/.test(error.message))
+  reply = () => new Response('bad key', { status: 401 })
+  await assert.rejects(readers.deepSeekReader.read({ prompt: 'P', schema, timeoutMs: 1000 }), (error) => error.retryable === false)
   delete process.env.DEEPSEEK_API_KEY
   assert.equal(readers.deepSeekReader.configured(), false)
 })

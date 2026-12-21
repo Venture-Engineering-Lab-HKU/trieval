@@ -5,7 +5,7 @@ import {
   getEffectiveEvaluationSettings,
   type EffectiveEvaluationSettings,
 } from '@/lib/profiles/settings-manager'
-import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
+import { effectiveLLMProvider } from '@/lib/llm/llm-providers'
 import type { EvaluationMetric, EvaluationProfile } from '@/lib/types'
 import type { ReviewerSelectionMode } from '@/lib/evaluation-agent/types'
 import { DEFAULT_PITCH_DECK_JUDGE_IDS } from './default-pitch-judges'
@@ -162,7 +162,7 @@ async function profileSettings(input: {
       evaluation_metrics: defaults.evaluation_metrics,
       evaluation_prompt_template: defaults.evaluation_prompt_template,
       visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
-      default_llm_provider: input.fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
+      default_llm_provider: effectiveLLMProvider(input.fallback.default_llm_provider),
       guidance_prompt: defaults.guidance_prompt || '',
       rejection_reasons: [],
     }
@@ -203,12 +203,29 @@ async function profileSettings(input: {
       : input.fallback.evaluation_metrics,
     evaluation_prompt_template: prompt?.prompt_template || input.fallback.evaluation_prompt_template,
     visual_analysis_prompt_template: prompt?.visual_prompt_template || input.fallback.visual_analysis_prompt_template,
-    default_llm_provider: input.fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
+    default_llm_provider: effectiveLLMProvider(input.fallback.default_llm_provider),
     guidance_prompt: prompt?.guidance_prompt || input.fallback.guidance_prompt || '',
     rejection_reasons: Array.isArray(rubric?.rejection_reasons)
       ? rubric.rejection_reasons as string[]
       : input.fallback.rejection_reasons || [],
   }
+}
+
+/**
+ * What a saved template scores with, without a deck: its rubric's criteria and
+ * the judges it names. Null for the default template or one the owner lacks.
+ */
+export async function readTemplateForQuestions(input: {
+  db: SupabaseClient
+  ownerUserId: string
+  profileId: string
+}): Promise<{ profile: EvaluationProfileSummary; metrics: EvaluationMetric[]; judgeIds: string[] } | null> {
+  if (input.profileId === SYSTEM_EVALUATION_PROFILE_ID) return null
+  const profile = await readProfile({ db: input.db, profileId: input.profileId, ownerUserId: input.ownerUserId })
+  if (!profile || profile.source_type === 'system') return null
+  const settings = await profileSettings({ db: input.db, profile, fallback: getDefaultSettings() as EffectiveEvaluationSettings })
+  const customIds = profile.default_custom_judge_ids.map((id) => id.startsWith('custom:') ? id : `custom:${id}`)
+  return { profile, metrics: settings.evaluation_metrics, judgeIds: [...profile.default_system_judge_ids, ...customIds] }
 }
 
 export async function resolveEvaluationProfileRuntime(input: {

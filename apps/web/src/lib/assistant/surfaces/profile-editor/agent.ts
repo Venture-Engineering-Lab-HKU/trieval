@@ -28,6 +28,7 @@ import {
   profileEditorPlannerInstructions,
   type PromptSpec,
 } from '@/lib/assistant/surfaces/profile-editor/instructions'
+import { DEEPSEEK_CONFIG, deepSeekChat, deepSeekConfigured } from '@/lib/llm/deepseek'
 import { withOpikSpan } from '@/lib/observability/opik'
 import { traceTextSummary } from '@/lib/observability/redaction'
 import type { EvaluationMetric, EvaluationSubcriterion } from '@/lib/types'
@@ -229,43 +230,34 @@ function coerceStructuredOutput(schemaName: string, candidate: unknown): unknown
   return candidate
 }
 
-const GROQ_MODELS = [
-  'openai/gpt-oss-120b',
-  'openai/gpt-oss-20b',
-] as const
+// Scout answers with DeepSeek (lib/llm/deepseek.ts). A reply that does not
+// parse or fails the schema is asked for once more before the fallback.
+const SCOUT_ATTEMPTS = 2
 
-async function callGroq<T>(input: CompleteJsonInput<T>, model: string) {
-  const { default: Groq } = await import('groq-sdk')
-  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
-  const response = await groq.chat.completions.create({
-    model,
+async function callDeepSeek<T>(input: CompleteJsonInput<T>) {
+  const reply = await deepSeekChat({
     messages: [
       { role: 'system', content: input.prompt.system },
       { role: 'user', content: `${renderContext(input.context)}\n\n${jsonInstruction(input.schemaName)}` },
     ],
+    json: true,
     temperature: input.temperature ?? 0.2,
-    max_tokens: 4500,
+    maxTokens: 4500,
   })
-  const content = response.choices[0]?.message?.content
-  if (!content) throw new Error('Groq returned no content')
-  return parseJson(content)
+  if (!reply.content) throw new Error('DeepSeek returned no content')
+  return parseJson(reply.content)
 }
 
 async function completeJson<T>(input: CompleteJsonInput<T>): Promise<T> {
-  if (!process.env.GROQ_API_KEY) return input.fallback
+  if (!deepSeekConfigured()) return input.fallback
 
-  const configured = process.env.WORKSPACE_ASSISTANT_GROQ_MODEL?.trim()
-  const models = GROQ_MODELS.some((model) => model === configured)
-    ? [configured as typeof GROQ_MODELS[number], ...GROQ_MODELS.filter((model) => model !== configured)]
-    : [...GROQ_MODELS]
-
-  for (const [index, model] of models.entries()) {
+  for (let attempt = 1; attempt <= SCOUT_ATTEMPTS; attempt += 1) {
     try {
       const candidate = await withOpikSpan({
         name: 'assistant.llm.structured_output',
         type: 'llm',
-        provider: 'groq',
-        model,
+        provider: 'deepseek',
+        model: DEEPSEEK_CONFIG.model,
         input: {
           prompt: { name: input.prompt.name, version: input.prompt.version },
           schema_name: input.schemaName,
@@ -275,10 +267,10 @@ async function completeJson<T>(input: CompleteJsonInput<T>): Promise<T> {
           prompt_name: input.prompt.name,
           prompt_version: input.prompt.version,
           schema_name: input.schemaName,
-          attempt_index: index + 1,
+          attempt_index: attempt,
         },
         output: (value) => ({ schema_name: input.schemaName, parsed: value }),
-      }, () => callGroq(input, model))
+      }, () => callDeepSeek(input))
       const parsed = input.schema.safeParse(coerceStructuredOutput(input.schemaName, candidate))
       if (parsed.success) {
         if (!input.semanticValidator || input.semanticValidator(parsed.data)) return parsed.data

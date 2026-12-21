@@ -36,7 +36,7 @@ const navigationIcons: Record<string, LucideIcon> = {
   '/admin/judges': Users,
   '/admin/settings/evaluation': SlidersHorizontal,
   '/admin/experiments': Beaker,
-  '/admin/quality-lab': Gauge,
+  '/admin/quality-lab/fact-judges': Gauge,
   '/admin/gemini-pdf-lab': Beaker,
 }
 

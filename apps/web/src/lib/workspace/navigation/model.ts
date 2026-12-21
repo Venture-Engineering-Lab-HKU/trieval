@@ -26,7 +26,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: '/admin/analytics', label: 'Analytics', group: 'assessment', lab: true },
   { href: '/admin/shortlist', label: 'Shortlist', group: 'assessment', lab: true },
   { href: '/admin/experiments', label: 'Experiments', group: 'research', lab: true },
-  { href: '/admin/quality-lab', label: 'Quality lab', group: 'diagnostics', lab: true },
+  { href: '/admin/quality-lab/fact-judges', label: 'Quality lab', group: 'diagnostics', lab: true },
   { href: '/admin/gemini-pdf-lab', label: 'Gemini lab', group: 'diagnostics', lab: true },
 ]
 

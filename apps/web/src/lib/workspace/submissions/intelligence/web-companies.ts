@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
+import { deepSeekConfigured } from '@/lib/llm/deepseek'
 import { companySchema, inquirySchema, safeWebUrl, type Company } from './contracts'
 import { IntelligenceError } from './errors'
 import { researchModel, searchWeb } from './web-search'
@@ -12,7 +13,7 @@ const normalize = (text: string) => text.normalize('NFKC').replace(/\s+/g, ' ').
 const brand = (text: string) => normalize(text).replace(/[^\p{L}\p{N}]/gu, '')
 const directoryHosts = ['crunchbase.com', 'g2.com', 'capterra.com', 'getapp.com', 'softwareadvice.com', 'tracxn.com', 'linkedin.com', 'facebook.com', 'wikipedia.org', 'reddit.com', 'youtube.com']
 
-export const webCompanySearchAvailable = () => !!process.env.TAVILY_API_KEY && !!process.env.GROQ_API_KEY
+export const webCompanySearchAvailable = () => !!process.env.TAVILY_API_KEY && deepSeekConfigured()
 export function companySources(results: unknown[]): Source[] {
   const sources: Source[] = [], seen = new Set<string>()
   for (const raw of results.slice(0, 20)) {

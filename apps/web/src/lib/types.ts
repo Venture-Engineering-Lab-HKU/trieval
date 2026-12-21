@@ -76,18 +76,8 @@ export interface Judge {
   }
 }
 
-export type LLMProvider =
-  | 'openai-gpt4'
-  | 'openai-gpt3.5'
-  | 'deepseek'
-  | 'grok-beta'
-  | 'openai-gpt-oss-120b'
-  | 'openai-gpt-oss-20b'
-  | 'qwen-qwen3-32b'
-  | 'moonshot-kimi-k2-instruct'
-  | 'meta-llama-guard-4-12b'
-  | 'openai-gpt4o'
-  | 'openai-gpt4o-mini'
+/** DeepSeek is the only language model left (see lib/llm/llm-providers.ts). */
+export type LLMProvider = 'deepseek'
 
 export interface LLMConfig {
   provider: LLMProvider
@@ -203,7 +193,7 @@ export interface Evaluation {
   criterion_scores: Record<string, number>  // { "novelty": 5, "team": 6, ... }
   metrics_config?: EvaluationMetric[]       // Snapshot of metrics used
   prompt_used?: string                       // Snapshot of prompt
-  llm_model?: string                         // LLM model used (e.g., "openai-gpt4")
+  llm_model?: string                         // LLM model used (e.g., "deepseek")
   overall_score: number
   feedback_pros: string
   feedback_cons: string

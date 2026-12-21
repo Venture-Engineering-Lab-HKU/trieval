@@ -244,7 +244,7 @@ async function persistAssistantRun(input: {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])
   if ('response' in auth) return auth.response
 
   try {

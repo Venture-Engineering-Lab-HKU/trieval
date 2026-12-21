@@ -1,13 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
-import { INTERNAL_VISION_MODEL } from './constants'
-import { resolveGeminiDirectModel } from './gemini-direct-pdf-lab'
-import {
-  OPENAI_DIRECT_PDF_MODEL,
-  OPENAI_DIRECT_PDF_REASONING_EFFORT,
-} from './openai-direct-pdf-lab'
-import { resolveProductionReviewerEngine } from './reviewer-engine'
-import { resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
 import type {
   DeckEvidence,
   EvaluationJobSnapshot,
@@ -21,9 +13,7 @@ import type {
   ReviewerSelectionMode,
   StartEvaluationInput,
 } from './types'
-import { DEFAULT_PITCH_DECK_TEMPLATE, JUDGE_OWNED_REPORT_VERSION } from './judge-owned-scoring'
-import { questionPanelModelSnapshot } from './question-panel/job'
-import type { PitchDeckScoringMethod } from './scoring-config'
+import { questionPanelModelSnapshot, type PanelTemplateInfo } from './question-panel/job'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
@@ -44,17 +34,10 @@ export async function createEvaluationJob(input: {
   payload: StartEvaluationInput
   settings: EffectiveEvaluationSettings
   selectedJudgeIds: string[]
-  usesJudgeOwnedTemplate: boolean
-  /** How the default Pitch Deck panel is scored; set only with the judge-owned template. */
-  scoringMethod?: PitchDeckScoringMethod
+  /** A template's panel; null for the default Pitch Deck panel. */
+  template?: PanelTemplateInfo | null
   profileSnapshot?: Record<string, unknown>
-  materialContentType?: string | null
 }): Promise<string> {
-  const reviewerProvider = resolveReviewerProvider(input.settings.default_llm_provider)
-  const reviewerEngine = resolveProductionReviewerEngine()
-  const useGeminiReviewer = reviewerEngine === 'gemini-strict'
-  const useOpenAIPdfReviewer = (input.materialContentType ?? 'pdf') === 'pdf'
-  const useGeminiImageReviewer = input.materialContentType === 'image'
   const evaluationDepth = input.payload.evaluationDepth || 'fast'
   const { data, error } = await input.db
     .from('evaluation_jobs')
@@ -76,41 +59,9 @@ export async function createEvaluationJob(input: {
         rejection_reasons: input.settings.rejection_reasons,
       },
       prompt_snapshot: input.settings.evaluation_prompt_template,
-      // The 'shared-evidence' snapshot below is unchanged, so its reports keep
-      // ranking with the ones made before the 'jev-questions' method existed.
-      model_snapshot: input.usesJudgeOwnedTemplate && input.scoringMethod === 'jev-questions'
-        ? questionPanelModelSnapshot({ evaluationDepth, configuredReviewerProvider: input.settings.default_llm_provider })
-        : {
-        report_contract_version: input.usesJudgeOwnedTemplate ? JUDGE_OWNED_REPORT_VERSION : 'legacy-panel-report',
-        aggregation: input.usesJudgeOwnedTemplate ? 'none' : 'panel-summary',
-        evaluation_template: input.usesJudgeOwnedTemplate ? DEFAULT_PITCH_DECK_TEMPLATE : null,
-        deck_reader: useOpenAIPdfReviewer
-          ? 'bypassed_for_direct_openai_pdf_review'
-          : useGeminiImageReviewer
-            ? 'bypassed_for_direct_gemini_image_review'
-            : INTERNAL_VISION_MODEL,
-        configured_reviewer_provider: input.settings.default_llm_provider,
-        reviewer_engine: useOpenAIPdfReviewer || useGeminiImageReviewer
-          ? 'direct-original-material'
-          : useGeminiReviewer
-            ? reviewerEngine
-            : 'legacy',
-        evaluation_depth: evaluationDepth,
-        reviewer_provider: useOpenAIPdfReviewer
-          ? 'openai-direct-pdf-lab'
-          : useGeminiImageReviewer || useGeminiReviewer
-            ? 'gemini-direct-pdf-lab'
-            : reviewerProvider,
-        reviewer: useOpenAIPdfReviewer
-          ? OPENAI_DIRECT_PDF_MODEL
-          : useGeminiImageReviewer || useGeminiReviewer
-            ? resolveGeminiDirectModel()
-            : resolveReviewerModel(reviewerProvider),
-        reasoning_effort: useOpenAIPdfReviewer ? OPENAI_DIRECT_PDF_REASONING_EFFORT : null,
-        legacy_reviewer_provider: reviewerProvider,
-        legacy_reviewer: resolveReviewerModel(reviewerProvider),
-        legacy_deck_reader: INTERNAL_VISION_MODEL,
-      },
+      // Every evaluation is scored by the Jev question panel (Jev reads, code
+      // scores, DeepSeek writes): the default panel or a template's.
+      model_snapshot: questionPanelModelSnapshot({ evaluationDepth, template: input.template ?? null }),
     })
     .select('job_id')
     .single()
@@ -120,6 +71,12 @@ export async function createEvaluationJob(input: {
   }
 
   return data.job_id
+}
+
+/** Saves the scoring snapshot a job is scored with (a template's bank, or an older job moved to the Jev panel). */
+export async function updateJobModelSnapshot(db: SupabaseClient, jobId: string, modelSnapshot: Record<string, unknown>) {
+  const { error } = await db.from('evaluation_jobs').update({ model_snapshot: modelSnapshot }).eq('job_id', jobId)
+  if (error) throw new Error(error.message)
 }
 
 export async function getEvaluationJob(db: SupabaseClient, jobId: string): Promise<EvaluationJobSnapshot> {

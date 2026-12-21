@@ -15,15 +15,15 @@ const candidate = { name: 'Clinic Tool', sourceId: 'S1', quote, relevance: 'May 
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } })
 const completion = value => json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(value) } }] })
 function keys(t) {
-  const previous = { TAVILY_API_KEY: process.env.TAVILY_API_KEY, GROQ_API_KEY: process.env.GROQ_API_KEY }
-  process.env.TAVILY_API_KEY = 'offline-search'; process.env.GROQ_API_KEY = 'offline-model'
+  const previous = { TAVILY_API_KEY: process.env.TAVILY_API_KEY, DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY }
+  process.env.TAVILY_API_KEY = 'offline-search'; process.env.DEEPSEEK_API_KEY = 'offline-model'
   t.after(() => { for (const [name, value] of Object.entries(previous)) { if (value === undefined) delete process.env[name]; else process.env[name] = value } })
 }
 function fixture({ failSearch = false, noSources = false } = {}) {
   const calls = []; let models = 0, searches = 0
   return { calls, fetcher: async (url, init) => {
     calls.push({ url, body: JSON.parse(init.body), redirect: init.redirect })
-    if (url === 'https://api.groq.com/openai/v1/chat/completions') return ++models === 1
+    if (url === 'https://api.deepseek.com/chat/completions') return ++models === 1
       ? completion({ businessName: 'Clinic New', queries: ['clinic scheduling software providers', 'independent clinic appointment reminders software'] })
       : completion({ companies: [candidate] })
     assert.equal(url, 'https://api.tavily.com/search'); searches++
@@ -40,6 +40,7 @@ test('web research uses two bounded searches and two models, with no Crunchbase 
   for (const call of f.calls) {
     assert.equal(call.redirect, 'error')
     if (call.url.includes('tavily')) { assert.equal(call.body.search_depth, 'basic'); assert.equal(call.body.max_results, 10); assert.equal(call.body.auto_parameters, false); assert.equal(call.body.include_answer, false) }
+    else { assert.equal(call.body.model, 'deepseek-flash'); assert.doesNotMatch(call.body.model, /gpt/) }
   }
 })
 test('source grounding rejects made-up names/IDs, self-matches and duplicates, and uses only retrieved excerpts', () => {

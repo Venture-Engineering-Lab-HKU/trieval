@@ -2,9 +2,10 @@ import type { Judge } from '@/lib/types'
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import { QUESTION_PANEL_PIPELINE, QUESTION_PANEL_REPORT_VERSION } from './contract'
 import type { EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, ReviewerRubricEvaluationResult } from '../types'
+import { bankPartName, bankQuestion, DEFAULT_QUESTION_BANK, type QuestionBank } from './bank'
 import type { PointKind, PointPick, ReportPicks } from './points'
-import { PANEL_PARTS, QUESTION_PANEL_BANK_VERSION, type PanelJudge, type PanelPartId } from './questions'
-import { panelQuestion, scoreFromShare, type JudgePartScore, type JudgeQuestionScore, type PanelAnswers, type PanelScore } from './scoring'
+import type { PanelJudge } from './questions'
+import { scoreFromShare, type JudgePartScore, type JudgeQuestionScore, type PanelAnswers, type PanelScore } from './scoring'
 import { levelText, QUESTION_PANEL_WORDS_VERSION, verdictLabel, type WrittenPoint, type WrittenReport } from './writer'
 
 // Builds the saved report in the judge-owned report shape that every existing
@@ -27,7 +28,6 @@ export { QUESTION_PANEL_PIPELINE, QUESTION_PANEL_REPORT_VERSION }
 
 const SCORING = PITCH_DECK_SCORING_CONFIG.jevQuestions.scoring
 const REPORT = PITCH_DECK_SCORING_CONFIG.jevQuestions.report
-const PART_NAME = new Map(PANEL_PARTS.map((part) => [part.id, part.name]))
 
 function oneDecimal(value: number): number {
   return Math.round((value + Number.EPSILON) * 10) / 10
@@ -55,7 +55,7 @@ function verdict(score: number | null): 'yes' | 'borderline' | 'no' | null {
  */
 export type ReportPoint = {
   questionId: string
-  part: PanelPartId
+  part: string
   kind: PointKind
   /** Points (1 to 10 scale) the answer earned or cost. */
   points: number
@@ -71,8 +71,8 @@ export type ReportPoint = {
   written: boolean
 }
 
-function plainFix(questionId: string, answers: PanelAnswers): string {
-  const question = panelQuestion(questionId)
+function plainFix(questionId: string, answers: PanelAnswers, bank: QuestionBank): string {
+  const question = bankQuestion(bank, questionId)
   const answer = answers[questionId]
   const better = answer ? question.levels.slice(answer.option + 1) : question.levels.slice(1)
   return better.length
@@ -80,9 +80,9 @@ function plainFix(questionId: string, answers: PanelAnswers): string {
     : `${question.label}: add clearer evidence`
 }
 
-function reportPoint(pick: PointPick, written: WrittenPoint | null | undefined, answers: PanelAnswers): ReportPoint {
-  const question = panelQuestion(pick.questionId)
-  const answer = levelText(pick.questionId, answers)
+function reportPoint(pick: PointPick, written: WrittenPoint | null | undefined, answers: PanelAnswers, bank: QuestionBank): ReportPoint {
+  const question = bankQuestion(bank, pick.questionId)
+  const answer = levelText(pick.questionId, answers, bank)
   return {
     questionId: pick.questionId,
     part: question.part,
@@ -92,7 +92,7 @@ function reportPoint(pick: PointPick, written: WrittenPoint | null | undefined, 
     detail: written?.detail || answer,
     quote: written?.quote ?? null,
     slide: written?.slide ?? null,
-    fix: pick.kind === 'concern' ? written?.fix || plainFix(pick.questionId, answers) : null,
+    fix: pick.kind === 'concern' ? written?.fix || plainFix(pick.questionId, answers, bank) : null,
     answer,
     written: Boolean(written),
   }
@@ -109,8 +109,8 @@ export function pointText(point: ReportPoint): string {
  * The action plan splits an item at its first ": " into the action and its
  * reason, so the fix's own colons are softened and the reason names the answer.
  */
-function actionItem(point: ReportPoint): string {
-  const question = panelQuestion(point.questionId)
+function actionItem(point: ReportPoint, bank: QuestionBank): string {
+  const question = bankQuestion(bank, point.questionId)
   const action = (point.fix || '').replace(/:\s/g, ' - ')
   return `${action}: ${question.label}: the deck shows "${point.answer}"`
 }
@@ -132,19 +132,19 @@ export type DeckReport = {
 
 export type JudgeReport = { comment: string; strengths: ReportPoint[]; concerns: ReportPoint[] }
 
-function fallbackComment(judge: PanelJudge, overall: number, questions: JudgeQuestionScore[], answers: PanelAnswers): string {
+function fallbackComment(judge: PanelJudge, overall: number, questions: JudgeQuestionScore[], answers: PanelAnswers, bank: QuestionBank): string {
   const own = questions.filter((question) => question.kind === 'own').sort((left, right) => right.value - left.value)
   const best = own[0]
   const worst = own[own.length - 1]
-  const note = (question: JudgeQuestionScore) => `${panelQuestion(question.questionId).label}: ${levelText(question.questionId, answers)}`
+  const note = (question: JudgeQuestionScore) => `${bankQuestion(bank, question.questionId).label}: ${levelText(question.questionId, answers, bank)}`
   const parts = [`${judge.key} scores the deck ${oneDecimal(overall).toFixed(1)}/10.`]
   if (best) parts.push(`Strongest of ${judge.key}'s own questions: ${note(best)}.`)
   if (worst && worst !== best) parts.push(`Weakest: ${note(worst)}.`)
   return parts.join(' ')
 }
 
-function partTake(judge: Judge, panelJudge: PanelJudge, part: JudgePartScore): string {
-  const name = PART_NAME.get(part.part) ?? part.part
+function partTake(judge: Judge, panelJudge: PanelJudge, part: JudgePartScore, bank: QuestionBank): string {
+  const name = bankPartName(bank, part.part)
   if (part.score === null) return `${judge.name} has no answered questions for ${name}.`
   const shared = part.questions.filter((question) => question.kind === 'shared').length
   const own = part.questions.length - shared
@@ -161,9 +161,11 @@ export function buildQuestionPanelReport(input: {
   picks: ReportPicks
   words: WrittenReport | null
   evaluationDepth: EvaluationDepth
+  bank?: QuestionBank
 }): { reviewerEvaluations: ReviewerEvaluationResult[]; summary: EvaluationReportSummary; deck: DeckReport; judgeReports: Record<string, JudgeReport> } {
+  const bank = input.bank ?? DEFAULT_QUESTION_BANK
   const points = (picks: PointPick[], written: Array<WrittenPoint | null> | undefined) =>
-    picks.map((pick, index) => reportPoint(pick, written?.[index], input.answers))
+    picks.map((pick, index) => reportPoint(pick, written?.[index], input.answers, bank))
   const backers = input.score.judges.filter((judge) => oneDecimal(judge.overall) >= SCORING.backItScore).length
   const deckConcerns = points(input.picks.deck.concerns, input.words?.concerns)
   const deck: DeckReport = {
@@ -186,7 +188,7 @@ export function buildQuestionPanelReport(input: {
     const picks = input.picks.judges[panelJudge.key] ?? { strengths: [], concerns: [] }
     const written = input.words?.judges[panelJudge.key]
     const own: JudgeReport = {
-      comment: written?.comment || fallbackComment(panelJudge, scored.overall, allQuestions, input.answers),
+      comment: written?.comment || fallbackComment(panelJudge, scored.overall, allQuestions, input.answers, bank),
       strengths: points(picks.strengths, written?.strengths),
       concerns: points(picks.concerns, written?.concerns),
     }
@@ -196,22 +198,22 @@ export function buildQuestionPanelReport(input: {
       .filter((part) => part.weight > 0)
       .map((part): ReviewerRubricEvaluationResult => {
         const score = part.score === null ? null : oneDecimal(part.score)
-        const labels = part.questions.map((question) => panelQuestion(question.questionId).label)
+        const labels = part.questions.map((question) => bankQuestion(bank, question.questionId).label)
         const inPart = (point: ReportPoint) => point.part === part.part
         return {
           rubric_id: part.part,
-          rubric_name: PART_NAME.get(part.part) ?? part.part,
+          rubric_name: bankPartName(bank, part.part),
           run_mode: input.evaluationDepth,
           overall_score: score,
           recommendation: verdict(score),
           // Each of the judge's points sits under its own part only, so nothing repeats.
           strengths: own.strengths.filter(inPart).map(pointText),
           concerns: own.concerns.filter(inPart).map(pointText),
-          recommendations: own.concerns.filter(inPart).map(actionItem),
-          judge_specific_take: partTake(judge, panelJudge, part),
+          recommendations: own.concerns.filter(inPart).map((point) => actionItem(point, bank)),
+          judge_specific_take: partTake(judge, panelJudge, part, bank),
           visual_grounding: null,
           criterion_scores: Object.fromEntries(part.questions.map((question, position) => [labels[position], toScore(question.value)])),
-          criterion_reasoning: Object.fromEntries(part.questions.map((question, position) => [labels[position], levelText(question.questionId, input.answers)])),
+          criterion_reasoning: Object.fromEntries(part.questions.map((question, position) => [labels[position], levelText(question.questionId, input.answers, bank)])),
           slide_references: [...own.strengths, ...own.concerns]
             .filter((point) => inPart(point) && point.slide !== null)
             .map((point) => ({ slide_number: point.slide as number, reason: point.title })),
@@ -226,12 +228,12 @@ export function buildQuestionPanelReport(input: {
             score: part.score,
             questions: part.questions.map((question) => ({
               id: question.questionId,
-              label: panelQuestion(question.questionId).label,
+              label: bankQuestion(bank, question.questionId).label,
               kind: question.kind,
               importance: question.importance,
               share: question.share,
               value: question.value,
-              answer: levelText(question.questionId, input.answers),
+              answer: levelText(question.questionId, input.answers, bank),
               confidence: input.answers[question.questionId]?.confidence ?? null,
             })),
           },
@@ -253,7 +255,7 @@ export function buildQuestionPanelReport(input: {
       pros: own.strengths.map(pointText),
       cons: own.concerns.map(pointText),
       recommendations: own.concerns.map((point) => point.fix || '').filter(Boolean),
-      prompt_used: QUESTION_PANEL_BANK_VERSION,
+      prompt_used: bank.version,
       raw_response: {
         pipeline: QUESTION_PANEL_PIPELINE,
         report_contract_version: QUESTION_PANEL_REPORT_VERSION,
@@ -274,7 +276,7 @@ export function buildQuestionPanelReport(input: {
 
   const passCount = reviewerEvaluations.filter((evaluation) => evaluation.pass_fail).length
   const reviewerCount = reviewerEvaluations.length
-  const criteriaAverages = Object.fromEntries(PANEL_PARTS.flatMap(({ id }) => {
+  const criteriaAverages = Object.fromEntries(bank.parts.flatMap(({ id }) => {
     const scores = input.score.judges
       .flatMap((judge) => judge.parts.filter((part) => part.part === id && part.weight > 0 && part.score !== null))
       .map((part) => part.score as number)

@@ -1,6 +1,7 @@
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
+import { bankQuestion, DEFAULT_QUESTION_BANK, type QuestionBank } from './bank'
 import type { PanelJudge } from './questions'
-import { panelQuestion, SHARED_QUESTION_IDS, type JudgeQuestionScore, type PanelAnswers, type PanelJudgeScore, type PanelScore } from './scoring'
+import type { JudgeQuestionScore, PanelAnswers, PanelJudgeScore, PanelScore } from './scoring'
 
 // Picks the points a report makes, in code, before any words are written.
 // Every strength and concern rests on one of Jev's answers, so the writer can
@@ -53,8 +54,8 @@ function round(value: number): number {
 }
 
 /** Panel points each shared question earned and cost, averaged over the judges. */
-function sharedPanelPoints(score: PanelScore): Map<string, { earned: number; lost: number; value: number }> {
-  const shared = new Set(SHARED_QUESTION_IDS)
+function sharedPanelPoints(score: PanelScore, bank: QuestionBank): Map<string, { earned: number; lost: number; value: number }> {
+  const shared = new Set(bank.sharedQuestionIds)
   const totals = new Map<string, { earned: number; lost: number; value: number }>()
   for (const judge of score.judges) {
     for (const question of judgeQuestions(judge)) {
@@ -113,15 +114,17 @@ export function pickReportPoints(input: {
   judges: readonly PanelJudge[]
   score: PanelScore
   answers: PanelAnswers
+  bank?: QuestionBank
 }): ReportPicks {
-  const panel = [...sharedPanelPoints(input.score).entries()]
+  const bank = input.bank ?? DEFAULT_QUESTION_BANK
+  const panel = [...sharedPanelPoints(input.score, bank).entries()]
   const strong = panel
     .filter(([, total]) => total.value >= REPORT.strengthFrom)
     .sort((left, right) => right[1].earned - left[1].earned)
   // The best strong answer of each rubric part first, then the next best overall.
   const seenParts = new Set<string>()
   const firstOfPart = strong.filter(([questionId]) => {
-    const part = panelQuestion(questionId).part
+    const part = bankQuestion(bank, questionId).part
     if (seenParts.has(part)) return false
     seenParts.add(part)
     return true

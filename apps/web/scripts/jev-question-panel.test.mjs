@@ -122,10 +122,11 @@ function fullWords(prompt) {
 
 const TEXT_DECK = { text: 'GreenLoop turns restaurant food waste into animal feed.', slides: [], pageCount: 2, notes: [] }
 
-test('production scores the default panel with the Jev question method; the previous method stays selectable', () => {
+test('production scores every template with the Jev question method, the only method left', () => {
   assert.equal(config.method, 'jev-questions')
   const source = readFileSync(path.resolve('src/lib/evaluation-agent/scoring-config.ts'), 'utf8')
-  assert.match(source, /export type PitchDeckScoringMethod = 'jev-questions' \| 'shared-evidence'/)
+  assert.match(source, /export type PitchDeckScoringMethod = 'jev-questions'\n/)
+  assert.doesNotMatch(source, /shared-evidence|gpt/i)
   assert.equal(config.jevQuestions.reader.model, 'jev-1.14.0')
   assert.equal(config.jevQuestions.writer.model, 'deepseek-flash')
   assert.equal(config.jevQuestions.scoring.sharedQuestionShare, 0.5)
@@ -576,7 +577,7 @@ test('a written point becomes one line, with its slide; a missing fix falls back
 })
 
 test('new jobs record the method, so reports and retries keep the method they started with', () => {
-  const snapshot = job.questionPanelModelSnapshot({ evaluationDepth: 'fast', configuredReviewerProvider: 'openai' })
+  const snapshot = job.questionPanelModelSnapshot({ evaluationDepth: 'fast' })
   assert.equal(snapshot.scoring_method, 'jev-questions')
   assert.equal(snapshot.report_contract_version, contract.QUESTION_PANEL_REPORT_VERSION)
   assert.equal(snapshot.aggregation, 'none')
@@ -587,15 +588,13 @@ test('new jobs record the method, so reports and retries keep the method they st
   // Jobs of the previous method carry no scoring_method and keep it.
   assert.ok(!job.isQuestionPanelSnapshot({ report_contract_version: 'judge-owned-pitch-report-v7', aggregation: 'none' }))
 
+  // Every job scores on the question panel: no other scoring path is left.
   const runner = readFileSync(path.resolve('src/lib/evaluation-agent/job-runner.ts'), 'utf8')
-  const panel = runner.indexOf('isQuestionPanelSnapshot(job.model_snapshot)) {')
-  const shared = runner.indexOf('} else if (isJudgeOwnedModelSnapshot(job.model_snapshot)) {')
-  assert.ok(panel > 0 && shared > panel)
-  assert.ok(runner.indexOf('readSharedEvidence({', shared) > shared)
-  assert.match(runner, /const scoringMethod = usesJudgeOwnedTemplate \? PITCH_DECK_SCORING_CONFIG\.method : undefined/)
+  assert.match(runner, /runQuestionPanel\(\{/)
+  assert.doesNotMatch(runner, /readSharedEvidence|openai|gpt-|gemini-production-reviewer|reviewer-panel/i)
   const persistence = readFileSync(path.resolve('src/lib/evaluation-agent/persistence.ts'), 'utf8')
-  assert.match(persistence, /input\.usesJudgeOwnedTemplate && input\.scoringMethod === 'jev-questions'\s+\? questionPanelModelSnapshot/)
-  assert.match(persistence, /report_contract_version: input\.usesJudgeOwnedTemplate \? JUDGE_OWNED_REPORT_VERSION : 'legacy-panel-report'/)
+  assert.match(persistence, /model_snapshot: questionPanelModelSnapshot\(\{ evaluationDepth, template: input\.template \?\? null \}\)/)
+  assert.doesNotMatch(persistence, /openai|gpt-/i)
 })
 
 test('rankings include Jev question panel reports, scored per rubric part, apart from the previous method', () => {

@@ -1,9 +1,6 @@
 import type { VideoTranscript, VideoTranscriptSegment } from '../types'
 
-type WhisperProvider = 'groq' | 'openai'
-
 type TranscribeOptions = {
-  provider?: WhisperProvider
   language?: string
 }
 
@@ -20,26 +17,12 @@ type GroqVerboseTranscription = {
 }
 
 let groqClientPromise: Promise<import('groq-sdk').default> | null = null
-let openaiClientPromise: Promise<import('openai').default> | null = null
 
 async function getGroqClient() {
   if (!groqClientPromise) {
     groqClientPromise = import('groq-sdk').then(({ default: Groq }) => new Groq({ apiKey: process.env.GROQ_API_KEY }))
   }
   return groqClientPromise
-}
-
-async function getOpenAIClient() {
-  if (!openaiClientPromise) {
-    openaiClientPromise = import('openai').then(({ default: OpenAI }) => new OpenAI({ apiKey: process.env.OPENAI_API_KEY }))
-  }
-  return openaiClientPromise
-}
-
-function resolveProvider(): WhisperProvider {
-  const env = process.env.WHISPER_PROVIDER?.toLowerCase()
-  if (env === 'openai') return 'openai'
-  return 'groq'
 }
 
 function buildSegmentsFromGroq(result: GroqVerboseTranscription): VideoTranscriptSegment[] {
@@ -67,56 +50,11 @@ async function transcribeWithGroq(file: File, language?: string): Promise<VideoT
   }
 }
 
-async function transcribeWithOpenAI(file: File, language?: string): Promise<VideoTranscript> {
-  const openai = await getOpenAIClient()
-
-  const result = await openai.audio.transcriptions.create({
-    file,
-    model: 'whisper-1',
-    response_format: 'verbose_json',
-    timestamp_granularities: ['segment'],
-    ...(language ? { language } : {}),
-  })
-
-  const segments: VideoTranscriptSegment[] =
-    (result as unknown as { segments?: Array<{ start: number; end: number; text: string }> }).segments?.map((s) => ({
-      start: s.start,
-      end: s.end,
-      text: s.text.trim(),
-    })) ?? []
-
-  return {
-    text: result.text.trim(),
-    provider: 'openai-whisper',
-    model: 'whisper-1',
-    segments,
-  }
-}
-
 /**
- * Transcribe a local audio Blob/File.
- * Tries Groq first (fast, cheap), falls back to OpenAI on failure.
- * Pass `provider` to force a specific provider.
+ * Transcribe a local audio Blob/File with Whisper on Groq.
  */
 export async function transcribeAudio(audioFile: File, opts: TranscribeOptions = {}): Promise<VideoTranscript> {
-  const primary = opts.provider ?? resolveProvider()
-
-  if (primary === 'groq') {
-    try {
-      return await transcribeWithGroq(audioFile, opts.language)
-    } catch (err) {
-      console.warn('[whisper] Groq transcription failed, falling back to OpenAI:', err)
-      return await transcribeWithOpenAI(audioFile, opts.language)
-    }
-  }
-
-  // openai primary
-  try {
-    return await transcribeWithOpenAI(audioFile, opts.language)
-  } catch (err) {
-    console.warn('[whisper] OpenAI transcription failed, falling back to Groq:', err)
-    return await transcribeWithGroq(audioFile, opts.language)
-  }
+  return transcribeWithGroq(audioFile, opts.language)
 }
 
 /**

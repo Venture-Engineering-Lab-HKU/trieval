@@ -11,6 +11,9 @@ export const LEADERBOARD_PARTS = [
 
 export type LeaderboardPartId = typeof LEADERBOARD_PARTS[number]['id']
 
+/** A score column: a part of the default panel, or a criterion of the team's template. */
+export type LeaderboardPart = { id: string; label: string }
+
 export type LeaderboardRow = {
   rank: number
   tied: boolean
@@ -22,7 +25,7 @@ export type LeaderboardRow = {
   panelScore: number
   backers: number
   judges: number
-  parts: Record<LeaderboardPartId, number | null>
+  parts: Record<string, number | null>
   lowestJudge: number | null
   highestJudge: number | null
   scoredAt: string
@@ -45,6 +48,8 @@ export type NotRankedRow = {
 }
 
 export type Leaderboard = {
+  /** The score columns, in order: the four default parts, or the template's criteria. */
+  parts: LeaderboardPart[]
   rows: LeaderboardRow[]
   notRanked: NotRankedRow[]
   tracks: string[]
@@ -59,10 +64,12 @@ export type LeaderboardDeck = {
   teams?: { team_name?: string | null; track?: string | null } | Array<{ team_name?: string | null; track?: string | null }> | null
 }
 
-/** What the leaderboard reads of a report's job: its report contract and score scale. */
+/** What the leaderboard reads of a report's job: its report contract, score scale and template parts. */
 export type LeaderboardReportJob = {
   report_contract?: string | null
   report_scale?: string | null
+  /** A template's criteria (model_snapshot.evaluation_template.parts); the default panel has its four parts. */
+  template_parts?: Array<{ id?: unknown; name?: unknown }> | null
 }
 
 export type LeaderboardReport = {
