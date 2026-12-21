@@ -323,7 +323,7 @@ export async function startEvaluationJob(input: {
       ? [...selectedJudges].sort((left, right) =>
           (defaultJudgeOrder.get(left.judge_id) ?? 999) - (defaultJudgeOrder.get(right.judge_id) ?? 999))
       : selectedJudges
-    const spec = templateSpecFor({ metrics: settings.evaluation_metrics, judges, purpose: templatePurpose(profileRuntime?.profile) })
+    const spec = templateSpecFor({ metrics: settings.evaluation_metrics, judges, purpose: templatePurpose(profileRuntime?.profile, profileRuntime ? settings.rubric_description : null) })
     const defaultBank = usesDefaultBank(spec)
     const template = defaultBank ? null : panelTemplateInfo(profileRuntime)
     const jobId = await createEvaluationJob({
