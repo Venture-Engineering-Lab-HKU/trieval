@@ -1,5 +1,6 @@
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
-import { PANEL_JUDGES, PANEL_PARTS, PANEL_QUESTIONS, type PanelJudge, type PanelPartId, type PanelQuestion } from './questions'
+import { bankJudgesFor, bankQuestion, DEFAULT_QUESTION_BANK, hasPartWeights, type QuestionBank } from './bank'
+import type { PanelJudge, PanelQuestion } from './questions'
 
 // Turns Jev's answers into each judge's scores, in code. The scoring of the
 // 2026-12-14 test (final_result.py, design C), on the scale fitted to human
@@ -15,6 +16,11 @@ import { PANEL_JUDGES, PANEL_PARTS, PANEL_QUESTIONS, type PanelJudge, type Panel
 // Left-out questions (proof only a launched company has) are not asked and
 // count for nothing. An unanswered question is left out and the rest of its
 // half is reweighted. AS_TESTED_SCALE gives the 2026-12-14 numbers exactly.
+//
+// A template's bank (template-bank.ts) scores the same way, except that its
+// parts carry the template's criterion weights: each part's share of a judge's
+// overall score is the criterion's weight, and the judge's own weights only
+// spread that share over the part's questions.
 
 export type JevAnswer = {
   /** Most likely level; a tie goes to the lower one. */
@@ -41,7 +47,7 @@ export type JudgeQuestionScore = {
 }
 
 export type JudgePartScore = {
-  part: PanelPartId
+  part: string
   /** Share of the judge's overall score that comes from this part, 0 to 1. */
   weight: number
   /** 1 to 10, or null when none of the part's questions were answered. */
@@ -90,27 +96,16 @@ export const PANEL_SCALE: PanelScale = { curve: SCORING.scoreCurve, leaveOut: SC
 /** The straight-line scale with every question, as tested on 2026-12-14. */
 export const AS_TESTED_SCALE: PanelScale = { curve: 1, leaveOut: [] }
 
-const QUESTION_BY_ID = new Map(PANEL_QUESTIONS.map((question) => [question.id, question]))
-const ALL_OWN_QUESTION_IDS = new Set(PANEL_JUDGES.flatMap((judge) => judge.ownQuestionIds))
+/** The 20 questions every judge of the default bank answers, in bank order. */
+export const SHARED_QUESTION_IDS: readonly string[] = DEFAULT_QUESTION_BANK.sharedQuestionIds
 
-/** The 20 questions every judge answers, in bank order. */
-export const SHARED_QUESTION_IDS: readonly string[] = PANEL_QUESTIONS
-  .filter((question) => !ALL_OWN_QUESTION_IDS.has(question.id))
-  .map((question) => question.id)
-
-export function panelQuestion(id: string): PanelQuestion {
-  const question = QUESTION_BY_ID.get(id)
-  if (!question) throw new Error(`Unknown panel question: ${id}`)
-  return question
+export function panelQuestion(id: string, bank: QuestionBank = DEFAULT_QUESTION_BANK): PanelQuestion {
+  return bankQuestion(bank, id)
 }
 
-/** The judges of the bank for these default judge ids, in the order given. */
-export function panelJudgesFor(judgeIds: readonly string[]): PanelJudge[] {
-  return judgeIds.map((judgeId) => {
-    const judge = PANEL_JUDGES.find((candidate) => candidate.judgeId === judgeId)
-    if (!judge) throw new Error(`Judge ${judgeId} has no questions in the Jev question panel`)
-    return judge
-  })
+/** The bank's judges for these judge ids, in the order given. */
+export function panelJudgesFor(judgeIds: readonly string[], bank: QuestionBank = DEFAULT_QUESTION_BANK): PanelJudge[] {
+  return bankJudgesFor(bank, judgeIds)
 }
 
 function counts(scale: PanelScale): (id: string) => boolean {
@@ -119,8 +114,8 @@ function counts(scale: PanelScale): (id: string) => boolean {
 }
 
 /** The questions to put to Jev for these judges: the shared ones, then each judge's own, without left-out ones. */
-export function questionIdsFor(judges: readonly PanelJudge[], scale: PanelScale = PANEL_SCALE): string[] {
-  return [...SHARED_QUESTION_IDS, ...judges.flatMap((judge) => judge.ownQuestionIds)].filter(counts(scale))
+export function questionIdsFor(judges: readonly PanelJudge[], scale: PanelScale = PANEL_SCALE, bank: QuestionBank = DEFAULT_QUESTION_BANK): string[] {
+  return [...new Set([...bank.sharedQuestionIds, ...judges.flatMap((judge) => judge.ownQuestionIds)])].filter(counts(scale))
 }
 
 /** A share of the best answers (0 to 1) on the 1 to 10 scale. */
@@ -162,11 +157,31 @@ export function judgeQuestionShares(judge: PanelJudge, answers: PanelAnswers, sc
   ]
 }
 
-export function scoreJudge(judge: PanelJudge, answers: PanelAnswers, scale: PanelScale = PANEL_SCALE): PanelJudgeScore {
+/**
+ * With template weights, each answered part takes its criterion's share of the
+ * overall score (shares of unanswered parts go to the rest), and its
+ * questions split that share in the judge's own proportions.
+ */
+function withPartWeights(parts: JudgePartScore[], bank: QuestionBank): JudgePartScore[] {
+  const target = new Map(bank.parts.map((part) => [part.id, part.weight ?? 0]))
+  const answered = parts.filter((part) => part.weight > 0 && (target.get(part.part) ?? 0) > 0)
+  const total = answered.reduce((sum, part) => sum + (target.get(part.part) ?? 0), 0)
+  return parts.map((part) => {
+    const weight = total > 0 && answered.includes(part) ? (target.get(part.part) ?? 0) / total : 0
+    return {
+      ...part,
+      weight,
+      score: weight > 0 ? part.score : null,
+      questions: part.questions.map((question) => ({ ...question, share: part.weight > 0 ? (question.share / part.weight) * weight : 0 })),
+    }
+  })
+}
+
+export function scoreJudge(judge: PanelJudge, answers: PanelAnswers, scale: PanelScale = PANEL_SCALE, bank: QuestionBank = DEFAULT_QUESTION_BANK): PanelJudgeScore {
   const questions = judgeQuestionShares(judge, answers, scale)
   if (!questions.length) throw new Error(`Jev answered none of ${judge.key}'s questions`)
-  const parts = PANEL_PARTS.map(({ id }): JudgePartScore => {
-    const inPart = questions.filter((question) => panelQuestion(question.questionId).part === id)
+  const byJudge = bank.parts.map(({ id }): JudgePartScore => {
+    const inPart = questions.filter((question) => bankQuestion(bank, question.questionId).part === id)
     const weight = inPart.reduce((sum, question) => sum + question.share, 0)
     return {
       part: id,
@@ -175,13 +190,14 @@ export function scoreJudge(judge: PanelJudge, answers: PanelAnswers, scale: Pane
       questions: inPart,
     }
   })
+  const parts = hasPartWeights(bank) ? withPartWeights(byJudge, bank) : byJudge
   const overall = parts.reduce((sum, part) => sum + (part.score === null ? 0 : part.weight * part.score), 0)
   return { judgeId: judge.judgeId, key: judge.key, overall, parts }
 }
 
-export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers, scale: PanelScale = PANEL_SCALE): PanelScore {
+export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers, scale: PanelScale = PANEL_SCALE, bank: QuestionBank = DEFAULT_QUESTION_BANK): PanelScore {
   if (!judges.length) throw new Error('The question panel needs at least one judge')
-  const scored = judges.map((judge) => scoreJudge(judge, answers, scale))
+  const scored = judges.map((judge) => scoreJudge(judge, answers, scale, bank))
   const lost = new Map<string, number>()
   for (const judge of scored) {
     for (const part of judge.parts) {
@@ -200,6 +216,6 @@ export function scorePanel(judges: readonly PanelJudge[], answers: PanelAnswers,
     judges: scored,
     panel: scored.reduce((sum, judge) => sum + judge.overall, 0) / scored.length,
     weakest,
-    unanswered: questionIdsFor(judges, scale).filter((id) => !answers[id]),
+    unanswered: questionIdsFor(judges, scale, bank).filter((id) => !answers[id]),
   }
 }

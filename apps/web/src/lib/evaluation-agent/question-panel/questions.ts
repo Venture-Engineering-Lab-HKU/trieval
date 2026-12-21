@@ -22,7 +22,8 @@ export const PANEL_PARTS: ReadonlyArray<{ id: PanelPartId; name: string }> = [
 
 export type PanelQuestion = {
   id: string
-  part: PanelPartId
+  /** A rubric part id of the bank: one of PANEL_PARTS in the default bank. */
+  part: string
   /** Short label shown in reports. */
   label: string
   question: string
@@ -1065,7 +1066,7 @@ export const PANEL_QUESTIONS: readonly PanelQuestion[] = [
 ]
 
 export type PanelJudge = {
-  /** The default judge this profile belongs to (migration 42). */
+  /** The judge this profile belongs to: a default judge (migration 42) or "custom:<id>". */
   judgeId: string
   /** First name, used in the writer's prompt. */
   key: string

@@ -15,7 +15,7 @@ const { createComparisonClient } = loadWebSource('lib/workspace/comparison/clien
 const stamp = '2026-01-01T00:00:00Z'
 const judge = (patch = {}) => ({ judge_id: 'judge-1', name: 'First judge', current_workload: 0, comparison_tracks: ['Others'], ...patch })
 const deck = (patch = {}) => ({ deck_id: 'deck-1', team_id: 'team-1', team_name: 'First pitch', version: 'before', content_type: 'pdf', source_type: 'upload', status: 'uploaded', file_url: null, evaluations_count: 0, average_score: null, pass_votes: 0, fail_votes: 0, pass_rate: '0/0', rank: null, created_at: stamp, ...patch })
-const group = (patch = {}) => ({ group_id: 'group-1', name: 'Review group', track: 'Others', judge_assignment_mode: 'fixed', status: 'draft', llm_provider: 'openai-gpt-oss-120b', created_at: stamp, updated_at: stamp, ...patch })
+const group = (patch = {}) => ({ group_id: 'group-1', name: 'Review group', track: 'Others', judge_assignment_mode: 'fixed', status: 'draft', llm_provider: 'deepseek', created_at: stamp, updated_at: stamp, ...patch })
 const details = (patch = {}) => ({ group: group(), judges: [judge({ panel_name: 'Panel 1', position: 1 })], decks: [deck()], totals: { total_decks: 1, uploaded: 1, assigned: 0, evaluating: 0, completed: 0, failed: 0, total_evaluations: 0 }, ...patch })
 const item = (patch = {}) => ({ id: 'queue-1', teamName: 'Pitch', version: 'before', sourceKind: 'file', contentType: 'pdf', sourceType: 'upload', sourceLabel: 'Pitch.pdf', originalFilename: 'Pitch.pdf', status: 'pending', file: new File(['%PDF-fixture'], 'Pitch.pdf', { type: 'application/pdf', lastModified: 7 }), ...patch })
 const reviewer = (patch = {}) => ({ reviewer_evaluation_id: 'reviewer-1', overall_score: 8, pass_fail: true, created_at: stamp, ...patch })
@@ -152,7 +152,7 @@ test('index judge errors prevent hydration while HTTP is still started', async (
   assert.equal((await createComparisonClient(errorFixture.db, () => assert.fail()).loadJudges()).error.message, 'Fixture failure')
 })
 test('create HTTP keeps body, rejects missing ID, and retains server/fallback errors', async () => {
-  const body = { name: 'Pitch', track: 'Others', llm_provider: 'openai-gpt-oss-120b', judge_assignment_mode: 'fixed', judge_ids: ['judge-1'] }, calls = []
+  const body = { name: 'Pitch', track: 'Others', llm_provider: 'deepseek', judge_assignment_mode: 'fixed', judge_ids: ['judge-1'] }, calls = []
   const client = createComparisonClient({}, async (...args) => { calls.push(args); return json({ group: { group_id: 'new' } }, 201) })
   assert.equal(await client.createGroup(body), 'new')
   assert.deepEqual(calls, [['/api/comparison-groups', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }]])
@@ -261,7 +261,7 @@ test('detailed CSV preserves sorted dynamic columns, numeric coercion, defaults 
   const [headers, line] = text.split('\n')
   assert.ok(headers.endsWith('score_a,score_invalid,score_missing,score_z,rejection_reason:Reason,criterion_scores_json'))
   assert.match(line, /"Unknown Team","General"/)
-  assert.match(line, /"openai-gpt-oss-120b","6","","Reject","N"/)
+  assert.match(line, /"deepseek","6","","Reject","N"/)
   assert.match(line, /"Quote ""here"""/)
   assert.match(line, /"0","","","8","1"/)
 })
@@ -445,7 +445,7 @@ test('create batch serializes provider/mode, continues after failure, resets and
     state = fixture.render()
     await state.handleCreateGroup()
     state = fixture.render()
-    assert.deepEqual(fixture.calls.find(c => c[0] === 'createGroup')[1], { name: 'Finalists', track: 'Others', llm_provider: 'openai-gpt-oss-120b', judge_assignment_mode: 'all' })
+    assert.deepEqual(fixture.calls.find(c => c[0] === 'createGroup')[1], { name: 'Finalists', track: 'Others', llm_provider: 'deepseek', judge_assignment_mode: 'all' })
     assert.deepEqual(fixture.calls.filter(c => c[0] === 'upload').map(c => c[2]), [0, 1])
     assert.equal(state.showCreateModal, false)
     assert.equal(state.groupName, '')

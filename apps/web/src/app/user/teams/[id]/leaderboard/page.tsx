@@ -61,7 +61,7 @@ export default function TeamLeaderboardPage() {
 
   const exportCsv = () => {
     if (!cohort) return
-    const csv = leaderboardCsv(rows, notRanked, shortlistSize)
+    const csv = leaderboardCsv(rows, notRanked, shortlistSize, leaderboard?.parts)
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))
     const anchor = document.createElement('a')
     anchor.href = url
@@ -122,7 +122,7 @@ export default function TeamLeaderboardPage() {
               </div>
             }
           >
-            {rows.length ? <LeaderboardTable cohortId={cohort.cohort_id} rows={rows} shortlistSize={shortlistSize} /> : (
+            {rows.length ? <LeaderboardTable cohortId={cohort.cohort_id} rows={rows} shortlistSize={shortlistSize} parts={leaderboard?.parts} /> : (
               <EmptyState message="No ranked startups yet. A startup ranks once the judge panel scores its latest deck." />
             )}
           </Panel>

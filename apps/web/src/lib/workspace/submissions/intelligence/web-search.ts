@@ -1,15 +1,16 @@
 import { z } from 'zod'
+import { DEEPSEEK_CONFIG, deepSeekKey } from '@/lib/llm/deepseek'
 import { IntelligenceError } from './errors'
 
 /** Fixed provider endpoints only. Never fetch a URL supplied by a model or a search result. */
 export async function researchJson(endpoint: 'search' | 'model', body: unknown, fetcher: typeof fetch = fetch): Promise<unknown> {
   const search = endpoint === 'search', name = search ? 'Web search' : 'Company research'
-  const key = search ? process.env.TAVILY_API_KEY : process.env.GROQ_API_KEY
+  const key = search ? process.env.TAVILY_API_KEY : deepSeekKey()
   if (!key) throw new IntelligenceError(`${name} is not configured on this deployment.`, 503, 'configuration')
-  const signal = AbortSignal.timeout(search ? 30_000 : 35_000)
+  const signal = AbortSignal.timeout(search ? 30_000 : 60_000)
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
-    const response = await fetcher(search ? 'https://api.tavily.com/search' : 'https://api.groq.com/openai/v1/chat/completions', {
+    const response = await fetcher(search ? 'https://api.tavily.com/search' : `${DEEPSEEK_CONFIG.baseUrl}/chat/completions`, {
       method: 'POST', redirect: 'error', cache: 'no-store', signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body: JSON.stringify(body),
     })
@@ -51,8 +52,8 @@ export async function searchWeb(query: string, options: { domains?: readonly str
 export async function researchModel(instructions: string, input: unknown, fetcher: typeof fetch = fetch) {
   const result = z.object({ choices: z.array(z.object({ finish_reason: z.string(), message: z.object({ content: z.string().nullable() }) })).min(1) })
     .safeParse(await researchJson('model', {
-      model: process.env.WORKSPACE_ASSISTANT_GROQ_MODEL || 'openai/gpt-oss-120b',
-      temperature: 0.2, max_completion_tokens: 5000, response_format: { type: 'json_object' },
+      model: DEEPSEEK_CONFIG.model, thinking: { type: 'disabled' },
+      temperature: 0.2, max_tokens: 5000, response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: instructions }, { role: 'user', content: JSON.stringify(input) }],
     }, fetcher))
   if (!result.success || result.data.choices[0].finish_reason !== 'stop' || !result.data.choices[0].message.content) {

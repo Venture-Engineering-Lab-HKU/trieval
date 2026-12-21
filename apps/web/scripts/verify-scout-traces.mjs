@@ -5,11 +5,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const webRoot = fileURLToPath(new URL('../', import.meta.url))
+// Scout, research and intelligence call DeepSeek over fetch; the only
+// runtime package they load is pdf-parse-fork (reading uploaded files).
 const routes = {
-  'dashboard-assistant': ['groq-sdk'],
-  'evaluation-profile-assistant': ['groq-sdk', 'pdf-parse-fork'],
-  'versions/[versionId]/growth/competitors/research': ['groq-sdk', 'pdf-parse-fork', 'openai'],
-  'versions/[versionId]/intelligence/[kind]': ['pdf-parse-fork', 'openai'],
+  'evaluation-profile-assistant': ['pdf-parse-fork'],
+  'versions/[versionId]/growth/competitors/research': ['pdf-parse-fork'],
+  'versions/[versionId]/intelligence/[kind]': ['pdf-parse-fork'],
 }
 
 // Inspect the actual production output, not just the configuration. This runs

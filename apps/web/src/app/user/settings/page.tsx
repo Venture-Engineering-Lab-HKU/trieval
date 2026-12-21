@@ -12,7 +12,7 @@ import { AccountSettingsScreen } from '@/components/settings/account-settings-sc
 import type { AccountTeamContext } from '@/lib/profiles/account-contracts'
 
 export default function UserSettingsPage() {
-  const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin'])
+  const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])
   const { user, profile, refreshProfile } = useAuth()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)

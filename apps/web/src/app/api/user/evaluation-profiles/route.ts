@@ -1,12 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { after, NextRequest, NextResponse } from 'next/server'
+import { prepareTemplateQuestions } from '@/lib/evaluation-agent/question-panel/template-job'
+import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { listEvaluationProfiles } from '@/lib/profiles/evaluation-profiles'
 import { listUserEvaluationConfiguration } from '@/lib/profiles/user-evaluation-config'
 import { assertOwnedProfileReferences, profileWriteError } from '@/lib/profiles/profile-write-preflight'
 import { ManualProfileWriteError, manualProfileCommand, writeManualProfile } from '@/lib/profiles/manual-profile-write'
 
+// Saving a template also writes its Jev questions (DeepSeek) after the reply.
+export const maxDuration = 300
+
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])
   if ('response' in auth) return auth.response
 
   try {
@@ -31,7 +35,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])
   if ('response' in auth) return auth.response
 
   try {
@@ -46,7 +50,23 @@ export async function POST(request: NextRequest) {
       profileId: command.profile_id, rubricId: command.rubric_version_id, promptId: command.prompt_version_id,
     })) return NextResponse.json({ error: 'Profile configuration not found or not owned by this account' }, { status: 404 })
 
-    return NextResponse.json(await writeManualProfile(auth.supabase, auth.user.id, command))
+    const saved = await writeManualProfile(auth.supabase, auth.user.id, command)
+    const profileId = 'profile' in saved && typeof saved.profile?.profile_id === 'string' ? saved.profile.profile_id : null
+    if (command.action === 'save' && profileId) {
+      const ownerUserId = auth.user.id
+      // Its first deck then starts with the questions ready. A failure here is
+      // only logged: the job writes any missing questions itself.
+      after(async () => {
+        const db = createServiceRoleClient()
+        if (!db) return
+        try {
+          await prepareTemplateQuestions({ db, ownerUserId, profileId })
+        } catch (error) {
+          console.warn('[templates] Could not write the template questions ahead:', error instanceof Error ? error.message : error)
+        }
+      })
+    }
+    return NextResponse.json(saved)
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof ManualProfileWriteError ? error.message : 'Failed to save profile configuration' },

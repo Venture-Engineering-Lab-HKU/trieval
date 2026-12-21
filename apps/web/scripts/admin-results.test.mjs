@@ -210,7 +210,7 @@ test('profile SDK errors log and continue without dropping system profile or det
   fixture.done()
 })
 
-for (const [data, ok, expected] of [[{ defaultLlmProvider: 'openai-gpt-oss-120b' }, true, 'openai-gpt-oss-120b'], [{ defaultLlmProvider: 'unknown' }, true, null], [{}, false, null]]) {
+for (const [data, ok, expected] of [[{ defaultLlmProvider: 'deepseek' }, true, 'deepseek'], [{ defaultLlmProvider: 'unknown' }, true, null], [{}, false, null]]) {
   test(`default provider settings accept only a known provider (ok=${ok}, value=${data.defaultLlmProvider})`, async () => {
     const calls = [], client = createAdminResultsClient({ db: {}, request: async (...args) => { calls.push(args); return { ok, json: async () => data } } })
     assert.equal(await client.loadDefaultProvider(), expected)
@@ -221,10 +221,10 @@ for (const [data, ok, expected] of [[{ defaultLlmProvider: 'openai-gpt-oss-120b'
 test('generate, re-evaluate and resume keep distinct request bodies and response parsing contracts', async () => {
   const requests = [], parsed = []
   const client = createAdminResultsClient({ db: {}, request: async (url, init) => { requests.push([url, init.method, init.headers, JSON.parse(init.body)]); return { ok: true, json: async () => { parsed.push(url); return { message: 'Queued' } } } } })
-  await client.generate('deck-1', 'openai-gpt-oss-120b')
-  assert.deepEqual(await client.reEvaluate('deck-1', 'openai-gpt-oss-120b', { profileId: 'profile', depth: 'detailed', useSameJudges: false }), { message: 'Queued' })
-  await client.resumeFailed('deck-1', 'openai-gpt-oss-120b')
-  assert.deepEqual(requests.map(row => row[3]), [{ deck_id: 'deck-1', llm_provider: 'openai-gpt-oss-120b' }, { deck_id: 'deck-1', llm_provider: 'openai-gpt-oss-120b', use_same_judges: false, visual_analysis: false, evaluation_depth: 'detailed', evaluation_profile_id: 'profile' }, { deck_id: 'deck-1', llm_provider: 'openai-gpt-oss-120b', use_same_judges: true, visual_analysis: false, resume_failed_only: true }])
+  await client.generate('deck-1', 'deepseek')
+  assert.deepEqual(await client.reEvaluate('deck-1', 'deepseek', { profileId: 'profile', depth: 'detailed', useSameJudges: false }), { message: 'Queued' })
+  await client.resumeFailed('deck-1', 'deepseek')
+  assert.deepEqual(requests.map(row => row[3]), [{ deck_id: 'deck-1', llm_provider: 'deepseek' }, { deck_id: 'deck-1', llm_provider: 'deepseek', use_same_judges: false, visual_analysis: false, evaluation_depth: 'detailed', evaluation_profile_id: 'profile' }, { deck_id: 'deck-1', llm_provider: 'deepseek', use_same_judges: true, visual_analysis: false, resume_failed_only: true }])
   assert.deepEqual(parsed, ['/api/evaluations/re-evaluate'])
   assert.ok(requests.every(row => row[1] === 'POST' && row[2]['Content-Type'] === 'application/json'))
 })
@@ -232,17 +232,17 @@ test('generate, re-evaluate and resume keep distinct request bodies and response
 test('non-OK generation does not parse JSON; re-evaluation tolerates invalid JSON, but resume does not', async () => {
   let parsed = 0
   const client = createAdminResultsClient({ db: {}, request: async () => ({ ok: false, json: async () => { parsed++; throw new SyntaxError('Invalid body') } }) })
-  await assert.rejects(client.generate('deck-1', 'openai-gpt-oss-120b'), /Failed to generate evaluations/)
+  await assert.rejects(client.generate('deck-1', 'deepseek'), /Failed to generate evaluations/)
   assert.equal(parsed, 0)
-  await assert.rejects(client.reEvaluate('deck-1', 'openai-gpt-oss-120b', { profileId: 'p', depth: 'fast', useSameJudges: true }), /Failed to re-evaluate/)
-  await assert.rejects(client.resumeFailed('deck-1', 'openai-gpt-oss-120b'), /Invalid body/)
+  await assert.rejects(client.reEvaluate('deck-1', 'deepseek', { profileId: 'p', depth: 'fast', useSameJudges: true }), /Failed to re-evaluate/)
+  await assert.rejects(client.resumeFailed('deck-1', 'deepseek'), /Invalid body/)
   assert.equal(parsed, 2)
 })
 
 for (const method of ['reEvaluate', 'resumeFailed']) {
   test(`${method} propagates an available server error`, async () => {
     const client = createAdminResultsClient({ db: {}, request: async () => ({ ok: false, json: async () => ({ error: 'Server detail' }) }) })
-    await assert.rejects(client[method]('deck-1', 'openai-gpt-oss-120b', { profileId: 'p', depth: 'fast', useSameJudges: true }), /Server detail/)
+    await assert.rejects(client[method]('deck-1', 'deepseek', { profileId: 'p', depth: 'fast', useSameJudges: true }), /Server detail/)
   })
 }
 
@@ -326,8 +326,8 @@ test('auto generation is once per mounted controller, including route change, an
   let releaseProvider
   const fixture = controllerFixture({ loadDefaultProvider: () => new Promise(resolve => { releaseProvider = resolve }), async loadResults(id, receive) { receive.deck(deck({ deck_id: id, status: 'assigned' })); receive.assignments({ assignmentCount: 1, pendingAiAssignmentCount: 1, failedAssignments: [] }) } }, { autoGenerateRequested: true })
   await fixture.settle()
-  assert.deepEqual(fixture.calls.filter(row => row[0] === 'generate'), [['generate', 'deck-1', 'openai-gpt-oss-120b']])
-  releaseProvider('openai-gpt-oss-120b')
+  assert.deepEqual(fixture.calls.filter(row => row[0] === 'generate'), [['generate', 'deck-1', 'deepseek']])
+  releaseProvider('deepseek')
   await fixture.settle({ ...fixture.props, deckId: 'deck-2' })
   assert.equal(fixture.calls.filter(row => row[0] === 'generate').length, 1)
   fixture.unmount()
@@ -357,7 +357,7 @@ test('re-evaluation and resume schedule a delayed reload, and profile change sen
   state.setSelectedReEvaluationProfileId('changed')
   state = fixture.render()
   await state.handleReEvaluate()
-  assert.deepEqual(fixture.calls.find(row => row[0] === 'reEvaluate'), ['reEvaluate', 'deck-1', 'openai-gpt-oss-120b', { profileId: 'changed', depth: 'detailed', useSameJudges: false }])
+  assert.deepEqual(fixture.calls.find(row => row[0] === 'reEvaluate'), ['reEvaluate', 'deck-1', 'deepseek', { profileId: 'changed', depth: 'detailed', useSameJudges: false }])
   assert.deepEqual(fixture.notices, [['success', 'Re-evaluation started']])
   await fixture.render().handleResumeFailedEvaluations()
   assert.deepEqual(timers.map(timer => timer.delay), [2000, 2000])

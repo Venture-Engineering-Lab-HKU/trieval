@@ -1,6 +1,7 @@
 'use client'
 
-import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
+import Link from 'next/link'
+import { FileText, Loader2, PanelsTopLeft, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -56,7 +57,10 @@ export function SystemEvaluationSettingsScreen({
   return <SettingsPageShell>
     <SettingsHero eyebrow="Super Admin" title="System defaults"
       description="Manage the default rubric, evaluation prompts, and global guidance that users inherit when they start a new evaluation or create custom copies."
-      actions={<Button type="button" variant="outline" onClick={onReset} disabled={saving}><RotateCcw className="size-4" />Reset to defaults</Button>} />
+      actions={<>
+        <Button asChild variant="outline"><Link href="/user/evaluation-profiles"><PanelsTopLeft className="size-4" />Templates</Link></Button>
+        <Button type="button" variant="outline" onClick={onReset} disabled={saving}><RotateCcw className="size-4" />Reset to defaults</Button>
+      </>} />
     <SettingsWorkspace sidebar={<SettingsSidebar>
       {[
         { key: 'rubric' as const, label: 'Default Rubric', description: 'Scoring criteria and weights', icon: <SlidersHorizontal className="size-4" /> },
@@ -92,9 +96,7 @@ export function SystemEvaluationSettingsScreen({
               { label: 'Total system judges', value: judgePool.length },
               { label: 'Reviewer engine', value: reviewerEngine },
             ]} />
-            <p className="text-sm leading-6 text-muted-foreground">{reviewerEngine === 'gemini-strict'
-              ? 'Production final judging is using Gemini strict mode.'
-              : 'Production final judging is using the legacy provider stack. Set EVALUATION_AGENT_REVIEWER_ENGINE=gemini-strict to use Gemini.'}</p>
+            <p className="text-sm leading-6 text-muted-foreground">Jev reads each deck and answers the judges&apos; questions; DeepSeek writes the report.</p>
             <div className="min-w-0 space-y-3">{judgePool.map((judge, index) => <section key={judge.judge_id} className="@container min-w-0 rounded-[var(--radius-panel)] border border-border p-4">
               <div className="grid min-w-0 gap-4 @3xl:grid-cols-[minmax(0,1fr)_auto_140px] @3xl:items-center">
                 <div className="min-w-0">

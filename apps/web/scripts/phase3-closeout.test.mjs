@@ -236,17 +236,7 @@ test('Gemini missing-file/empty-matrix guards and HTTP failure do not retry a mu
   owner.render().handleFileChange({ target: { files: [new File(['%PDF'], 'deck.pdf')] } }); let state = owner.render(); await state.runLab(); state = owner.render(); assert.equal(calls.length, 1); assert.equal(state.error, 'Provider unavailable'); assert.equal(state.running, false); assert.equal(state.result, null)
   state.selectedRubrics.forEach(state.toggleRubric); await owner.render().runLab(); assert.equal(calls.length, 1); assert.match(messages.at(-1), /at least one rubric/)
 })
-const manual = loadWebSource('lib/evaluation-agent/manual-architecture-test.ts')
-function qualityFixture(messages = []) { return hookCommandFixture('lib/evaluation/labs/client/use-quality-lab.ts', 'useQualityLab', undefined, { sonner: { toast: { error: value => messages.push(value), success: value => messages.push(value) } } }) }
-test('quality fixtures/draft/manual-run/reset retain the actual offline architecture projection', () => {
-  const owner = qualityFixture(); let state = owner.render(); assert.deepEqual(state.result, manual.runManualArchitectureTest(manual.MANUAL_TEST_FIXTURES[0].text)); const original = state.result; state.setDraft('New evidence '.repeat(20)); state = owner.render(); assert.equal(state.result, original); state.runTest(); state = owner.render(); assert.deepEqual(state.result, manual.runManualArchitectureTest('New evidence '.repeat(20).trim())); assert.equal(state.selectedFixtureId, ''); state.reset(); state = owner.render(); assert.equal(state.selectedFixtureId, manual.MANUAL_TEST_FIXTURES[0].id)
-})
-for (const succeeds of [true, false]) test('quality live command preserves minimum length/provider/judge-count and explicit-run-only semantics: ' + succeeds, async t => {
-  const calls = [], originalFetch = globalThis.fetch; globalThis.fetch = async (...args) => { calls.push(args); return reply(succeeds ? { mean: 72, reviewers: [] } : { error: 'Provider failed' }, succeeds ? 200 : 502) }; t.after(() => { globalThis.fetch = originalFetch })
-  const owner = qualityFixture(); owner.render().setDraft('Too short'); await owner.render().runLiveCalibrated(); assert.equal(calls.length, 0); const text = 'Grounded evidence '.repeat(10); owner.render().setDraft('  ' + text + '  '); await owner.render().runLiveCalibrated(); const state = owner.render(); assert.equal(calls.length, 1); assert.equal(calls[0][0], '/api/dev/calibrated-evaluation'); assert.equal(calls[0][1].method, 'POST'); assert.deepEqual(JSON.parse(calls[0][1].body), { text: text.trim(), provider: 'openai-gpt-oss-120b', judge_count: 4 }); assert.equal(state.liveStatus, succeeds ? 'ready' : 'error'); assert.equal(state.liveError, succeeds ? '' : 'Provider failed'); assert.equal(state.liveResult?.mean ?? null, succeeds ? 72 : null)
-})
 test('lab SSR retains shared frames, labelled inputs and named selected samples/options', () => {
-  const { QualityLabScreen } = loadWebSource('components/admin/labs/quality-lab-screen.tsx'), quality = qualityFixture().render(); const html = render(QualityLabScreen, quality); associations(html); assert.match(html, /trieval-page-frame/); assert.match(html, /aria-label="Manual evaluation pitch text"/); assert.match(html, /aria-pressed="true"/)
   const { GeminiLabScreen } = loadWebSource('components/admin/labs/gemini-lab-screen.tsx'), gemini = geminiFixture(async () => { throw Error('Unexpected request') }).render(); const pdfHtml = render(GeminiLabScreen, gemini); associations(pdfHtml); assert.equal((pdfHtml.match(/aria-pressed="true"/g) || []).length, 16); assert.match(pdfHtml, /for="deck-file"/); assert.match(pdfHtml, /for="gemini-model"/); assert.match(pdfHtml, /50/)
 })
 test('dormant team criterion forms label each field/delete action and preserve command patches', () => {
@@ -268,14 +258,14 @@ test('Drive picker adopts native modality and preserves browse/resolve selection
 function files(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(dir, entry.name)) : [path.join(dir, entry.name)]) }
 test('whole source inventory has no feature-native buttons, fake dialogs or duplicated six-digit UI palettes', () => {
   const source = path.resolve('src'), all = files(source)
-  assert.equal(all.filter(file => /\/app\/.*\/page\.tsx$/.test(file) || file === path.join(source, 'app/page.tsx')).length, 48)
+  assert.equal(all.filter(file => /\/app\/.*\/page\.tsx$/.test(file) || file === path.join(source, 'app/page.tsx')).length, 47)
   for (const file of all.filter(file => file.endsWith('.tsx') && !file.includes('/components/ui/'))) {
     const text = readFileSync(file, 'utf8')
     assert.doesNotMatch(text, /<button\b|role="dialog"|(?:bg|text|border)-\[#[a-fA-F0-9]{6}\]/, file)
   }
 })
 test('new research/lab/playground screens have type-only controller dependencies and no IO ownership', () => {
-  for (const file of ['components/research/research-catalog-screen.tsx', 'components/research/research-detail-screen.tsx', 'components/admin/labs/gemini-lab-screen.tsx', 'components/admin/labs/quality-lab-screen.tsx', 'components/admin/labs/fact-judge-lab-screen.tsx', 'components/assistant/surfaces/profile-editor/profile-playground-screen.tsx']) {
+  for (const file of ['components/research/research-catalog-screen.tsx', 'components/research/research-detail-screen.tsx', 'components/admin/labs/gemini-lab-screen.tsx', 'components/admin/labs/fact-judge-lab-screen.tsx', 'components/assistant/surfaces/profile-editor/profile-playground-screen.tsx']) {
     const source = readFileSync(path.join('src', file), 'utf8'); assert.doesNotMatch(source, /authFetch|\bfetch\(|supabase|from ['"]@\/lib\/.+\/client\/read-/); assert.match(source, /import type.*use(?:Research|Gemini|Quality|Profile|FactJudge)/, file)
   }
 })

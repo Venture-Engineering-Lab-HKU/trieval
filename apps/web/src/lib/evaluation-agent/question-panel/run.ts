@@ -1,8 +1,8 @@
 import type { Judge } from '@/lib/types'
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import type { EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult } from '../types'
+import { DEFAULT_QUESTION_BANK, type QuestionBank } from './bank'
 import { jevReader, shortMessage, type DeckMaterial, type JevReader } from './jev'
-import { QUESTION_PANEL_BANK_VERSION } from './questions'
 import { pickReportPoints } from './points'
 import { buildQuestionPanelReport, QUESTION_PANEL_REPORT_VERSION } from './report'
 import { PANEL_SCALE, panelJudgesFor, questionIdsFor, scorePanel } from './scoring'
@@ -32,16 +32,19 @@ export async function runQuestionPanel(input: {
   evaluationDepth: EvaluationDepth
   reader?: JevReader
   writer?: PanelWriter | null
+  /** The default bank unless the job's template wrote its own (template-bank.ts). */
+  bank?: QuestionBank
 }): Promise<QuestionPanelRun> {
   const reader = input.reader ?? jevReader
   const writer = input.writer === undefined ? deepSeekWriter : input.writer
-  const panelJudges = panelJudgesFor(input.judges.map((judge) => judge.judge_id))
-  const questionIds = questionIdsFor(panelJudges)
+  const bank = input.bank ?? DEFAULT_QUESTION_BANK
+  const panelJudges = panelJudgesFor(input.judges.map((judge) => judge.judge_id), bank)
+  const questionIds = questionIdsFor(panelJudges, PANEL_SCALE, bank)
 
-  const reading = await reader.read(input.material, questionIds)
-  const score = scorePanel(panelJudges, reading.answers)
+  const reading = await reader.read(input.material, questionIds, bank)
+  const score = scorePanel(panelJudges, reading.answers, PANEL_SCALE, bank)
 
-  const picks = pickReportPoints({ judges: panelJudges, score, answers: reading.answers })
+  const picks = pickReportPoints({ judges: panelJudges, score, answers: reading.answers, bank })
 
   let words: WrittenReport | null = null
   let writerLedger: Record<string, unknown>
@@ -51,7 +54,7 @@ export async function runQuestionPanel(input: {
     writerLedger = { skipped: PITCH_DECK_SCORING_CONFIG.jevQuestions.writer.enabled ? `${writer.envKey} is not set.` : 'Turned off in scoring-config.ts.' }
   } else {
     try {
-      const written = await writeReport(writer, { deckText: input.material.text, judges: panelJudges, score, answers: reading.answers, picks })
+      const written = await writeReport(writer, { deckText: input.material.text, judges: panelJudges, score, answers: reading.answers, picks, bank })
       words = written.words
       writerLedger = written.ledger
     } catch (error) {
@@ -69,6 +72,7 @@ export async function runQuestionPanel(input: {
     picks,
     words,
     evaluationDepth: input.evaluationDepth,
+    bank,
   })
 
   return {
@@ -77,7 +81,7 @@ export async function runQuestionPanel(input: {
     ledger: {
       scoring_method: 'jev-questions',
       report_contract_version: QUESTION_PANEL_REPORT_VERSION,
-      question_bank_version: QUESTION_PANEL_BANK_VERSION,
+      question_bank_version: bank.version,
       reader: {
         name: reader.name,
         model: reader.model,

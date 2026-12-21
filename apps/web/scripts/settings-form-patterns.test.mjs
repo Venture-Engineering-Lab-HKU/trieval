@@ -375,7 +375,7 @@ function accountFixture(config = {}) {
   const user = config.noUser ? null : { id: 'u1', email: 'fixture@example.invalid' }
   const profile = { full_name: 'Original', organization: 'Organization' }
   const fixture = mount('app/user/settings/page.tsx', 'default', undefined, {
-    '@/hooks/use-require-role': { useRequireRole: roles => { assert.deepEqual(roles, ['user', 'entrepreneur', 'team_admin', 'admin']); return { checking: !!config.checking, authorized: config.authorized !== false } } },
+    '@/hooks/use-require-role': { useRequireRole: roles => { assert.deepEqual(roles, ['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin']); return { checking: !!config.checking, authorized: config.authorized !== false } } },
     '@/components/layout/auth-provider': { useAuth: () => ({ user, profile, refreshProfile: async () => { refreshed++ } }) },
     '@/lib/api-client': { authFetch: async (url, options) => {
       calls.push({ url, options }); assert.equal(url, '/api/user/team-contexts'); assert.equal(options, undefined)

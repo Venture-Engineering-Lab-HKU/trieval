@@ -38,7 +38,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
   const [selectedReEvaluationProfileId, setSelectedReEvaluationProfileId] = useState(SYSTEM_PROFILE_ID)
   const [reuseReEvaluationJudges, setReuseReEvaluationJudges] = useState(true)
   const [addingVersion, setAddingVersion] = useState(false)
-  const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt-oss-120b')
+  const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('deepseek')
   const [assignmentCount, setAssignmentCount] = useState(0)
   const [pendingAiAssignmentCount, setPendingAiAssignmentCount] = useState(0)
   const [failedAssignments, setFailedAssignments] = useState<AssignmentWithJudgeLite[]>([])
