@@ -170,13 +170,24 @@ test('opportunity UI retains saved applications even while no current suggestion
   assert.match(html, /Saved applications/); assert.match(html, /Applied/); assert.match(html, /Our saved note/)
 })
 
+// Discovery's model is DeepSeek; an offline double answers in its place.
+function offlineDeepSeek(answer) {
+  class DeepSeekError extends Error {}
+  return {
+    DeepSeekError,
+    deepSeekConfigured: () => true,
+    parseJsonReply: (text) => JSON.parse(text),
+    deepSeekChat: async (request) => {
+      assert.equal(request.json, true)
+      return { content: JSON.stringify(answer()), toolCalls: [], model: 'deepseek-flash', usage: null, finishReason: 'stop' }
+    },
+  }
+}
+
 test('research uses only the fixed search endpoint, tolerates partial search failures and validates model citations', async t => {
-  const priorSearchKey = process.env.TAVILY_API_KEY, priorModelKey = process.env.GROQ_API_KEY
-  process.env.TAVILY_API_KEY = 'offline-search-fixture'; process.env.GROQ_API_KEY = 'offline-model-fixture'
-  t.after(() => {
-    if (priorSearchKey === undefined) delete process.env.TAVILY_API_KEY; else process.env.TAVILY_API_KEY = priorSearchKey
-    if (priorModelKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = priorModelKey
-  })
+  const priorSearchKey = process.env.TAVILY_API_KEY
+  process.env.TAVILY_API_KEY = 'offline-search-fixture'
+  t.after(() => { if (priorSearchKey === undefined) delete process.env.TAVILY_API_KEY; else process.env.TAVILY_API_KEY = priorSearchKey })
   let requests = 0, modelCalls = 0
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     assert.equal(url, 'https://api.tavily.com/search')
@@ -187,19 +198,19 @@ test('research uses only the fixed search endpoint, tolerates partial search fai
     return json({ results: [{ url: documents[0].url, title: documents[0].title, raw_content: documents[0].content }] })
   })
   const provider = loadWebSource('lib/workspace/submissions/growth/research-provider.ts', {
-    'groq-sdk': { __esModule: true, default: class { chat = { completions: { create: async () => { modelCalls++; return { choices: [{ message: { content: JSON.stringify(modelCalls === 1 ? context : { companies: [company()], programs: [] }) }, finish_reason: 'stop' }] } } } } } },
+    '@/lib/llm/deepseek': offlineDeepSeek(() => { modelCalls++; return modelCalls === 1 ? context : { companies: [company()], programs: [] } }),
   })
   const output = await provider.discoverCompetitors(context, V)
   assert.equal(requests, 3); assert.equal(modelCalls, 2); assert.equal(output.candidates.length, 1)
   assert.match(output.warnings.join(' '), /One search failed/)
 })
 test('all search failures reject discovery without a second model call or false empty success', async t => {
-  const priorSearchKey = process.env.TAVILY_API_KEY, priorModelKey = process.env.GROQ_API_KEY
-  process.env.TAVILY_API_KEY = 'offline'; process.env.GROQ_API_KEY = 'offline'
-  t.after(() => { if (priorSearchKey === undefined) delete process.env.TAVILY_API_KEY; else process.env.TAVILY_API_KEY = priorSearchKey; if (priorModelKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = priorModelKey })
+  const priorSearchKey = process.env.TAVILY_API_KEY
+  process.env.TAVILY_API_KEY = 'offline'
+  t.after(() => { if (priorSearchKey === undefined) delete process.env.TAVILY_API_KEY; else process.env.TAVILY_API_KEY = priorSearchKey })
   t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }))
   let modelCalls = 0
-  const provider = loadWebSource('lib/workspace/submissions/growth/research-provider.ts', { 'groq-sdk': { __esModule: true, default: class { chat = { completions: { create: async () => { modelCalls++; return { choices: [{ message: { content: JSON.stringify(context) }, finish_reason: 'stop' }] } } } } } } })
+  const provider = loadWebSource('lib/workspace/submissions/growth/research-provider.ts', { '@/lib/llm/deepseek': offlineDeepSeek(() => { modelCalls++; return context }) })
   await assert.rejects(provider.discoverCompetitors(context, V), /All web searches failed/)
   assert.equal(modelCalls, 1)
 })

@@ -352,19 +352,20 @@ test('personal default pitch template presents ten judges with none preselected 
   assert.match(text(tree), /Four parts \(Novelty, Market, Solution, Team\)/)
 })
 
-test('custom templates and custom judges say they get the older scoring', () => {
+test('custom templates and custom judges say they get a Jev panel score on their own questions', () => {
   const { submissionScoring } = loadWebSource('lib/workspace/submissions/scoring-method.ts')
   assert.equal(submissionScoring({ independent: true, defaultTemplate: true, manual: true, judgeIds: ['J101', 'J102', 'J103'] }), 'panel')
-  assert.equal(submissionScoring({ independent: true, defaultTemplate: true, manual: true, judgeIds: ['J101', 'J102', 'custom:x'] }), 'older')
-  assert.equal(submissionScoring({ independent: true, defaultTemplate: false, manual: false, judgeIds: [] }), 'older')
+  assert.equal(submissionScoring({ independent: true, defaultTemplate: true, manual: true, judgeIds: ['J101', 'J102', 'custom:x'] }), 'template')
+  assert.equal(submissionScoring({ independent: true, defaultTemplate: false, manual: false, judgeIds: [] }), 'template')
   assert.equal(submissionScoring({ independent: false, defaultTemplate: false, manual: false, judgeIds: [] }), null)
-  assert.equal(submissionScoring({ independent: false, defaultTemplate: false, manual: true, judgeIds: ['custom:x', 'J101', 'J102'] }), 'older')
+  assert.equal(submissionScoring({ independent: false, defaultTemplate: false, manual: true, judgeIds: ['custom:x', 'J101', 'J102'] }), 'template')
 })
 
-test('a custom template shows the older scoring on the judge panel', async () => {
+test('a custom template says it is scored on its own criteria', async () => {
   const c = routeFixture('user', { profiles: [{ profile_id: 'custom-profile', name: 'Custom', judge_selection: 'random', default_system_judge_ids: [], default_custom_judge_ids: [], source_type: 'custom' }] })
   const tree = await addAndCreate(c, [example()])
-  assert.match(text(tree), /older GPT scoring · not on leaderboards/)
+  assert.match(text(tree), /Jev panel score on this template\u2019s criteria and judges/)
+  assert.doesNotMatch(text(tree), /GPT/)
 })
 for (const role of ['user', 'admin']) test(role + ' manual evaluation requires at least three reviewers and accepts more', async () => {
   const c = routeFixture(role, role === 'user'

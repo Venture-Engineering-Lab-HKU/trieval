@@ -3,6 +3,7 @@ import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import type { EvaluationDepth } from '../types'
 import { QuestionPanelError, type DeckMaterial } from './jev'
 import { imageMaterial, pdfMaterial, textMaterial, withSubmitterNotes } from './material'
+import type { QuestionBank } from './bank'
 import { PANEL_PARTS, QUESTION_PANEL_BANK_VERSION } from './questions'
 import { QUESTION_PANEL_REPORT_VERSION } from './report'
 
@@ -28,26 +29,54 @@ export const QUESTION_PANEL_TEMPLATE = {
   },
 }
 
+/** A template's panel as a job records it; its bank version is filled in once the bank is written. */
+export type PanelTemplateInfo = { id: string; name: string }
+
+function templateRecord(template: PanelTemplateInfo, bank?: QuestionBank) {
+  return {
+    ...QUESTION_PANEL_TEMPLATE,
+    id: template.id,
+    version: bank?.version ?? 'template',
+    name: template.name,
+    judgeIds: bank ? bank.judges.map((judge) => judge.judgeId) : [],
+    rubricParts: bank ? bank.parts.map((part) => part.id) : [],
+    parts: bank ? bank.parts.map((part) => ({ id: part.id, name: part.name, weight: part.weight ?? null })) : [],
+    questionBank: bank?.version ?? 'template',
+  }
+}
+
 export function questionPanelModelSnapshot(input: {
   evaluationDepth: EvaluationDepth
-  configuredReviewerProvider?: string | null
+  /** Set for a template's panel; the default Pitch Deck panel leaves it out. */
+  template?: PanelTemplateInfo | null
 }): Record<string, unknown> {
   return {
     report_contract_version: QUESTION_PANEL_REPORT_VERSION,
     aggregation: 'none',
     scoring_method: 'jev-questions',
-    evaluation_template: QUESTION_PANEL_TEMPLATE,
+    evaluation_template: input.template ? templateRecord(input.template) : QUESTION_PANEL_TEMPLATE,
     deck_reader: METHOD.material.slideImages ? 'jev: pdf text + slide images' : 'jev: pdf text',
-    configured_reviewer_provider: input.configuredReviewerProvider ?? null,
     reviewer_engine: 'jev-questions',
     evaluation_depth: input.evaluationDepth,
     reviewer_provider: 'typesafe-jev',
     reviewer: METHOD.reader.model,
     writer: METHOD.writer.enabled ? METHOD.writer.model : null,
-    question_bank_version: QUESTION_PANEL_BANK_VERSION,
+    question_bank_version: input.template ? 'template' : QUESTION_PANEL_BANK_VERSION,
     // Leaderboards rank only reports made on the current scale.
     scoring_scale: METHOD.scoring.scaleVersion,
     score_max: 10,
+  }
+}
+
+/** The model snapshot once a template's bank is written: its version and parts, for reports and leaderboards. */
+export function withTemplateBank(snapshot: Record<string, unknown> | undefined, bank: QuestionBank, template: PanelTemplateInfo): Record<string, unknown> {
+  return {
+    ...(snapshot ?? {}),
+    scoring_method: 'jev-questions',
+    report_contract_version: QUESTION_PANEL_REPORT_VERSION,
+    aggregation: 'none',
+    evaluation_template: templateRecord(template, bank),
+    question_bank_version: bank.version,
   }
 }
 

@@ -149,7 +149,6 @@ Interior patterns:
 | `/admin/human-assignments` | admin | — | No | Admin form; independent reads, deck-keyed queue and shared assignment dialog (lab: menu only when `showLabs` is on) |
 | `/admin/judges` | admin | Judges | No | Admin form; library/detail and native persona editor, draft-preserving recovery |
 | `/admin/new-submission` | admin | Submissions | No | Wizard; labeled creation/setup, shared judge/progress and explicit reviewer read states |
-| `/admin/quality-lab` | admin | — | No | Lab; separate model/command/view; manual/live diagnostic policies unchanged (lab: menu only when `showLabs` is on) |
 | `/admin/quality-lab/fact-judges` | admin | — | No | Lab; separate model/command/view; fact-sheet judges behind a super-admin API switched on in its config file, not in navigation (lab: menu only when `showLabs` is on) |
 | `/admin/settings/evaluation` | admin | Settings | No | Settings; shared rubric/judge/prompt/guidance forms and independent group recovery |
 | `/admin/shortlist` | admin | — | No | Directory; labeled automatic controls, keyed recovery, semantic ranking table; server rules retained (lab: menu only when `showLabs` is on) |

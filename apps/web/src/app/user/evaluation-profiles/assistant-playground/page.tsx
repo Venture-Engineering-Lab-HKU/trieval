@@ -9,7 +9,7 @@ import { useProfilePlayground } from '@/lib/profiles/client/use-profile-playgrou
 import { ProfilePlaygroundScreen } from '@/components/assistant/surfaces/profile-editor/profile-playground-screen'
 
 export default function EvaluationProfileAssistantPlaygroundPage() {
-  const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin'])
+  const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])
   const state = useProfilePlayground(!checking && authorized)
   if (checking) return <PageLoader label="Opening assistant playground" />
   if (!authorized) return null

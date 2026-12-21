@@ -8,7 +8,7 @@ import {
   validateVisualPromptTemplate,
   type EffectiveEvaluationSettings,
 } from '@/lib/profiles/settings-manager'
-import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
+import { effectiveLLMProvider } from '@/lib/llm/llm-providers'
 import type { EvaluationMetric, Judge } from '@/lib/types'
 
 export type VersionStatus = 'draft' | 'active' | 'archived'
@@ -578,7 +578,7 @@ export async function getUserEffectiveEvaluationSettings(input: {
       evaluation_prompt_template: prompt?.prompt_template || fallback.evaluation_prompt_template,
       visual_analysis_prompt_template: prompt?.visual_prompt_template || fallback.visual_analysis_prompt_template,
       guidance_prompt: prompt?.guidance_prompt || fallback.guidance_prompt || '',
-      default_llm_provider: fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
+      default_llm_provider: effectiveLLMProvider(fallback.default_llm_provider),
     }
   }
 
@@ -587,7 +587,7 @@ export async function getUserEffectiveEvaluationSettings(input: {
       evaluation_metrics: teamSettings.evaluation_metrics,
       evaluation_prompt_template: teamSettings.evaluation_prompt_template,
       visual_analysis_prompt_template: teamSettings.visual_analysis_prompt_template,
-      default_llm_provider: teamSettings.default_llm_provider || DEFAULT_LLM_PROVIDER,
+      default_llm_provider: effectiveLLMProvider(teamSettings.default_llm_provider),
       guidance_prompt: teamSettings.guidance_prompt || '',
       rejection_reasons: [],
     }

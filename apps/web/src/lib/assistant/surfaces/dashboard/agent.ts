@@ -1,4 +1,5 @@
 import { dashboardAssistantSystemPrompt } from '@/lib/assistant/surfaces/dashboard/instructions'
+import { DEEPSEEK_CONFIG, deepSeekConfigured, deepSeekText } from '@/lib/llm/deepseek'
 import { withOpikSpan } from '@/lib/observability/opik'
 import { traceTextSummary } from '@/lib/observability/redaction'
 import type { Message, RunInput, RunResponse } from '@/lib/assistant/runtime/state'
@@ -11,11 +12,6 @@ const DASHBOARD_ROUTES = [
   { label: 'Evaluation profiles', path: '/user/evaluation-profiles' },
   { label: 'Account settings', path: '/user/settings' },
 ]
-
-const GROQ_MODELS = [
-  'openai/gpt-oss-120b',
-  'openai/gpt-oss-20b',
-] as const
 
 function assistantMessage(content: string): Message {
   return {
@@ -61,56 +57,34 @@ function renderDashboardContext(input: RunInput) {
   }, null, 2)
 }
 
-async function callGroq(input: RunInput) {
-  const { default: Groq } = await import('groq-sdk')
-  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
-  const configured = process.env.WORKSPACE_ASSISTANT_GROQ_MODEL?.trim()
-  const models = GROQ_MODELS.some((model) => model === configured)
-    ? [configured as typeof GROQ_MODELS[number], ...GROQ_MODELS.filter((model) => model !== configured)]
-    : [...GROQ_MODELS]
-
-  let lastError: unknown = null
-  for (const [index, model] of models.entries()) {
-    try {
-      const response = await withOpikSpan({
-        name: 'assistant.dashboard.llm',
-        type: 'llm',
-        provider: 'groq',
-        model,
-        input: {
-          message: traceTextSummary(input.message, 400),
-          history_count: input.history.length,
-          visible_state: input.surfaceContext.visibleState || {},
-        },
-        metadata: {
-          surface: 'dashboard',
-          attempt_index: index + 1,
-        },
-        output: (value) => ({ answer: traceTextSummary(value, 600) }),
-      }, () => groq.chat.completions.create({
-        model,
-        messages: [
-          { role: 'system', content: dashboardAssistantSystemPrompt },
-          { role: 'user', content: renderDashboardContext(input) },
-        ],
-        temperature: 0.2,
-        max_tokens: 900,
-      }).then((completion) => completion.choices[0]?.message?.content?.trim() || ''))
-
-      if (response) return response
-    } catch (error) {
-      lastError = error
-      console.warn('[dashboard-assistant] model attempt failed', error)
-    }
+async function callDeepSeek(input: RunInput) {
+  try {
+    const response = await withOpikSpan({
+      name: 'assistant.dashboard.llm',
+      type: 'llm',
+      provider: 'deepseek',
+      model: DEEPSEEK_CONFIG.model,
+      input: {
+        message: traceTextSummary(input.message, 400),
+        history_count: input.history.length,
+        visible_state: input.surfaceContext.visibleState || {},
+      },
+      metadata: { surface: 'dashboard' },
+      output: (value) => ({ answer: traceTextSummary(value, 600) }),
+    }, () => deepSeekText([
+      { role: 'system', content: dashboardAssistantSystemPrompt },
+      { role: 'user', content: renderDashboardContext(input) },
+    ], { temperature: 0.2, maxTokens: 900 }))
+    if (response) return response
+  } catch (error) {
+    console.warn('[dashboard-assistant] model attempt failed', error)
   }
-
-  if (lastError) return dashboardFallback(input)
   return dashboardFallback(input)
 }
 
 export async function runDashboardAgent(input: RunInput): Promise<RunResponse> {
-  const content = process.env.GROQ_API_KEY
-    ? await callGroq(input)
+  const content = deepSeekConfigured()
+    ? await callDeepSeek(input)
     : dashboardFallback(input)
 
   return {

@@ -553,7 +553,7 @@ test('thin route preserves its exact role list; presentation owns no transport/S
     ts.forEachChild(node, visit)
   }
   visit(ast)
-  assert.deepEqual(roles, [['user', 'entrepreneur', 'team_admin', 'admin']])
+  assert.deepEqual(roles, [['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin']])
   assert.doesNotMatch(route, /authFetch|useState|supabase/)
   for (const file of ['profile-editor-screen', 'profile-rubric-section', 'profile-instructions-section', 'profile-judges-section', 'profile-details-section', 'profile-editor-dialogs']) {
     const source = readFileSync(new URL(`../src/components/settings/profiles/${file}.tsx`, import.meta.url), 'utf8')

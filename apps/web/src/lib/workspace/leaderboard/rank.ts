@@ -6,6 +6,7 @@ import {
   type LeaderboardDeck,
   type LeaderboardEntry,
   type LeaderboardJudgeScore,
+  type LeaderboardPart,
   type LeaderboardReport,
   type LeaderboardRow,
   type NotRankedReason,
@@ -43,6 +44,17 @@ export function isPanelReport(report: LeaderboardReport): boolean {
 }
 
 const round2 = (value: number) => Math.round(value * 100) / 100
+
+/** The score columns of a ranked report: the template's criteria, or the four default parts. */
+export function reportParts(report: LeaderboardReport): LeaderboardPart[] {
+  const saved = one(report.evaluation_jobs)?.template_parts
+  const parts = Array.isArray(saved)
+    ? saved.flatMap((part) => typeof part?.id === 'string' && part.id
+      ? [{ id: part.id, label: typeof part.name === 'string' && part.name.trim() ? part.name.trim() : part.id }]
+      : [])
+    : []
+  return parts.length ? parts : LEADERBOARD_PARTS.map((part) => ({ ...part }))
+}
 
 /** Ranks rows by panel score (ties share a rank), then backers, then name. */
 export function rankRows<T extends Omit<LeaderboardRow, 'rank' | 'tied'>>(rows: T[]): Array<T & { rank: number; tied: boolean }> {
@@ -89,6 +101,9 @@ export function buildLeaderboard(input: {
   }
 
   const ranked: Array<Omit<LeaderboardRow, 'rank' | 'tied'>> = []
+  // Columns in order of first appearance, newest report first, so a team that
+  // changed template shows its current criteria first.
+  const columns = new Map<string, LeaderboardPart>()
   const notRanked: NotRankedRow[] = []
   const tracks = new Set<string>()
 
@@ -112,7 +127,9 @@ export function buildLeaderboard(input: {
     }
 
     const scores = judgeScores.get(panel.report_id) ?? []
-    const parts = Object.fromEntries(LEADERBOARD_PARTS.map(({ id }) => [id, score(panel.criteria_averages?.[id])])) as LeaderboardRow['parts']
+    const reportColumns = reportParts(panel)
+    for (const part of reportColumns) if (!columns.has(part.id)) columns.set(part.id, part)
+    const parts = Object.fromEntries(reportColumns.map(({ id }) => [id, score(panel.criteria_averages?.[id])])) as LeaderboardRow['parts']
     ranked.push({
       startupId: deck.team_id,
       startup,
@@ -133,6 +150,7 @@ export function buildLeaderboard(input: {
 
   const order: Record<NotRankedReason, number> = { scoring: 0, failed: 1, 'older-method': 2, 'not-scored': 3 }
   return {
+    parts: columns.size ? [...columns.values()] : LEADERBOARD_PARTS.map((part) => ({ ...part })),
     rows: rankRows(ranked),
     notRanked: notRanked.sort((left, right) => order[left.reason] - order[right.reason] || left.startup.localeCompare(right.startup)),
     tracks: [...tracks].sort((left, right) => left.localeCompare(right)),

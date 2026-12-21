@@ -1,29 +1,25 @@
 import { EVALUATION_TEXT_LIMIT } from './constants'
 
 /**
- * How the default Pitch Deck panel (the 10 default judges) is scored.
+ * How every submission is scored: the Jev question panel.
  *
- * - 'jev-questions': Jev (TypeSafe) reads the deck's text and slide images once
- *   and answers the 20 shared questions plus each judge's own questions. Code
- *   turns the answers into each judge's scores on four rubric parts (Novelty,
- *   Market, Solution, Team). DeepSeek then writes each judge's comment and the
- *   recommendations; it never sets a score. Production method since 15 Dec 2026.
- * - 'shared-evidence': GPT-6 Luna reads the PDF three times per rubric category
- *   and code scores the 10 judges from that one shared reading. The production
- *   method until 15 Dec 2026, kept intact so it can be switched back on.
+ * Jev (TypeSafe) reads the deck's text and slide images once and answers the
+ * shared questions plus each judge's own questions. Code turns the answers into
+ * each judge's scores on the rubric parts. DeepSeek writes each judge's comment
+ * and the recommendations; it never sets a score. Production method since
+ * 15 Dec 2026, and the only one since 21 Dec 2026.
  *
- * Custom profiles and custom judges are not affected: they keep the direct
- * material reviewer either way.
+ * The default Pitch Deck template uses the tested bank (20 shared questions,
+ * four parts, 10 default judges). Any other template gets a bank DeepSeek
+ * writes once from its criteria and judges (question-panel/template-bank.ts).
  */
-export type PitchDeckScoringMethod = 'jev-questions' | 'shared-evidence'
+export type PitchDeckScoringMethod = 'jev-questions'
 
 // Every setting of pitch deck scoring lives here. Nothing in this file is
 // secret: API keys are the only values read from the environment, and this
 // file only names them.
 export const PITCH_DECK_SCORING_CONFIG = {
-  // THE SWITCH. To go back to the previous production scoring, change this to
-  // 'shared-evidence'. New evaluations use the method named here; a finished
-  // report, and a retry of an existing job, keep the method the job started with.
+  // Saved on each job, so a finished report keeps the method it was made with.
   method: 'jev-questions' as PitchDeckScoringMethod,
 
   // Settings of the 'jev-questions' method, as tested on 2026-12-14
@@ -145,6 +141,7 @@ export const EVALUATION_QUEUE_CONFIG = {
   staleAfterMinutes: 10,
   // A worker starts new evaluations only in its first this-many seconds, so
   // that each one can finish inside the 300 s function limit. Jev evaluations
-  // take about 20 s; the old GPT method up to about 4 minutes.
+  // take about 20 s, plus up to a minute once while a new template's questions
+  // are written.
   startNewForSeconds: 60,
 } as const

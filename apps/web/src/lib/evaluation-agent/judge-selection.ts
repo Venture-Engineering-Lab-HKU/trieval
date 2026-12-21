@@ -221,6 +221,32 @@ export async function incrementReviewerWorkloads(db: SupabaseClient, reviewers: 
   }
 }
 
+/**
+ * The judges a template names, as a job would load them: system judges by id
+ * and the owner's own custom judges (custom:<id>). Unknown or archived ones
+ * are left out. Used to write a template's questions when it is saved.
+ */
+export async function loadTemplateJudges(db: SupabaseClient, ownerUserId: string, judgeIds: readonly string[]): Promise<Judge[]> {
+  const ids = Array.from(new Set(judgeIds)).filter(Boolean)
+  const systemIds = ids.filter((id) => !id.startsWith('custom:'))
+  const customIds = ids.filter((id) => id.startsWith('custom:')).map((id) => id.replace(/^custom:/, ''))
+  const [system, custom] = await Promise.all([
+    systemIds.length
+      ? db.from('judges').select('*').in('judge_id', systemIds).neq('status', 'archived')
+      : Promise.resolve({ data: [], error: null }),
+    customIds.length
+      ? db.from('custom_judges').select('*').in('custom_judge_id', customIds).eq('owner_user_id', ownerUserId).neq('status', 'archived')
+      : Promise.resolve({ data: [], error: null }),
+  ])
+  if (system.error) throw new Error(system.error.message)
+  if (custom.error) throw new Error(custom.error.message)
+  const byId = new Map([
+    ...((system.data || []) as Partial<Judge>[]).map((judge) => normalizeJudge(judge)),
+    ...((custom.data || []) as Record<string, unknown>[]).map((judge) => normalizeCustomJudge(judge)),
+  ].map((judge) => [judge.judge_id, judge]))
+  return ids.map((id) => byId.get(id)).filter((judge): judge is Judge => Boolean(judge))
+}
+
 export async function selectReviewers(input: {
   db: SupabaseClient
   teamId: string

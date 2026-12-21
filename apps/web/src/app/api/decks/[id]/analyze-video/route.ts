@@ -16,14 +16,12 @@ export async function POST(
 
     const body = await request.json().catch(() => ({}))
     const force = body?.force === true
-    const whisperProvider = body?.whisper_provider === 'openai' ? 'openai' : undefined
     const model = typeof body?.model === 'string' ? body.model : undefined
 
     const { runVideoPipeline } = await import('@/lib/media/video-pipeline')
     const result = await runVideoPipeline(deckId, auth.supabase, {
       force,
       model,
-      whisperProvider,
     })
 
     return NextResponse.json({

@@ -25,7 +25,7 @@ const actor = (role = 'user', roles) => ({ userId: 'user-1', profile: profile(ro
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props))
 const files = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)])
 const pages = files(path.join(sourceRoot, 'app')).filter(file => file.endsWith('/page.tsx'))
-const LAB_ROUTES = ['/admin/human-assignments', '/admin/comparison-groups', '/admin/analytics', '/admin/shortlist', '/admin/experiments', '/admin/quality-lab', '/admin/gemini-pdf-lab']
+const LAB_ROUTES = ['/admin/human-assignments', '/admin/comparison-groups', '/admin/analytics', '/admin/shortlist', '/admin/experiments', '/admin/quality-lab/fact-judges', '/admin/gemini-pdf-lab']
 const routePath = file => '/' + path.relative(path.join(sourceRoot, 'app'), path.dirname(file)).replaceAll(path.sep, '/').replace(/^\.$/, '')
 
 for (const role of ['super_admin', 'admin', 'team_admin', 'user', 'evaluator', 'entrepreneur']) {
@@ -68,7 +68,7 @@ test('review requests depend on capability evidence and never become a platform 
 })
 
 test('every existing page has an explicit shell context and contextual active destination, except the admin redirect', () => {
-  assert.equal(pages.length, 48)
+  assert.equal(pages.length, 47)
   for (const file of pages) {
     const pathname = routePath(file)
     const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'), true)
@@ -99,7 +99,7 @@ test('the durable coverage matrix accounts for every page and matches actor/cont
 
 test('all former primary destinations remain reachable with labs on; creation becomes a contextual action', () => {
   const admin = model.navigationModel('/admin/submissions', actor('super_admin'), false, true)
-  assert.deepEqual(new Set([...admin.items.map(item => item.href), admin.creationHref]), new Set(['/admin/new-submission', '/admin/submissions', '/user/teams', '/admin/comparison-groups', '/admin/users', '/admin/judges', '/admin/human-assignments', '/admin/analytics', '/admin/experiments', '/admin/quality-lab', '/admin/gemini-pdf-lab', '/admin/settings/evaluation', '/admin/shortlist']))
+  assert.deepEqual(new Set([...admin.items.map(item => item.href), admin.creationHref]), new Set(['/admin/new-submission', '/admin/submissions', '/user/teams', '/admin/comparison-groups', '/admin/users', '/admin/judges', '/admin/human-assignments', '/admin/analytics', '/admin/experiments', '/admin/quality-lab/fact-judges', '/admin/gemini-pdf-lab', '/admin/settings/evaluation', '/admin/shortlist']))
   assert.deepEqual(admin.groups.map(group => group.label), ['Operations', 'Configuration', 'Assessment', 'Research', 'Diagnostics'])
   assert.ok(!admin.items.some(item => item.href === admin.creationHref))
 })

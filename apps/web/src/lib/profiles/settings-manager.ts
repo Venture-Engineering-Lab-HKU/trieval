@@ -5,7 +5,7 @@ import {
   missingEvaluatorPromptPlaceholders,
 } from '../evaluation/prompt-template'
 import { getVenturePitchReviewMetrics, isLegacyVenturePitchReviewMetricSet } from './default-venture-profile'
-import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '../llm/llm-providers'
+import { DEFAULT_LLM_PROVIDER, effectiveLLMProvider, isKnownLLMProvider } from '../llm/llm-providers'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -119,7 +119,7 @@ export async function getEffectiveEvaluationSettings(
       evaluation_metrics: resolveEvaluationMetrics(sourceMetrics),
       evaluation_prompt_template: hasLegacyMetrics ? defaults.evaluation_prompt_template : adminSettings.evaluation_prompt_template,
       visual_analysis_prompt_template: hasLegacyMetrics ? defaults.visual_analysis_prompt_template : adminSettings.visual_analysis_prompt_template,
-      default_llm_provider: adminSettings.default_llm_provider || DEFAULT_LLM_PROVIDER,
+      default_llm_provider: effectiveLLMProvider(adminSettings.default_llm_provider),
       guidance_prompt: adminSettings.guidance_prompt || '',
       rejection_reasons: hasLegacyMetrics ? [] : activeRubricGroup?.rejection_reasons ?? [],
     }
@@ -133,7 +133,7 @@ export async function getEffectiveEvaluationSettings(
         evaluation_metrics: resolveEvaluationMetrics(fallback.evaluation_metrics),
         evaluation_prompt_template: hasLegacyMetrics ? defaults.evaluation_prompt_template : fallback.evaluation_prompt_template,
         visual_analysis_prompt_template: hasLegacyMetrics ? defaults.visual_analysis_prompt_template : fallback.visual_analysis_prompt_template,
-        default_llm_provider: fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
+        default_llm_provider: effectiveLLMProvider(fallback.default_llm_provider),
         guidance_prompt: fallback.guidance_prompt || '',
         rejection_reasons: [],
       }
@@ -144,7 +144,7 @@ export async function getEffectiveEvaluationSettings(
     evaluation_metrics: resolveEvaluationMetrics(defaults.evaluation_metrics),
     evaluation_prompt_template: defaults.evaluation_prompt_template,
     visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
-    default_llm_provider: defaults.default_llm_provider || DEFAULT_LLM_PROVIDER,
+    default_llm_provider: effectiveLLMProvider(defaults.default_llm_provider),
     guidance_prompt: defaults.guidance_prompt || '',
     rejection_reasons: [],
   }
@@ -625,11 +625,8 @@ export async function getEffectiveCohortEvaluationSettings(
         systemSettings?.visual_analysis_prompt_template ??
         defaults.visual_analysis_prompt_template
 
-  const llmProvider =
-    (cohortSettings as { default_llm_provider?: LLMProvider } | null)?.default_llm_provider ??
-    systemSettings?.default_llm_provider ??
-    defaults.default_llm_provider ??
-    DEFAULT_LLM_PROVIDER
+  // Saved providers are read as DeepSeek, the only one left.
+  const llmProvider = effectiveLLMProvider()
 
   const guidancePrompt =
     (cohortSettings as { guidance_prompt?: string } | null)?.guidance_prompt ??

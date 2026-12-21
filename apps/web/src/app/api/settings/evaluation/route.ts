@@ -7,7 +7,7 @@ import {
   validatePromptTemplate,
   validateVisualPromptTemplate,
 } from '@/lib/profiles/settings-manager'
-import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '@/lib/llm/llm-providers'
+import { effectiveLLMProvider, isKnownLLMProvider } from '@/lib/llm/llm-providers'
 import { EvaluationMetric, LLMProvider } from '@/lib/types'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
       metrics: settings?.evaluation_metrics || [],
       promptTemplate: settings?.evaluation_prompt_template || '',
       visualPromptTemplate: settings?.visual_analysis_prompt_template || '',
-      defaultLlmProvider: settings?.default_llm_provider || DEFAULT_LLM_PROVIDER,
+      defaultLlmProvider: effectiveLLMProvider(settings?.default_llm_provider),
       guidancePrompt: settings?.guidance_prompt || '',
       activeRubricGroupId: (adminSettings as (typeof adminSettings & { active_rubric_group_id?: string }) | null)?.active_rubric_group_id ?? null,
       judgePool: judgePool || [],
@@ -174,7 +174,7 @@ export async function PUT(request: NextRequest) {
       metrics: updatedSettings?.evaluation_metrics,
       promptTemplate: updatedSettings?.evaluation_prompt_template,
       visualPromptTemplate: updatedSettings?.visual_analysis_prompt_template,
-      defaultLlmProvider: updatedSettings?.default_llm_provider,
+      defaultLlmProvider: effectiveLLMProvider(updatedSettings?.default_llm_provider),
       guidancePrompt: updatedSettings?.guidance_prompt || '',
       activeRubricGroupId: (updatedAdmin as (typeof updatedAdmin & { active_rubric_group_id?: string }) | null)?.active_rubric_group_id ?? null,
       judgePool: updatedJudgePool || [],

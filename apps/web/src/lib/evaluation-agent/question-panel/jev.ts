@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
+import { bankQuestion, DEFAULT_QUESTION_BANK, type QuestionBank } from './bank'
 import { QUESTION_PANEL_GUIDE } from './questions'
-import { panelQuestion, type JevAnswer, type PanelAnswers } from './scoring'
+import type { JevAnswer, PanelAnswers } from './scoring'
 
 // Jev (TypeSafe's typed decision model) reads the deck once and answers every
 // question independently, with a probability per answer level. One request per
@@ -63,10 +64,18 @@ export function apiKey(name: string): string | undefined {
   return process.env[name]?.trim() || undefined
 }
 
-export function jevQuestions(questionIds: readonly string[]) {
+/** A template's questions are about its subject ("Answer from what the climate infographic actually shows"). */
+export function questionGuide(bank: QuestionBank): string {
+  return bank === DEFAULT_QUESTION_BANK || bank.subject === DEFAULT_QUESTION_BANK.subject
+    ? QUESTION_PANEL_GUIDE
+    : QUESTION_PANEL_GUIDE.replace('pitch deck', bank.subject)
+}
+
+export function jevQuestions(questionIds: readonly string[], bank: QuestionBank = DEFAULT_QUESTION_BANK) {
+  const guide = questionGuide(bank)
   return Object.fromEntries(questionIds.map((id) => {
-    const question = panelQuestion(id)
-    return [id, { type: 'score', instructions: `${question.question} ${QUESTION_PANEL_GUIDE}`, criteria: [...question.levels] }]
+    const question = bankQuestion(bank, id)
+    return [id, { type: 'score', instructions: `${question.question} ${guide}`, criteria: [...question.levels] }]
   }))
 }
 
@@ -75,7 +84,7 @@ function imageRef(image: SlideImage): string {
 }
 
 /** The request body and the headers that turn on long decks and images (no key). */
-export function jevRequest(material: DeckMaterial, questionIds: readonly string[]) {
+export function jevRequest(material: DeckMaterial, questionIds: readonly string[], bank: QuestionBank = DEFAULT_QUESTION_BANK) {
   const state: Record<string, unknown> = {}
   const assets: Record<string, { type: 'image'; format: SlideImage['format']; data_base64: string }> = {}
   if (material.text.trim()) state.pitch_deck_text = material.text
@@ -93,7 +102,7 @@ export function jevRequest(material: DeckMaterial, questionIds: readonly string[
     'TypeSafe-Danger-Zone-Long-Context': 'true',
   }
   if (material.slides.length) headers['TypeSafe-Danger-Zone-Images'] = 'true'
-  const body: Record<string, unknown> = { model: READER.model, state, questions: jevQuestions(questionIds) }
+  const body: Record<string, unknown> = { model: READER.model, state, questions: jevQuestions(questionIds, bank) }
   if (material.slides.length) body.assets = assets
   return { body, headers }
 }
@@ -103,13 +112,13 @@ function rounded(value: number): number {
 }
 
 /** Per question: probabilities normalised, the most likely level (a tie goes to the lower one) and the value 0 to 1. */
-export function parseJevAnswers(payload: unknown, questionIds: readonly string[]): { answers: PanelAnswers; refused: string[] } {
+export function parseJevAnswers(payload: unknown, questionIds: readonly string[], bank: QuestionBank = DEFAULT_QUESTION_BANK): { answers: PanelAnswers; refused: string[] } {
   const raw = (payload as { answers?: unknown } | null)?.answers
   const all = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {}
   const answers: PanelAnswers = {}
   const refused: string[] = []
   for (const id of questionIds) {
-    const levels = panelQuestion(id).levels.length
+    const levels = bankQuestion(bank, id).levels.length
     const answer = all[id] as { type?: unknown; probabilities?: unknown; confidence?: unknown } | undefined
     const given = answer?.type === 'score' && answer.probabilities && typeof answer.probabilities === 'object'
       ? answer.probabilities as Record<string, unknown>
@@ -156,17 +165,17 @@ export type JevReader = {
   model: string
   envKey: string
   configured: () => boolean
-  read: (material: DeckMaterial, questionIds: readonly string[]) => Promise<JevReading>
+  read: (material: DeckMaterial, questionIds: readonly string[], bank?: QuestionBank) => Promise<JevReading>
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /** `send` is fetch; tests pass a double. Retries rate limits, overload, timeouts and server errors. */
 export function createJevReader(send: typeof fetch = (input, init) => fetch(input, init), sleep = wait): JevReader {
-  async function once(material: DeckMaterial, questionIds: readonly string[]) {
+  async function once(material: DeckMaterial, questionIds: readonly string[], bank: QuestionBank) {
     const key = apiKey(READER.apiKeyEnv)
     if (!key) throw new QuestionPanelError(`${READER.apiKeyEnv} is not set, so Jev cannot score this deck`)
-    const { body, headers } = jevRequest(material, questionIds)
+    const { body, headers } = jevRequest(material, questionIds, bank)
     let response: Response
     try {
       response = await send(READER.url, {
@@ -185,7 +194,7 @@ export function createJevReader(send: typeof fetch = (input, init) => fetch(inpu
       throw new QuestionPanelError(`Jev request failed (HTTP ${status}): ${detail}`, retryable, retryAfter(response))
     }
     const payload: unknown = await response.json().catch(() => null)
-    const { answers, refused } = parseJevAnswers(payload, questionIds)
+    const { answers, refused } = parseJevAnswers(payload, questionIds, bank)
     if (!Object.keys(answers).length) throw new QuestionPanelError('Jev answered none of the questions', true)
     const served = (payload as { model?: unknown } | null)?.model
     return { answers, refused, model: typeof served === 'string' && served ? served : READER.model, usage: usageOf(payload) }
@@ -196,11 +205,11 @@ export function createJevReader(send: typeof fetch = (input, init) => fetch(inpu
     model: READER.model,
     envKey: READER.apiKeyEnv,
     configured: () => Boolean(apiKey(READER.apiKeyEnv)),
-    async read(material, questionIds) {
+    async read(material, questionIds, bank = DEFAULT_QUESTION_BANK) {
       let lastError: unknown = null
       for (let attempt = 1; attempt <= READER.maxAttempts; attempt += 1) {
         try {
-          return { ...(await once(material, questionIds)), attempts: attempt }
+          return { ...(await once(material, questionIds, bank)), attempts: attempt }
         } catch (error) {
           lastError = error
           if (!(error instanceof QuestionPanelError) || !error.retryable || attempt === READER.maxAttempts) break

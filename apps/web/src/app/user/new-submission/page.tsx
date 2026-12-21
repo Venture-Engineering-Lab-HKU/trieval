@@ -33,7 +33,6 @@ import {
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
 import { DEFAULT_PITCH_DECK_JUDGE_IDS } from '@/lib/profiles/default-pitch-judges'
 import { SUBMISSION_SCORING_TEXT, submissionScoring } from '@/lib/workspace/submissions/scoring-method'
-import { PITCH_DECK_SCORING_CONFIG } from '@/lib/evaluation-agent/scoring-config'
 
 type JudgeOption = {
   reviewer_id: string
@@ -167,8 +166,8 @@ export default function UserNewSubmissionPage() {
   )
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
   const usesDefaultPitchTemplate = selectedTeamId === 'independent' && selectedProfile.profile_id === SYSTEM_PROFILE_ID
-  // The default template runs the Jev question panel (scoring-config.ts): 10 judges, 4 parts, one panel score.
-  const jevPanelTemplate = usesDefaultPitchTemplate && PITCH_DECK_SCORING_CONFIG.method === 'jev-questions'
+  // The default template runs the tested Jev questions (scoring-config.ts): 10 judges, 4 parts, one panel score.
+  const jevPanelTemplate = usesDefaultPitchTemplate
   const scoring = submissionScoring({ independent: selectedTeamId === 'independent', defaultTemplate: usesDefaultPitchTemplate, manual: judgeSelection === 'manual', judgeIds: selectedJudgeIds })
   const independentJudgePool = useMemo(() => {
     if (selectedTeamId !== 'independent' || selectedProfileJudgeIds.length === 0) return judges
@@ -834,17 +833,13 @@ export default function UserNewSubmissionPage() {
                 label: 'Set up evaluation',
                 detail: jevPanelTemplate
                   ? 'Jev reads the deck once; each judge scores it from their own questions.'
-                  : usesDefaultPitchTemplate
-                  ? 'Your selected judges score the same shared evidence through their own review profiles.'
-                  : 'The configured judges score the same evidence using your active rubric.',
+                  : 'Jev reads the deck once; each judge scores it from questions written for your rubric and judges.',
               },
               {
                 label: 'Report',
                 detail: jevPanelTemplate
                   ? 'You get a panel score, each judge\u2019s score on four parts, strengths, concerns and fixes.'
-                  : usesDefaultPitchTemplate
-                  ? 'You get judge-owned category scores, evidence, reasoning, concerns, and actions without a panel aggregate.'
-                  : 'You get the report defined by the active evaluation profile.',
+                  : 'You get a panel score, each judge\u2019s score on your criteria, strengths, concerns and fixes.',
               },
             ]}
           />
@@ -879,8 +874,6 @@ export default function UserNewSubmissionPage() {
                     <p className="mt-3 text-sm font-semibold leading-5 text-muted-foreground">
                       {jevPanelTemplate
                         ? 'Four parts (Novelty, Market, Solution, Team), scored by each judge from their own questions, then one panel score.'
-                        : usesDefaultPitchTemplate
-                        ? 'Five rubrics, scored separately by each judge. Every judge reads the same shared evidence through their own lens.'
                         : selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
                     </p>
                     <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-3">
@@ -1005,7 +998,7 @@ export default function UserNewSubmissionPage() {
           <div className="mt-5">
             <SubmissionWizardFooter status={judgeSelection === 'manual' && selectedJudgeIds.length < 3
               ? `${selectedJudgeIds.length} judges selected · choose ${3 - selectedJudgeIds.length} more to continue`
-              : `${judgeSelection === 'manual' ? selectedJudgeIds.length : independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${jevPanelTemplate ? ' on 4 parts' : usesDefaultPitchTemplate ? ' in 5 rubrics' : ''}`}>
+              : `${judgeSelection === 'manual' ? selectedJudgeIds.length : independentJudgePool.length || judges.length} judges will each score ${shelfItems.length} submission${shelfItems.length === 1 ? '' : 's'}${jevPanelTemplate ? ' on 4 parts' : ''}`}>
               <Button type="button" variant="outline" onClick={() => setPhase('form')}>Back</Button>
               <Button type="button" variant="outline" onClick={goToSubmission}>Skip for now</Button>
               <Button

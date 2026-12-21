@@ -1,10 +1,11 @@
-# Jev question panel: default Pitch Deck scoring
+# Jev question panel: how every submission is scored
 
 Since 2026-12-15 the default Pitch Deck panel (the ten default judges `J101`–`J110`
-with the built-in Pitch Deck rubric) is scored by the **Jev question panel**. The
-previous method, [shared evidence](judge-owned-pitch-agent.md), is kept intact and
-can be switched back on in one line. Custom rubrics, custom judges and custom
-profiles are not affected by either method.
+with the built-in Pitch Deck rubric) is scored by the **Jev question panel**, and
+since 2026-12-21 every template is too: Jev reads, code scores, DeepSeek writes.
+No GPT or OpenAI model is used anywhere. The previous method,
+[shared evidence](judge-owned-pitch-agent.md), was removed on 2026-12-21; reports
+it made are still read.
 
 The method is the one tested on the ten human-graded cohort-4 decks on 2026-12-14
 (project files `judge-experiment/2026-12-14-final-result`). On those decks the
@@ -65,10 +66,32 @@ Unanswered questions count for nothing; the rest of their half is reweighted.
 | `src/components/evaluation/panel-report.tsx` | The report page's summary-first view. |
 | `question-panel/run.ts`, `job.ts` | One deck end to end; job snapshot and material. |
 
-`job-runner.ts` picks the method recorded on the job: a job made under
-`'jev-questions'` carries `scoring_method: 'jev-questions'` in its model snapshot;
-jobs without it use the shared-evidence path. A retry therefore always reruns the
-method its job started with, and switching the config never changes a saved report.
+Every job carries `scoring_method: 'jev-questions'` in its model snapshot. A job
+of the removed method that is retried is scored again on the default panel.
+
+## Templates
+
+A template other than the default one (its own criteria or its own judges) is
+scored the same way, on questions written for it (`question-panel/template-bank.ts`):
+
+- **Criteria.** The default rubric, or the four parts with equal weights, keeps the
+  tested shared questions. The four parts with other weights keep them too and use
+  the template's weights. Any other criteria: DeepSeek writes 2–5 fact questions per
+  criterion, in the tested bank's style, and each criterion takes its weight's
+  share of every judge's score.
+- **Judges.** A default judge, or an unchanged copy of one, on default criteria keeps
+  its tested questions. Any other judge: DeepSeek writes 4–8 questions of the judge's
+  own (each under one criterion) and rates each shared question critical, important,
+  minor or ignore (9/3/1/0).
+- **Written once.** Replies are cached by content in `jev_question_cache`
+  (migration 59): the same criteria and judge always get the same questions. Saving
+  a template writes them after the reply (`/api/user/evaluation-profiles`, `after()`),
+  and a job writes any that are missing before Jev reads the deck. When several
+  jobs of a batch write at once, the first stored reply wins, so every deck of the
+  batch is scored on the same questions.
+- **Saved on the job.** The job's `evaluation_profile_snapshot.question_set` keeps
+  the whole bank it used and `model_snapshot.evaluation_template` its criteria, so
+  retries, reports and leaderboard columns use the same ones.
 
 ## Saved report
 
@@ -107,17 +130,6 @@ Everything is in `scoring-config.ts`. Only keys come from the environment:
   message rather than silently using another method.
 - `DEEPSEEK_API_KEY` (optional): the writer. Without it the scores are unchanged
   and the words are plain answers.
-
-## Switch back to the previous method
-
-In `src/lib/evaluation-agent/scoring-config.ts` set
-
-```ts
-method: 'shared-evidence' as PitchDeckScoringMethod,
-```
-
-New evaluations then use GPT-6 Luna's shared evidence again (needs
-`OPENAI_API_KEY`). Nothing else changes and no data migration is needed.
 
 ## Try it without the app
 

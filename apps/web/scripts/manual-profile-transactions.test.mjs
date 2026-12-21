@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { before, beforeEach, after, test } from 'node:test'
+import { createRequire } from 'node:module'
 import { loadWebSource } from './test-support/load-web-source.mjs'
+
+const nextServer = createRequire(import.meta.url)('next/server')
+const afterTasks = []
 
 // Execute real PostgreSQL SQL/PLpgSQL with PGlite, entirely in memory. Auth and
 // unrelated prerequisite tables are fixtures; this is not a deployed RLS/JWT or
@@ -327,7 +331,10 @@ function route(client, authResponse) {
   const settings = loadWebSource('lib/profiles/settings-manager.ts', { '@supabase/supabase-js': { createClient: () => ({}) } })
   const preflight = loadWebSource('lib/profiles/profile-write-preflight.ts', { './settings-manager': settings })
   return loadWebSource('app/api/user/evaluation-profiles/route.ts', {
-    '@/lib/server-auth': { requireRole: async () => authResponse || ({ user: { id: A }, supabase: client }) },
+    '@/lib/server-auth': { requireRole: async () => authResponse || ({ user: { id: A }, supabase: client }), createServiceRoleClient: () => null },
+    // Writing the template's questions after the reply is covered in jev-question-panel.test.mjs.
+    '@/lib/evaluation-agent/question-panel/template-job': { prepareTemplateQuestions: async () => 'skipped' },
+    'next/server': { ...nextServer, after: (task) => { afterTasks.push(task) } },
     '@/lib/profiles/manual-profile-write': manual,
     '@/lib/profiles/profile-write-preflight': preflight,
     '@/lib/profiles/evaluation-profiles': constants,
@@ -336,8 +343,10 @@ function route(client, authResponse) {
 }
 const request = value => new Request('https://app.invalid/api/user/evaluation-profiles', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: typeof value === 'string' ? value : JSON.stringify(value) })
 test('the actual API commits the complete editor payload through exactly one transactional write call', async () => {
-  const f = sdk(A); const response = await route(f.client).POST(request(body()))
+  const f = sdk(A); afterTasks.length = 0; const response = await route(f.client).POST(request(body()))
   assert.equal(response.status, 200); assert.equal(f.calls.length, 1)
+  // A save also writes the template's questions, after the reply.
+  assert.equal(afterTasks.length, 1)
   const { profile } = await response.json()
   assert.equal(profile.owner_user_id, A); assert.equal((await snapshot()).custom_judges.length, 3)
 })

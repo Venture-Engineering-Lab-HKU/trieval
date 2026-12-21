@@ -1,9 +1,6 @@
-export type ProductionReviewerEngine = 'gemini-strict' | 'legacy'
+// Every evaluation scores on the Jev question panel (scoring-config.ts).
+export type ProductionReviewerEngine = 'jev-questions'
 
 export function resolveProductionReviewerEngine(): ProductionReviewerEngine {
-  return 'gemini-strict'
-}
-
-export function isGeminiProductionReviewerEnabled() {
-  return resolveProductionReviewerEngine() !== 'legacy'
+  return 'jev-questions'
 }

@@ -10,7 +10,7 @@ import type { ComparisonClient } from './client'
 import { comparisonClient } from './browser-client'
 import { comparisonQueueSummary, comparisonPdfItems, uniqueQueueAdditions, hasTeamName, isQueueItemPending } from './queue'
 
-const DEFAULT_PROVIDER: LLMProvider = 'openai-gpt-oss-120b'
+const DEFAULT_PROVIDER: LLMProvider = 'deepseek'
 
 type Props = {
   authorized: boolean
