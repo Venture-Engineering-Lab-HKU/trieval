@@ -1,6 +1,7 @@
 'use client'
 
-import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
+import Link from 'next/link'
+import { FileText, Loader2, PanelsTopLeft, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -56,7 +57,10 @@ export function SystemEvaluationSettingsScreen({
   return <SettingsPageShell>
     <SettingsHero eyebrow="Super Admin" title="System defaults"
       description="Manage the default rubric, evaluation prompts, and global guidance that users inherit when they start a new evaluation or create custom copies."
-      actions={<Button type="button" variant="outline" onClick={onReset} disabled={saving}><RotateCcw className="size-4" />Reset to defaults</Button>} />
+      actions={<>
+        <Button asChild variant="outline"><Link href="/user/evaluation-profiles"><PanelsTopLeft className="size-4" />Templates</Link></Button>
+        <Button type="button" variant="outline" onClick={onReset} disabled={saving}><RotateCcw className="size-4" />Reset to defaults</Button>
+      </>} />
     <SettingsWorkspace sidebar={<SettingsSidebar>
       {[
         { key: 'rubric' as const, label: 'Default Rubric', description: 'Scoring criteria and weights', icon: <SlidersHorizontal className="size-4" /> },
