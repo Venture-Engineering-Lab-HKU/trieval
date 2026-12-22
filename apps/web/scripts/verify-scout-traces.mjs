@@ -58,6 +58,7 @@ const scoringFiles = {
   'pdf.js worker': fromPdfParse.resolve('pdfjs-dist/legacy/build/pdf.worker.mjs'),
   '@napi-rs/canvas': path.join(path.dirname(fromPdfParse.resolve('@napi-rs/canvas/package.json')), 'index.js'),
 }
+const sharpEntry = path.join(realpathSync(path.join(webRoot, 'node_modules/sharp')), 'lib/index.js')
 for (const route of scoringRoutes) {
   const traceFile = path.join(webRoot, '.next/server/app/api', route, 'route.js.nft.json')
   const trace = JSON.parse(readFileSync(traceFile, 'utf8'))
@@ -65,6 +66,11 @@ for (const route of scoringRoutes) {
   for (const [label, file] of Object.entries(scoringFiles)) {
     assert.ok(files.has(file), `/api/${route}: missing ${label} (${file})`)
   }
+  // Pictures from an uploaded image or a PowerPoint deck are scaled with sharp
+  // (lib/media/reader-picture.ts). It needs its own code and the native
+  // library built for the machine the function runs on.
+  assert.ok(files.has(sharpEntry), `/api/${route}: missing sharp (${sharpEntry})`)
+  assert.ok([...files].some(file => /@img[+/]sharp-[a-z0-9-]+[\\/].*\.node$/.test(file)), `/api/${route}: missing sharp's native library`)
   console.log(`[scoring-build] /api/${route}: PDF reading files verified`)
 }
 

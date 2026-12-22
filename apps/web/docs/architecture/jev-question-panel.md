@@ -152,14 +152,18 @@ text has, so the report writer finds quotes and slide numbers the same way.
 - A PowerPoint deck is stored as a document with `content_type = 'pdf'`; its
   address ends in `.pptx` and its first bytes are a zip, and the readers go by
   those (`isPptxUrl`, `isZip`). No database change was needed.
-- Pictures are never decoded here. `@napi-rs/canvas` 0.1.80 ends the process on
-  some damaged pictures (15 of 224 cut or corrupted test pictures), so a picture
-  is only measured in plain code (`lib/media/picture-check.ts`) and passed on.
+- Pictures from someone's file are never decoded with `@napi-rs/canvas`: 0.1.80
+  ends the process on some damaged pictures (15 of 224 cut or corrupted test
+  pictures). They go through `lib/media/reader-picture.ts`, which uses sharp
+  (766 damaged and odd pictures, no crash) and returns nothing for a picture
+  that does not decode.
 - Jev takes a picture only when each side is 300 to 1568 pixels (measured:
   256 and 1569 are refused with "Invalid image dimensions", which fails the
-  whole request). Pictures outside that, over 3 MB each, or past 12 MB in all
-  are left out and the report's notes say so. A picture repeated across the
-  deck (a logo) is left out.
+  whole request). A picture outside that is scaled to fit; one that already
+  fits is passed on as it is. This also covers a single uploaded image, which
+  before 22 December 2026 failed scoring when it was larger than 1568 pixels.
+- At most 40 pictures and 12 MB in all are sent per deck; a picture under 160
+  pixels on a side (an icon) or repeated across the deck (a logo) is left out.
 - The old `.ppt` format, Keynote and OpenDocument files are refused with a
   message that says to save as `.pptx` or PDF.
 

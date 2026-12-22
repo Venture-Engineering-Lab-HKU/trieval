@@ -1,10 +1,9 @@
 // Measures a PNG or JPEG taken from someone's file, in plain code, without
-// decoding it. Trieval never hands such a picture to the image library:
-// @napi-rs/canvas (0.1.80) ends the whole process on some damaged pictures
-// instead of failing (found 22 December 2026 with cut and corrupted test
-// pictures), and no check of the headers was enough to prevent it. This says
-// whether a picture looks whole and how big it is, so icons and broken
-// pictures can be left out of what the deck reader is sent.
+// decoding it: enough to tell an icon from a picture, and to pass a picture
+// that already fits the deck reader straight through. Anything that has to be
+// decoded goes to lib/media/reader-picture.ts (sharp), never to
+// @napi-rs/canvas, which ends the whole process on some damaged pictures
+// (found 22 December 2026; no check of the headers was enough to prevent it).
 
 export const PICTURE_LIMITS = {
   maxSide: 16_000,

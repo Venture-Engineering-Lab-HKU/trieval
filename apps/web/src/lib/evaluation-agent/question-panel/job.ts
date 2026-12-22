@@ -101,7 +101,7 @@ export async function questionPanelMaterial(input: {
     return withSubmitterNotes(await pptxMaterial(input.bytes), input.submitterNotes)
   }
   if (input.bytes && document) return withSubmitterNotes(await pdfMaterial(input.bytes), input.submitterNotes)
-  if (input.bytes && input.mimeType?.startsWith('image/')) return withSubmitterNotes(imageMaterial(input.bytes, input.mimeType), input.submitterNotes)
+  if (input.bytes && input.mimeType?.startsWith('image/')) return withSubmitterNotes(await imageMaterial(input.bytes, input.mimeType), input.submitterNotes)
   if (input.text?.trim()) return withSubmitterNotes(textMaterial(input.text), input.submitterNotes)
   throw new QuestionPanelError('No readable material was found for this submission.')
 }

@@ -1,5 +1,6 @@
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
 import { checkedPictureSize } from '@/lib/media/picture-check'
+import { readerPicture } from '@/lib/media/reader-picture'
 import { PptxError, pptxPageText, readPptx, type PptxDeck } from '@/lib/media/pptx'
 import { QuestionPanelError, shortMessage, type DeckMaterial, type SlideImage } from './jev'
 
@@ -97,21 +98,14 @@ export async function pdfMaterial(pdfBytes: Uint8Array): Promise<DeckMaterial> {
   }
 }
 
-// Pictures from a PowerPoint deck go to Jev as they are, never decoded here.
-// The image library (@napi-rs/canvas 0.1.80) ends the whole process on some
-// damaged pictures instead of failing: 15 of 224 cut or corrupted test
-// pictures did so on 22 December 2026, even after their headers were checked.
-// A process that dies takes the scoring job with it, so a picture from
-// someone's file is only measured (lib/media/picture-check.ts, plain code) and
-// passed on. That is also how a single uploaded image is read (imageMaterial).
+// Pictures from someone's file are made to fit what Jev accepts by
+// lib/media/reader-picture.ts (sharp), never by the canvas library used for
+// PDF pages above: canvas ends the whole process on some damaged pictures (15
+// of 224 cut or corrupted test pictures on 22 December 2026), and a process
+// that dies takes the scoring job with it.
 const PPTX_PICTURES = {
-  // Jev takes a picture only when each side is within these (measured against
-  // Jev on 22 December 2026: 300 and 1568 accepted, 256 and 1569 refused with
-  // "Invalid image dimensions", which fails the whole request). A picture is
-  // not resized here, so one outside this is left out; the text is still read.
-  minSidePx: 300,
-  maxSidePx: 1568,
-  maxPictureBytes: 3 * 1024 * 1024,
+  // Smaller than this on either side is an icon or a logo, not content.
+  minSourceSidePx: 160,
   // All pictures of one deck together; a PDF's 40 rendered slides are about this much.
   maxTotalBytes: 12 * 1024 * 1024,
 } as const
@@ -140,20 +134,22 @@ export async function pptxMaterial(pptxBytes: Uint8Array): Promise<DeckMaterial>
     const keyOf = (data: Uint8Array) => `${data.length}:${Buffer.from(data.subarray(0, 64)).toString('hex')}:${Buffer.from(data.subarray(Math.max(0, data.length - 64))).toString('hex')}`
     for (const slide of deck.slides) for (const picture of slide.pictures) uses.set(keyOf(picture.data), (uses.get(keyOf(picture.data)) ?? 0) + 1)
     const repeatedPast = Math.max(2, Math.floor(deck.slides.length / 4))
-    let total = 0, wrongSize = 0, overBudget = 0
+    let total = 0, left = 0
     for (const slide of deck.slides) {
       for (const picture of slide.pictures) {
         if ((uses.get(keyOf(picture.data)) ?? 0) > repeatedPast) continue
         const size = checkedPictureSize(picture.data, picture.mimeType)
-        if (!size || size.width < PPTX_PICTURES.minSidePx || size.height < PPTX_PICTURES.minSidePx) continue
-        if (size.width > PPTX_PICTURES.maxSidePx || size.height > PPTX_PICTURES.maxSidePx || picture.data.length > PPTX_PICTURES.maxPictureBytes) { wrongSize += 1; continue }
-        if (slides.length >= MATERIAL.maxSlides || total + picture.data.length > PPTX_PICTURES.maxTotalBytes) { overBudget += 1; continue }
-        total += picture.data.length
-        slides.push({ slide: slide.number, format: picture.mimeType === 'image/png' ? 'png' : 'jpg', data: picture.data })
+        if (size && (size.width < PPTX_PICTURES.minSourceSidePx || size.height < PPTX_PICTURES.minSourceSidePx)) continue
+        if (slides.length >= MATERIAL.maxSlides) { left += 1; continue }
+        const fitted = await readerPicture(picture.data, picture.mimeType)
+        // A picture that cannot be read is left out without a note: the text is what counts.
+        if (!fitted) continue
+        if (total + fitted.data.length > PPTX_PICTURES.maxTotalBytes) { left += 1; continue }
+        total += fitted.data.length
+        slides.push({ slide: slide.number, format: fitted.format, data: fitted.data })
       }
     }
-    const left = wrongSize + overBudget
-    if (left) notes.push(`${left} ${left === 1 ? 'picture was' : 'pictures were'} too large for the reader and ${left === 1 ? 'was' : 'were'} left out; all the text was sent.`)
+    if (left) notes.push(`Only the first ${slides.length} pictures were sent; all the text was sent.`)
   }
 
   if (!slides.length && text.length < MATERIAL.minTextCharactersWithoutSlides) {
@@ -162,10 +158,16 @@ export async function pptxMaterial(pptxBytes: Uint8Array): Promise<DeckMaterial>
   return { text, slides, pageCount: deck.slides.length, notes }
 }
 
-/** One uploaded image: Jev reads the picture itself. */
-export function imageMaterial(bytes: Uint8Array, mimeType: string): DeckMaterial {
-  const format: SlideImage['format'] = mimeType.includes('png') ? 'png' : mimeType.includes('webp') ? 'webp' : 'jpg'
-  return { text: '', slides: [{ slide: 1, format, data: bytes }], pageCount: 1, notes: [] }
+/**
+ * One uploaded image: Jev reads the picture itself. An image larger or smaller
+ * than Jev accepts is scaled for the reading (the stored file is untouched);
+ * before 22 December 2026 such an image failed with "Invalid image dimensions".
+ */
+export async function imageMaterial(bytes: Uint8Array, mimeType: string): Promise<DeckMaterial> {
+  const fitted = await readerPicture(bytes, mimeType)
+  if (!fitted) throw new QuestionPanelError('This image could not be read, so it cannot be scored. Upload it again as a PNG or JPG, or as a PDF.')
+  const notes = fitted.resized ? [`The image was scaled to ${fitted.width} by ${fitted.height} pixels for reading; the uploaded file is unchanged.`] : []
+  return { text: '', slides: [{ slide: 1, format: fitted.format, data: fitted.data }], pageCount: 1, notes }
 }
 
 /** Material that is already text, such as a video pitch's transcript summary. */

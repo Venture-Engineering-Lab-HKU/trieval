@@ -160,7 +160,7 @@ function jpeg(width, height, scanBytes = 200) {
   return Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 2, ...frame, 0xff, 0xda, 0, 4, 1, 2, ...new Array(scanBytes).fill(9), 0xff, 0xd9])
 }
 
-test('a picture is measured in plain code and never decoded; broken or absurd ones give no size', () => {
+test('a picture is measured in plain code; broken or absurd ones give no size', () => {
   assert.deepEqual(checkedPictureSize(png(1280, 720), 'image/png'), { width: 1280, height: 720 })
   assert.deepEqual(checkedPictureSize(jpeg(1024, 576), 'image/jpeg'), { width: 1024, height: 576 })
   // The cases that ended the process when handed to the image library on 22 December 2026.
@@ -173,30 +173,67 @@ test('a picture is measured in plain code and never decoded; broken or absurd on
   assert.equal(checkedPictureSize(png(400, 300), 'image/gif'), null)
 })
 
-test('pictures go to the reader as they are, only at a size it accepts; the rest are left out and said so', async () => {
+// Real pictures, made here: the reader path decodes them (with sharp), so structure alone is not enough.
+const sharp = (await import('sharp')).default
+const realPicture = (width, height, format = 'png') => sharp({ create: { width, height, channels: 3, background: { r: 20, g: 90, b: 60 } } })[format]().toBuffer().then(buffer => new Uint8Array(buffer))
+const sizeOf = async data => { const { width, height, format } = await sharp(data).metadata(); return [width, height, format] }
+const { readerPicture, readerTargetSize } = loadWebSource('lib/media/reader-picture.ts')
+
+test('a picture is scaled to what the deck reader accepts: each side 300 to 1568 pixels', () => {
+  const target = (width, height) => { const size = readerTargetSize(width, height); return [size.width, size.height, size.padded] }
+  assert.deepEqual(target(1280, 720), [1280, 720, false])
+  assert.deepEqual(target(1600, 900), [1568, 882, false])
+  assert.deepEqual(target(4000, 2250), [1568, 882, false])
+  assert.deepEqual(target(1024, 4000), [401, 1568, false])
+  // Too small is scaled up; a long strip is set on white to reach the minimum.
+  assert.deepEqual(target(200, 200), [300, 300, false])
+  assert.deepEqual(target(1024, 200), [1536, 300, false])
+  assert.deepEqual(target(8192, 100), [1568, 300, true])
+})
+
+test('an uploaded image of any size can be scored: large ones are scaled for the reading, the file itself is not changed', async () => {
+  const fits = await realPicture(1280, 720)
+  const same = await questionPanelMaterial({ mimeType: 'image/png', bytes: fits })
+  assert.deepEqual([same.slides.length, same.slides[0].format, [...same.slides[0].data].length, same.notes], [1, 'png', fits.length, []])
+  assert.deepEqual(same.slides[0].data, fits)
+  // The fault found on 22 December 2026: an image over 1568 pixels was refused by the reader and the job failed.
+  const large = await questionPanelMaterial({ mimeType: 'image/jpeg', bytes: await realPicture(3000, 2000, 'jpeg') })
+  assert.deepEqual(await sizeOf(large.slides[0].data), [1568, 1045, 'jpeg'])
+  assert.deepEqual(large.notes, ['The image was scaled to 1568 by 1045 pixels for reading; the uploaded file is unchanged.'])
+  assert.deepEqual(await sizeOf((await questionPanelMaterial({ mimeType: 'image/png', bytes: await realPicture(200, 200) })).slides[0].data), [300, 300, 'jpeg'])
+  assert.deepEqual(await sizeOf((await questionPanelMaterial({ mimeType: 'image/webp', bytes: await realPicture(900, 600, 'webp') })).slides[0].data), [900, 600, 'jpeg'])
+  await assert.rejects(questionPanelMaterial({ mimeType: 'image/png', bytes: Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]) }), /This image could not be read, so it cannot be scored/)
+  // A picture that only looks whole is not passed on: the reader would refuse the whole request.
+  assert.equal(await readerPicture(png(1280, 720), 'image/png'), null)
+})
+
+test('pictures in a PowerPoint deck reach the reader at a size it accepts; icons and broken ones are left out', async () => {
   const filler = Array.from({ length: 8 }, (_, index) => `Customer ${index + 1} signed a paid pilot worth HK$${(index + 1) * 40}k in 2026`)
-  const names = ['fits.png', 'fits.jpg', 'toolarge.png', 'icon.png', 'broken.png']
+  const names = ['fits.png', 'photo.jpeg', 'large.png', 'icon.png', 'broken.png']
+  const fits = await realPicture(1280, 720)
   const withPictures = deck({
     'ppt/slides/slide1.xml': slide(shape('title', 'The ask') + shape(null, ...filler) + names.map((_, index) => `<p:pic><p:blipFill><a:blip r:embed="rId${index + 1}"/></p:blipFill></p:pic>`).join('')),
-    'ppt/slides/_rels/slide1.xml.rels': rels(names.map((name, index) => [`rId${index + 1}`, 'image', `../media/${name.replace('fits.jpg', 'fits.jpeg')}`])),
-    'ppt/media/fits.png': png(1280, 720), 'ppt/media/fits.jpeg': jpeg(1568, 300), 'ppt/media/toolarge.png': png(1600, 900), 'ppt/media/icon.png': png(120, 120), 'ppt/media/broken.png': Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]),
+    'ppt/slides/_rels/slide1.xml.rels': rels(names.map((name, index) => [`rId${index + 1}`, 'image', `../media/${name}`])),
+    'ppt/media/fits.png': fits, 'ppt/media/photo.jpeg': await realPicture(4000, 2250, 'jpeg'), 'ppt/media/large.png': await realPicture(1600, 900),
+    'ppt/media/icon.png': await realPicture(120, 120), 'ppt/media/broken.png': Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]),
   })
   const material = await questionPanelMaterial({ mimeType: pptx.PPTX_MIME_TYPE, bytes: new Uint8Array(withPictures) })
-  // Slide 2 as presented holds the pictures; the bytes are the file's own, untouched.
-  assert.deepEqual(material.slides.map(item => [item.slide, item.format, item.data.length]), [[2, 'png', png(1280, 720).length], [2, 'jpg', jpeg(1568, 300).length]])
-  assert.deepEqual([...material.slides[0].data], [...png(1280, 720)])
-  assert.equal(material.notes.at(-1), '1 picture was too large for the reader and was left out; all the text was sent.')
+  // Slide 2 as presented holds the pictures. The one that fits is the file's own bytes; the others are scaled.
+  assert.deepEqual(material.slides.map(item => [item.slide, item.format]), [[2, 'png'], [2, 'jpg'], [2, 'jpg']])
+  assert.deepEqual(material.slides[0].data, fits)
+  assert.deepEqual([await sizeOf(material.slides[1].data), await sizeOf(material.slides[2].data)], [[1568, 882, 'jpeg'], [1568, 882, 'jpeg']])
+  assert.equal(material.notes.length, 2)
 })
 
 test('a logo or background repeated across the deck is not sent as content', async () => {
-  const logo = png(600, 400), body = Array.from({ length: 4 }, (_, index) => `Point ${index + 1}: revenue grew to HK$${index + 2}M with 40 paying customers in 2026`)
-  const files = { '[Content_Types].xml': '<Types/>', 'ppt/presentation.xml': '<p:presentation/>', 'ppt/media/logo.png': logo, 'ppt/media/chart.png': png(800, 500) }
+  const logo = await realPicture(600, 400), chart = await realPicture(800, 500), body = Array.from({ length: 4 }, (_, index) => `Point ${index + 1}: revenue grew to HK$${index + 2}M with 40 paying customers in 2026`)
+  const files = { '[Content_Types].xml': '<Types/>', 'ppt/presentation.xml': '<p:presentation/>', 'ppt/media/logo.png': logo, 'ppt/media/chart.png': chart }
   for (let index = 1; index <= 8; index += 1) {
     files[`ppt/slides/slide${index}.xml`] = slide(shape('title', `Slide ${index}`) + shape(null, ...body) + '<p:pic><p:blipFill><a:blip r:embed="rId1"/></p:blipFill></p:pic>' + (index === 3 ? '<p:pic><p:blipFill><a:blip r:embed="rId2"/></p:blipFill></p:pic>' : ''))
     files[`ppt/slides/_rels/slide${index}.xml.rels`] = rels([['rId1', 'image', '../media/logo.png'], ['rId2', 'image', '../media/chart.png']])
   }
   const material = await questionPanelMaterial({ mimeType: pptx.PPTX_MIME_TYPE, bytes: new Uint8Array(zip(files)) })
-  assert.deepEqual(material.slides.map(item => [item.slide, item.data.length]), [[3, png(800, 500).length]])
+  assert.deepEqual(material.slides.map(item => [item.slide, item.data.length]), [[3, chart.length]])
   assert.equal(material.pageCount, 8)
 })
 
