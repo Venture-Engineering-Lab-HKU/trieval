@@ -65,14 +65,11 @@ for `/user`. Actual shell visibility is actor-driven, not an authorization grant
 derived from a URL: a platform actor on a user URL still has admin navigation;
 unknown profiles have no protected links. Footer “Yes” means eligible **below
 768px only**. Public and admin contexts never have that personal footer.
-Review-request highlighting assumes positive capability evidence; the link can
-be absent/unavailable without changing that route's existing access rules.
-
-Menu (17 December 2026): five items per role. Admin: Submissions, Teams
-(`/user/teams`, the competition workspace; `/admin/teams` pages stay active
-under it), Users, Judges, Settings. Personal: Workspace, Submissions, Teams,
-My reviews, Settings (Templates live under Settings), plus Review requests only
-with capability evidence. Lab pages (Active “—”) keep their URLs and access
+Menu (22 December 2026, owner feedback on the live redesign): one menu for
+everyone, each destination with its own item and always shown: Home, Teams,
+Submissions, Reviews, Review requests, Templates, Settings. A system admin also
+has the Admin group: Users, All teams, System (Judges and All submissions are
+linked from System). No menu item depends on a network read. Lab pages (Active “—”) keep their URLs and access
 rules; they join the menu only when `showLabs` is on in
 `src/lib/workspace/navigation/config.ts`.
 
@@ -163,9 +160,9 @@ Interior patterns:
 | `/submit/[token]` | public | — | No | Public founder submit link (no account): one PDF, private replace link |
 | `/auth/signup` | public | — | No | Public auth |
 | `/user` | personal | Home | Yes | Home; the managed team closing soonest, one place to score a deck, what needs you, other teams and latest reports; independent source recovery |
-| `/user/evaluation-profiles` | personal | Settings | No | Templates list and editor (Scoring parts, Judges, Questions) with the native Scout drawer |
-| `/user/evaluation-profiles/assistant-playground` | personal | Settings | No | Editor sandbox; scoped read recovery, local-only patch/reset and native Scout drawer |
-| `/user/human-review` | personal | Reviews | Yes | Review management; independent read states, shared assignment dialog/status; approval commands retained |
+| `/user/evaluation-profiles` | personal | Templates | No | Templates list and editor (Scoring parts, Judges, Questions) with the native Scout drawer |
+| `/user/evaluation-profiles/assistant-playground` | personal | Templates | No | Editor sandbox; scoped read recovery, local-only patch/reset and native Scout drawer |
+| `/user/human-review` | personal | Review requests | Yes | Review management; independent read states, shared assignment dialog/status; approval commands retained |
 | `/user/new-submission` | personal | Submissions | No | One page: add decks, how to score, one button; then one progress row per deck |
 | `/user/reviews` | personal | Reviews | Yes | Review list (to do, done); shared error/retry states |
 | `/user/reviews/[id]` | personal | Reviews | No | Review reading/form; labeled rubric/feedback, native decision, draft/final actions |

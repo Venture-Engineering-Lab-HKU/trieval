@@ -1,5 +1,16 @@
 # TriEval web design: preservation and approval contract
 
+## Menu correction — 22 December 2026 (owner feedback on the live redesign)
+
+The owner tried the live redesign and said Reviews, Review requests and
+Templates were easier to reach when each was separate: "why are you making
+things complicated by putting things inside other things?" The menu is now
+Home, Teams, Submissions, Reviews, Review requests, Templates, Settings, each
+always shown (no item waits on a network read). Settings holds only your
+details and password; the Templates page no longer has a Settings breadcrumb.
+Rule going forward: a destination people use gets its own menu item; do not
+fold one page inside another to shorten the menu.
+
 ## Owner-approved redesign — 21 December 2026 (owner's UI/UX thread)
 
 The owner reviewed four rounds of mockups (the "Trieval redesign mockups"
