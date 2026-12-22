@@ -95,7 +95,7 @@ test('the build keeps the parts LibreOffice needs to open a deck and drops only 
 
 // ─── The route ────────────────────────────────────────────────────────────────
 
-function routeFixture({ signedIn = true, available = true, sourceSize = 1000, convert, competition = { cohort_id: COHORT }, uploadError = null } = {}) {
+function routeFixture({ signedIn = true, available = true, sourceSize = 1000, convert, competition = { cohort_id: COHORT, status: 'active', submission_opens_at: null, submission_closes_at: null }, uploadError = null } = {}) {
   const events = []
   const storage = {
     download: async path => { events.push(['download', path]); return sourceSize === null ? { data: null, error: { message: 'not found' } } : { data: { size: sourceSize, arrayBuffer: async () => new Uint8Array([80, 75, 3, 4]).buffer }, error: null } },
@@ -105,14 +105,16 @@ function routeFixture({ signedIn = true, available = true, sourceSize = 1000, co
   class PresentationPdfError extends Error { constructor(reason, message) { super(message); this.reason = reason } }
   const route = loadWebSource('app/api/decks/convert/route.ts', {
     '@/lib/server-auth': {
-      createServiceRoleClient: () => ({ storage: { from: bucket => { assert.equal(bucket, 'pitch-decks'); return storage } } }),
+      createServiceRoleClient: () => ({
+        storage: { from: bucket => { assert.equal(bucket, 'pitch-decks'); return storage } },
+        from: table => { assert.equal(table, 'cohorts'); return { select: () => ({ eq: (column, token) => { assert.equal(column, 'submit_token'); return { maybeSingle: async () => { events.push(['competition', token]); return { data: competition, error: null } } } } }) } },
+      }),
       requireRole: async (_request, roles) => { events.push(['auth', roles.length]); return signedIn ? { user: { id: 'u1' } } : { response: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }) } },
     },
     '@/lib/media/presentation-pdf': {
       PresentationPdfError, PRESENTATION_PDF: { maxInputBytes: 60 * 1024 * 1024 }, presentationPdfAvailable: () => available,
       presentationToPdf: async (bytes, extension) => { events.push(['convert', bytes.length, extension]); if (convert) return convert(PresentationPdfError); return { pdf: new Uint8Array(500), pages: 14, ms: 1200, firstUse: false } },
     },
-    '@/lib/workspace/competition/submit-server': { readCompetition: async (_db, token) => { events.push(['competition', token]); return competition } },
   })
   const post = body => route.POST(new NextRequest('https://trieval.example/api/decks/convert', { method: 'POST', body: JSON.stringify(body) }))
   return { post, events }
@@ -146,7 +148,9 @@ test('a founder converts only a file uploaded through their own submit link, wit
   assert.deepEqual(fixture.events.map(event => event[0]), ['competition', 'download', 'convert', 'upload'])
   // Another team's folder, a signed-in person's folder, a PDF, a bad or unknown link: nothing is read or written.
   const other = `competition-submissions/22222222-2222-4222-8222-222222222222/1766390000000-0123456789abcdef.pptx`
-  for (const [body, status, options] of [[{ path: other, token: TOKEN }, 400], [{ path: USER_PATH, token: TOKEN }, 400], [{ path: FOUNDER_PATH.replace('.pptx', '.pdf'), token: TOKEN }, 400], [{ path: FOUNDER_PATH, token: 'short' }, 404], [{ path: FOUNDER_PATH, token: TOKEN }, 404, { competition: null }]]) {
+  for (const [body, status, options] of [[{ path: other, token: TOKEN }, 400], [{ path: USER_PATH, token: TOKEN }, 400], [{ path: FOUNDER_PATH.replace('.pptx', '.pdf'), token: TOKEN }, 400], [{ path: FOUNDER_PATH, token: 'short' }, 404], [{ path: FOUNDER_PATH, token: TOKEN }, 404, { competition: null }],
+    // A team that has stopped taking decks converts nothing.
+    [{ path: FOUNDER_PATH, token: TOKEN }, 409, { competition: { cohort_id: COHORT, status: 'active', submission_opens_at: null, submission_closes_at: '2020-01-01T00:00:00Z' } }]]) {
     const refused = routeFixture(options)
     assert.equal((await refused.post(body)).status, status, JSON.stringify(body))
     assert.ok(!refused.events.some(event => ['auth', 'download', 'convert', 'upload'].includes(event[0])))

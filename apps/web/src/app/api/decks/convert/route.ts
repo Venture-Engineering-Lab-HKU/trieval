@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { PresentationPdfError, presentationPdfAvailable, presentationToPdf, PRESENTATION_PDF } from '@/lib/media/presentation-pdf'
-import { isToken, isUploadPath } from '@/lib/workspace/competition/rules'
-import { readCompetition } from '@/lib/workspace/competition/submit-server'
+import { competitionState, isToken, isUploadPath } from '@/lib/workspace/competition/rules'
 import { DECK_BUCKET, convertedPdfPath, isUserDeckPath, presentationExtension } from '@/lib/workspace/presentation-convert'
 
 // POST { path, token? }: turns a PowerPoint deck that is already in storage
@@ -10,7 +9,10 @@ import { DECK_BUCKET, convertedPdfPath, isUserDeckPath, presentationExtension } 
 //
 // This is the only route that carries LibreOffice (about 200 MB, prepared by
 // scripts/prepare-libreoffice.mjs and listed in next.config.ts). Everything
-// else asks this route, so no other function grows.
+// else asks this route, so no other function grows. For the same reason this
+// file must import nothing that leads to the scoring code (PDF reading, the
+// image tools): with those it passed Vercel's 250 MB limit on the first try.
+// scripts/verify-scout-traces.mjs checks both.
 //
 // Who may ask: a signed-in person, for a file in one of the upload folders; or
 // a founder on a team's submit link, for a file uploaded through that link.
@@ -31,8 +33,13 @@ export async function POST(request: NextRequest) {
   // Who is asking, and are they allowed to ask for this file?
   if (body.token !== undefined) {
     if (!db) return NextResponse.json({ error: 'Submissions are unavailable right now.' }, { status: 503 })
-    const row = isToken(body.token) ? await readCompetition(db, body.token).catch(() => null) : null
+    // The team behind the link, read here rather than through submit-server (which leads to the scoring code).
+    const found = isToken(body.token)
+      ? await db.from('cohorts').select('cohort_id, status, submission_opens_at, submission_closes_at').eq('submit_token', body.token).maybeSingle()
+      : null
+    const row = found && !found.error ? found.data as { cohort_id: string; status: string | null; submission_opens_at: string | null; submission_closes_at: string | null } | null : null
     if (!row) return NextResponse.json({ error: 'This submit link is not valid.' }, { status: 404 })
+    if (competitionState({ status: row.status, opensAt: row.submission_opens_at, closesAt: row.submission_closes_at }) !== 'open') return NextResponse.json({ error: 'Submissions are closed.' }, { status: 409 })
     if (typeof body.path !== 'string' || !isUploadPath(body.path, row.cohort_id) || !presentationExtension(body.path)) return NextResponse.json({ error: 'Upload your deck again.' }, { status: 400 })
   } else {
     const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin', 'super_admin'])

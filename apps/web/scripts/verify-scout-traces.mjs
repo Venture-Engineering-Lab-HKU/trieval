@@ -89,6 +89,9 @@ if (existsSync(path.join(loDir, 'lo.pack.br'))) {
   assert.ok([...convert].some(file => file.startsWith(path.join(loDir, 'static/syslib') + path.sep)), '/api/decks/convert: missing the system libraries')
   assert.ok([...convert].some(file => file.startsWith(path.join(loDir, 'static/fonts') + path.sep)), '/api/decks/convert: missing the fonts')
   for (const route of scoringRoutes) assert.ok(![...traced(route)].some(file => file.startsWith(loDir + path.sep)), `/api/${route}: must not carry LibreOffice`)
+  // With LibreOffice the convert route is about 220 MB of Vercel's 250 MB; the scoring libraries would push it over.
+  const heavy = [...convert].filter(file => /node_modules[\\/](?:\.pnpm[\\/])?(?:pdf-parse|pdfjs-dist|@napi-rs|sharp|@img)/.test(file))
+  assert.equal(heavy.length, 0, `/api/decks/convert must not import the scoring code; it carries ${heavy.length} files such as ${heavy[0]}`)
   const manifest = JSON.parse(readFileSync(path.join(loDir, 'manifest.json'), 'utf8'))
   console.log(`[convert-build] /api/decks/convert: LibreOffice ${manifest.version} verified (${manifest.packedMb} MB packed, ${manifest.staticMb} MB of libraries and fonts)`)
 } else {
