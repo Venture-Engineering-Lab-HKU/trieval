@@ -44,7 +44,7 @@ export function createTeamSubmissionClient({ request, storage, now = Date.now }:
 
     async createVersion(deckId: string, draft: { name: string; notes: string; file: File }) {
       const contentType = resolveFileContentType(draft.file)
-      if (contentType !== 'pdf' && contentType !== 'image') throw new Error('Choose a PDF or image file')
+      if (contentType !== 'pdf' && contentType !== 'image') throw new Error('Choose a PDF, PowerPoint (.pptx) or image file')
       const extension = draft.file.name.split('.').pop() || (contentType === 'image' ? 'png' : 'pdf')
       const baseName = draft.file.name.replace(`.${extension}`, '')
       const uploads = createUploadAttempt(storage)

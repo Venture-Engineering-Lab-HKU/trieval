@@ -211,7 +211,7 @@ export function useAdminResults({ deckId, authorized, autoGenerateRequested, nav
       return
     }
     if (!branchFile) {
-      toast.error('Choose a PDF or image file')
+      toast.error('Choose a PDF, PowerPoint (.pptx) or image file')
       return
     }
 

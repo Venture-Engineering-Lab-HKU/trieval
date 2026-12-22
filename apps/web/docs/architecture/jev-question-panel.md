@@ -138,3 +138,32 @@ pnpm run smoke:jev-question-panel public/examples/blossomtech.pdf
 ```
 
 Scores one PDF with the real providers and no database (about $0.004).
+
+## PowerPoint decks (22 December 2026)
+
+A `.pptx` deck is read as it is, with no converter (`src/lib/media/pptx.ts`,
+`pptxMaterial` in `question-panel/material.ts`). Jev gets each slide's text in
+presentation order, its speaker notes, the numbers behind its charts, and the
+pictures placed on it. The text carries the same `-- 3 of 18 --` lines a PDF's
+text has, so the report writer finds quotes and slide numbers the same way.
+
+- Slides are not drawn: layout, shapes and drawings are not seen. Text alone
+  ranked decks the same as text with slide images in the 2026-12-14 test (0.98).
+- A PowerPoint deck is stored as a document with `content_type = 'pdf'`; its
+  address ends in `.pptx` and its first bytes are a zip, and the readers go by
+  those (`isPptxUrl`, `isZip`). No database change was needed.
+- Pictures are never decoded here. `@napi-rs/canvas` 0.1.80 ends the process on
+  some damaged pictures (15 of 224 cut or corrupted test pictures), so a picture
+  is only measured in plain code (`lib/media/picture-check.ts`) and passed on.
+- Jev takes a picture only when each side is 300 to 1568 pixels (measured:
+  256 and 1569 are refused with "Invalid image dimensions", which fails the
+  whole request). Pictures outside that, over 3 MB each, or past 12 MB in all
+  are left out and the report's notes say so. A picture repeated across the
+  deck (a logo) is left out.
+- The old `.ppt` format, Keynote and OpenDocument files are refused with a
+  message that says to save as `.pptx` or PDF.
+
+Upload ceilings live in `src/lib/workspace/materials.ts` (`MAX_UPLOAD_BYTES`,
+500 MB) and the Drive import route (200 MB, because that file passes through
+the function's memory). Supabase Storage's own "Global file size limit" must be
+at least as high, or Storage refuses the file first.

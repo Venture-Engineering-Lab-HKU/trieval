@@ -16,7 +16,7 @@ import { supabase } from '@/lib/supabase'
 import { createUploadAttempt } from '@/lib/workspace/uploads'
 import { PageLoader } from '@/components/layout/page-loader'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
-import { resolveFileContentType } from '@/lib/workspace/materials'
+import { PPTX_FILE_MIME, isPptxFile, resolveFileContentType } from '@/lib/workspace/materials'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -220,14 +220,14 @@ export default function AdminNewSubmissionPage() {
           request_notes: null,
         }
 
-        if (item.kind === 'pdf-file' || item.kind === 'image-file') {
+        if (item.kind === 'pdf-file' || item.kind === 'pptx-file' || item.kind === 'image-file') {
           const contentType = resolveFileContentType(item.file)
           if (contentType !== 'pdf' && contentType !== 'image') {
             throw new Error('Unsupported file type')
           }
           const ext = item.file.name.split('.').pop() || 'pdf'
           const base = item.file.name.replace(`.${ext}`, '')
-          const fileName = await uploads.upload(`admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`, item.file)
+          const fileName = await uploads.upload(`admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`, item.file, isPptxFile(item.file) ? { contentType: PPTX_FILE_MIME } : undefined)
           const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
           const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions', {
             method: 'POST',

@@ -224,7 +224,7 @@ export default function UserSubmissionDetailsPage({
       return
     }
     if (!branchFile) {
-      toast.error('Choose a PDF or image file')
+      toast.error('Choose a PDF, PowerPoint (.pptx) or image file')
       return
     }
 
@@ -232,7 +232,7 @@ export default function UserSubmissionDetailsPage({
     try {
       const contentType = resolveFileContentType(branchFile)
       if (contentType !== 'pdf' && contentType !== 'image') {
-        toast.error('Choose a PDF or image file')
+        toast.error('Choose a PDF, PowerPoint (.pptx) or image file')
         return
       }
       const extension = branchFile.name.split('.').pop() || (contentType === 'image' ? 'png' : 'pdf')

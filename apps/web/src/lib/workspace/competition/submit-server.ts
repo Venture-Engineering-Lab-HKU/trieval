@@ -1,3 +1,4 @@
+import { MAX_UPLOAD_LABEL, PPTX_FILE_MIME } from '@/lib/workspace/materials'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { queueEvaluation } from '@/lib/evaluation-agent/dispatch'
@@ -95,13 +96,13 @@ export async function readPublicEntry(db: SupabaseClient, row: CompetitionRow, e
   }
 }
 
-/** A one-time upload address for one PDF, so the file goes straight to storage. */
+/** A one-time upload address for one deck (a PDF or a .pptx), so the file goes straight to storage. */
 export async function createUpload(db: SupabaseClient, row: CompetitionRow, size: unknown, type: unknown) {
   assertOpen(row)
-  if (type !== 'application/pdf') throw new SubmitError('Upload a PDF.')
-  if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) throw new SubmitError('Upload a PDF.')
-  if (size > CONFIG.maxFileBytes) throw new SubmitError(`The PDF is over ${Math.round(CONFIG.maxFileBytes / 1024 / 1024)} MB.`)
-  const path = uploadPath(row.cohort_id)
+  if (type !== 'application/pdf' && type !== PPTX_FILE_MIME) throw new SubmitError('Upload a PDF or a PowerPoint file (.pptx).')
+  if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) throw new SubmitError('Upload a PDF or a PowerPoint file (.pptx).')
+  if (size > CONFIG.maxFileBytes) throw new SubmitError(`The file is over ${MAX_UPLOAD_LABEL}.`)
+  const path = uploadPath(row.cohort_id, type === PPTX_FILE_MIME ? 'pptx' : 'pdf')
   const { data, error } = await db.storage.from(BUCKET).createSignedUploadUrl(path)
   if (error || !data?.token) throw new SubmitError('Upload is unavailable. Try again.', 503)
   return { path, token: data.token }
@@ -147,7 +148,7 @@ export async function submitEntry(db: SupabaseClient, row: CompetitionRow, input
   if (size === null) throw new SubmitError('Upload your deck again.')
   if (size > CONFIG.maxFileBytes) {
     await db.storage.from(BUCKET).remove([input.path])
-    throw new SubmitError(`The PDF is over ${Math.round(CONFIG.maxFileBytes / 1024 / 1024)} MB.`)
+    throw new SubmitError(`The file is over ${MAX_UPLOAD_LABEL}.`)
   }
   const ownerId = row.admin_user_id || row.created_by
   const fileUrl = db.storage.from(BUCKET).getPublicUrl(input.path).data.publicUrl

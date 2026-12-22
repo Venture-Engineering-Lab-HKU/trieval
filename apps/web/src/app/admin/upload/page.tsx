@@ -16,7 +16,7 @@ import { PageLoader } from '@/components/layout/page-loader'
 import { CohortSelector } from '@/components/teams/cohort-selector'
 import { useAuth } from '@/components/layout/auth-provider'
 import { createUploadAttempt, persistUploadedMaterial } from '@/lib/workspace/uploads'
-import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
+import { DOCUMENT_UPLOAD_ACCEPT, isPptxFile, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
 import type { DeckContentType } from '@/lib/types'
 import {
   SubmissionFormSection,
@@ -113,6 +113,7 @@ export default function UploadPage() {
     if (!files) return
 
     const supportedFiles = Array.from(files)
+      .filter((file) => !isPptxFile(file))
       .map((file) => ({ file, contentType: resolveFileContentType(file) }))
       .filter((item): item is { file: File; contentType: Extract<DeckContentType, 'pdf' | 'image'> } =>
         item.contentType === 'pdf' || item.contentType === 'image'

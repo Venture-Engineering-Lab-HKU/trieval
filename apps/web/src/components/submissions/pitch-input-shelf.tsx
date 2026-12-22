@@ -6,12 +6,12 @@ import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/ui/field'
 import { Dialog } from '@/components/ui/dialog'
-import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, ShieldCheck, Upload, UploadCloud, X } from 'lucide-react'
+import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, Presentation, ShieldCheck, Upload, UploadCloud, X } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { isGoogleDriveLink, parseGoogleDriveFolderId } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
-import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspace/materials'
+import { SUBMISSION_UPLOAD_ACCEPT, isPptxFile, isPptxUrl, resolveFileContentType, uploadRefusal } from '@/lib/workspace/materials'
 import { GoogleDriveBrowser, type DriveBrowserFile } from '@/components/submissions/google-drive-browser'
 import { PdfRedactionDialog } from '@/components/submissions/pdf-redaction-dialog'
 import {
@@ -30,6 +30,8 @@ export type ShelfItem =
       redaction?: PdfRedactionSummary
     }
   | { kind: 'image-file'; id: string; file: File }
+  // A PowerPoint deck (.pptx): uploaded as it is and read for scoring without conversion.
+  | { kind: 'pptx-file'; id: string; file: File }
   | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
   | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
   | {
@@ -85,11 +87,16 @@ async function fetchOEmbedTitle(url: string, provider: 'youtube' | 'loom'): Prom
   }
 }
 
+// Hiding information rewrites the PDF in the browser, which has its own size ceiling.
+function canRedact(item: ShelfItem) {
+  return item.kind === 'pdf-file' && (item.sourceFile || item.file).size <= MAX_REDACTED_PDF_BYTES
+}
+
 export function getShelfItemName(item: ShelfItem): string {
   if (item.kind === 'pdf-file') {
     return sanitizeTeamName((item.sourceFile || item.file).name)
   }
-  if (item.kind === 'image-file' || item.kind === 'video-file') {
+  if (item.kind === 'image-file' || item.kind === 'pptx-file' || item.kind === 'video-file') {
     return sanitizeTeamName(item.file.name)
   }
   if (item.kind === 'drive') {
@@ -166,7 +173,8 @@ function ShelfItemCard({
   item: ShelfItem
   extraction?: ExtractionState
   onRemove: () => void
-  onPreview: () => void
+  /** Left out for a file the browser cannot show, such as a PowerPoint deck. */
+  onPreview?: () => void
   onRedact?: () => void
   /** When given, the row shows an editable startup name instead of the type badge. */
   name?: string
@@ -197,6 +205,12 @@ function ShelfItemCard({
     badgeClass = isProtectedPdf
       ? 'bg-success text-primary-foreground'
       : 'bg-success-surface text-success'
+  } else if (item.kind === 'pptx-file') {
+    icon = <Presentation className="size-4 text-success" />
+    label = item.file.name
+    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB · text, charts and pictures are read`
+    badgeLabel = 'PowerPoint'
+    badgeClass = 'bg-success-surface text-success'
   } else if (item.kind === 'image-file') {
     icon = <ImageIcon className="size-4 text-success" />
     label = item.file.name
@@ -216,7 +230,7 @@ function ShelfItemCard({
       ? 'Checking access and importing the file…'
       : item.status === 'error'
         ? item.error || 'Could not import this Drive file.'
-        : `${item.contentType === 'image' ? 'Image' : 'PDF'} · ${((item.sizeBytes || 0) / 1024 / 1024).toFixed(1)} MB · Ready`
+        : `${item.contentType === 'image' ? 'Image' : isPptxUrl(item.fileUrl) ? 'PowerPoint' : 'PDF'} · ${((item.sizeBytes || 0) / 1024 / 1024).toFixed(1)} MB · Ready`
     badgeLabel = item.status === 'error' ? 'Drive error' : 'Google Drive'
     badgeClass = item.status === 'error'
       ? 'bg-danger-surface text-destructive'
@@ -328,15 +342,17 @@ function ShelfItemCard({
         </span>
       )}
 
-      <Button variant="ghost"
-        type="button"
-        onClick={onPreview}
-        size="icon"
-        className="shrink-0 text-muted-foreground"
-        aria-label={`Preview ${label}`}
-      >
-        <Eye className="size-4" />
-      </Button>
+      {onPreview ? (
+        <Button variant="ghost"
+          type="button"
+          onClick={onPreview}
+          size="icon"
+          className="shrink-0 text-muted-foreground"
+          aria-label={`Preview ${label}`}
+        >
+          <Eye className="size-4" />
+        </Button>
+      ) : null}
       <Button variant="ghost"
         type="button"
         onClick={onRemove}
@@ -448,12 +464,16 @@ export function PitchInputShelf({
 
     for (const file of fileArray) {
       const id = uid()
+      // A file that cannot be used is never dropped silently: say why.
+      const refusal = uploadRefusal(file)
+      if (refusal) {
+        toast.error(refusal)
+        continue
+      }
       const contentType = resolveFileContentType(file)
-      if (contentType === 'pdf') {
-        if (file.size > MAX_REDACTED_PDF_BYTES) {
-          toast.error(`${file.name} is larger than the 50 MB PDF limit.`)
-          continue
-        }
+      if (isPptxFile(file)) {
+        newItems.push({ kind: 'pptx-file', id, file })
+      } else if (contentType === 'pdf') {
         newItems.push({ kind: 'pdf-file', id, file, sourceFile: file })
       } else if (contentType === 'image') {
         newItems.push({ kind: 'image-file', id, file })
@@ -622,6 +642,8 @@ export function PitchInputShelf({
     previewObjectUrlRef.current = null
     setPreviewExampleFileUrl(null)
     let url = ''
+    // The browser cannot show a PowerPoint file, so it has no preview.
+    if (item.kind === 'pptx-file') return
     if (item.kind === 'pdf-file' || item.kind === 'image-file' || item.kind === 'video-file') {
       url = URL.createObjectURL(item.file)
       previewObjectUrlRef.current = url
@@ -808,7 +830,7 @@ export function PitchInputShelf({
             className="flex min-h-[28.75rem] min-w-0 flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-foreground/40 bg-muted/60 px-7 py-10 text-center">
             <span aria-hidden="true" className="grid size-[4.5rem] place-items-center rounded-full bg-primary text-primary-foreground"><Upload className="size-8" /></span>
             <h2 className="mt-1 text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">Drop your pitch decks here</h2>
-            <p className="max-w-[26.25rem] text-[0.9375rem] font-semibold leading-6 text-muted-foreground">PDF, image or video. Add as many as you like; each one gets its own report.</p>
+            <p className="max-w-[26.25rem] text-[0.9375rem] font-semibold leading-6 text-muted-foreground">PDF, PowerPoint, image or video. Add as many as you like; each one gets its own report.</p>
             <div className="mt-1.5 flex flex-wrap justify-center gap-2">
               <Button type="button" className="h-11" onClick={() => fileInputRef.current?.click()}>Choose files</Button>
               {sourceButtons}
@@ -825,8 +847,8 @@ export function PitchInputShelf({
                   item={item}
                   extraction={extractionStates[item.id]}
                   onRemove={() => removeItem(item.id)}
-                  onPreview={() => previewShelfItem(item)}
-                  onRedact={item.kind === 'pdf-file' ? () => setRedactionItemId(item.id) : undefined}
+                  onPreview={item.kind === 'pptx-file' || (item.kind === 'drive' && isPptxUrl(item.fileUrl)) ? undefined : () => previewShelfItem(item)}
+                  onRedact={canRedact(item) ? () => setRedactionItemId(item.id) : undefined}
                   name={names?.[item.id] ?? getShelfItemName(item)}
                   onNameChange={onNameChange ? (value) => onNameChange(item.id, value) : undefined}
                 />
@@ -901,7 +923,7 @@ export function PitchInputShelf({
                 </div>
                 <div className="min-w-0">
                   <p className="break-words text-sm font-extrabold text-foreground">Choose files or drag them here</p>
-                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM · add several at once</p>
+                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PPTX · PNG · JPG · WEBP · MP4 · MOV · WEBM · add several at once</p>
                 </div>
               </Button>
             </>
@@ -921,8 +943,8 @@ export function PitchInputShelf({
                 item={item}
                 extraction={extractionStates[item.id]}
                 onRemove={() => removeItem(item.id)}
-                onPreview={() => previewShelfItem(item)}
-                onRedact={item.kind === 'pdf-file' ? () => setRedactionItemId(item.id) : undefined}
+                onPreview={item.kind === 'pptx-file' || (item.kind === 'drive' && isPptxUrl(item.fileUrl)) ? undefined : () => previewShelfItem(item)}
+                onRedact={canRedact(item) ? () => setRedactionItemId(item.id) : undefined}
               />
             ))}
           </div>

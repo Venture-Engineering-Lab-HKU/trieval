@@ -345,9 +345,9 @@ test('original PDF text is extracted after claim without invoking a vision provi
 })
 test('oversized saved material fails within the download bound and never reaches a model', async t => {
   materialEnvironment(t)
-  t.mock.method(globalThis, 'fetch', async () => new Response('%PDF-too large', { headers: { 'Content-Length': String(21 * 1024 * 1024) } }))
+  t.mock.method(globalThis, 'fetch', async () => new Response('%PDF-too large', { headers: { 'Content-Length': String(101 * 1024 * 1024) } }))
   const { prepareResearchSource } = loadWebSource('lib/workspace/submissions/growth/material-context.ts')
-  await assert.rejects(prepareResearchSource(materialDatabase(), { context, material: { url: materialUrl, contentType: 'pdf' } }), /20 MB/)
+  await assert.rejects(prepareResearchSource(materialDatabase(), { context, material: { url: materialUrl, contentType: 'pdf' } }), /100 MB/)
 })
 test('scanned existing pitches use their saved text, or ask for readable text; no image model is called', async t => {
   materialEnvironment(t)

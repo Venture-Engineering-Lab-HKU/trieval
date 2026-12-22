@@ -1,8 +1,10 @@
+import { isZip, pptxText, readPptx } from '@/lib/media/pptx'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { GrowthError } from './server'
 import type { SubmissionResearchSource } from './submission-context'
 
-const MAX_MATERIAL_BYTES = 20 * 1024 * 1024
+// Discovery reads the deck's text in this function's memory.
+const MAX_MATERIAL_BYTES = 100 * 1024 * 1024
 
 export function pitchStoragePath(fileUrl: string, projectUrl: string): string {
   try {
@@ -33,12 +35,12 @@ async function materialBytes(db: SupabaseClient, source: NonNullable<SubmissionR
   const reader = response.body.getReader(), chunks: Uint8Array[] = []
   let size = 0
   try {
-    if (Number(response.headers.get('content-length')) > MAX_MATERIAL_BYTES) throw new GrowthError('This pitch is too large for automatic discovery. The limit is 20 MB.', 422)
+    if (Number(response.headers.get('content-length')) > MAX_MATERIAL_BYTES) throw new GrowthError('This pitch is too large for automatic discovery. The limit is 100 MB.', 422)
     for (;;) {
       const { done, value } = await reader.read()
       if (done) break
       size += value.byteLength
-      if (size > MAX_MATERIAL_BYTES) throw new GrowthError('This pitch is too large for automatic discovery. The limit is 20 MB.', 422)
+      if (size > MAX_MATERIAL_BYTES) throw new GrowthError('This pitch is too large for automatic discovery. The limit is 100 MB.', 422)
       chunks.push(value)
     }
   } finally { await reader.cancel().catch(() => undefined) }
@@ -54,7 +56,13 @@ async function materialBytes(db: SupabaseClient, source: NonNullable<SubmissionR
 export async function prepareResearchSource(db: SupabaseClient, source: SubmissionResearchSource): Promise<SubmissionResearchSource> {
   if (!source.material) return source
   const { bytes, mime } = await materialBytes(db, source.material)
-  if (source.material.contentType === 'pdf') {
+  if (source.material.contentType === 'pdf' && isZip(bytes)) {
+    // A PowerPoint deck is stored as a document like a PDF; its text is read directly.
+    try {
+      const text = pptxText(readPptx(bytes)).trim().slice(0, 12000)
+      if (text.length >= 40) return { context: { ...source.context, description: text.slice(0, 1800) }, sourceText: text }
+    } catch { /* An unreadable deck falls through to the saved text below. */ }
+  } else if (source.material.contentType === 'pdf') {
     if (new TextDecoder().decode(bytes.slice(0, 5)) !== '%PDF-') throw new GrowthError('The saved file is not a readable PDF.', 422)
     try {
       const { default: pdfParse } = await import('pdf-parse-fork')

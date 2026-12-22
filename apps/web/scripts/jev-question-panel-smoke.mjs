@@ -1,9 +1,9 @@
-// Scores one PDF with the production 'jev-questions' method, end to end, with
+// Scores one PDF or PowerPoint (.pptx) deck with the production 'jev-questions' method, end to end, with
 // the real providers and no database: Jev reads the text and slide images,
 // code scores the 10 default judges, DeepSeek writes the words.
 // Costs about $0.01 per deck (Jev about $0.002, DeepSeek about $0.008 at peak price).
 //
-//   pnpm run smoke:jev-question-panel [path/to/deck.pdf]
+//   pnpm run smoke:jev-question-panel [path/to/deck.pdf or deck.pptx]
 //
 // Needs JEV_API_KEY and DEEPSEEK_API_KEY (from .env.local or the shell).
 import { readFile } from 'node:fs/promises'

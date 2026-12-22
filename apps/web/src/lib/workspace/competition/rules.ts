@@ -45,9 +45,10 @@ export function readEntryInput(body: Record<string, unknown>, tracks: string[], 
   return { entry: { startupName, founderName, email, track: tracks.length ? track : null, path } }
 }
 
-export const uploadPath = (cohortId: string) => `${CONFIG.storageFolder}/${cohortId}/${Date.now()}-${randomBytes(8).toString('hex')}.pdf`
+/** Where one deck is stored. The ending says what the file is: .pdf, or .pptx for a PowerPoint deck. */
+export const uploadPath = (cohortId: string, extension: 'pdf' | 'pptx' = 'pdf') => `${CONFIG.storageFolder}/${cohortId}/${Date.now()}-${randomBytes(8).toString('hex')}.${extension}`
 
 export function isUploadPath(path: string, cohortId: string) {
   const prefix = `${CONFIG.storageFolder}/${cohortId}/`
-  return path.startsWith(prefix) && /^\d{10,}-[0-9a-f]{16}\.pdf$/.test(path.slice(prefix.length))
+  return path.startsWith(prefix) && /^\d{10,}-[0-9a-f]{16}\.(?:pdf|pptx)$/.test(path.slice(prefix.length))
 }

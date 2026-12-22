@@ -326,7 +326,7 @@ export function createAdminResultsClient({ db, request, now = Date.now }: Depend
     async createVersion(deck: DeckWithTeam, draft: VersionDraft) {
       const contentType = resolveFileContentType(draft.file)
       if (contentType !== 'pdf' && contentType !== 'image') {
-        throw new Error('Choose a PDF or image file')
+        throw new Error('Choose a PDF, PowerPoint (.pptx) or image file')
       }
 
       const extension = draft.file.name.split('.').pop() || (contentType === 'image' ? 'png' : 'pdf')

@@ -15,7 +15,8 @@ import {
 import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
-import { isImageContentType, materialTitle } from '@/lib/workspace/materials'
+import { isImageContentType, isPptxUrl, materialTitle } from '@/lib/workspace/materials'
+import { PowerPointNotice } from '@/components/submissions/powerpoint-notice'
 import { toast } from 'sonner'
 
 type AssignmentPayload = {
@@ -261,13 +262,13 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
               <span>{metrics.length} rubric metrics</span>
             </p>
           </div>
-          {deck.file_url ? <Button asChild variant="outline" size="sm"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type)} ↗</a></Button> : null}
+          {deck.file_url ? <Button asChild variant="outline" size="sm"><a href={deck.file_url} target="_blank" rel="noreferrer">Open {materialTitle(deck.content_type, deck.file_url)} ↗</a></Button> : null}
         </header>
 
         <div className="grid min-h-0 min-w-0 flex-1 gap-4 @4xl:grid-cols-[minmax(0,1.02fr)_minmax(24rem,0.98fr)]">
         <section className="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card">
           <div className="flex min-h-[4.25rem] items-center justify-between gap-3 border-b border-border px-5 py-3">
-            <h2 className="text-sm font-black">{materialTitle(deck.content_type)} <span className="font-semibold text-muted-foreground">· submitted material</span></h2>
+            <h2 className="text-sm font-black">{materialTitle(deck.content_type, deck.file_url)} <span className="font-semibold text-muted-foreground">· submitted material</span></h2>
             <span className="text-xs font-semibold text-muted-foreground">Preview</span>
           </div>
           {deck.file_url && isImageContentType(deck.content_type) ? (
@@ -279,6 +280,8 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
                 className="max-h-full max-w-full object-contain"
               />
             </div>
+          ) : deck.file_url && isPptxUrl(deck.file_url) ? (
+            <PowerPointNotice url={deck.file_url} className="min-h-[32rem]" />
           ) : deck.file_url ? (
             <iframe
               src={deck.file_url}

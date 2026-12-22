@@ -1,3 +1,4 @@
+import { PPTX_MIME_TYPE, isLegacyPpt, isZip } from '@/lib/media/pptx'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import {
@@ -11,7 +12,10 @@ import {
 export const runtime = 'nodejs'
 export const maxDuration = 60
 
-const MAX_IMPORT_BYTES = 30 * 1024 * 1024
+// A Drive file passes through this function's memory on its way to storage,
+// so its ceiling is lower than a direct upload's (lib/workspace/materials.ts).
+const MAX_IMPORT_BYTES = 200 * 1024 * 1024
+const MAX_IMPORT_LABEL = '200 MB'
 const FETCH_TIMEOUT_MS = 30_000
 const STORAGE_BUCKET = 'pitch-decks'
 
@@ -68,6 +72,15 @@ function detectImportedType(
   const normalizedMime = responseContentType.split(';', 1)[0].trim().toLowerCase()
   const filename = responseFilename?.toLowerCase() || ''
 
+  // A PowerPoint deck stored in Drive: a zip, named or typed as .pptx. It is
+  // kept as it is and stored as a document, like a PDF.
+  if (resource.kind === 'file' && isZip(bytes) && (normalizedMime === PPTX_MIME_TYPE || filename.endsWith('.pptx'))) {
+    return { contentType: 'pdf', mimeType: PPTX_MIME_TYPE, extension: 'pptx' }
+  }
+  if (resource.kind === 'file' && (isLegacyPpt(bytes) || filename.endsWith('.ppt'))) {
+    throw new DriveImportError('This is an old PowerPoint file (.ppt). Save it as .pptx or PDF and add that.')
+  }
+
   if (
     resource.kind !== 'file' ||
     normalizedMime === 'application/pdf' ||
@@ -98,14 +111,14 @@ function detectImportedType(
   }
 
   throw new DriveImportError(
-    'This Drive file is not a supported pitch format. Use a PDF, PNG, JPG, WEBP, or a Google Slides link.'
+    'This Drive file is not a supported pitch format. Use a PDF, PowerPoint (.pptx), PNG, JPG, WEBP, or a Google Slides link.'
   )
 }
 
 async function readLimitedBody(response: Response): Promise<Uint8Array> {
   const declaredSize = Number(response.headers.get('content-length') || 0)
   if (Number.isFinite(declaredSize) && declaredSize > MAX_IMPORT_BYTES) {
-    throw new DriveImportError('This Drive file is larger than the 30 MB import limit.', 413)
+    throw new DriveImportError(`This Drive file is larger than ${MAX_IMPORT_LABEL}. Download it and add the file itself instead.`, 413)
   }
 
   if (!response.body) {
@@ -124,7 +137,7 @@ async function readLimitedBody(response: Response): Promise<Uint8Array> {
     totalBytes += value.byteLength
     if (totalBytes > MAX_IMPORT_BYTES) {
       await reader.cancel()
-      throw new DriveImportError('This Drive file is larger than the 30 MB import limit.', 413)
+      throw new DriveImportError(`This Drive file is larger than ${MAX_IMPORT_LABEL}. Download it and add the file itself instead.`, 413)
     }
     chunks.push(value)
   }
@@ -156,7 +169,7 @@ async function fetchDriveFile(resource: GoogleDriveResource): Promise<{
       redirect: 'follow',
       signal: controller.signal,
       headers: {
-        Accept: 'application/pdf,image/png,image/jpeg,image/webp,application/octet-stream',
+        Accept: `application/pdf,${PPTX_MIME_TYPE},image/png,image/jpeg,image/webp,application/octet-stream`,
       },
     })
 

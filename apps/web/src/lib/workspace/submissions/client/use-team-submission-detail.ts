@@ -116,7 +116,7 @@ export function useTeamSubmissionDetail({ deckId, authorized, context, onStartup
   const handleAddBranch = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!branchName.trim()) { toast.error('Name this version'); return }
-    if (!branchFile) { toast.error('Choose a PDF or image file'); return }
+    if (!branchFile) { toast.error('Choose a PDF, PowerPoint (.pptx) or image file'); return }
     setAddingBranch(true)
     try {
       const payload = await client.createVersion(deckId, { name: branchName, notes: branchNotes, file: branchFile })

@@ -923,13 +923,23 @@ test('material shelf accepts PDF/image/video, preserves supplied audio preparati
   assert.deepEqual(c.items().map(item => item.kind), ['pdf-file', 'image-file', 'video-file'])
   assert.ok(c.items()[2].audioBlob instanceof Blob)
 })
-test('material shelf rejects PDFs above the provider limit before upload', async () => {
+test('material shelf has one high ceiling: a 180 MB PDF is taken, a file past 500 MB is refused with the reason', async () => {
   const c = shelfFixture()
-  const oversizedPdf = { name: 'Huge.pdf', type: 'application/pdf', size: 50 * 1024 * 1024 + 1 }
-  chooseFiles(await c.settle(), [oversizedPdf])
+  chooseFiles(await c.settle(), [{ name: 'Large.pdf', type: 'application/pdf', size: 180 * 1024 * 1024 }, { name: 'Huge.pdf', type: 'application/pdf', size: 500 * 1024 * 1024 + 1 }])
   await c.settle()
-  assert.equal(c.items().length, 0)
-  assert.match(c.notifications[0], /larger than the 50 MB PDF limit/)
+  assert.deepEqual(c.items().map(item => item.file.name), ['Large.pdf'])
+  assert.match(c.notifications[0], /Huge\.pdf is larger than 500 MB/)
+})
+test('material shelf takes a PowerPoint deck, and never drops a file without saying why', async () => {
+  const c = shelfFixture()
+  chooseFiles(await c.settle(), [file('Seed deck.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'), file('NoType.PPTX', ''),
+    file('Old.ppt', 'application/vnd.ms-powerpoint'), file('Slides.key', ''), file('Notes.txt', 'text/plain')])
+  await c.settle()
+  assert.deepEqual(c.items().map(item => [item.kind, item.file.name]), [['pptx-file', 'Seed deck.pptx'], ['pptx-file', 'NoType.PPTX']])
+  assert.equal(c.notifications.length, 3)
+  assert.match(c.notifications[0], /Old\.ppt is an old PowerPoint file \(\.ppt\)\. Save it as \.pptx or PDF/)
+  assert.match(c.notifications[1], /Slides\.key is a Keynote file/)
+  assert.match(c.notifications[2], /Notes\.txt is not a file Trieval can read\. Add a PDF, PowerPoint \(\.pptx\), image or video file/)
 })
 test('material shelf exposes automatic information hiding before upload and replaces only the upload copy', async () => {
   const c = shelfFixture()

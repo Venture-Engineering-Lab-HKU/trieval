@@ -1,7 +1,9 @@
 import { PITCH_DECK_SCORING_CONFIG } from '../scoring-config'
+import { checkedPictureSize } from '@/lib/media/picture-check'
+import { PptxError, pptxPageText, readPptx, type PptxDeck } from '@/lib/media/pptx'
 import { QuestionPanelError, shortMessage, type DeckMaterial, type SlideImage } from './jev'
 
-// Prepares what Jev reads: the PDF's own text plus each slide rendered as a
+// Prepares what Jev reads. A PDF: its own text plus each slide rendered as a
 // JPEG 1024 pixels wide, as in the 2026-12-14 test. pdf-parse renders the
 // pages with pdf.js and @napi-rs/canvas; the canvas re-encodes them as JPEG.
 // If the slides cannot be rendered, Jev still reads the text (also tested).
@@ -93,6 +95,71 @@ export async function pdfMaterial(pdfBytes: Uint8Array): Promise<DeckMaterial> {
   } finally {
     await parser.destroy().catch(() => undefined)
   }
+}
+
+// Pictures from a PowerPoint deck go to Jev as they are, never decoded here.
+// The image library (@napi-rs/canvas 0.1.80) ends the whole process on some
+// damaged pictures instead of failing: 15 of 224 cut or corrupted test
+// pictures did so on 22 December 2026, even after their headers were checked.
+// A process that dies takes the scoring job with it, so a picture from
+// someone's file is only measured (lib/media/picture-check.ts, plain code) and
+// passed on. That is also how a single uploaded image is read (imageMaterial).
+const PPTX_PICTURES = {
+  // Jev takes a picture only when each side is within these (measured against
+  // Jev on 22 December 2026: 300 and 1568 accepted, 256 and 1569 refused with
+  // "Invalid image dimensions", which fails the whole request). A picture is
+  // not resized here, so one outside this is left out; the text is still read.
+  minSidePx: 300,
+  maxSidePx: 1568,
+  maxPictureBytes: 3 * 1024 * 1024,
+  // All pictures of one deck together; a PDF's 40 rendered slides are about this much.
+  maxTotalBytes: 12 * 1024 * 1024,
+} as const
+
+/**
+ * A PowerPoint (.pptx) deck: every slide's text, speaker notes and chart
+ * numbers, plus the pictures placed on the slides. Slides are not drawn, so
+ * layout and shapes are not seen; text alone ranked decks the same as text
+ * with slide images in the 2026-12-14 test (0.98). A picture repeated across
+ * the deck (a logo, a background) is left out.
+ */
+export async function pptxMaterial(pptxBytes: Uint8Array): Promise<DeckMaterial> {
+  let deck: PptxDeck
+  try {
+    deck = readPptx(pptxBytes)
+  } catch (error) {
+    throw new QuestionPanelError(error instanceof PptxError ? error.message : `The PowerPoint file could not be read (${shortMessage(error)}). Export it as PDF and upload that.`)
+  }
+  const notes: string[] = ['Read from a PowerPoint file: each slide\u2019s text, notes, chart numbers and pictures. Slide layout and drawings were not seen.']
+  if (deck.hiddenSlides) notes.push(`${deck.hiddenSlides} hidden ${deck.hiddenSlides === 1 ? 'slide was' : 'slides were'} left out.`)
+  const text = limitText(pptxPageText(deck), notes)
+
+  const slides: SlideImage[] = []
+  if (MATERIAL.slideImages) {
+    const uses = new Map<string, number>()
+    const keyOf = (data: Uint8Array) => `${data.length}:${Buffer.from(data.subarray(0, 64)).toString('hex')}:${Buffer.from(data.subarray(Math.max(0, data.length - 64))).toString('hex')}`
+    for (const slide of deck.slides) for (const picture of slide.pictures) uses.set(keyOf(picture.data), (uses.get(keyOf(picture.data)) ?? 0) + 1)
+    const repeatedPast = Math.max(2, Math.floor(deck.slides.length / 4))
+    let total = 0, wrongSize = 0, overBudget = 0
+    for (const slide of deck.slides) {
+      for (const picture of slide.pictures) {
+        if ((uses.get(keyOf(picture.data)) ?? 0) > repeatedPast) continue
+        const size = checkedPictureSize(picture.data, picture.mimeType)
+        if (!size || size.width < PPTX_PICTURES.minSidePx || size.height < PPTX_PICTURES.minSidePx) continue
+        if (size.width > PPTX_PICTURES.maxSidePx || size.height > PPTX_PICTURES.maxSidePx || picture.data.length > PPTX_PICTURES.maxPictureBytes) { wrongSize += 1; continue }
+        if (slides.length >= MATERIAL.maxSlides || total + picture.data.length > PPTX_PICTURES.maxTotalBytes) { overBudget += 1; continue }
+        total += picture.data.length
+        slides.push({ slide: slide.number, format: picture.mimeType === 'image/png' ? 'png' : 'jpg', data: picture.data })
+      }
+    }
+    const left = wrongSize + overBudget
+    if (left) notes.push(`${left} ${left === 1 ? 'picture was' : 'pictures were'} too large for the reader and ${left === 1 ? 'was' : 'were'} left out; all the text was sent.`)
+  }
+
+  if (!slides.length && text.length < MATERIAL.minTextCharactersWithoutSlides) {
+    throw new QuestionPanelError('This PowerPoint deck has too little readable text and no pictures, so it cannot be scored. Export it as PDF and upload that.')
+  }
+  return { text, slides, pageCount: deck.slides.length, notes }
 }
 
 /** One uploaded image: Jev reads the picture itself. */

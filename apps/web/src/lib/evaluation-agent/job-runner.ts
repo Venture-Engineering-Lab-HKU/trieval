@@ -1,3 +1,5 @@
+import { PPTX_MIME_TYPE } from '@/lib/media/pptx'
+import { isPptxUrl } from '@/lib/workspace/materials'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   getEffectiveCohortEvaluationSettings,
@@ -67,6 +69,8 @@ function getMaterialMimeType(deck: DeckRow): string {
     return 'image/png'
   }
 
+  // A document deck is a PDF or a PowerPoint file; the address says which.
+  if (isPptxUrl(deck.file_url)) return PPTX_MIME_TYPE
   return 'application/pdf'
 }
 

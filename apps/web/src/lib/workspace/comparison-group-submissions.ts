@@ -1,6 +1,6 @@
 import { normalizeVideoUrl } from '@/lib/media/video-utils'
 import type { DeckContentType, DeckSourceType } from '@/lib/types'
-import { resolveFileContentType } from '@/lib/workspace/materials'
+import { isPptxFile, resolveFileContentType } from '@/lib/workspace/materials'
 
 export type UploadVersion = 'before' | 'after'
 export type SubmissionQueueStatus =
@@ -54,7 +54,8 @@ export function normalizeSubmissionFiles(files: FileList | null): SubmissionQueu
 
   return Array.from(files).flatMap((file, index): SubmissionQueueItem[] => {
     const contentType = resolveFileContentType(file)
-    if (!contentType) return []
+    // Review groups run PDF-only steps, so a PowerPoint deck is left out here.
+    if (!contentType || isPptxFile(file)) return []
 
     return [{
       id: `${getSubmissionFingerprint(file)}-${Date.now()}-${index}`,
