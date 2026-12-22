@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 import { useEffect, useRef, useState } from 'react'
@@ -150,11 +151,12 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     appendResponse(data as RunResponse)
   }
 
-  const sendMessage = async () => {
-    if (runningRef.current || !canSend) return
+  // A suggestion is sent as it stands, so a first request takes one click.
+  const sendMessage = async (suggestion?: string) => {
+    if (runningRef.current || (!suggestion && !canSend)) return
     runningRef.current = true
-    const messageText = input.trim()
-    const outgoingFiles = attachedFiles
+    const messageText = (suggestion ?? input).trim()
+    const outgoingFiles = suggestion ? [] : attachedFiles
     const attachments = outgoingFiles.map(fileAttachment)
     const userMessage: Message = {
       id: uid(),
@@ -164,8 +166,10 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
       attachments,
     }
     setMessages((current) => [...current, userMessage])
-    setInput('')
-    setAttachedFiles([])
+    if (!suggestion) {
+      setInput('')
+      setAttachedFiles([])
+    }
     setRunning(true)
     const generation = generationRef.current
 
@@ -179,7 +183,7 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
         {
           id: uid(),
           role: 'assistant',
-          content: 'I could not complete that run. Check the error and try again.',
+          content: 'Something went wrong and nothing was changed. Please send that again.',
           tags: ['Blocked'],
         },
       ])
@@ -214,10 +218,13 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     ])
   }
 
+  const readOnly = Boolean(allowedTools && !allowedTools.some((tool) => tool.startsWith('update_') || tool.startsWith('add_')))
+  const partCount = profileState.metrics.length, judgeCount = profileState.judges.length
+
   return (
     <ScoutPanel
-      title="Edit this profile"
-      subtitle="Ask for feedback or changes to the profile, rubric, evaluator prompt, or judges."
+      title="Scout"
+      subtitle={readOnly ? 'Ask about this template. Copy it to make changes.' : 'Writes scoring parts and judges for this template, or reviews what you have.'}
       messages={messages}
       input={input}
       attachedFiles={attachedFiles}
@@ -228,53 +235,54 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
       messagesEndRef={messagesEndRef}
       onClose={onClose}
       onInputChange={setInput}
-      onSubmit={sendMessage}
+      onSubmit={() => void sendMessage()}
       onAttachFiles={attachFiles}
       onRemoveFile={(fileId) => setAttachedFiles((current) => current.filter((item) => item.id !== fileId))}
       onReset={resetConversation}
       onApprove={(request) => void decideApproval(request, 'approve')}
       onReject={(request) => void decideApproval(request, 'reject')}
       onRevise={(request) => {
-        setInput(`Revise this ${request.toolCall.name.replace('update_', '').replace(/_/g, ' ')}: `)
+        setInput(request.toolCall.name === 'update_judges' || request.toolCall.name === 'add_judge' ? 'Change the judges: ' : 'Change the scoring parts: ')
         requestAnimationFrame(() => inputRef.current?.focus())
       }}
-      emptyState={<ProfileScoutEmptyState onSelectPrompt={(prompt) => {
-        setInput(prompt)
-        requestAnimationFrame(() => inputRef.current?.focus())
-      }}
-      />}
+      inputPlaceholder={readOnly ? 'Ask Scout about this template' : 'Tell Scout what this template judges, or what to change'}
+      emptyState={<ProfileScoutEmptyState readOnly={readOnly} partCount={partCount} judgeCount={judgeCount} onSend={(prompt) => void sendMessage(prompt)} />}
     />
   )
 }
 
-function ProfileScoutEmptyState({ onSelectPrompt }: { onSelectPrompt: (prompt: string) => void }) {
-  const actions = [
-    ['Review profile', 'What do you think about this profile?'],
-    ['Review rubric', 'What do you think about the rubric?'],
-    ['Improve rubric', 'Make this rubric better for this profile.'],
-    ['Tune judges', 'Create a better judge group for this profile.'],
-  ] as const
+// What Scout can do next, picked from the state of the template: an empty one
+// is offered scoring parts first, then judges.
+export function scoutSuggestions(input: { readOnly: boolean; partCount: number; judgeCount: number }): Array<readonly [string, string]> {
+  const review = ['Review this template', 'What do you think about this template?'] as const
+  if (input.readOnly) return [review, ['Explain the judges', 'Explain what each judge in this template looks for.']]
+  return [
+    input.partCount === 0 ? ['Write the scoring parts', 'Write the scoring parts for this template.'] as const : ['Improve the scoring parts', 'Improve the scoring parts for this template.'] as const,
+    input.judgeCount === 0 ? ['Create 3 judges', 'Create 3 judges for this template.'] as const : ['Add a judge', 'Add one more judge with a lens the others do not cover.'] as const,
+    review,
+    ['Is it ready to save?', 'Is this template ready to save?'],
+  ]
+}
 
+function ProfileScoutEmptyState({ readOnly, partCount, judgeCount, onSend }: { readOnly: boolean; partCount: number; judgeCount: number; onSend: (prompt: string) => void }) {
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-[520px] flex-col justify-end gap-4 py-8">
+    <div className="flex min-h-full w-full flex-col justify-end gap-3 pb-1">
       <div>
-        <h3 className="text-xl font-semibold leading-tight text-foreground">Ask Scout about this profile</h3>
-        <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">
-          Ask for an opinion, or request a rubric, prompt, or judge change for approval.
+        <h3 className="text-[1.0625rem] font-extrabold leading-6 text-foreground">What should Scout do?</h3>
+        <p className="mt-1 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">
+          {readOnly ? 'Pick one, or ask in your own words.' : 'Pick one, or say what this template judges in your own words.'}
         </p>
       </div>
-      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
-        {actions.map(([label, prompt]) => (
-          <Button variant="ghost" size="sm"
-            key={label}
-            type="button"
-            onClick={() => onSelectPrompt(prompt)}
-            className="inline-block h-auto min-w-0 whitespace-normal rounded-[var(--radius-control)] bg-card px-3 py-2 text-left text-xs font-semibold text-foreground shadow-sm transition hover:bg-success-surface focus:outline-none focus:ring-2 focus:ring-ring/15"
-          >
-            {label}
-          </Button>
+      <ul aria-label="Suggestions" className="grid min-w-0 gap-2">
+        {scoutSuggestions({ readOnly, partCount, judgeCount }).map(([label, prompt]) => (
+          <li key={label}>
+            <Button variant="outline" type="button" onClick={() => onSend(prompt)} className="h-11 w-full justify-between px-4 font-bold">
+              {label}
+              <ArrowRight aria-hidden="true" className="size-4 text-muted-foreground" />
+            </Button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }

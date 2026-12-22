@@ -1,4 +1,5 @@
-import { profileFromSurface } from '@/lib/assistant/surfaces/profile-editor/adapter'
+import { profileFromSurface, templateDigest } from '@/lib/assistant/surfaces/profile-editor/adapter'
+import { styleJudge } from '@/lib/assistant/surfaces/profile-editor/judge-style'
 import { validatePatch, validateProfile } from '@/lib/assistant/surfaces/profile-editor/validators'
 import { failure, patch, success } from '@/lib/assistant/tools/results'
 import type { ToolDefinition } from '@/lib/assistant/tools/types'
@@ -48,7 +49,7 @@ function normalizeSubcriteria(value: unknown, metricId: string): EvaluationSubcr
       return {
         id: text(candidate.id) || `${metricId}_signal_${index + 1}`,
         name,
-        description: text(candidate.description) || name,
+        description: text(candidate.description) && text(candidate.description) !== name ? text(candidate.description) : '',
         weight: number(candidate.weight, 0),
       }
     })
@@ -112,35 +113,32 @@ function rebalanceWithAddedMetric(currentMetrics: EvaluationMetric[], metric: Ev
 }
 
 function normalizeJudge(value: Record<string, unknown>, index: number): ProfileJudge | null {
-  const name = text(value.name)
-  if (!name) return null
-  const role = text(value.role_label) || text(value.title) || text(value.expertise) || `Reviewer ${index + 1}`
-  return {
-    custom_judge_id: text(value.custom_judge_id) || null,
-    source_judge_id: text(value.source_judge_id) || null,
-    name,
-    role_label: role,
-    title: text(value.title) || role,
-    firm: text(value.firm) || 'Profile-owned reviewer',
-    expertise: text(value.expertise) || role,
-    years_in_vc: text(value.years_in_vc),
-    investment_strategy: text(value.investment_strategy) || 'Use the active rubric and visible evidence. Call out missing evidence clearly.',
-    personality: text(value.personality) || 'Clear, evidence-led, and practical.',
-    strictness: text(value.strictness) || '3',
-    risk_tolerance: text(value.risk_tolerance) || '3',
-    experience_level: text(value.experience_level) || '3',
-    industry_focus: text(value.industry_focus) || text(value.expertise) || role,
-    authoring_mode: value.authoring_mode === 'prompt' ? 'prompt' : 'form',
+  if (!text(value.name)) return null
+  const field = (key: string) => typeof value[key] === 'number' ? String(value[key]) : text(value[key])
+  return styleJudge({
+    custom_judge_id: text(value.custom_judge_id),
+    source_judge_id: text(value.source_judge_id),
+    name: text(value.name),
+    role_label: text(value.role_label),
+    title: text(value.title),
+    expertise: text(value.expertise),
+    years_in_vc: field('years_in_vc'),
+    investment_strategy: text(value.investment_strategy),
+    personality: text(value.personality),
+    strictness: field('strictness'),
+    risk_tolerance: field('risk_tolerance'),
+    experience_level: field('experience_level'),
+    industry_focus: Array.isArray(value.industry_focus) ? value.industry_focus.filter((item) => typeof item === 'string').join(', ') : text(value.industry_focus),
     prompt_override: text(value.prompt_override),
-  }
+  }, index)
 }
 
 export const profileEditorTools: ToolDefinition[] = [
   {
     name: 'read_profile',
     label: 'Read profile',
-    description: 'Read the current visible profile editor state.',
-    execute: (_args, context) => success({ data: profileFromSurface(context.surfaceContext) }),
+    description: 'Read the template that is open in the editor.',
+    execute: (_args, context) => success({ data: templateDigest(profileFromSurface(context.surfaceContext)) }),
   },
   {
     name: 'update_profile_details',
@@ -152,8 +150,8 @@ export const profileEditorTools: ToolDefinition[] = [
         ...(text(args.description) ? { description: text(args.description) } : {}),
         ...(text(args.purpose) ? { purpose: text(args.purpose) } : {}),
       }
-      if (!Object.keys(nextPatch).length) return failure('No profile detail fields were provided.')
-      return patch(nextPatch, 'Profile details updated.')
+      if (!Object.keys(nextPatch).length) return failure('No new name or description was given.')
+      return patch(nextPatch, 'Template details updated.')
     },
   },
   {
@@ -162,17 +160,17 @@ export const profileEditorTools: ToolDefinition[] = [
     description: 'Add one rubric metric to the current profile rubric after human approval.',
     execute: (args, context) => {
       const profile = profileFromSurface(context.surfaceContext)
-      if (!profile) return failure('No profile is visible to update.')
+      if (!profile) return failure('No template is open to update.')
 
       const nextMetric = normalizeMetric(metricSource(args), profile.metrics.length)
-      if (!nextMetric) return failure('A rubric metric name is required.')
+      if (!nextMetric) return failure('The scoring part needs a name.')
       const duplicate = profile.metrics.some((metric) => metric.name.trim().toLowerCase() === nextMetric.name.trim().toLowerCase())
-      if (duplicate) return failure(`Rubric already includes a metric named ${nextMetric.name}.`)
+      if (duplicate) return failure(`There is already a scoring part named ${nextMetric.name}.`)
 
       const metrics = rebalanceWithAddedMetric(profile.metrics, nextMetric)
       const errors = validatePatch({ metrics })
       if (errors.length) return failure(errors.join(' '))
-      return patch({ metrics }, `${nextMetric.name} added to the rubric.`)
+      return patch({ metrics }, `${nextMetric.name} added to the scoring parts.`)
     },
   },
   {
@@ -188,7 +186,7 @@ export const profileEditorTools: ToolDefinition[] = [
       }
       const errors = validatePatch(nextPatch)
       if (errors.length) return failure(errors.join(' '))
-      return patch(nextPatch, 'Rubric updated.')
+      return patch(nextPatch, 'Scoring parts updated.')
     },
   },
   {
@@ -197,7 +195,7 @@ export const profileEditorTools: ToolDefinition[] = [
     description: 'Replace evaluator prompt fields after human approval.',
     execute: (args, context) => {
       const profile = profileFromSurface(context.surfaceContext)
-      if (!profile) return failure('No profile is visible to update.')
+      if (!profile) return failure('No template is open to update.')
       const nextPatch = {
         promptName: text(args.promptName) || profile.promptName || 'Evaluator instructions',
         promptDescription: typeof args.promptDescription === 'string'
@@ -222,17 +220,17 @@ export const profileEditorTools: ToolDefinition[] = [
     description: 'Add one judge to the current profile judge group after human approval.',
     execute: (args, context) => {
       const profile = profileFromSurface(context.surfaceContext)
-      if (!profile) return failure('No profile is visible to update.')
+      if (!profile) return failure('No template is open to update.')
 
       const nextJudge = normalizeJudge(judgeSource(args), profile.judges.length)
-      if (!nextJudge) return failure('A judge name is required.')
+      if (!nextJudge) return failure('The judge needs a name.')
       const duplicate = profile.judges.some((judge) => judge.name.trim().toLowerCase() === nextJudge.name.trim().toLowerCase())
-      if (duplicate) return failure(`Judge group already includes a judge named ${nextJudge.name}.`)
+      if (duplicate) return failure(`There is already a judge named ${nextJudge.name}.`)
 
       const judges = [...profile.judges, nextJudge]
       const errors = validatePatch({ judges })
       if (errors.length) return failure(errors.join(' '))
-      return patch({ judges }, `${nextJudge.name} added to the judge group.`)
+      return patch({ judges }, `${nextJudge.name} added to the judges.`)
     },
   },
   {
@@ -245,8 +243,8 @@ export const profileEditorTools: ToolDefinition[] = [
       }
       const errors = validatePatch(nextPatch)
       if (errors.length) return failure(errors.join(' '))
-      if (!nextPatch.judges.length) return failure('Judge group cannot be empty.')
-      return patch(nextPatch, 'Judge group updated.')
+      if (!nextPatch.judges.length) return failure('There must be at least one judge.')
+      return patch(nextPatch, 'Judges updated.')
     },
   },
   {

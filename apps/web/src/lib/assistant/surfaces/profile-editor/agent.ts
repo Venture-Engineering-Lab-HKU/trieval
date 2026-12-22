@@ -15,7 +15,7 @@ import {
   type ToolEvent,
   type ToolName,
 } from '@/lib/assistant/runtime/state'
-import { profileFromSurface } from '@/lib/assistant/surfaces/profile-editor/adapter'
+import { profileFromSurface, templateDigest } from '@/lib/assistant/surfaces/profile-editor/adapter'
 import {
   buildSourceContext,
   enforceSourceReviewReadOnly,
@@ -23,6 +23,7 @@ import {
   isUnsafeSourceReviewAnswer,
   safeSourceReviewFallback,
 } from '@/lib/assistant/surfaces/profile-editor/guardrails'
+import { styleJudge } from '@/lib/assistant/surfaces/profile-editor/judge-style'
 import {
   profileEditorComposerInstructions,
   profileEditorPlannerInstructions,
@@ -115,14 +116,37 @@ type CompleteJsonInput<T> = {
   semanticValidator?: (value: T) => boolean
 }
 
+// The first complete JSON object in a reply. The model sometimes adds one
+// closing brace too many after a long judge, or a sentence after the object.
+function firstJsonObject(content: string): string | null {
+  const start = content.indexOf('{')
+  if (start < 0) return null
+  let depth = 0, inString = false, escaped = false
+  for (let index = start; index < content.length; index += 1) {
+    const character = content[index]
+    if (inString) {
+      if (escaped) escaped = false
+      else if (character === '\\') escaped = true
+      else if (character === '"') inString = false
+      continue
+    }
+    if (character === '"') inString = true
+    else if (character === '{') depth += 1
+    else if (character === '}') {
+      depth -= 1
+      if (depth === 0) return content.slice(start, index + 1)
+    }
+  }
+  return null
+}
+
 function parseJson(content: string): unknown {
   try {
     return JSON.parse(content)
   } catch {
     const fenced = content.match(/```(?:json)?\s*([\s\S]*?)\s*```/i)
-    if (fenced?.[1]) return JSON.parse(fenced[1])
-    const objectMatch = content.match(/\{[\s\S]*\}/)
-    if (objectMatch) return JSON.parse(objectMatch[0])
+    const candidate = firstJsonObject(fenced?.[1] || content)
+    if (candidate) return JSON.parse(candidate)
     throw new Error('Model did not return valid JSON')
   }
 }
@@ -161,21 +185,17 @@ function jsonInstruction(schemaName: string) {
       'Allowed tool_call.name values: read_profile, update_profile_details, add_rubric_metric, update_rubric, update_evaluator_prompt, add_judge, update_judges, validate_profile.',
       'Never return tool_calls, function_call, actions, commentary, or nested arrays of tool calls.',
       'When the user requests a change, mode must be tool_call. Do not return an answer that merely promises, previews, or describes a later tool call.',
-      'When the user confirms a previously discussed change, rebuild the complete tool arguments from history, source_documents, and visible_profile. Never return empty content because the prior proposal was written in prose.',
-      'For requests to add one rubric/criterion/metric, including references like "that rubric" or "the rubric you recommended", use add_rubric_metric with arguments.metric.',
-      'For requests to add one judge/reviewer/persona, use add_judge with arguments.judge.',
-      'For full rubric replacement, use update_rubric with the complete replacement metrics array.',
-      'For full judge group replacement, use update_judges with the complete replacement judges array.',
+      'When the user confirms a previously discussed change, rebuild the complete tool arguments from history, source_documents, and visible_template. Never return empty content because the prior proposal was written in prose.',
+      'To add one scoring part use add_rubric_metric with arguments.metric. To add one judge use add_judge with arguments.judge.',
+      'To write or replace all scoring parts use update_rubric with the complete metrics array. To create or replace the judges use update_judges with the complete judges array.',
       'update_rubric arguments shape:',
-      '{"rubricName":"specific rubric name","rubricDescription":"purpose and scope","metrics":[{"id":"stable_snake_case_id","name":"criterion name","description":"specific evidence-based criterion description","weight":40,"order":1,"min_score":1,"max_score":10,"score_step":0.1,"subcriteria":[{"id":"stable_subcriterion_id","name":"observable signal","description":"what the evaluator checks","weight":50}],"evidence_requirements":["specific visible evidence requirement"]}],"rejectionReasons":"optional profile-level failure guidance"}',
-      'For update_rubric, metrics must contain every replacement criterion, weights must be JSON numbers totaling 100, and the array must never be empty.',
-      'add_rubric_metric arguments shape: {"metric":{"id":"stable_snake_case_id","name":"criterion name","description":"specific evidence-based criterion description","weight":20,"order":3,"min_score":1,"max_score":10,"score_step":0.1,"subcriteria":[{"id":"signal_id","name":"observable signal","description":"what the evaluator checks","weight":50}],"evidence_requirements":["specific visible evidence requirement"]}}.',
-      'Judge object shape:',
-      '{"name":"specific judge name","role_label":"distinct panel responsibility","title":"role or professional title","firm":"relevant background or organization","expertise":"detailed domain expertise","years_in_vc":"numeric experience string","investment_strategy":"detailed evaluation priorities, evidence standards, rewards, and penalties","personality":"multi-sentence role-specific behavior and feedback style","strictness":"1-5","risk_tolerance":"1-5","experience_level":"1-5","industry_focus":"comma-separated domain focus","authoring_mode":"prompt","prompt_override":"substantial judge-specific mandate, evidence hierarchy, scoring rules, boundaries, and feedback instructions"}',
-      'For update_judges, judges must contain every replacement judge, each judge must use the complete judge shape, personalities must be behavioral rather than adjective lists, advanced prompts must be substantial, and the array must never be empty.',
-      'For update_evaluator_prompt, arguments.promptTemplate must be a complete reusable template containing: {{judge_name}}, {{judge_title}}, {{judge_expertise}}, {{judge_personality}}, {{judge_investment_strategy}}, {{judge_prompt}}, {{criteria_list}}, {{deck_content}}, {{guidance_prompt}}, and {{example_scores_json}}.',
-      'update_evaluator_prompt arguments shape: {"promptName":"specific prompt name","promptDescription":"purpose and scope","promptTemplate":"complete production evaluator template","visualPromptTemplate":"optional visual analysis instructions","guidancePrompt":"profile-wide guidance"}.',
-      'Use {{judge_prompt}} for the assigned judge custom prompt. Do not replace runtime placeholders with made-up judge details.',
+      '{"rubricName":"short name","rubricDescription":"one sentence","metrics":[{"id":"stable_snake_case_id","name":"1 to 4 words","description":"one or two plain sentences about the deck, starting with Whether or How","weight":25,"subcriteria":[{"name":"short observable signal"},{"name":"short observable signal"}],"evidence_requirements":[]}]}',
+      'For update_rubric, metrics must contain every scoring part (3 to 6 unless the user gave a number), weights must be whole JSON numbers totaling 100, and the array must never be empty.',
+      'add_rubric_metric arguments shape: {"metric":{"id":"stable_snake_case_id","name":"1 to 4 words","description":"one or two plain sentences about the deck, starting with Whether or How","weight":20,"subcriteria":[{"name":"short observable signal"}],"evidence_requirements":[]}}.',
+      'Judge object shape (house style, every value short):',
+      '{"name":"one first name","role_label":"the lens: a role of 2 to 4 words","title":"job title of 2 to 3 words","firm":"","expertise":"one line listing 3 to 5 areas","investment_strategy":"one or two sentences: what this judge rewards and what costs points","personality":"one short line on how they behave","strictness":3,"risk_tolerance":3,"experience_level":4,"industry_focus":"2 or 3 areas","authoring_mode":"form","prompt_override":""}',
+      'For update_judges, judges must contain every judge (3 unless the user gave a number), each a different lens, with varied strictness and risk_tolerance, and the array must never be empty. For add_judge, arguments.judge is the one new judge only.',
+      'Never write a long prompt for a judge and never assign scoring parts to a judge. Do not use update_evaluator_prompt.',
     ].join('\n')
   }
 
@@ -322,7 +342,8 @@ function normalizeMetric(metric: z.infer<typeof metricSchema>, index: number): E
     subcriteria: metric.subcriteria.map((item, signalIndex): EvaluationSubcriterion => ({
       id: item.id || `${id}_signal_${signalIndex + 1}`,
       name: item.name,
-      description: item.description || item.name,
+      // A signal is one short line; a description that repeats it adds nothing.
+      description: item.description && item.description.trim() !== item.name.trim() ? item.description : '',
       weight: item.weight || 0,
     })),
     evidence_requirements: metric.evidence_requirements,
@@ -336,24 +357,7 @@ function normalizeMetric(metric: z.infer<typeof metricSchema>, index: number): E
 }
 
 function normalizeJudge(judge: z.infer<typeof judgeSchema>, index: number): ProfileJudge {
-  return {
-    custom_judge_id: judge.custom_judge_id || null,
-    source_judge_id: judge.source_judge_id || null,
-    name: judge.name || `Judge ${index + 1}`,
-    role_label: judge.role_label || judge.title || `Reviewer ${index + 1}`,
-    title: judge.title || judge.role_label || `Reviewer ${index + 1}`,
-    firm: judge.firm || 'Profile-owned reviewer',
-    expertise: judge.expertise || judge.role_label || 'Evaluation reviewer',
-    years_in_vc: judge.years_in_vc || '',
-    investment_strategy: judge.investment_strategy || 'Use the active rubric and visible evidence. Call out missing evidence clearly.',
-    personality: judge.personality || 'Clear, evidence-led, and practical.',
-    strictness: judge.strictness || '3',
-    risk_tolerance: judge.risk_tolerance || '3',
-    experience_level: judge.experience_level || '3',
-    industry_focus: judge.industry_focus || judge.expertise || '',
-    authoring_mode: judge.authoring_mode || 'form',
-    prompt_override: judge.prompt_override || '',
-  }
+  return styleJudge(judge, index)
 }
 
 function normalizeToolCall(call: z.infer<typeof toolCallSchema>): ToolCall {
@@ -392,19 +396,24 @@ function normalizeToolCall(call: z.infer<typeof toolCallSchema>): ToolCall {
   }
 }
 
+const CHANGE_REQUEST = /\b(create|add|write|make|build|set up|setup|generate|draft|replace|rewrite|improve|change|update|edit|remove|delete|fix|rename|rebalance|tune|adjust|proceed|apply|implement|do it|yes)\b/
+
 function deterministicPlan(input: RunInput): Plan | null {
   const text = normalizeText(input.message)
   if (/^(hi|hello|hey|yo)$/.test(text)) {
-    return { mode: 'answer', answer: 'Hi. I can help review or edit this profile, including the rubric, evaluator prompt, and judges.', tool_call: null }
+    return { mode: 'answer', answer: 'Hi. I can review this template, write its scoring parts, or create its judges.', tool_call: null }
   }
   if (/^(how are you|how are you doing|what's up|whats up)\??$/.test(text)) {
     return { mode: 'answer', answer: 'I am doing fine. What would you like to work on?', tool_call: null }
   }
   if (/\b(what can you do|give me your intro|introduce yourself|who are you)\b/.test(text)) {
-    return { mode: 'answer', answer: 'I am Trieval Scout. In this profile editor, I can discuss the setup, review the current profile, and help prepare rubric, evaluator prompt, or judge changes for your approval.', tool_call: null }
+    return { mode: 'answer', answer: 'I am Scout. I can review this template, write or improve its scoring parts, and create or adjust its judges. You see every change before it is applied.', tool_call: null }
   }
   if (isSourceReviewRequest(input)) return null
-  if (/\b(think|opinion|review|assess|look at|current|what.*profile|what.*rubric|what.*rubrics|what.*criteria|what.*metric|what.*prompt|what.*judges|read|show|summarize|summarise)\b/.test(text)) {
+  // A request to change something is never answered with a read: "create judges
+  // for the current template" is a change, even though it says "current".
+  if (CHANGE_REQUEST.test(text)) return null
+  if (/\b(think|opinion|review|assess|look at|current|what.*template|what.*profile|what.*scoring|what.*rubric|what.*rubrics|what.*criteria|what.*metric|what.*judges|read|show|summarize|summarise)\b/.test(text)) {
     return { mode: 'tool_call', answer: '', tool_call: { name: 'read_profile', arguments: {} } }
   }
   return null
@@ -413,35 +422,13 @@ function deterministicPlan(input: RunInput): Plan | null {
 function plannerUnavailablePlan(): Plan {
   return {
     mode: 'answer',
-    answer: 'I cannot safely plan that change because the LLM planner is unavailable or returned an invalid plan. I did not change the profile.',
+    answer: 'I could not prepare that change this time, so nothing was changed. Please send it again.',
     tool_call: null,
   }
 }
 
 function profileDigest(input: RunInput) {
-  const profile = profileFromSurface(input.surfaceContext)
-  if (!profile) return 'No visible profile.'
-  return {
-    name: profile.name,
-    description: profile.description,
-    purpose: profile.purpose,
-    rubricName: profile.rubricName,
-    metricCount: profile.metrics.length,
-    metrics: profile.metrics.map((metric) => ({
-      name: metric.name,
-      description: metric.description,
-      weight: metric.weight,
-      signals: metric.subcriteria?.map((item) => item.name) || [],
-    })),
-    promptName: profile.promptName,
-    promptTemplate: profile.promptTemplate,
-    judgeCount: profile.judges.length,
-    judges: profile.judges.map((judge) => ({
-      name: judge.name,
-      role: judge.role_label || judge.title,
-      expertise: judge.expertise,
-    })),
-  }
+  return templateDigest(profileFromSurface(input.surfaceContext))
 }
 
 function historyForModel(input: RunInput, sourceReview: boolean) {
@@ -465,7 +452,7 @@ async function plan(input: RunInput): Promise<Plan> {
     context: {
       user_message: input.message,
       history: historyForModel(input, sourceReview),
-      ...(sourceReview ? {} : { visible_profile: profileDigest(input) }),
+      ...(sourceReview ? {} : { visible_template: profileDigest(input) }),
       allowed_tools: input.surfaceContext.allowedTools || [],
       pending_approvals: input.surfaceContext.pendingApprovals || [],
       source_documents: buildSourceContext(input.sources, input.currentSourceIds),
@@ -497,7 +484,7 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
   if (isSourceReviewRequest(input)) {
     if (observation.plan.mode === 'answer'
       && observation.plan.answer
-      && !/llm planner is unavailable|invalid plan|cannot safely plan/i.test(observation.plan.answer)
+      && !/could not prepare that change/i.test(observation.plan.answer)
       && !isUnsafeSourceReviewAnswer(observation.plan.answer)) {
       return { answer: observation.plan.answer, tags: ['Discussing'] }
     }
@@ -505,7 +492,7 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
   }
   if (observation.execution_status === 'interrupted') {
     return {
-      answer: 'I prepared the change. Review it before applying it to the profile.',
+      answer: 'I prepared the change. Review it below, then accept it to put it in the template.',
       tags: ['Needs approval'],
     }
   }
@@ -521,15 +508,11 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
   }
   if (observation.tool_call?.name === 'read_profile') {
     const profile = profileFromSurface(input.surfaceContext)
-    if (!profile) return { answer: 'I cannot see a profile to review.', tags: ['Blocked'] }
-    if (/\brubric|criteria|metric/.test(normalizeText(input.message))) {
-      return {
-        answer: `The rubric is directionally useful, but it needs sharper evidence guidance. It has ${profile.metrics.length} metric${profile.metrics.length === 1 ? '' : 's'}; the strongest setup will make each metric tell judges exactly what evidence to look for and how to score weak versus strong support.`,
-        tags: ['Discussing'],
-      }
-    }
+    if (!profile) return { answer: 'I cannot see a template to review.', tags: ['Blocked'] }
+    const parts = `${profile.metrics.length} scoring part${profile.metrics.length === 1 ? '' : 's'}`
+    const judges = `${profile.judges.length} judge${profile.judges.length === 1 ? '' : 's'}`
     return {
-      answer: `This profile is a workable start. It has ${profile.metrics.length} rubric metric${profile.metrics.length === 1 ? '' : 's'} and ${profile.judges.length} judge${profile.judges.length === 1 ? '' : 's'}. I would focus next on making the rubric descriptions more evidence-specific and checking that the evaluator prompt is tailored to the actual material you want reviewed.`,
+      answer: `This template has ${parts} and ${judges}.${profile.metrics.length < 3 ? ' Ask me to write the scoring parts.' : ''}${profile.judges.length < 3 ? ' It needs at least 3 judges before it can be saved; ask me to create them.' : ''}`,
       tags: ['Discussing'],
     }
   }
@@ -539,23 +522,23 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
         ? observation.tool_result as { data?: { valid?: boolean; errors?: string[]; warnings?: string[] } }
         : null
       const validation = result?.data
-      if (!validation) return { answer: 'I checked the profile, but no validation result was returned.', tags: ['Review required'] }
+      if (!validation) return { answer: 'I checked the template, but could not read the result.', tags: ['Review required'] }
       if (validation.valid) {
-        const warnings = validation.warnings?.length ? ` Warnings: ${validation.warnings.join(' ')}` : ''
-        return { answer: `The profile passes validation.${warnings}`, tags: ['Discussing'] }
+        const warnings = validation.warnings?.length ? ` To improve: ${validation.warnings.join(' ')}` : ''
+        return { answer: `The template is ready to save.${warnings}`, tags: ['Discussing'] }
       }
       return {
-        answer: `The profile is not ready yet. ${validation.errors?.join(' ') || 'Review the required fields.'}`,
+        answer: `The template is not ready yet. ${validation.errors?.join(' ') || 'Check the required fields.'}`,
         tags: ['Review required'],
       }
     }
     return {
-      answer: 'Done. I applied the change to the editor.',
+      answer: 'Done. The template is updated.',
       tags: ['Applied'],
     }
   }
   if (observation.plan.mode === 'answer' && observation.plan.answer) {
-    const blocked = /llm planner is unavailable|invalid plan|cannot safely plan/i.test(observation.plan.answer)
+    const blocked = /could not prepare that change/i.test(observation.plan.answer)
     return { answer: observation.plan.answer, tags: blocked ? ['Blocked'] : ['Discussing'] }
   }
   return { answer: 'I can help with that. Tell me what you want to review or change.', tags: ['Discussing'] }
@@ -569,7 +552,7 @@ async function compose(input: RunInput, observation: ReturnType<typeof observedP
     context: {
       user_message: input.message,
       history: historyForModel(input, sourceReview),
-      ...(sourceReview ? {} : { visible_profile: profileDigest(input) }),
+      ...(sourceReview ? {} : { visible_template: profileDigest(input) }),
       source_documents: buildSourceContext(input.sources, input.currentSourceIds),
       observation,
     },
@@ -580,6 +563,14 @@ async function compose(input: RunInput, observation: ReturnType<typeof observedP
     semanticValidator: (value) => !sourceReview || !isUnsafeSourceReviewAnswer(value.answer),
   })
   return sourceReview && isUnsafeSourceReviewAnswer(composed.answer) ? fallback : composed
+}
+
+function appliedAnswer(call: ToolCall) {
+  if (call.name === 'update_rubric') return 'Done. The scoring parts are in the template. Check them in the Scoring parts tab.'
+  if (call.name === 'add_rubric_metric') return 'Done. The scoring part is added and the weights are rebalanced.'
+  if (call.name === 'update_judges') return 'Done. The judges are in the template. Check them in the Judges tab, then save.'
+  if (call.name === 'add_judge') return 'Done. The judge is added. Check it in the Judges tab, then save.'
+  return 'Done. The template is updated.'
 }
 
 async function runApprovalDecision(input: RunInput, decision: ApprovalDecision) {
@@ -595,7 +586,7 @@ async function runApprovalDecision(input: RunInput, decision: ApprovalDecision) 
     return {
       response: {
         session_id: input.sessionId,
-        messages: [assistantMessage('Rejected. I did not change the profile.', ['Discussing'])],
+        messages: [assistantMessage('Rejected. Nothing was changed.', ['Discussing'])],
         tool_events: [event],
         sources: input.sources,
         status: 'Discussing' as const,
@@ -614,8 +605,8 @@ async function runApprovalDecision(input: RunInput, decision: ApprovalDecision) 
   })
   const result = execution.status === 'executed' ? execution.result : null
   const answer = result?.ok
-    ? 'Approved and applied. The editor has been updated.'
-    : `I could not apply the approved change. ${result && !result.ok ? result.error : 'Try revising it.'}`
+    ? appliedAnswer(decision.request.toolCall)
+    : `I could not apply that change. ${result && !result.ok ? result.error : 'Ask me to revise it.'}`
   return {
     response: {
       session_id: input.sessionId,

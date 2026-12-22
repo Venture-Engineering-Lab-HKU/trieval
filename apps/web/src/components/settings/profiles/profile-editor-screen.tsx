@@ -181,7 +181,7 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
       </>}
 
       {scoutDrawerOpen ? (
-        <ScoutDrawer label="Profile assistant" onClose={() => setScoutDrawerOpen(false)}>
+        <ScoutDrawer label="Scout" onClose={() => setScoutDrawerOpen(false)}>
           <ProfileScoutPanel
             key={scoutPanelKey}
             open={scoutDrawerOpen}

@@ -5,7 +5,7 @@ const routeLabels: Record<string, string> = {
   '/user/submissions': 'Submissions and reports',
   '/user/reviews': 'Assigned reviews',
   '/user/teams': 'Teams',
-  '/user/evaluation-profiles': 'Evaluation profiles',
+  '/user/evaluation-profiles': 'Templates',
   '/user/settings': 'Account settings',
 }
 

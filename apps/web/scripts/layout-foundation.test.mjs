@@ -428,7 +428,7 @@ test('existing shared modal adapters adopt centered native modality and preserve
 test('editing heights and review footer use shell tokens; wizard pane minimums cannot overflow the new desktop rail', () => {
   const editor = source('components/settings/profiles/profile-editor-screen.tsx')
   assert.match(editor, /<PageFrame width="standard"/)
-  assert.match(editor, /<ScoutDrawer label="Profile assistant"/)
+  assert.match(editor, /<ScoutDrawer label="Scout"/)
   assert.doesNotMatch(editor, /trieval-workspace-bleed|grid-cols-\[minmax\(0,1fr\)_(?:460|520)px\]/)
   assert.doesNotMatch(source('components/settings/profiles/profile-editor-screen.tsx'), /100dvh-9\.5rem|100dvh-72px/)
   assert.doesNotMatch(source('app/user/reviews/[id]/page.tsx'), /bottom-\[calc\(4\.75rem/)

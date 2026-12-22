@@ -515,7 +515,7 @@ test('actual React screen keeps loading/authorization guards and supplies read-o
   const scoutHtml = render()
   assert.match(scoutHtml, /Fixture Scout/)
   assert.match(scoutHtml, /Templates/)
-  assert.match(scoutHtml, /<dialog[^>]*aria-label="Profile assistant"/)
+  assert.match(scoutHtml, /<dialog[^>]*aria-label="Scout"/)
   assert.doesNotMatch(scoutHtml, /grid-cols-\[minmax\(0,1fr\)_(?:460|520)px\]/)
   assert.equal(receivedScoutProps.mode, 'edit_profile')
   assert.deepEqual(receivedScoutProps.allowedTools, ['read_profile', 'validate_profile'])

@@ -1,5 +1,6 @@
-import { FileText, Film, Image as ImageIcon, Link2, Loader2, Paperclip, Send, X } from 'lucide-react'
+import { ArrowUp, FileText, Film, Image as ImageIcon, Link2, Paperclip, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { ApprovalCard } from '@/components/assistant/approvals/approval-card'
 import { AssistantMessageContent } from '@/components/assistant/assistant-message-content'
@@ -59,39 +60,29 @@ export function ScoutPanel({
   onReject,
   onRevise,
   emptyState,
-  inputPlaceholder = 'Ask Scout to review or edit this profile.',
+  inputPlaceholder = 'Ask Scout to review or change this template',
   attachmentsEnabled = true,
 }: Props) {
   return (
     <aside
-      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-l border-border bg-muted/40 animate-in slide-in-from-right-8 duration-300"
-      aria-label="Trieval Scout"
+      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-l border-border bg-background"
+      aria-label="Scout"
     >
-      <header className="shrink-0 px-4 py-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-              Trieval Scout
-            </div>
-            <h2 className="mt-1 break-words text-2xl font-semibold leading-none text-foreground">{title}</h2>
-            <p className="mt-1 max-w-[36rem] text-xs font-semibold leading-5 text-muted-foreground">{subtitle}</p>
-          </div>
-          <Button variant="ghost" size="sm"
-            type="button"
-            onClick={onClose}
-            className="inline-block h-auto min-w-0 whitespace-normal grid min-w-0 size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-card text-muted-foreground shadow-sm transition hover:bg-secondary hover:text-foreground"
-            aria-label="Close assistant"
-          >
-            <X className="size-4" />
-          </Button>
+      <header className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-5 py-4">
+        <div className="min-w-0">
+          <h2 className="break-words text-[1.375rem] font-black leading-[1.15] tracking-[-0.03em] text-foreground">{title}</h2>
+          {subtitle ? <p className="mt-1 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">{subtitle}</p> : null}
         </div>
+        <Button variant="ghost" size="icon" type="button" onClick={onClose} className="-mr-2 -mt-1 shrink-0 text-muted-foreground" aria-label="Close Scout">
+          <X className="size-4" />
+        </Button>
       </header>
 
       <section className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-          <div className="flex min-h-full flex-col gap-3">
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+          <div className="flex min-h-full flex-col gap-5">
             {messages.length === 0 && !running ? emptyState : messages.map((message) => (
-              <ChatBubble
+              <ChatMessage
                 key={message.id}
                 message={message}
                 onApprove={onApprove}
@@ -100,9 +91,10 @@ export function ScoutPanel({
               />
             ))}
             {running ? (
-              <div role="status" className="mr-auto flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-4 py-3 text-sm font-semibold text-muted-foreground shadow-sm">
-                <Loader2 className="size-4 animate-spin" />
-                Scout is working
+              <div role="status" aria-label="Scout is working" className="space-y-2.5">
+                <p className="text-xs font-bold text-muted-foreground">Scout is working</p>
+                <Skeleton className="h-3.5 w-[82%]" />
+                <Skeleton className="h-3.5 w-[58%]" />
               </div>
             ) : null}
             <div ref={messagesEndRef} />
@@ -110,7 +102,7 @@ export function ScoutPanel({
         </div>
 
         <form
-          className="shrink-0 border-t border-border bg-card/70 p-3 backdrop-blur"
+          className="shrink-0 px-5 pb-4 pt-2"
           onSubmit={(event) => {
             event.preventDefault()
             onSubmit()
@@ -130,61 +122,49 @@ export function ScoutPanel({
             />
           ) : null}
 
-          <div className="mx-auto max-w-4xl rounded-[var(--radius-control)] bg-card p-2 shadow-sm">
+          <div className="rounded-[var(--radius-panel)] border border-input bg-card p-2 focus-within:border-foreground">
             {attachedFiles.length ? (
-              <div className="mb-2 flex flex-wrap gap-2 px-1">
+              <div className="mb-2 flex flex-wrap gap-2 px-1 pt-1">
                 {attachedFiles.map((item) => (
                   <AttachedFileChip key={item.id} item={item} onRemove={onRemoveFile} />
                 ))}
               </div>
             ) : null}
-            <div className="flex items-end gap-2">
+            <Textarea
+              ref={inputRef}
+              aria-label="Message to Scout"
+              value={input}
+              onChange={(event) => onInputChange(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.shiftKey) {
+                  event.preventDefault()
+                  onSubmit()
+                }
+              }}
+              placeholder={inputPlaceholder}
+              disabled={running}
+              rows={2}
+              className="max-h-40 min-h-[3.25rem] w-full resize-none border-0 bg-transparent px-2 py-1.5 text-sm font-semibold leading-6 shadow-none focus-visible:ring-0"
+            />
+            <div className="flex items-center justify-between gap-2">
               {attachmentsEnabled ? (
-                <Button variant="ghost" size="sm"
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={running}
-                  className={["inline-block h-auto min-w-0 whitespace-normal", cn(
-                    'grid min-w-0 size-10 shrink-0 place-items-center rounded-[var(--radius-control)] transition',
-                    attachedFiles.length
-                      ? 'bg-success-surface text-success'
-                      : 'bg-muted text-muted-foreground hover:bg-success-surface hover:text-success'
-                  )].join(" ")}
-                  aria-label="Attach file"
-                >
+                <Button variant="ghost" size="sm" type="button" onClick={() => fileInputRef.current?.click()} disabled={running} className="h-9 gap-1.5 px-2 font-bold text-muted-foreground" aria-label="Attach file">
                   <Paperclip className="size-4" />
+                  {attachedFiles.length ? `${attachedFiles.length} attached` : 'Attach'}
                 </Button>
-              ) : null}
-              <Textarea
-                ref={inputRef}
-                aria-label="Message to Scout"
-                value={input}
-                onChange={(event) => onInputChange(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.shiftKey) {
-                    event.preventDefault()
-                    onSubmit()
-                  }
-                }}
-                placeholder={inputPlaceholder}
-                disabled={running}
-                className="max-h-32 min-h-11 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-sm font-semibold shadow-none focus-visible:ring-0"
-              />
-              <Button type="submit" size="icon" disabled={!canSend} aria-label="Send message" className="rounded-[var(--radius-control)]">
-                {running ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+              ) : <span />}
+              <Button type="submit" size="icon" disabled={!canSend} aria-label="Send message" className="size-9 rounded-full">
+                <ArrowUp className="size-4" />
               </Button>
             </div>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-semibold text-muted-foreground">
-              <span>{attachedFiles.length ? `${attachedFiles.length} file${attachedFiles.length === 1 ? '' : 's'} attached` : 'Enter to send · Shift+Enter for a new line'}</span>
-              <Button variant="ghost" size="sm"
-                type="button"
-                onClick={onReset}
-                disabled={running}
-                className="inline-block h-auto min-w-0 whitespace-normal rounded-[var(--radius-control)] px-3 py-1 font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-40"
-              >
-                Reset
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2 px-1 text-xs font-semibold text-muted-foreground">
+            <span>You see every change before it is applied.</span>
+            {messages.length ? (
+              <Button variant="link" type="button" onClick={onReset} disabled={running} className="h-auto p-0 text-xs font-bold text-muted-foreground hover:text-foreground">
+                New chat
               </Button>
-            </div>
+            ) : null}
           </div>
         </form>
       </section>
@@ -192,7 +172,9 @@ export function ScoutPanel({
   )
 }
 
-function ChatBubble({
+// The person's words sit in a quiet grey bubble on the right. Scout's reply is
+// plain text on the page, with any change to accept shown as a card under it.
+function ChatMessage({
   message,
   onApprove,
   onReject,
@@ -205,59 +187,39 @@ function ChatBubble({
 }) {
   const isUser = message.role === 'user'
   const parts = message.parts?.length ? message.parts : [{ type: 'text' as const, text: message.content }]
-  return (
-    <article className={cn('flex w-full', isUser ? 'justify-end' : 'justify-start')}>
-      <div className={cn('flex max-w-[86%] items-start sm:max-w-[720px]', isUser ? 'justify-end' : 'justify-start')}>
-        <div className={cn(
-          'min-w-0 rounded-[var(--radius-control)] px-4 py-3',
-          isUser
-            ? 'rounded-br-md bg-primary text-primary-foreground'
-            : 'rounded-bl-md bg-card text-foreground shadow-sm'
-        )}
-        >
-          <div className="space-y-3">
-            {parts.map((part, index) => (
-              part.type === 'text' ? isUser ? (
-                <p key={`text-${index}`} className={cn('whitespace-pre-line text-sm font-semibold leading-6', isUser ? 'text-primary-foreground' : 'text-foreground')}>
-                  {part.text}
-                </p>
-              ) : (
-                <AssistantMessageContent key={`text-${index}`} text={part.text} />
-              ) : (
-                <ApprovalCard
-                  key={part.request.id}
-                  request={part.request}
-                  onApprove={onApprove}
-                  onReject={onReject}
-                  onRevise={onRevise}
-                />
-              )
-            ))}
-          </div>
+  if (isUser) {
+    return (
+      <article className="flex w-full justify-end">
+        <div className="min-w-0 max-w-[88%] rounded-[1.125rem] rounded-br-md bg-muted px-4 py-2.5">
+          <p className="whitespace-pre-line break-words text-sm font-semibold leading-6 text-foreground">{message.content}</p>
           {message.attachments?.length ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {message.attachments.map((attachment) => (
-                <MessageAttachmentPill key={attachment.id} attachment={attachment} inverted={isUser} />
-              ))}
-            </div>
-          ) : null}
-          {message.tags?.length ? (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {message.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={cn(
-                    'rounded-[var(--radius-control)] px-2.5 py-1 text-[10px] font-semibold uppercase',
-                    isUser ? 'bg-card/10 text-primary-foreground' : 'bg-muted/40 text-muted-foreground'
-                  )}
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {message.attachments.map((attachment) => <MessageAttachmentPill key={attachment.id} attachment={attachment} />)}
             </div>
           ) : null}
         </div>
-      </div>
+      </article>
+    )
+  }
+  const blocked = message.tags?.includes('Blocked')
+  return (
+    <article className="min-w-0 space-y-3">
+      <p className="text-xs font-bold text-muted-foreground">Scout</p>
+      {parts.map((part, index) => (
+        part.type === 'text' ? (
+          <div key={`text-${index}`} className={cn(blocked && 'rounded-[var(--radius-control)] bg-danger-surface px-3 py-2')}>
+            <AssistantMessageContent text={part.text} />
+          </div>
+        ) : (
+          <ApprovalCard
+            key={part.request.id}
+            request={part.request}
+            onApprove={onApprove}
+            onReject={onReject}
+            onRevise={onRevise}
+          />
+        )
+      ))}
     </article>
   )
 }
@@ -271,28 +233,17 @@ function AttachedFileChip({
 }) {
   const Icon = item.kind === 'image' ? ImageIcon : item.kind === 'video' ? Film : FileText
   return (
-    <span className="inline-flex max-w-full items-center gap-2 rounded-[var(--radius-control)] bg-muted px-2.5 py-1.5 text-xs font-semibold text-muted-foreground">
-      <Icon className="size-3.5 shrink-0" />
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-muted py-1 pl-2.5 pr-1 text-xs font-semibold text-foreground">
+      <Icon className="size-3.5 shrink-0 text-muted-foreground" />
       <span className="max-w-[220px] break-words">{item.file.name}</span>
-      <Button variant="ghost" size="sm"
-        type="button"
-        onClick={() => onRemove(item.id)}
-        className="inline-block h-auto min-w-0 whitespace-normal grid min-w-0 size-5 shrink-0 place-items-center rounded-[6px] text-muted-foreground transition hover:bg-card hover:text-foreground"
-        aria-label={`Remove ${item.file.name}`}
-      >
+      <Button variant="ghost" size="icon" type="button" onClick={() => onRemove(item.id)} className="size-6 shrink-0 rounded-full text-muted-foreground" aria-label={`Remove ${item.file.name}`}>
         <X className="size-3.5" />
       </Button>
     </span>
   )
 }
 
-function MessageAttachmentPill({
-  attachment,
-  inverted,
-}: {
-  attachment: Attachment
-  inverted: boolean
-}) {
+function MessageAttachmentPill({ attachment }: { attachment: Attachment }) {
   const Icon = attachment.kind === 'pdf'
     ? FileText
     : attachment.kind === 'image'
@@ -304,10 +255,9 @@ function MessageAttachmentPill({
           : Paperclip
 
   return (
-    <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1 text-xs font-semibold', inverted ? 'bg-card/10 text-primary-foreground' : 'bg-muted text-muted-foreground')}>
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs font-semibold text-muted-foreground">
       <Icon className="size-3.5 shrink-0" />
       <span className="max-w-[220px] break-words">{attachment.name}</span>
-      <span className={cn('uppercase', inverted ? 'text-primary-foreground/70' : 'text-muted-foreground')}>{attachment.kind}</span>
     </span>
   )
 }

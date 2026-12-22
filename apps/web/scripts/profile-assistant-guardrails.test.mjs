@@ -158,20 +158,33 @@ test('complete evaluator template binds judge, evidence, rubric, guidance, and o
   assert.doesNotMatch(rendered, /\{\{[a-z_]+\}\}/i)
 })
 
-test('planner instructions turn approved rubric discussion into a complete action', () => {
+test('planner instructions turn an approved discussion into a complete action', () => {
   const prompt = profileEditorPlannerInstructions.system
   assert.match(prompt, /"yes", "proceed", "implement these", "apply that", and "do it"/i)
   assert.match(prompt, /Never call update_rubric with an empty metrics array/i)
-  assert.match(prompt, /The user does not need to write the criteria for you/i)
+  assert.match(prompt, /The user does not need to write them for you/i)
   assert.match(prompt, /restate the complete metric objects inside update_rubric\.arguments\.metrics/i)
   assert.match(prompt, /Never respond to an implementation request with future-tense promises/i)
 })
 
-test('planner instructions require behavioral judges and complete advanced prompts', () => {
+test('planner instructions ask for judges in the short house style, never prompts or part owners', () => {
   const prompt = profileEditorPlannerInstructions.system
-  assert.match(prompt, /Personality must explain how the judge behaves in the assigned role/i)
-  assert.match(prompt, /one-line adjective list/i)
-  assert.match(prompt, /advanced prompt must bind the judge's mandate, evidence hierarchy, scoring behavior, boundaries, and feedback style/i)
+  assert.match(prompt, /name: one first name only/i)
+  assert.match(prompt, /role_label \(the Lens\): the judge's angle as a role of 2 to 4 words/i)
+  assert.match(prompt, /firm: always an empty string/i)
+  assert.match(prompt, /authoring_mode: always "form"/i)
+  assert.match(prompt, /every judge scores every part/i)
+  assert.match(prompt, /Do not use update_evaluator_prompt/i)
+  assert.doesNotMatch(prompt, /advanced prompt must|\{\{judge_name\}\}|\{\{criteria_list\}\}/i)
+})
+
+test('Scout speaks the app\'s words: template, scoring part, judge', () => {
+  for (const prompt of [profileEditorPlannerInstructions.system, profileEditorComposerInstructions.system]) {
+    assert.match(prompt, /Never say profile, rubric, metric, criterion, persona, evaluator prompt/i)
+    assert.match(prompt, /template, scoring part, judge, lens, weight/i)
+  }
+  assert.match(profileEditorComposerInstructions.system, /at most 60 words/i)
+  assert.match(profileEditorComposerInstructions.system, /Never tell the user to set up a prompt/i)
 })
 
 test('composer cannot claim an implementation happened without an observed action', () => {
