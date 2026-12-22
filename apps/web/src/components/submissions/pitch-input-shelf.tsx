@@ -11,7 +11,7 @@ import { authFetch } from '@/lib/api-client'
 import { isGoogleDriveLink, parseGoogleDriveFolderId } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
-import { SUBMISSION_UPLOAD_ACCEPT, isPptxFile, isPptxUrl, resolveFileContentType, uploadRefusal } from '@/lib/workspace/materials'
+import { SUBMISSION_UPLOAD_ACCEPT, isPresentationFile, isPptxUrl, resolveFileContentType, uploadRefusal } from '@/lib/workspace/materials'
 import { GoogleDriveBrowser, type DriveBrowserFile } from '@/components/submissions/google-drive-browser'
 import { PdfRedactionDialog } from '@/components/submissions/pdf-redaction-dialog'
 import {
@@ -30,7 +30,7 @@ export type ShelfItem =
       redaction?: PdfRedactionSummary
     }
   | { kind: 'image-file'; id: string; file: File }
-  // A PowerPoint deck (.pptx): uploaded as it is and read for scoring without conversion.
+  // A PowerPoint deck (.pptx or .ppt): uploaded as it is, then converted to PDF on the site.
   | { kind: 'pptx-file'; id: string; file: File }
   | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
   | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
@@ -208,7 +208,7 @@ function ShelfItemCard({
   } else if (item.kind === 'pptx-file') {
     icon = <Presentation className="size-4 text-success" />
     label = item.file.name
-    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB · text, charts and pictures are read`
+    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB · converted to PDF when you score`
     badgeLabel = 'PowerPoint'
     badgeClass = 'bg-success-surface text-success'
   } else if (item.kind === 'image-file') {
@@ -471,7 +471,7 @@ export function PitchInputShelf({
         continue
       }
       const contentType = resolveFileContentType(file)
-      if (isPptxFile(file)) {
+      if (isPresentationFile(file)) {
         newItems.push({ kind: 'pptx-file', id, file })
       } else if (contentType === 'pdf') {
         newItems.push({ kind: 'pdf-file', id, file, sourceFile: file })

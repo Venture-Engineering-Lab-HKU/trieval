@@ -12,7 +12,7 @@
     "predev:turbo": "node scripts/dev-preflight.mjs",
     "dev:turbo": "node scripts/dev-server.mjs --turbopack",
     "deps:repair": "node scripts/repair-deps.mjs",
-    "prebuild": "node scripts/dev-preflight.mjs",
+    "prebuild": "node scripts/dev-preflight.mjs && node scripts/prepare-libreoffice.mjs",
     "build": "node scripts/run-next.mjs build",
     "start": "node node_modules/next/dist/bin/next start",
     "lint": "node scripts/run-eslint.mjs",

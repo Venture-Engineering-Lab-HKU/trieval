@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
     // that preload rejects during page-data collection.
     appDocumentPreloading: false,
   },
+  // LibreOffice for PowerPoint to PDF conversion: prepared before the build by
+  // scripts/prepare-libreoffice.mjs and shipped with the one route that runs it.
+  outputFileTracingIncludes: {
+    '/api/decks/convert': ['./lo/**/*'],
+  },
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
   serverExternalPackages: ['@google/genai', '@napi-rs/canvas', 'groq-sdk', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
   // Runtime imports, including groq-sdk (Whisper), pdf-parse-fork, and pdf-parse

@@ -935,11 +935,11 @@ test('material shelf takes a PowerPoint deck, and never drops a file without say
   chooseFiles(await c.settle(), [file('Seed deck.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'), file('NoType.PPTX', ''),
     file('Old.ppt', 'application/vnd.ms-powerpoint'), file('Slides.key', ''), file('Notes.txt', 'text/plain')])
   await c.settle()
-  assert.deepEqual(c.items().map(item => [item.kind, item.file.name]), [['pptx-file', 'Seed deck.pptx'], ['pptx-file', 'NoType.PPTX']])
-  assert.equal(c.notifications.length, 3)
-  assert.match(c.notifications[0], /Old\.ppt is an old PowerPoint file \(\.ppt\)\. Save it as \.pptx or PDF/)
-  assert.match(c.notifications[1], /Slides\.key is a Keynote file/)
-  assert.match(c.notifications[2], /Notes\.txt is not a file Trieval can read\. Add a PDF, PowerPoint \(\.pptx\), image or video file/)
+  // An old .ppt is taken too: the site converts it to PDF when it is scored.
+  assert.deepEqual(c.items().map(item => [item.kind, item.file.name]), [['pptx-file', 'Seed deck.pptx'], ['pptx-file', 'NoType.PPTX'], ['pptx-file', 'Old.ppt']])
+  assert.equal(c.notifications.length, 2)
+  assert.match(c.notifications[0], /Slides\.key is a Keynote file/)
+  assert.match(c.notifications[1], /Notes\.txt is not a file Trieval can read\. Add a PDF, PowerPoint \(\.pptx\), image or video file/)
 })
 test('material shelf exposes automatic information hiding before upload and replaces only the upload copy', async () => {
   const c = shelfFixture()

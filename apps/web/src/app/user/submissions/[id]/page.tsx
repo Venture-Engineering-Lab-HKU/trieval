@@ -12,6 +12,7 @@ import { authFetch } from '@/lib/api-client'
 import { submissionVersionCsv, submissionVersionCsvFileName } from '@/lib/workspace/submissions/submission-export'
 import { supabase } from '@/lib/supabase'
 import { resolveFileContentType } from '@/lib/workspace/materials'
+import { storedDeckUrl } from '@/lib/workspace/presentation-convert'
 import { createUploadAttempt } from '@/lib/workspace/uploads'
 import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
 import { PageLoader } from '@/components/layout/page-loader'
@@ -244,13 +245,14 @@ export default function UserSubmissionDetailsPage({
         .from('pitch-decks')
         .getPublicUrl(fileName)
 
+      const fileUrl = await storedDeckUrl(authFetch, { path: fileName, url: urlData.publicUrl, name: branchFile.name })
       const payload = await uploads.persist<{ version_id: string }>(() => authFetch(`/api/user/submissions/${resolvedParams.id}/versions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             version_name: branchName.trim(),
             notes: branchNotes.trim() || null,
-            file_url: urlData.publicUrl,
+            file_url: fileUrl,
             content_type: contentType,
             requested_evaluation_mode: 'ai',
           }),

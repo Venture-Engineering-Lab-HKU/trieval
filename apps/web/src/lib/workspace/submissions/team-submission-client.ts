@@ -1,4 +1,5 @@
 import { resolveFileContentType, safeFilePart } from '../materials'
+import { storedDeckUrl } from '../presentation-convert'
 import { createUploadAttempt, type WorkspaceUploadStorage } from '../uploads'
 import type { BranchPayload } from './contracts'
 import type {
@@ -50,13 +51,14 @@ export function createTeamSubmissionClient({ request, storage, now = Date.now }:
       const uploads = createUploadAttempt(storage)
       const fileName = await uploads.upload(`user-team-versions/${deckId}/${contentType}s/${now()}-${safeFilePart(baseName)}.${extension}`, draft.file)
       const { data } = storage.getPublicUrl(fileName)
+      const fileUrl = await storedDeckUrl(request, { path: fileName, url: data.publicUrl, name: draft.file.name })
       return uploads.persist<{ version_id: string }>(() => request(`/api/user/team-submissions/${deckId}/versions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           version_name: draft.name.trim(),
           notes: draft.notes.trim() || null,
-          file_url: data.publicUrl,
+          file_url: fileUrl,
           content_type: contentType,
           requested_evaluation_mode: 'ai',
         }),

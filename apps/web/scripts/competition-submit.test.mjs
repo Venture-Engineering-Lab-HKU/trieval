@@ -132,6 +132,10 @@ test('closed, full, missing or oversized uploads are refused', async () => {
   const powerPoint = await server.createUpload(fakeDb().db, competition(), 100, 'application/vnd.openxmlformats-officedocument.presentationml.presentation')
   assert.match(powerPoint.path, /\.pptx$/); assert.ok(rules.isUploadPath(powerPoint.path, COHORT))
   assert.ok(!rules.isUploadPath(powerPoint.path.replace(/pptx$/, 'exe'), COHORT))
+  // An old .ppt gets an upload address, but is only saved as the PDF the site makes from it.
+  const legacy = await server.createUpload(fakeDb().db, competition(), 100, 'application/vnd.ms-powerpoint')
+  assert.match(legacy.path, /\.ppt$/); assert.ok(rules.isUploadPath(legacy.path, COHORT))
+  await assert.rejects(server.submitEntry(fakeDb().db, competition(), { ...input, path: legacy.path }, null), /old PowerPoint file could not be converted/)
   const upload = await server.createUpload(fakeDb().db, competition(), 100, 'application/pdf')
   assert.ok(rules.isUploadPath(upload.path, COHORT))
   assert.equal(upload.token, 'upload-token')
@@ -158,9 +162,11 @@ test('the founder page takes a PDF or a PowerPoint deck, and says what to do wit
   assert.equal(fileProblem({ name: 'deck.PDF', type: '', size: 10 }), null)
   assert.equal(fileProblem({ name: 'deck.pptx', type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', size: 10 }), null)
   assert.equal(fileProblem({ name: 'Deck.PPTX', type: '', size: 180 * 1024 * 1024 }), null)
-  assert.match(fileProblem({ name: 'deck.ppt', type: 'application/vnd.ms-powerpoint', size: 10 }), /old PowerPoint file \(\.ppt\)\. Save it as \.pptx or PDF/)
+  // An old .ppt is taken too: the site converts it to PDF before it is saved.
+  assert.equal(fileProblem({ name: 'deck.ppt', type: 'application/vnd.ms-powerpoint', size: 10 }), null)
+  assert.match(fileProblem({ name: 'deck.pps', type: '', size: 10 }), /PowerPoint show or template/)
   assert.match(fileProblem({ name: 'deck.key', type: '', size: 10 }), /Keynote file\. Export it as PowerPoint or PDF/)
-  assert.equal(fileProblem({ name: 'deck.docx', type: '', size: 10 }), 'Upload a PDF or a PowerPoint file (.pptx).')
+  assert.equal(fileProblem({ name: 'deck.docx', type: '', size: 10 }), 'Upload a PDF or a PowerPoint file.')
   assert.equal(fileProblem({ name: 'deck.pdf', type: 'application/pdf', size: 501 * 1024 * 1024 }), 'The file is over 500 MB.')
 })
 

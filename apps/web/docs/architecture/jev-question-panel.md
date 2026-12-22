@@ -141,7 +141,40 @@ Scores one PDF with the real providers and no database (about $0.004).
 
 ## PowerPoint decks (22 December 2026)
 
-A `.pptx` deck is read as it is, with no converter (`src/lib/media/pptx.ts`,
+**Converted to PDF first, on the site, with no server.** An uploaded `.pptx` or
+old `.ppt` is turned into a PDF by LibreOffice running inside one Vercel
+function, `POST /api/decks/convert` (`src/lib/media/presentation-pdf.ts`). The
+PDF is stored beside the uploaded file and the submission points at the PDF, so
+preview, human review and scoring with slide images all work as for any PDF.
+The upload flows ask for the conversion through
+`src/lib/workspace/presentation-convert.ts`.
+
+- `scripts/prepare-libreoffice.mjs` runs before `next build` on Vercel's build
+  machine: it fetches the official LibreOffice build, keeps what a presentation
+  needs, copies the system libraries it uses (including the ones it loads only
+  while running, found by watching one real conversion) and two Noto Sans CJK
+  font files, and packs it into `lo/`. `next.config.ts` ships `lo/` with the
+  convert route only; `scripts/verify-scout-traces.mjs` checks that, and that no
+  scoring route carries it. A build that cannot prepare LibreOffice still
+  deploys, and says so in the log (`[convert-build]`).
+- Measured on Vercel preview builds: 203 MB shipped (limit 250 MB); 3 seconds to
+  unpack on first use; a 14-slide deck in 1.2 s at 217 MB; an old `.ppt` in
+  3.5 s; a 33 MB deck of 30 photo slides in 17.5 s at 656 MB. Charts, tables,
+  shapes, pictures and Chinese text are drawn.
+- Fonts a deck names that are not on the site are replaced by the closest free
+  one (`fontSettings` in `presentation-pdf.ts`), so line breaks can shift a
+  little. Decks over 60 MB are not converted (the function's `/tmp` is about
+  500 MB and LibreOffice takes 366 MB of it).
+- When there is no PDF (a laptop, a build without LibreOffice, a deck too large,
+  a deck LibreOffice cannot open) a `.pptx` is still used and read directly, as
+  described below. An old `.ppt` cannot be read directly and is refused with a
+  message.
+- A Supabase Edge Function cannot do this (measured in the project): it refuses
+  to start programs, allows about 256 MB and about 1 second of processing.
+
+**Read directly, when it was not converted.**
+
+A `.pptx` deck that was not converted is read as it is (`src/lib/media/pptx.ts`,
 `pptxMaterial` in `question-panel/material.ts`). Jev gets each slide's text in
 presentation order, its speaker notes, the numbers behind its charts, and the
 pictures placed on it. The text carries the same `-- 3 of 18 --` lines a PDF's
@@ -164,8 +197,8 @@ text has, so the report writer finds quotes and slide numbers the same way.
   before 22 December 2026 failed scoring when it was larger than 1568 pixels.
 - At most 40 pictures and 12 MB in all are sent per deck; a picture under 160
   pixels on a side (an icon) or repeated across the deck (a logo) is left out.
-- The old `.ppt` format, Keynote and OpenDocument files are refused with a
-  message that says to save as `.pptx` or PDF.
+- Keynote and OpenDocument files are refused with a message that says to save
+  as `.pptx` or PDF.
 
 Upload ceilings live in `src/lib/workspace/materials.ts` (`MAX_UPLOAD_BYTES`,
 500 MB) and the Drive import route (200 MB, because that file passes through

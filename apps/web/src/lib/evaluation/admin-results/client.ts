@@ -3,6 +3,7 @@ import { createUploadAttempt } from '@/lib/workspace/uploads'
 import type { LLMProvider } from '@/lib/types'
 import { isKnownLLMProvider } from '@/lib/llm/llm-providers'
 import { resolveFileContentType, safeFilePart } from '@/lib/workspace/materials'
+import { storedDeckUrl } from '@/lib/workspace/presentation-convert'
 import type { BranchPayload } from '@/lib/workspace/submissions/contracts'
 import type { EvaluationReport } from '@/lib/evaluation/reports/contracts'
 import type {
@@ -338,13 +339,14 @@ export function createAdminResultsClient({ db, request, now = Date.now }: Depend
         .from('pitch-decks')
         .getPublicUrl(fileName)
 
+      const fileUrl = await storedDeckUrl(request, { path: fileName, url: urlData.publicUrl, name: draft.file.name })
       return uploads.persist<{ version_id: string }>(() => request(`/api/user/team-submissions/${deck.deck_id}/versions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           version_name: draft.name.trim(),
           notes: draft.notes.trim() || null,
-          file_url: urlData.publicUrl,
+          file_url: fileUrl,
           content_type: contentType,
           requested_evaluation_mode: deck.requested_evaluation_mode || 'ai',
         }),

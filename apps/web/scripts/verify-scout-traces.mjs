@@ -78,6 +78,23 @@ for (const route of scoringRoutes) {
   console.log(`[scoring-build] /api/${route}: PDF reading files verified`)
 }
 
+// PowerPoint to PDF: when LibreOffice was prepared (scripts/prepare-libreoffice.mjs), the convert route
+// must carry all of it, and no other route may (each would grow by 200 MB and stop deploying).
+const loDir = path.join(webRoot, 'lo')
+if (existsSync(path.join(loDir, 'lo.pack.br'))) {
+  const traced = (route) => new Set(JSON.parse(readFileSync(path.join(webRoot, '.next/server/app/api', route, 'route.js.nft.json'), 'utf8')).files
+    .map(file => path.resolve(path.join(webRoot, '.next/server/app/api', route), file)))
+  const convert = traced('decks/convert')
+  for (const file of ['lo.pack.br', 'manifest.json']) assert.ok(convert.has(path.join(loDir, file)), `/api/decks/convert: missing lo/${file}`)
+  assert.ok([...convert].some(file => file.startsWith(path.join(loDir, 'static/syslib') + path.sep)), '/api/decks/convert: missing the system libraries')
+  assert.ok([...convert].some(file => file.startsWith(path.join(loDir, 'static/fonts') + path.sep)), '/api/decks/convert: missing the fonts')
+  for (const route of scoringRoutes) assert.ok(![...traced(route)].some(file => file.startsWith(loDir + path.sep)), `/api/${route}: must not carry LibreOffice`)
+  const manifest = JSON.parse(readFileSync(path.join(loDir, 'manifest.json'), 'utf8'))
+  console.log(`[convert-build] /api/decks/convert: LibreOffice ${manifest.version} verified (${manifest.packedMb} MB packed, ${manifest.staticMb} MB of libraries and fonts)`)
+} else {
+  console.log('[convert-build] LibreOffice is not in this build: PowerPoint decks are read directly, not converted to PDF')
+}
+
 function realpathOrSelf(file) {
   try {
     return realpathSync(file)

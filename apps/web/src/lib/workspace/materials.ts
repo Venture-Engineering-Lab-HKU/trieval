@@ -2,9 +2,9 @@ import type { DeckContentType } from '@/lib/types'
 
 export const IMAGE_FILE_ACCEPT = 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp'
 export const PDF_FILE_ACCEPT = 'application/pdf,.pdf'
-// PowerPoint decks (.pptx) are read as they are; see lib/media/pptx.ts. The
-// old .ppt format is listed so the file picker shows it and the page can say
-// what to do, instead of the file silently not appearing.
+// PowerPoint decks (.pptx and the old .ppt) are converted to PDF on the site
+// after upload (lib/workspace/presentation-convert.ts). Where that is not
+// available a .pptx is read as it is (lib/media/pptx.ts); a .ppt cannot be.
 export const PPTX_FILE_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
 export const PPTX_FILE_ACCEPT = `${PPTX_FILE_MIME},.pptx,application/vnd.ms-powerpoint,.ppt`
 // A deck document is a PDF or a PowerPoint file. Both are stored with the
@@ -32,6 +32,7 @@ export function safeFilePart(name: string): string {
 
 const PDF_FILE_EXTENSION_REGEX = /\.pdf$/i
 const PPTX_FILE_EXTENSION_REGEX = /\.pptx$/i
+const LEGACY_PPT_EXTENSION_REGEX = /\.ppt$/i
 const IMAGE_FILE_EXTENSION_REGEX = /\.(png|jpe?g|webp)$/i
 const VIDEO_FILE_EXTENSION_REGEX = /\.(mp4|mov|webm|m4v)$/i
 
@@ -52,6 +53,16 @@ export function isPptxFile(file: { name: string; type?: string }): boolean {
   return PPTX_FILE_EXTENSION_REGEX.test(file.name) || (file.type === PPTX_FILE_MIME && !/\.[a-z0-9]+$/i.test(file.name))
 }
 
+/** An old PowerPoint file (.ppt, PowerPoint 97-2003): usable only once converted to PDF. */
+export function isLegacyPptFile(file: { name: string }): boolean {
+  return LEGACY_PPT_EXTENSION_REGEX.test(file.name)
+}
+
+/** Any PowerPoint deck Trieval takes: .pptx or .ppt. */
+export function isPresentationFile(file: { name: string; type?: string }): boolean {
+  return isPptxFile(file) || isLegacyPptFile(file)
+}
+
 /** A stored deck that is a PowerPoint file: the browser cannot show it in a frame, so it is offered as a download. */
 export function isPptxUrl(url?: string | null): boolean {
   return Boolean(url && /\.pptx(?:$|[?#])/i.test(url))
@@ -65,7 +76,7 @@ export function resolveFileContentType(file: File): DeckContentType | null {
   }
 
   // A PowerPoint deck is a document like a PDF (see DECK_FILE_ACCEPT).
-  if (isPptxFile(file)) {
+  if (isPresentationFile(file)) {
     return 'pdf'
   }
 
@@ -86,8 +97,8 @@ export function resolveFileContentType(file: File): DeckContentType | null {
  */
 export function uploadRefusal(file: File, allowed: readonly DeckContentType[] = ['pdf', 'image', 'video']): string | null {
   const lowerName = file.name.toLowerCase()
-  if (/\.(ppt|pps|pot)$/.test(lowerName) || (file.type === 'application/vnd.ms-powerpoint' && !PPTX_FILE_EXTENSION_REGEX.test(lowerName))) {
-    return `${file.name} is an old PowerPoint file (.ppt). Save it as .pptx or PDF and add that.`
+  if (/\.(pps|pot)$/.test(lowerName)) {
+    return `${file.name} is a PowerPoint show or template. Save it as .pptx or PDF and add that.`
   }
   if (/\.key$/.test(lowerName)) return `${file.name} is a Keynote file. Export it as PowerPoint or PDF and add that.`
   if (/\.(ppsx|potx|odp)$/.test(lowerName)) return `${file.name} cannot be read. Save it as .pptx or PDF and add that.`

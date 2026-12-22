@@ -23,6 +23,8 @@ evaluation-lab-*.json
 # next.js
 /.next/
 /out/
+# LibreOffice, prepared on the build machine by scripts/prepare-libreoffice.mjs
+/lo/
 
 # production
 /build

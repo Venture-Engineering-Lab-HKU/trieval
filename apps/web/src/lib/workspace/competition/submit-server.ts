@@ -1,4 +1,6 @@
 import { MAX_UPLOAD_LABEL, PPTX_FILE_MIME } from '@/lib/workspace/materials'
+
+const PPT_FILE_MIME = 'application/vnd.ms-powerpoint'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { queueEvaluation } from '@/lib/evaluation-agent/dispatch'
@@ -99,10 +101,11 @@ export async function readPublicEntry(db: SupabaseClient, row: CompetitionRow, e
 /** A one-time upload address for one deck (a PDF or a .pptx), so the file goes straight to storage. */
 export async function createUpload(db: SupabaseClient, row: CompetitionRow, size: unknown, type: unknown) {
   assertOpen(row)
-  if (type !== 'application/pdf' && type !== PPTX_FILE_MIME) throw new SubmitError('Upload a PDF or a PowerPoint file (.pptx).')
-  if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) throw new SubmitError('Upload a PDF or a PowerPoint file (.pptx).')
+  const extension = type === 'application/pdf' ? 'pdf' : type === PPTX_FILE_MIME ? 'pptx' : type === PPT_FILE_MIME ? 'ppt' : null
+  if (!extension) throw new SubmitError('Upload a PDF or a PowerPoint file.')
+  if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) throw new SubmitError('Upload a PDF or a PowerPoint file.')
   if (size > CONFIG.maxFileBytes) throw new SubmitError(`The file is over ${MAX_UPLOAD_LABEL}.`)
-  const path = uploadPath(row.cohort_id, type === PPTX_FILE_MIME ? 'pptx' : 'pdf')
+  const path = uploadPath(row.cohort_id, extension)
   const { data, error } = await db.storage.from(BUCKET).createSignedUploadUrl(path)
   if (error || !data?.token) throw new SubmitError('Upload is unavailable. Try again.', 503)
   return { path, token: data.token }
@@ -144,6 +147,8 @@ async function startScoring(db: SupabaseClient, input: { deckId: string; teamId:
 /** Saves a founder's deck: a new startup, or a new version of their own entry. */
 export async function submitEntry(db: SupabaseClient, row: CompetitionRow, input: EntryInput, editToken: string | null): Promise<SubmitResult> {
   assertOpen(row)
+  // An old .ppt is only usable as the PDF the site makes from it (api/decks/convert); the page sends that PDF's path.
+  if (/\.ppt$/i.test(input.path)) throw new SubmitError('This old PowerPoint file could not be converted. Save it as .pptx or PDF and send that.')
   const size = await uploadedSize(db, input.path)
   if (size === null) throw new SubmitError('Upload your deck again.')
   if (size > CONFIG.maxFileBytes) {
