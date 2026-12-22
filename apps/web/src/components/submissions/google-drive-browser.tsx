@@ -1,5 +1,6 @@
 'use client'
 
+import { PPTX_FILE_MIME } from '@/lib/workspace/materials'
 import { Dialog } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 
@@ -182,7 +183,7 @@ export function GoogleDriveBrowser({
         throw new Error(payload.error || 'Could not resolve the selected Drive files.')
       }
       if (payload.files.length === 0) {
-        throw new Error('The selected folders do not contain any supported PDFs.')
+        throw new Error('The selected folders do not contain any PDF or PowerPoint decks.')
       }
       onConfirm(payload.files)
     } catch (resolveError) {
@@ -227,7 +228,7 @@ export function GoogleDriveBrowser({
             checked={isSelected}
             onChange={() => toggleSelected(folder)}
             className="size-4 shrink-0 accent-primary"
-            aria-label={`Select all PDFs in ${folder.name}`}
+            aria-label={`Select all decks in ${folder.name}`}
           />
           <Folder className="size-4 shrink-0 text-primary" />
           <Button variant="ghost" size="sm"
@@ -237,7 +238,7 @@ export function GoogleDriveBrowser({
             className="inline-block h-auto min-w-0 whitespace-normal min-w-0 flex-1 py-1 text-left"
           >
             <p className="break-words text-sm font-semibold text-foreground">{folder.name}</p>
-            <p className="text-xs font-semibold text-muted-foreground">Select the checkbox for every nested PDF</p>
+            <p className="text-xs font-semibold text-muted-foreground">Select the checkbox for every nested deck</p>
           </Button>
         </div>
 
@@ -258,7 +259,7 @@ export function GoogleDriveBrowser({
               ? renderFolder(item, depth + 1)
               : renderFile(item, depth + 1))}
             {contents && contents.items.length === 0 ? (
-              <p className="px-3 py-2 text-xs font-semibold text-muted-foreground" style={{ marginLeft: `${Math.min((depth + 1) * 18, 90)}px` }}>No supported PDFs in this folder.</p>
+              <p className="px-3 py-2 text-xs font-semibold text-muted-foreground" style={{ marginLeft: `${Math.min((depth + 1) * 18, 90)}px` }}>No PDF or PowerPoint decks in this folder.</p>
             ) : null}
             {contents && contents.hiddenCount > 0 ? (
               <p className="px-3 py-1 text-[11px] font-semibold text-muted-foreground/70" style={{ marginLeft: `${Math.min((depth + 1) * 18, 90)}px` }}>
@@ -291,8 +292,8 @@ export function GoogleDriveBrowser({
         <FileText className="size-4 shrink-0 text-success" />
         <span className="min-w-0 flex-1 break-words text-sm font-bold text-foreground">{file.name}</span>
         <span className="hidden shrink-0 text-[11px] font-semibold text-muted-foreground sm:inline">
-          {file.mime_type === 'application/pdf'
-            ? `${file.size_bytes ? `${(file.size_bytes / 1024 / 1024).toFixed(1)} MB · ` : ''}PDF`
+          {file.mime_type === 'application/pdf' || file.mime_type === PPTX_FILE_MIME
+            ? `${file.size_bytes ? `${(file.size_bytes / 1024 / 1024).toFixed(1)} MB · ` : ''}${file.mime_type === PPTX_FILE_MIME ? 'PowerPoint' : 'PDF'}`
             : 'Export as PDF'}
         </span>
       </label>

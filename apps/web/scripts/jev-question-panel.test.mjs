@@ -626,8 +626,11 @@ test('a PDF becomes its text plus one 1024-pixel JPEG per slide', async () => {
     assert.deepEqual([...slide.data.slice(0, 2)], [0xff, 0xd8])
   }
   assert.deepEqual(deck.notes, [])
-  const image = material.imageMaterial(new Uint8Array([1, 2, 3]), 'image/png')
-  assert.deepEqual([image.text, image.slides[0].format], ['', 'png'])
+  // An image that fits the reader is sent as uploaded; bytes that are no image are refused, not sent on.
+  const picture = new Uint8Array(await (await import('sharp')).default({ create: { width: 640, height: 480, channels: 3, background: '#1e5a3c' } }).png().toBuffer())
+  const image = await material.imageMaterial(picture, 'image/png')
+  assert.deepEqual([image.text, image.slides[0].format, image.slides[0].data.length, image.notes], ['', 'png', picture.length, []])
+  await assert.rejects(material.imageMaterial(new Uint8Array([1, 2, 3]), 'image/png'), /This image could not be read/)
   await assert.rejects(job.questionPanelMaterial({ mimeType: null, text: '  ' }), /No readable material/)
 })
 

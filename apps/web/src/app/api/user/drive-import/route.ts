@@ -1,3 +1,5 @@
+import { convertStoredPresentation, isConvertedDeck, presentationExtension } from '@/lib/workspace/presentation-convert'
+import { PPTX_MIME_TYPE, isLegacyPpt, isZip } from '@/lib/media/pptx'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import {
@@ -9,9 +11,13 @@ import {
 } from '@/lib/google-drive'
 
 export const runtime = 'nodejs'
-export const maxDuration = 60
+// A PowerPoint deck from Drive is also converted to PDF before this answers (a 33 MB deck took 17.5 s).
+export const maxDuration = 300
 
-const MAX_IMPORT_BYTES = 30 * 1024 * 1024
+// A Drive file passes through this function's memory on its way to storage,
+// so its ceiling is lower than a direct upload's (lib/workspace/materials.ts).
+const MAX_IMPORT_BYTES = 200 * 1024 * 1024
+const MAX_IMPORT_LABEL = '200 MB'
 const FETCH_TIMEOUT_MS = 30_000
 const STORAGE_BUCKET = 'pitch-decks'
 
@@ -68,6 +74,16 @@ function detectImportedType(
   const normalizedMime = responseContentType.split(';', 1)[0].trim().toLowerCase()
   const filename = responseFilename?.toLowerCase() || ''
 
+  // A PowerPoint deck stored in Drive: a zip, named or typed as .pptx. It is
+  // kept as it is and stored as a document, like a PDF.
+  if (resource.kind === 'file' && isZip(bytes) && (normalizedMime === PPTX_MIME_TYPE || filename.endsWith('.pptx'))) {
+    return { contentType: 'pdf', mimeType: PPTX_MIME_TYPE, extension: 'pptx' }
+  }
+  // An old .ppt is stored as it is and then converted to PDF (below); it cannot be read directly.
+  if (resource.kind === 'file' && isLegacyPpt(bytes)) {
+    return { contentType: 'pdf', mimeType: 'application/vnd.ms-powerpoint', extension: 'ppt' }
+  }
+
   if (
     resource.kind !== 'file' ||
     normalizedMime === 'application/pdf' ||
@@ -98,14 +114,14 @@ function detectImportedType(
   }
 
   throw new DriveImportError(
-    'This Drive file is not a supported pitch format. Use a PDF, PNG, JPG, WEBP, or a Google Slides link.'
+    'This Drive file is not a supported pitch format. Use a PDF, PowerPoint (.pptx), PNG, JPG, WEBP, or a Google Slides link.'
   )
 }
 
 async function readLimitedBody(response: Response): Promise<Uint8Array> {
   const declaredSize = Number(response.headers.get('content-length') || 0)
   if (Number.isFinite(declaredSize) && declaredSize > MAX_IMPORT_BYTES) {
-    throw new DriveImportError('This Drive file is larger than the 30 MB import limit.', 413)
+    throw new DriveImportError(`This Drive file is larger than ${MAX_IMPORT_LABEL}. Download it and add the file itself instead.`, 413)
   }
 
   if (!response.body) {
@@ -124,7 +140,7 @@ async function readLimitedBody(response: Response): Promise<Uint8Array> {
     totalBytes += value.byteLength
     if (totalBytes > MAX_IMPORT_BYTES) {
       await reader.cancel()
-      throw new DriveImportError('This Drive file is larger than the 30 MB import limit.', 413)
+      throw new DriveImportError(`This Drive file is larger than ${MAX_IMPORT_LABEL}. Download it and add the file itself instead.`, 413)
     }
     chunks.push(value)
   }
@@ -156,7 +172,7 @@ async function fetchDriveFile(resource: GoogleDriveResource): Promise<{
       redirect: 'follow',
       signal: controller.signal,
       headers: {
-        Accept: 'application/pdf,image/png,image/jpeg,image/webp,application/octet-stream',
+        Accept: `application/pdf,${PPTX_MIME_TYPE},image/png,image/jpeg,image/webp,application/octet-stream`,
       },
     })
 
@@ -247,6 +263,20 @@ export async function POST(request: NextRequest) {
     const { data: publicUrlData } = auth.supabase.storage
       .from(STORAGE_BUCKET)
       .getPublicUrl(storagePath)
+
+    // A PowerPoint deck is converted to PDF by the one route that carries LibreOffice. A .pptx that
+    // cannot be converted is still usable (it is read directly); an old .ppt is not.
+    if (presentationExtension(storagePath)) {
+      const authorization = request.headers.get('authorization') || ''
+      const converted = await convertStoredPresentation((input, init) => fetch(new URL(input, request.nextUrl.origin), { ...init, headers: { ...(init?.headers as Record<string, string>), Authorization: authorization } }), { path: storagePath })
+      if (isConvertedDeck(converted)) {
+        return NextResponse.json({ success: true, file_url: converted.file_url, storage_path: converted.path, name: originalName, content_type: 'pdf', mime_type: 'application/pdf', size_bytes: imported.bytes.byteLength })
+      }
+      if (detected.extension === 'ppt') {
+        await auth.supabase.storage.from(STORAGE_BUCKET).remove([storagePath])
+        throw new DriveImportError('This old PowerPoint file (.ppt) could not be converted. Save it as .pptx or PDF and add that.')
+      }
+    }
 
     return NextResponse.json({
       success: true,

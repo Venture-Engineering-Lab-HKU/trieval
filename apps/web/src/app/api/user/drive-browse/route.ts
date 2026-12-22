@@ -12,6 +12,7 @@ export const runtime = 'nodejs'
 export const maxDuration = 60
 
 const PDF_MIME_TYPE = 'application/pdf'
+const PPTX_MIME_TYPE = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
 const MAX_RESOLVED_FILES = 200
 const MAX_VISITED_FOLDERS = 250
 const DRIVE_ID_PATTERN = /^[a-zA-Z0-9_-]{10,}$/
@@ -39,6 +40,7 @@ class DriveBrowseError extends Error {
 
 function isSupportedFile(file: DriveFile): boolean {
   return file.mimeType === PDF_MIME_TYPE ||
+    file.mimeType === PPTX_MIME_TYPE ||
     file.mimeType === GOOGLE_DRIVE_PRESENTATION_MIME_TYPE ||
     file.mimeType === GOOGLE_DRIVE_DOCUMENT_MIME_TYPE
 }

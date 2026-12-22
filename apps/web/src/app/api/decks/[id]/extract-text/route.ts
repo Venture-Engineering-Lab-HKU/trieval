@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
+import { PptxError, isZip, pptxText, readPptx } from '@/lib/media/pptx'
 
 export const runtime = 'nodejs'
 
@@ -45,10 +46,25 @@ export async function POST(
     const pdfBuffer = await pdfResponse.arrayBuffer()
     const uint8Array = new Uint8Array(pdfBuffer)
 
-    // Extract text from PDF
-    const { default: pdfParse } = await import('pdf-parse-fork')
-    const pdfData = await pdfParse(uint8Array)
-    const extractedText = pdfData.text
+    // Extract text: a PowerPoint deck is read directly, a PDF with pdf-parse.
+    let extractedText: string
+    let pages: number | null = null
+    let info: unknown = null
+    if (isZip(uint8Array)) {
+      try {
+        const deck = readPptx(uint8Array)
+        extractedText = pptxText(deck)
+        pages = deck.slides.length
+      } catch (error) {
+        return NextResponse.json({ error: error instanceof PptxError ? error.message : 'The PowerPoint file could not be read' }, { status: 400 })
+      }
+    } else {
+      const { default: pdfParse } = await import('pdf-parse-fork')
+      const pdfData = await pdfParse(uint8Array)
+      extractedText = pdfData.text
+      pages = pdfData.numpages
+      info = pdfData.info
+    }
 
     if (!extractedText || extractedText.trim().length === 0) {
       return NextResponse.json({ error: 'No text found in PDF' }, { status: 400 })
@@ -71,8 +87,8 @@ export async function POST(
     return NextResponse.json({
       text: extractedText,
       cached: false,
-      pages: pdfData.numpages,
-      info: pdfData.info
+      pages,
+      info
     })
 
   } catch (error) {

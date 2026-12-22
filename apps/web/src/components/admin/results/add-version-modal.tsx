@@ -22,7 +22,7 @@ export function AddVersionModal({
       description="Each version is tracked separately, so you can compare results over time."
       nameHint="Use a label that makes comparison easy." notesHint="Optional short note for the version history."
       namePlaceholder="Version 2, investor revision..." notesPlaceholder="Updated traction, pricing, customer proof..."
-      fileDescription="Upload the revised PDF or image file."
+      fileDescription="Upload the revised PDF, PowerPoint or image file."
       onNameChange={onNameChange} onNotesChange={onNotesChange} onFileChange={onFileChange}
       onCancel={onCancel} onSubmit={onSubmit} />
   )

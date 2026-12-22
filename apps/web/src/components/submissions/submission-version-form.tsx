@@ -3,7 +3,7 @@
 import { useId, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
+import { VERSION_UPLOAD_ACCEPT, isPptxFile, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
 import { SubmissionDetailFooter } from './submission-detail'
 import { SubmissionUploadDropzone } from './submission-wizard'
 import { SubmissionActionDialog } from './submission-action-dialog'
@@ -16,7 +16,7 @@ export function SubmissionVersionForm({
   notesHint = 'Capture the main differences.',
   namePlaceholder = 'Updated evidence, final revision...',
   notesPlaceholder = 'What did you improve or update?',
-  fileDescription = 'Upload the updated PDF or image file.',
+  fileDescription = 'Upload the updated PDF, PowerPoint or image file.',
 }: {
   name: string
   notes: string
@@ -49,11 +49,11 @@ export function SubmissionVersionForm({
         </Field>
         <section className="min-w-0 space-y-2">
           <h3 className="text-sm font-semibold">Revised file</h3>
-          <input ref={inputRef} type="file" accept={DOCUMENT_UPLOAD_ACCEPT} className="hidden"
+          <input ref={inputRef} type="file" accept={VERSION_UPLOAD_ACCEPT} className="hidden"
             onChange={event => onFileChange(event.target.files?.[0] || null)} />
           <SubmissionUploadDropzone title="Choose a file" actionLabel="Choose file"
             fileLabel={file ? file.name : undefined}
-            description={file ? `${materialTitle(resolveFileContentType(file))} · ${(file.size / 1024 / 1024).toFixed(2)} MB` : fileDescription}
+            description={file ? `${isPptxFile(file) ? 'PowerPoint' : materialTitle(resolveFileContentType(file))} · ${(file.size / 1024 / 1024).toFixed(2)} MB` : fileDescription}
             onClick={() => inputRef.current?.click()} />
         </section>
         {children}

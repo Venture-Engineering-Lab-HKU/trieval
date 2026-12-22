@@ -256,7 +256,7 @@ test('admin version persistence keeps storage namespace, case, timestamp, nullab
 })
 
 test('admin version rejects unsupported types before upload, and upload failure before persistence', async () => {
-  await assert.rejects(createAdminResultsClient({ db: {}, request: forbidden }).createVersion(deck(), { name: 'v', notes: '', file: new File(['v'], 'video.mp4', { type: 'video/mp4' }) }), /Choose a PDF or image file/)
+  await assert.rejects(createAdminResultsClient({ db: {}, request: forbidden }).createVersion(deck(), { name: 'v', notes: '', file: new File(['v'], 'video.mp4', { type: 'video/mp4' }) }), /Choose a PDF, PowerPoint \(\.pptx\) or image file/)
   const fixture = scriptedDatabase([], [{ error: { message: 'Storage denied' } }])
   await assert.rejects(createAdminResultsClient({ db: fixture.db, request: forbidden }).createVersion(deck(), { name: 'v', notes: '', file: new File(['PDF'], 'Pitch.pdf') }), /Storage denied/)
   fixture.done()
@@ -394,7 +394,7 @@ test('version form validation precedes persistence; success resets, closes, toas
   await state.handleAddVersion(event)
   state.setBranchName('Version 2')
   await fixture.render().handleAddVersion(event)
-  assert.deepEqual(fixture.notices, [['error', 'Name this version'], ['error', 'Choose a PDF or image file']])
+  assert.deepEqual(fixture.notices, [['error', 'Name this version'], ['error', 'Choose a PDF, PowerPoint (.pptx) or image file']])
   state.setBranchFile(new File(['PDF'], 'Pitch.pdf'))
   state.setShowAddVersion(true)
   await fixture.render().handleAddVersion(event)

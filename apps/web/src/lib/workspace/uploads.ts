@@ -1,3 +1,4 @@
+import { storageRefusalMessage } from './materials'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { workspaceCommand, workspaceWriteFailure } from './write-command'
 
@@ -48,7 +49,7 @@ export function createUploadAttempt(storage: WorkspaceUploadStorage, nonce = () 
         if (compensateEarlier) await cleanup()
         throw new Error('Upload acknowledgement unavailable. Reload before retrying; the last file may have been stored.')
       }
-      if (result.error) { if (compensateEarlier) await cleanup(); throw new Error(result.error.message || 'Upload failed') }
+      if (result.error) { if (compensateEarlier) await cleanup(); throw new Error(storageRefusalMessage(result.error, file instanceof File ? file.name : undefined) || result.error.message || 'Upload failed') }
       owned.add(uniquePath)
       return uniquePath
     },

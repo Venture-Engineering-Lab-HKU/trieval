@@ -58,6 +58,9 @@ const scoringFiles = {
   'pdf.js worker': fromPdfParse.resolve('pdfjs-dist/legacy/build/pdf.worker.mjs'),
   '@napi-rs/canvas': path.join(path.dirname(fromPdfParse.resolve('@napi-rs/canvas/package.json')), 'index.js'),
 }
+// The blind rubric study renders PDF pages only; it never reads an uploaded image or a PowerPoint deck.
+const readsPagesOnly = new Set(['cohorts/[id]/rubric'])
+const sharpEntry = path.join(realpathSync(path.join(webRoot, 'node_modules/sharp')), 'lib/index.js')
 for (const route of scoringRoutes) {
   const traceFile = path.join(webRoot, '.next/server/app/api', route, 'route.js.nft.json')
   const trace = JSON.parse(readFileSync(traceFile, 'utf8'))
@@ -65,7 +68,34 @@ for (const route of scoringRoutes) {
   for (const [label, file] of Object.entries(scoringFiles)) {
     assert.ok(files.has(file), `/api/${route}: missing ${label} (${file})`)
   }
+  // Pictures from an uploaded image or a PowerPoint deck are scaled with sharp
+  // (lib/media/reader-picture.ts). It needs its own code and the native
+  // library built for the machine the function runs on.
+  if (!readsPagesOnly.has(route)) {
+    assert.ok(files.has(sharpEntry), `/api/${route}: missing sharp (${sharpEntry})`)
+    assert.ok([...files].some(file => /@img[+/]sharp-[a-z0-9-]+[\\/].*\.node$/.test(file)), `/api/${route}: missing sharp's native library`)
+  }
   console.log(`[scoring-build] /api/${route}: PDF reading files verified`)
+}
+
+// PowerPoint to PDF: when LibreOffice was prepared (scripts/prepare-libreoffice.mjs), the convert route
+// must carry all of it, and no other route may (each would grow by 200 MB and stop deploying).
+const loDir = path.join(webRoot, 'lo')
+if (existsSync(path.join(loDir, 'lo.pack.br'))) {
+  const traced = (route) => new Set(JSON.parse(readFileSync(path.join(webRoot, '.next/server/app/api', route, 'route.js.nft.json'), 'utf8')).files
+    .map(file => path.resolve(path.join(webRoot, '.next/server/app/api', route), file)))
+  const convert = traced('decks/convert')
+  for (const file of ['lo.pack.br', 'manifest.json']) assert.ok(convert.has(path.join(loDir, file)), `/api/decks/convert: missing lo/${file}`)
+  assert.ok([...convert].some(file => file.startsWith(path.join(loDir, 'static/syslib') + path.sep)), '/api/decks/convert: missing the system libraries')
+  assert.ok([...convert].some(file => file.startsWith(path.join(loDir, 'static/fonts') + path.sep)), '/api/decks/convert: missing the fonts')
+  for (const route of scoringRoutes) assert.ok(![...traced(route)].some(file => file.startsWith(loDir + path.sep)), `/api/${route}: must not carry LibreOffice`)
+  // With LibreOffice the convert route is about 220 MB of Vercel's 250 MB; the scoring libraries would push it over.
+  const heavy = [...convert].filter(file => /node_modules[\\/](?:\.pnpm[\\/])?(?:pdf-parse|pdfjs-dist|@napi-rs|sharp|@img)/.test(file))
+  assert.equal(heavy.length, 0, `/api/decks/convert must not import the scoring code; it carries ${heavy.length} files such as ${heavy[0]}`)
+  const manifest = JSON.parse(readFileSync(path.join(loDir, 'manifest.json'), 'utf8'))
+  console.log(`[convert-build] /api/decks/convert: LibreOffice ${manifest.version} verified (${manifest.packedMb} MB packed, ${manifest.staticMb} MB of libraries and fonts)`)
+} else {
+  console.log('[convert-build] LibreOffice is not in this build: PowerPoint decks are read directly, not converted to PDF')
 }
 
 function realpathOrSelf(file) {

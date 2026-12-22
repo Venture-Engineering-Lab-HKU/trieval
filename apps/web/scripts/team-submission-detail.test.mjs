@@ -148,7 +148,7 @@ test('image versions use the image storage path and blank notes remain null', as
 
 test('unsupported material is rejected without a storage upload or API request', async () => {
   const fixture = fixtureClient()
-  await assert.rejects(fixture.client.createVersion('d', { name: 'Video', notes: '', file: new File(['video'], 'video.mp4', { type: 'video/mp4' }) }), /Choose a PDF or image file/)
+  await assert.rejects(fixture.client.createVersion('d', { name: 'Video', notes: '', file: new File(['video'], 'video.mp4', { type: 'video/mp4' }) }), /Choose a PDF, PowerPoint \(\.pptx\) or image file/)
   assert.equal(fixture.uploads.length, 0)
   assert.equal(fixture.requests.length, 0)
 })

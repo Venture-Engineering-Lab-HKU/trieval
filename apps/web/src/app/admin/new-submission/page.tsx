@@ -16,7 +16,8 @@ import { supabase } from '@/lib/supabase'
 import { createUploadAttempt } from '@/lib/workspace/uploads'
 import { PageLoader } from '@/components/layout/page-loader'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
-import { resolveFileContentType } from '@/lib/workspace/materials'
+import { PPTX_FILE_MIME, isPptxFile, resolveFileContentType } from '@/lib/workspace/materials'
+import { storedDeckUrl } from '@/lib/workspace/presentation-convert'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -220,19 +221,21 @@ export default function AdminNewSubmissionPage() {
           request_notes: null,
         }
 
-        if (item.kind === 'pdf-file' || item.kind === 'image-file') {
+        if (item.kind === 'pdf-file' || item.kind === 'pptx-file' || item.kind === 'image-file') {
           const contentType = resolveFileContentType(item.file)
           if (contentType !== 'pdf' && contentType !== 'image') {
             throw new Error('Unsupported file type')
           }
           const ext = item.file.name.split('.').pop() || 'pdf'
           const base = item.file.name.replace(`.${ext}`, '')
-          const fileName = await uploads.upload(`admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`, item.file)
+          const fileName = await uploads.upload(`admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`, item.file, isPptxFile(item.file) ? { contentType: PPTX_FILE_MIME } : undefined)
           const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
+          // A PowerPoint deck is converted to PDF on the site; the submission then points at the PDF.
+          const fileUrl = await storedDeckUrl(authFetch, { path: fileName, url: urlData.publicUrl, name: item.file.name })
           const p = await uploads.persist<{ submission_id: string; branch_id: string; version_id: string }>(() => authFetch('/api/user/submissions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...common, file_url: urlData.publicUrl, content_type: contentType }),
+            body: JSON.stringify({ ...common, file_url: fileUrl, content_type: contentType }),
           }), 'branch_id', 'Could not create submission')
           if (!firstSubmissionId) firstSubmissionId = p.submission_id
           const deckId = p.branch_id || p.version_id

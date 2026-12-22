@@ -119,13 +119,23 @@ test('closed, full, missing or oversized uploads are refused', async () => {
   await assert.rejects(server.submitEntry(fakeDb().db, competition({ submission_closes_at: '2020-01-01T00:00:00Z' }), input, null), /closed/)
   await assert.rejects(server.submitEntry(fakeDb({ rpc: { error: 'full' } }).db, competition(), input, null), /full/)
   await assert.rejects(server.submitEntry(fakeDb({ uploadSize: null }).db, competition(), input, null), /Upload your deck again/)
-  const big = fakeDb({ uploadSize: 41 * 1024 * 1024 })
-  await assert.rejects(server.submitEntry(big.db, competition(), input, null), /over 40 MB/)
+  const big = fakeDb({ uploadSize: 501 * 1024 * 1024 })
+  await assert.rejects(server.submitEntry(big.db, competition(), input, null), /over 500 MB/)
   assert.deepEqual(big.removed, [path])
   await assert.rejects(server.submitEntry(fakeDb({ rpc: { error: 'invalid-entry' } }).db, competition(), input, rules.newToken()), /replace link is not valid/)
   await assert.rejects(server.submitEntry(fakeDb({ rpc: null }).db, competition(), input, null), /could not be saved/)
-  await assert.rejects(server.createUpload(fakeDb().db, competition(), 41 * 1024 * 1024, 'application/pdf'), /over 40 MB/)
-  await assert.rejects(server.createUpload(fakeDb().db, competition(), 100, 'image/png'), /Upload a PDF/)
+  await assert.rejects(server.createUpload(fakeDb().db, competition(), 501 * 1024 * 1024, 'application/pdf'), /over 500 MB/)
+  // The old 40 MB ceiling is gone: a large deck gets an upload address.
+  assert.ok(rules.isUploadPath((await server.createUpload(fakeDb().db, competition(), 180 * 1024 * 1024, 'application/pdf')).path, COHORT))
+  await assert.rejects(server.createUpload(fakeDb().db, competition(), 100, 'image/png'), /Upload a PDF or a PowerPoint file/)
+  // A PowerPoint deck is stored with its own ending, which is how every reader knows what it is.
+  const powerPoint = await server.createUpload(fakeDb().db, competition(), 100, 'application/vnd.openxmlformats-officedocument.presentationml.presentation')
+  assert.match(powerPoint.path, /\.pptx$/); assert.ok(rules.isUploadPath(powerPoint.path, COHORT))
+  assert.ok(!rules.isUploadPath(powerPoint.path.replace(/pptx$/, 'exe'), COHORT))
+  // An old .ppt gets an upload address, but is only saved as the PDF the site makes from it.
+  const legacy = await server.createUpload(fakeDb().db, competition(), 100, 'application/vnd.ms-powerpoint')
+  assert.match(legacy.path, /\.ppt$/); assert.ok(rules.isUploadPath(legacy.path, COHORT))
+  await assert.rejects(server.submitEntry(fakeDb().db, competition(), { ...input, path: legacy.path }, null), /old PowerPoint file could not be converted/)
   const upload = await server.createUpload(fakeDb().db, competition(), 100, 'application/pdf')
   assert.ok(rules.isUploadPath(upload.path, COHORT))
   assert.equal(upload.token, 'upload-token')
@@ -147,18 +157,24 @@ test('managers see the link with copy, open and turn off, or a create button whe
   assert.equal(submitLinkUrl('tok', 'https://a.b/'), 'https://a.b/submit/tok')
 })
 
-test('the founder page refuses a missing, non-PDF or oversized file before upload', () => {
-  assert.equal(fileProblem(null), 'Choose your deck (PDF).')
-  assert.equal(fileProblem({ name: 'deck.pptx', type: 'application/vnd.ms-powerpoint', size: 10 }), 'Upload a PDF.')
-  assert.equal(fileProblem({ name: 'deck.pdf', type: 'application/pdf', size: 41 * 1024 * 1024 }), 'The PDF is over 40 MB.')
+test('the founder page takes a PDF or a PowerPoint deck, and says what to do with anything else', () => {
+  assert.equal(fileProblem(null), 'Choose your deck (PDF or PowerPoint).')
   assert.equal(fileProblem({ name: 'deck.PDF', type: '', size: 10 }), null)
+  assert.equal(fileProblem({ name: 'deck.pptx', type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', size: 10 }), null)
+  assert.equal(fileProblem({ name: 'Deck.PPTX', type: '', size: 180 * 1024 * 1024 }), null)
+  // An old .ppt is taken too: the site converts it to PDF before it is saved.
+  assert.equal(fileProblem({ name: 'deck.ppt', type: 'application/vnd.ms-powerpoint', size: 10 }), null)
+  assert.match(fileProblem({ name: 'deck.pps', type: '', size: 10 }), /PowerPoint show or template/)
+  assert.match(fileProblem({ name: 'deck.key', type: '', size: 10 }), /Keynote file\. Export it as PowerPoint or PDF/)
+  assert.equal(fileProblem({ name: 'deck.docx', type: '', size: 10 }), 'Upload a PDF or a PowerPoint file.')
+  assert.equal(fileProblem({ name: 'deck.pdf', type: 'application/pdf', size: 501 * 1024 * 1024 }), 'The file is over 500 MB.')
 })
 
 test('the founder page shows the deadline, the form and a replace form for a returning founder', () => {
   const { FounderSubmitForm } = loadWebSource('components/teams/founder-submit-form.tsx', { '@/lib/supabase': { supabase: {} } })
   const competition = { name: 'Spring Challenge', description: 'Pitch by Friday.', opensAt: null, closesAt: '2099-01-20T10:00:00Z', tracks: ['Health', 'Climate'], state: 'open' }
   const fresh = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: null, initialData: { competition, entry: null } }))
-  for (const part of ['Spring Challenge', 'Pitch by Friday.', 'Open · closes', 'Startup name', 'Your name', 'Email', 'Pick a track', 'Climate', 'Pitch deck', 'One PDF, up to 40 MB', 'Send deck', 'you get a private link']) assert.ok(fresh.includes(part), part)
+  for (const part of ['Spring Challenge', 'Pitch by Friday.', 'Open · closes', 'Startup name', 'Your name', 'Email', 'Pick a track', 'Climate', 'Pitch deck', 'One PDF or PowerPoint file, up to 500 MB', 'Send deck', 'you get a private link']) assert.ok(fresh.includes(part), part)
   const back = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: 'x'.repeat(32), initialData: { competition, entry: { startupName: 'Nimbus Rx', founderName: 'Ana', track: 'Health', submittedAt: '2026-12-17T10:00:00Z', versions: 2 } } }))
   for (const part of ['Replace your deck', 'value="Nimbus Rx"', 'blank keeps yours', '2 decks sent', 'The latest counts.', 'Replace deck']) assert.ok(back.includes(part), part)
   const closed = renderToStaticMarkup(React.createElement(FounderSubmitForm, { token: 't', editToken: null, initialData: { competition: { ...competition, state: 'closed' }, entry: null } }))

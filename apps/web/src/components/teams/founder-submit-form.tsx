@@ -9,14 +9,15 @@ import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { COMPETITION_SUBMIT_CONFIG as CONFIG } from '@/lib/workspace/competition/config'
 import type { PublicCompetition, PublicEntry, SubmitPageData, SubmitResult } from '@/lib/workspace/competition/contracts'
+import { DECK_FILE_ACCEPT, MAX_UPLOAD_LABEL, PPTX_FILE_MIME, isLegacyPptFile, isPptxFile, isPresentationFile, storageRefusalMessage } from '@/lib/workspace/materials'
+import { convertStoredPresentation, isConvertedDeck, presentationExtension } from '@/lib/workspace/presentation-convert'
 
-// The founder's page behind a team's submit link: one form, one PDF, no
+// The founder's page behind a team's submit link: one form, one deck, no
 // account. After sending, the founder gets a private link to replace the deck
 // until the deadline; the latest deck is the one scored and ranked.
 
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: SubmitPageData }
 
-const MAX_MB = Math.round(CONFIG.maxFileBytes / 1024 / 1024)
 
 async function readJson<T>(response: Response, fallback: string): Promise<T> {
   const payload = await response.json().catch(() => null) as (T & { error?: string }) | null
@@ -29,9 +30,12 @@ function when(value: string | null) {
 }
 
 export function fileProblem(file: File | null): string | null {
-  if (!file) return 'Choose your deck (PDF).'
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) return 'Upload a PDF.'
-  if (file.size > CONFIG.maxFileBytes) return `The PDF is over ${MAX_MB} MB.`
+  if (!file) return 'Choose your deck (PDF or PowerPoint).'
+  const name = file.name.toLowerCase()
+  if (/\.(pps|pot)$/.test(name)) return 'This is a PowerPoint show or template. Save it as .pptx or PDF and choose that.'
+  if (name.endsWith('.key')) return 'This is a Keynote file. Export it as PowerPoint or PDF and choose that.'
+  if (file.type !== 'application/pdf' && !name.endsWith('.pdf') && !isPresentationFile(file)) return 'Upload a PDF or a PowerPoint file.'
+  if (file.size > CONFIG.maxFileBytes) return `The file is over ${MAX_UPLOAD_LABEL}.`
   return null
 }
 
@@ -102,7 +106,7 @@ export function FounderSubmitForm({ token, editToken, initialData }: {
   const [email, setEmail] = useState('')
   const [track, setTrack] = useState(initialData?.entry?.track ?? '')
   const [file, setFile] = useState<File | null>(null)
-  const [step, setStep] = useState<'idle' | 'uploading' | 'saving'>('idle')
+  const [step, setStep] = useState<'idle' | 'uploading' | 'converting' | 'saving'>('idle')
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<SubmitResult | null>(null)
 
@@ -143,18 +147,27 @@ export function FounderSubmitForm({ token, editToken, initialData }: {
     setError(null)
     try {
       setStep('uploading')
+      const fileType = isLegacyPptFile(file) ? 'application/vnd.ms-powerpoint' : isPptxFile(file) ? PPTX_FILE_MIME : 'application/pdf'
       const upload = await readJson<{ path: string; token: string }>(await fetch(`/api/submit/${encodeURIComponent(token)}/upload`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ size: file.size, type: 'application/pdf' }),
+        body: JSON.stringify({ size: file.size, type: fileType }),
       }), 'Upload is unavailable. Try again.')
-      const sent = await supabase.storage.from('pitch-decks').uploadToSignedUrl(upload.path, upload.token, file, { contentType: 'application/pdf' })
-      if (sent.error) throw new Error('Upload failed. Try again.')
+      const sent = await supabase.storage.from('pitch-decks').uploadToSignedUrl(upload.path, upload.token, file, { contentType: fileType })
+      if (sent.error) throw new Error(storageRefusalMessage(sent.error) ? 'This file is too large for this site right now. Send a smaller file, or tell the organiser.' : 'Upload failed. Try again.')
+      // A PowerPoint deck is converted to PDF on the site; the PDF is what gets saved and scored.
+      let path = upload.path
+      if (presentationExtension(path)) {
+        setStep('converting')
+        const converted = await convertStoredPresentation((input, init) => fetch(input, init), { path, token })
+        if (isConvertedDeck(converted)) path = converted.path
+        else if (isLegacyPptFile(file)) throw new Error(converted.reason === 'too-large' ? 'This file is too large to convert. Save it as PDF and send that.' : 'This old PowerPoint file could not be converted. Save it as .pptx or PDF and send that.')
+      }
       setStep('saving')
       const saved = await readJson<SubmitResult>(await fetch(`/api/submit/${encodeURIComponent(token)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ startupName, founderName, email, track, path: upload.path, editToken: replacing ? editToken : undefined }),
+        body: JSON.stringify({ startupName, founderName, email, track, path, editToken: replacing ? editToken : undefined }),
       }), 'Your deck could not be saved. Try again.')
       setResult(saved)
       if (!replacing) window.history.replaceState(null, '', `/submit/${token}?entry=${saved.editToken}`)
@@ -202,17 +215,17 @@ export function FounderSubmitForm({ token, editToken, initialData }: {
                   <span className="flex min-w-0 items-center gap-3">
                     <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Upload className="size-[1.125rem]" /></span>
                     <span className="min-w-0">
-                      <span className="block break-words text-sm font-bold leading-5">{file ? file.name : 'Choose your PDF'}</span>
-                      <span className="mt-0.5 block text-xs font-semibold leading-4 text-muted-foreground">{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `One PDF, up to ${MAX_MB} MB`}</span>
+                      <span className="block break-words text-sm font-bold leading-5">{file ? file.name : 'Choose your deck'}</span>
+                      <span className="mt-0.5 block text-xs font-semibold leading-4 text-muted-foreground">{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `One PDF or PowerPoint file, up to ${MAX_UPLOAD_LABEL}`}</span>
                     </span>
                   </span>
                   <span aria-hidden="true" className="inline-flex h-11 items-center rounded-[var(--radius-control)] border border-input bg-card px-4 text-sm font-bold">{file ? 'Change file' : 'Choose file'}</span>
                 </span>
-                <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(event) => { setFile(event.target.files?.[0] ?? null); setError(null) }} />
+                <input type="file" accept={DECK_FILE_ACCEPT} className="sr-only" onChange={(event) => { setFile(event.target.files?.[0] ?? null); setError(null) }} />
               </label>
               {error ? <p role="alert" className="rounded-[var(--radius-control)] bg-danger-surface px-3 py-2.5 text-sm font-bold text-destructive">{error}</p> : null}
               <Button type="submit" disabled={busy} className="h-13 rounded-[0.875rem] text-base">
-                {step === 'uploading' ? 'Uploading' : step === 'saving' ? 'Saving' : replacing ? 'Replace deck' : 'Send deck'}
+                {step === 'uploading' ? 'Uploading' : step === 'converting' ? 'Converting to PDF' : step === 'saving' ? 'Saving' : replacing ? 'Replace deck' : 'Send deck'}
               </Button>
             </form>
           </Card>

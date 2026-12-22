@@ -16,7 +16,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { formatBranchStatus } from '@/lib/workspace/branches'
 import { detectVideoProvider } from '@/lib/media/video-utils'
-import { isImageContentType, materialDownloadName, materialTitle, safeFilePart } from '@/lib/workspace/materials'
+import { isImageContentType, isPptxUrl, materialDownloadName, materialTitle, safeFilePart } from '@/lib/workspace/materials'
+import { PowerPointNotice } from '@/components/submissions/powerpoint-notice'
 import {
   SubmissionDetailBadgeRow,
   SubmissionDetailModal,
@@ -832,16 +833,18 @@ export function DeckModal({
   const videoProvider = branch?.file_url ? detectVideoProvider(branch.file_url) : 'generic'
   const isVideo = branch?.content_type === 'video' || hostedVideoEmbedUrl !== null
   const isImage = isImageContentType(branch?.content_type)
-  const needsObjectPreview = Boolean(branch?.file_url) && (!isVideo || hostedVideoEmbedUrl === null)
+  // A PowerPoint deck has no in-page preview: it is offered as a download.
+  const isPowerPoint = !isVideo && !isImage && isPptxUrl(branch?.file_url)
+  const needsObjectPreview = Boolean(branch?.file_url) && !isPowerPoint && (!isVideo || hostedVideoEmbedUrl === null)
   const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null)
   const [objectPreviewState, setObjectPreviewState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const fileName = branch
-    ? materialDownloadName(safeFilePart(branch.branch_name || 'submission'), branch.content_type)
+    ? materialDownloadName(safeFilePart(branch.branch_name || 'submission'), branch.content_type, branch.file_url)
     : 'submission.pdf'
   // Only embed PDFs after the cross-origin source has been fetched into a
   // same-origin object URL. Falling back to the remote URL leaves a dark,
   // browser-generated error surface inside an otherwise polished dialog.
-  const pdfEmbedUrl = !isVideo && !isImage ? deckEmbedUrl(objectPreviewUrl) : null
+  const pdfEmbedUrl = !isVideo && !isImage && !isPowerPoint ? deckEmbedUrl(objectPreviewUrl) : null
   const imagePreviewUrl = isImage
     ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
     : null
@@ -947,7 +950,9 @@ export function DeckModal({
             The embedded preview is unavailable. Open or download the original material instead.
           </p>
         ) : null}
-        {hostedVideoEmbedUrl ? (
+        {isPowerPoint && branch?.file_url ? (
+          <PowerPointNotice url={branch.file_url} fileName={fileName} className="sm:min-h-[520px]" />
+        ) : hostedVideoEmbedUrl ? (
           <div className="min-h-0 flex-1 bg-muted p-2 sm:p-4">
             <div className="aspect-video w-full overflow-hidden rounded-[var(--radius-card)] border border-primary-foreground/10">
               <iframe
@@ -1021,7 +1026,7 @@ export function DeckModal({
           </div>
         ) : objectPreviewState === 'loading' ? (
           <div role="status" aria-live="polite" className="grid min-w-0 min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-muted-foreground sm:min-h-[520px] sm:p-8">
-            Loading {materialTitle(branch?.content_type).toLowerCase()} preview…
+            Loading {materialTitle(branch?.content_type, branch?.file_url).toLowerCase()} preview…
           </div>
         ) : objectPreviewState === 'error' && branch?.file_url ? (
           <div className="grid min-h-[320px] min-w-0 place-items-center bg-muted p-6 sm:min-h-[520px] sm:p-8">
