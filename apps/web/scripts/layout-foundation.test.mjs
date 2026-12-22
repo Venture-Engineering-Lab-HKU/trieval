@@ -16,10 +16,8 @@ const webRoot = fileURLToPath(new URL('../', import.meta.url))
 const sourceRoot = path.join(webRoot, 'src')
 const source = file => readFileSync(path.join(sourceRoot, file), 'utf8')
 const model = loadWebSource('lib/workspace/navigation/model.ts')
-const { createNavigationClient } = loadWebSource('lib/workspace/navigation/client.ts')
 const { mountDialog } = loadWebSource('components/ui/dialog-lifecycle.ts')
 const noop = () => {}
-const forbidden = () => { throw new Error('Unexpected I/O') }
 const profile = (role = 'user', roles = [role]) => ({ user_id: 'user-1', role, roles, active_role: role })
 const actor = (role = 'user', roles) => ({ userId: 'user-1', profile: profile(role, roles) })
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props))
@@ -32,10 +30,9 @@ for (const role of ['super_admin', 'admin', 'team_admin', 'user', 'evaluator', '
   test(`one menu for everyone; a system admin gets the Admin group as well: ${role}`, () => {
     const value = model.navigationModel('/user', actor(role))
     assert.equal(value.context, ['super_admin', 'admin'].includes(role) ? 'admin' : 'personal')
-    assert.deepEqual(value.items.map(item => item.label), role === 'super_admin' ? ['Home', 'Teams', 'Submissions', 'Users', 'All teams', 'System', 'Settings'] : ['Home', 'Teams', 'Submissions', 'Settings'])
+    assert.deepEqual(value.items.map(item => item.label), role === 'super_admin' ? ['Home', 'Teams', 'Submissions', 'Reviews', 'Review requests', 'Users', 'All teams', 'System', 'Templates', 'Settings'] : ['Home', 'Teams', 'Submissions', 'Reviews', 'Review requests', 'Templates', 'Settings'])
     assert.deepEqual(value.groups.map(group => group.label), role === 'super_admin' ? ['Work', 'Admin', 'Configure'] : ['Work', 'Configure'])
     assert.equal(value.creationHref, '/user/new-submission')
-    assert.ok(!value.items.some(item => item.href === '/user/reviews'))
   })
 }
 
@@ -58,13 +55,11 @@ test('public, anonymous and missing-profile states never acquire a rail or prote
   }
 })
 
-test('Reviews shows only once the person has been asked to judge, and never grants an admin destination', () => {
-  const personal = model.navigationModel('/user', actor('team_admin'), true)
-  assert.deepEqual(personal.items.map(item => item.label), ['Home', 'Teams', 'Submissions', 'Reviews', 'Settings'])
+test('Reviews, Review requests and Templates each have their own menu item for everyone, and never grant an admin destination', () => {
+  const personal = model.navigationModel('/user', actor('team_admin'))
+  assert.deepEqual(personal.items.map(item => item.label), ['Home', 'Teams', 'Submissions', 'Reviews', 'Review requests', 'Templates', 'Settings'])
   assert.ok(!personal.items.some(item => item.href.startsWith('/admin/')))
-  // A reviews page that is open keeps its menu item, so the page is never orphaned.
-  for (const pathname of ['/user/reviews', '/user/reviews/assignment', '/user/human-review']) assert.equal(model.navigationModel(pathname, actor('user')).activeItem.href, '/user/reviews', pathname)
-  assert.ok(model.navigationModel('/user', actor('super_admin'), true).items.some(item => item.href === '/user/reviews'))
+  for (const [pathname, href] of [['/user/reviews', '/user/reviews'], ['/user/reviews/assignment', '/user/reviews'], ['/user/human-review', '/user/human-review'], ['/user/evaluation-profiles', '/user/evaluation-profiles'], ['/user/settings', '/user/settings']]) assert.equal(model.navigationModel(pathname, actor('user')).activeItem.href, href, pathname)
   assert.ok(!model.NAVIGATION_ITEMS.some(item => item.href.endsWith('assistant-playground')))
 })
 
@@ -72,12 +67,12 @@ test('every existing page has an explicit shell context and contextual active de
   assert.equal(pages.length, 48)
   for (const file of pages) {
     const pathname = routePath(file)
-    const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'), true)
+    const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'))
     if (pathname === '/' || pathname.startsWith('/auth/') || pathname.startsWith('/submit/')) assert.equal(value.context, 'public', pathname)
     else {
       assert.equal(value.context, pathname.startsWith('/admin') ? 'admin' : 'personal', pathname)
       if (pathname !== '/admin' && !LAB_ROUTES.some(lab => pathname.startsWith(lab))) assert.ok(value.activeItem, `Missing route mapping: ${pathname}`)
-      if (LAB_ROUTES.some(lab => pathname.startsWith(lab))) assert.ok(model.navigationModel(pathname, actor('super_admin'), true, true).activeItem, `Missing lab mapping: ${pathname}`)
+      if (LAB_ROUTES.some(lab => pathname.startsWith(lab))) assert.ok(model.navigationModel(pathname, actor('super_admin'), true).activeItem, `Missing lab mapping: ${pathname}`)
     }
   }
 })
@@ -90,7 +85,7 @@ test('the durable coverage matrix accounts for every page and matches actor/cont
   assert.deepEqual(documentedRoutes.toSorted(), pages.map(routePath).toSorted())
   for (const [routeCell, context, active, footer, pattern] of rows) {
     const pathname = routeCell.slice(1, -1)
-    const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'), true)
+    const value = model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user'))
     assert.equal(context, value.context, pathname)
     assert.equal(active, value.activeItem?.label || '—', pathname)
     assert.equal(footer, value.hasBottomNavigation ? 'Yes' : 'No', pathname)
@@ -99,8 +94,8 @@ test('the durable coverage matrix accounts for every page and matches actor/cont
 })
 
 test('every destination stays reachable with labs on; creation is a contextual action', () => {
-  const admin = model.navigationModel('/admin/users', actor('super_admin'), false, true)
-  assert.deepEqual(new Set([...admin.items.map(item => item.href), admin.creationHref]), new Set(['/user/new-submission', '/user', '/user/teams', '/user/submissions', '/user/settings', '/admin/users', '/admin/teams', '/admin/settings/evaluation', '/admin/comparison-groups', '/admin/human-assignments', '/admin/analytics', '/admin/experiments', '/admin/quality-lab/fact-judges', '/admin/gemini-pdf-lab', '/admin/shortlist']))
+  const admin = model.navigationModel('/admin/users', actor('super_admin'), true)
+  assert.deepEqual(new Set([...admin.items.map(item => item.href), admin.creationHref]), new Set(['/user/new-submission', '/user', '/user/teams', '/user/submissions', '/user/reviews', '/user/human-review', '/user/evaluation-profiles', '/user/settings', '/admin/users', '/admin/teams', '/admin/settings/evaluation', '/admin/comparison-groups', '/admin/human-assignments', '/admin/analytics', '/admin/experiments', '/admin/quality-lab/fact-judges', '/admin/gemini-pdf-lab', '/admin/shortlist']))
   assert.deepEqual(admin.groups.map(group => group.label), ['Work', 'Admin', 'Assessment', 'Research', 'Diagnostics', 'Configure'])
   assert.ok(!admin.items.some(item => item.href === admin.creationHref))
   // All submissions and Judges are linked from System and keep it lit.
@@ -111,19 +106,19 @@ test('the menu is short; labs stay behind the repo config flag', () => {
   const { NAVIGATION_CONFIG } = loadWebSource('lib/workspace/navigation/config.ts')
   assert.equal(NAVIGATION_CONFIG.showLabs, false)
   const admin = model.navigationModel('/user', actor('super_admin'))
-  assert.deepEqual(admin.items.map(item => item.label), ['Home', 'Teams', 'Submissions', 'Users', 'All teams', 'System', 'Settings'])
+  assert.deepEqual(admin.items.map(item => item.label), ['Home', 'Teams', 'Submissions', 'Reviews', 'Review requests', 'Users', 'All teams', 'System', 'Templates', 'Settings'])
   assert.ok(!admin.items.some(item => item.lab))
   // The Admin group's pages need a system admin; a program lead keeps the plain menu.
-  assert.deepEqual(model.navigationModel('/user', actor('admin')).items.map(item => item.label), ['Home', 'Teams', 'Submissions', 'Settings'])
+  assert.deepEqual(model.navigationModel('/user', actor('admin')).items.map(item => item.label), ['Home', 'Teams', 'Submissions', 'Reviews', 'Review requests', 'Templates', 'Settings'])
   for (const pathname of ['/user/teams', '/user/teams/cohort/leaderboard', '/user/teams/new']) assert.equal(model.navigationModel(pathname, actor('super_admin')).activeItem.href, '/user/teams', pathname)
   for (const pathname of ['/admin/teams', '/admin/teams/cohort', '/admin/teams/new']) assert.equal(model.navigationModel(pathname, actor('super_admin')).activeItem.href, '/admin/teams', pathname)
-  assert.equal(model.navigationModel('/user/evaluation-profiles', actor()).activeItem.href, '/user/settings')
+  assert.equal(model.navigationModel('/user/evaluation-profiles', actor()).activeItem.href, '/user/evaluation-profiles')
   assert.equal(model.navigationModel('/admin/experiments', actor('super_admin')).activeItem, null)
-  assert.equal(model.navigationModel('/admin/experiments', actor('super_admin'), false, true).activeItem.href, '/admin/experiments')
+  assert.equal(model.navigationModel('/admin/experiments', actor('super_admin'), true).activeItem.href, '/admin/experiments')
 })
 
 test('active mapping uses path boundaries and keeps collaboration-team context separate from submission context', () => {
-  for (const [pathname, href] of [['/user/team-submissions/deck', '/user/submissions'], ['/user/teams/cohort/submissions/deck', '/user/teams'], ['/user/reviews/assignment', '/user/reviews'], ['/user/evaluation-profiles/assistant-playground', '/user/settings'], ['/admin/decks/deck/results', '/admin/settings/evaluation'], ['/admin/teams/new', '/admin/teams'], ['/admin/new-submission', '/user/submissions']]) {
+  for (const [pathname, href] of [['/user/team-submissions/deck', '/user/submissions'], ['/user/teams/cohort/submissions/deck', '/user/teams'], ['/user/reviews/assignment', '/user/reviews'], ['/user/evaluation-profiles/assistant-playground', '/user/evaluation-profiles'], ['/admin/decks/deck/results', '/admin/settings/evaluation'], ['/admin/teams/new', '/admin/teams'], ['/admin/new-submission', '/user/submissions']]) {
     assert.equal(model.navigationModel(pathname, actor(pathname.startsWith('/admin') ? 'super_admin' : 'user')).activeItem.href, href)
   }
   assert.equal(model.navigationModel('/user/submissions-other', actor()).activeItem, null)
@@ -133,7 +128,7 @@ for (const pathname of ['/user/new-submission', '/user/reviews/assignment', '/us
   test(`contextual actions suppress a second footer at ${pathname}`, () => {
     const value = model.navigationModel(pathname, actor())
     assert.equal(value.hasBottomNavigation, false)
-    assert.equal(value.items.length, pathname.startsWith('/user/reviews') ? 5 : 4)
+    assert.equal(value.items.length, 7)
   })
 }
 
@@ -149,35 +144,11 @@ test('the footer uses the same destinations and active policy as the rail/drawer
   assert.equal(model.navigationModel('/admin/users', actor('super_admin')).hasBottomNavigation, false)
 })
 
-for (const [assignments, requests, visible] of [[[], [], false], [[{}], [], true], [[], [{}], true]]) {
-  test(`capability evidence: asked to judge, or a request waiting (${assignments.length}/${requests.length})`, async () => {
-    const calls = []
-    const client = createNavigationClient(async url => { calls.push(url); return new Response(JSON.stringify({ data: url.startsWith('/api/user/review-assignments') ? assignments : requests })) }, forbidden)
-    assert.deepEqual(await client.readReviewCapability(), { visible, unavailable: false })
-    assert.deepEqual(calls, ['/api/user/review-assignments?limit=1', '/api/human-assignment-requests?status=pending'])
-  })
-}
-
-test('partial capability failure retains positive evidence but records unavailability; invalid JSON/schema is not an access denial', async () => {
-  const client = createNavigationClient(async url => url.startsWith('/api/user/review-assignments') ? new Response('{"data":[{}]}') : new Response('Denied', { status: 403 }), forbidden)
-  assert.deepEqual(await client.readReviewCapability(), { visible: true, unavailable: true })
-  assert.deepEqual(await createNavigationClient(async () => new Response('Invalid JSON'), forbidden).readReviewCapability(), { visible: false, unavailable: true })
-  for (const malformed of [null, {}, [], { cohorts: [{}], data: {} }, { error: 'Unexpected successful envelope' }]) {
-    assert.deepEqual(await createNavigationClient(async () => new Response(JSON.stringify(malformed)), forbidden).readReviewCapability(), { visible: false, unavailable: true })
-  }
-  const partial = createNavigationClient(async url => new Response(JSON.stringify(url.startsWith('/api/user/review-assignments') ? { data: [{}] } : {})), forbidden)
-  assert.deepEqual(await partial.readReviewCapability(), { visible: true, unavailable: true })
-})
-
-test('rejected capability requests remain rejected rather than successful empty responses', async () => {
-  await assert.rejects(createNavigationClient(async () => { throw new Error('Offline') }, forbidden).readReviewCapability(), /Offline/)
-})
-
-function controllerFixture({ pathname = '/user', role = 'user', loading = false, signedIn = true, profilePresent = true, read = async () => ({ visible: false, unavailable: false }) } = {}) {
+function controllerFixture({ pathname = '/user', role = 'user', loading = false, signedIn = true, profilePresent = true } = {}) {
   const calls = [], replacements = [], prefetched = []
   const auth = { loading, user: signedIn ? { id: 'user-1', email: 'person@fixture.invalid' } : null, profile: profilePresent ? profile(role) : null, profileError: null, refreshProfile: noop }
   let route = pathname
-  const client = { readReviewCapability: async () => { calls.push('capabilities'); return read() }, signOut: async () => { calls.push('signOut') } }
+  const client = { signOut: async () => { calls.push('signOut') } }
   const fixture = hookCommandFixture('components/layout/use-navigation.ts', 'useNavigation', client, {
     './auth-provider': { useAuth: () => auth },
     '@/lib/workspace/navigation/browser-client': { navigationClient: client },
@@ -186,62 +157,33 @@ function controllerFixture({ pathname = '/user', role = 'user', loading = false,
   return { ...fixture, calls, replacements, prefetched, auth, route: value => { route = value } }
 }
 
-for (const options of [{ signedIn: false }, { loading: true }, { profilePresent: false }, { pathname: '/auth/login' }]) {
-  test(`controller performs no capability I/O for ${JSON.stringify(options)}`, async () => {
-    const fixture = controllerFixture(options)
-    await fixture.settle()
-    assert.deepEqual(fixture.calls, [])
-    fixture.unmount()
-  })
-}
-
-for (const role of ['super_admin', 'admin']) test(`an admin is a normal account: the controller reads the same capability for ${role}`, async () => {
-  const fixture = controllerFixture({ role, read: async () => ({ visible: true, unavailable: false }) })
+for (const role of ['user', 'admin', 'super_admin']) test(`the menu needs no network read: Reviews, Review requests and Templates are there at once for ${role}`, async () => {
+  const fixture = controllerFixture({ role })
   const value = await fixture.settle()
-  assert.deepEqual(fixture.calls, ['capabilities'])
-  assert.ok(value.model.items.some(item => item.href === '/user/reviews'))
+  assert.deepEqual(fixture.calls, [])
+  for (const href of ['/user/reviews', '/user/human-review', '/user/evaluation-profiles']) assert.ok(value.model.items.some(item => item.href === href), href)
   fixture.unmount()
 })
 
-test('controller records capability failure with retry, and preserves SDK sign-out before home replacement', async () => {
-  let fail = true
-  const fixture = controllerFixture({ read: async () => { if (fail) throw new Error('Offline'); return { visible: true, unavailable: false } } })
-  let value = await fixture.settle()
-  assert.equal(value.capabilityUnavailable, true)
-  assert.ok(!value.model.items.some(item => item.href === '/user/reviews'))
-  fail = false
-  value.retryCapabilities()
-  value = await fixture.settle()
-  assert.equal(value.capabilityUnavailable, false)
-  assert.ok(value.model.items.some(item => item.href === '/user/reviews'))
+test('the controller preserves SDK sign-out before home replacement, and prefetches routes', async () => {
+  const fixture = controllerFixture()
+  const value = await fixture.settle()
   await value.handleSignOut()
-  assert.deepEqual(fixture.calls, ['capabilities', 'capabilities', 'signOut'])
+  assert.deepEqual(fixture.calls, ['signOut'])
   assert.deepEqual(fixture.replacements, ['/'])
   value.prefetchRoute('/user/teams')
   assert.deepEqual(fixture.prefetched, ['/user/teams'])
   fixture.unmount()
 })
 
-test('a stale capability response from the previous actor cannot expose review-request navigation', async () => {
-  let resolve
-  const fixture = controllerFixture({ read: () => new Promise(done => { resolve = done }) })
+test('a signed-out actor loses every protected destination at once', async () => {
+  const fixture = controllerFixture()
   await fixture.settle()
   fixture.auth.user = null
   fixture.auth.profile = null
-  await fixture.settle()
-  resolve({ visible: true, unavailable: false })
   const value = await fixture.settle()
   assert.equal(value.model.context, 'unknown')
   assert.deepEqual(value.model.items, [])
-  fixture.unmount()
-})
-
-test('changing actors immediately invalidates prior capability evidence, even before the next effect runs', async () => {
-  const fixture = controllerFixture({ read: async () => ({ visible: true, unavailable: false }) })
-  assert.ok((await fixture.settle()).model.items.some(item => item.href === '/user/reviews'))
-  fixture.auth.user = { id: 'user-2' }
-  fixture.auth.profile = { ...profile(), user_id: 'user-2' }
-  assert.ok(!fixture.render().model.items.some(item => item.href === '/user/reviews'))
   fixture.unmount()
 })
 
@@ -272,7 +214,7 @@ test('route transitions and desktop media changes close the drawer and remove th
 })
 
 function navigationVm(pathname = '/user', role = 'user', patch = {}) {
-  return { model: model.navigationModel(pathname, actor(role), true), loading: false, signedIn: true, userLabel: 'person@fixture.invalid', userName: 'Fixture Person', profileError: null, capabilityUnavailable: false, refreshProfile: noop, retryCapabilities: noop, menuOpen: false, setMenuOpen: noop, closeMenu: noop, handleSignOut: noop, prefetchRoute: noop, ...patch }
+  return { model: model.navigationModel(pathname, actor(role)), loading: false, signedIn: true, userLabel: 'person@fixture.invalid', userName: 'Fixture Person', profileError: null, refreshProfile: noop, menuOpen: false, setMenuOpen: noop, closeMenu: noop, handleSignOut: noop, prefetchRoute: noop, ...patch }
 }
 const navigation = loadWebSource('components/layout/navigation.tsx')
 
@@ -302,7 +244,7 @@ test('drawer uses a named native dialog, full navigation and account controls; b
   assert.doesNotMatch(footer, /href="\/user\/new-submission"/)
 })
 
-test('public navigation stays absent; unknown profile has log out without protected destinations; failed capability is explicitly unavailable', () => {
+test('public navigation stays absent; unknown profile has log out without protected destinations', () => {
   assert.equal(render(navigation.Navigation, { controller: navigationVm('/') }), '')
   const unknown = navigationVm('/user', 'user', { model: model.navigationModel('/user', { userId: 'user-1', profile: null }) })
   const html = render(navigation.Navigation, { controller: unknown })
@@ -312,9 +254,6 @@ test('public navigation stays absent; unknown profile has log out without protec
   const signupLink = guest.match(/<a[^>]*href="\/auth\/signup"[^>]*>/)?.[0]
   assert.ok(signupLink)
   assert.match(signupLink, /class="[^"]*hidden sm:inline-flex/)
-  const rail = render(navigation.NavigationRail, { controller: navigationVm('/user', 'user', { capabilityUnavailable: true }) })
-  assert.match(rail, /could not be fully loaded/)
-  assert.match(rail, /Retry/)
 })
 
 test('root composition has exactly one focusable main and a skip-link target in every route context', () => {
@@ -489,7 +428,7 @@ test('existing shared modal adapters adopt centered native modality and preserve
 test('editing heights and review footer use shell tokens; wizard pane minimums cannot overflow the new desktop rail', () => {
   const editor = source('components/settings/profiles/profile-editor-screen.tsx')
   assert.match(editor, /<PageFrame width="standard"/)
-  assert.match(editor, /<ScoutDrawer label="Profile assistant"/)
+  assert.match(editor, /<ScoutDrawer label="Scout"/)
   assert.doesNotMatch(editor, /trieval-workspace-bleed|grid-cols-\[minmax\(0,1fr\)_(?:460|520)px\]/)
   assert.doesNotMatch(source('components/settings/profiles/profile-editor-screen.tsx'), /100dvh-9\.5rem|100dvh-72px/)
   assert.doesNotMatch(source('app/user/reviews/[id]/page.tsx'), /bottom-\[calc\(4\.75rem/)

@@ -68,9 +68,6 @@ export function NavigationNotice({ controller }: { controller: NavigationControl
   if (controller.profileError) {
     return <div role="status" className="rounded-xl border border-border p-3 text-sm text-muted-foreground">Navigation unavailable. <Button variant="link" onClick={() => { void controller.refreshProfile() }}>Retry profile</Button></div>
   }
-  if (controller.capabilityUnavailable) {
-    return <div role="status" className="rounded-xl border border-border p-3 text-sm text-muted-foreground">Review-request navigation could not be fully loaded. <Button variant="link" onClick={controller.retryCapabilities}>Retry</Button></div>
-  }
   return null
 }
 

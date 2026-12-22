@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
-import { ChevronRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -125,7 +124,6 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
       {!workspaceOpen ? <>
         <header className="flex min-w-0 flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
-            <Link href="/user/settings" className={cn(crumb, 'mb-2.5')}>Settings</Link>
             <h1 className="text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">Templates</h1>
             <p className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-muted-foreground">A template says how decks are judged: its scoring parts and its judges.</p>
           </div>
@@ -155,8 +153,6 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
         <header className="flex min-w-0 flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
-              <Link href="/user/settings" className={crumb}>Settings</Link>
-              <ChevronRight aria-hidden="true" className="size-3.5 text-muted-foreground" />
               <Button type="button" variant="link" onClick={() => setWorkspaceOpen(false)} className={cn(crumb, 'h-auto p-0 hover:no-underline')}>Templates</Button>
             </div>
             <h1 className="break-words text-[1.875rem] font-black leading-[1.15] tracking-[-0.035em]">{draft.name || 'New template'}</h1>
@@ -185,7 +181,7 @@ export function ProfileEditorScreen({ checking, authorized }: { checking: boolea
       </>}
 
       {scoutDrawerOpen ? (
-        <ScoutDrawer label="Profile assistant" onClose={() => setScoutDrawerOpen(false)}>
+        <ScoutDrawer label="Scout" onClose={() => setScoutDrawerOpen(false)}>
           <ProfileScoutPanel
             key={scoutPanelKey}
             open={scoutDrawerOpen}

@@ -46,8 +46,8 @@ function NewTemplateDialog({ systemProfile, selectedProfile, onClose, startBlank
   return <ProfileModal eyebrow="New template" title="New template" description="Choose a starting point. Scout opens beside it so you can shape it straight away." onClose={onClose}
     footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button onClick={create} disabled={!name.trim() || (source === 'default' && !systemProfile) || (source === 'current' && !selectedProfile)}>Create template</Button></>}>
     <div className="grid min-w-0 gap-2">
-      <ModalChoice icon={<Plus className="size-4" />} title="Start from scratch" description="Empty rubric, prompt and judge group." selected={source === 'blank'} onClick={() => setSource('blank')} />
-      <ModalChoice icon={<FileText className="size-4" />} title="Start from the default" description="Copy the default criteria, prompt and ready-made judges." selected={source === 'default'} onClick={() => setSource('default')} disabled={!systemProfile} />
+      <ModalChoice icon={<Plus className="size-4" />} title="Start from scratch" description="An empty template. Write it yourself or ask Scout." selected={source === 'blank'} onClick={() => setSource('blank')} />
+      <ModalChoice icon={<FileText className="size-4" />} title="Start from the default" description="Copy the default scoring parts and ready-made judges." selected={source === 'default'} onClick={() => setSource('default')} disabled={!systemProfile} />
       <ModalChoice icon={<Copy className="size-4" />} title="Copy this template" description="Start from the template currently open in the editor." selected={source === 'current'} onClick={() => setSource('current')} disabled={!selectedProfile} />
       <div className="mt-2"><Field label="Template name" required>{control => <Input {...control} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Series A deck" />}</Field></div>
     </div>

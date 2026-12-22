@@ -7,16 +7,19 @@ export type NavigationGroup = { id: NavigationGroupId; label: string; items: Nav
 export type NavigationActor = { userId: string | null; profile: Profile | null }
 
 // One menu for everyone (owner-approved workflow, 21 December 2026): Home,
-// Teams, Submissions, Reviews, Settings. Reviews appears only once the person
-// has been asked to judge. A platform admin is the same account with one extra
-// group: Users, All teams, System. Templates sit under Settings.
+// Teams, Submissions, Reviews, Review requests, Templates, Settings. Each has
+// its own item and is always there (owner, 22 December 2026: nothing tucked
+// inside another page). A platform admin is the same account with one extra
+// group: Users, All teams, System.
 // Lab items stay out of the menu unless NAVIGATION_CONFIG.showLabs is on.
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: '/user', label: 'Home', group: 'work' },
   { href: '/user/teams', label: 'Teams', group: 'work' },
   { href: '/user/submissions', label: 'Submissions', group: 'work', matches: ['/user/team-submissions', '/user/new-submission', '/admin/new-submission', '/admin/upload', '/admin/upload-video'] },
-  { href: '/user/reviews', label: 'Reviews', group: 'work', matches: ['/user/human-review'] },
-  { href: '/user/settings', label: 'Settings', group: 'configure', matches: ['/user/evaluation-profiles'] },
+  { href: '/user/reviews', label: 'Reviews', group: 'work' },
+  { href: '/user/human-review', label: 'Review requests', group: 'work' },
+  { href: '/user/evaluation-profiles', label: 'Templates', group: 'configure' },
+  { href: '/user/settings', label: 'Settings', group: 'configure' },
   { href: '/admin/users', label: 'Users', group: 'admin' },
   { href: '/admin/teams', label: 'All teams', group: 'admin' },
   { href: '/admin/settings/evaluation', label: 'System', group: 'admin', matches: ['/admin/settings', '/admin/judges', '/admin/submissions', '/admin/decks'] },
@@ -65,7 +68,7 @@ export function hasContextualActions(pathname: string) {
     || pathname.startsWith('/user/reviews/')
 }
 
-export function navigationModel(pathname: string, actor: NavigationActor, showReviews = false, showLabs: boolean = NAVIGATION_CONFIG.showLabs) {
+export function navigationModel(pathname: string, actor: NavigationActor, showLabs: boolean = NAVIGATION_CONFIG.showLabs) {
   const publicRoute = isPublicShellRoute(pathname)
   const knownActor = Boolean(actor.userId && actor.profile)
   const platform = isPlatformNavigationActor(actor.profile)
@@ -78,7 +81,6 @@ export function navigationModel(pathname: string, actor: NavigationActor, showRe
     label: GROUP_LABELS[id],
     items: NAVIGATION_ITEMS.filter(item => item.group === id
       && (id !== 'admin' || systemAdmin)
-      && (item.href !== '/user/reviews' || showReviews || atOrBelow(pathname, '/user/reviews') || atOrBelow(pathname, '/user/human-review'))
       && (!item.lab || showLabs)),
   })).filter(group => group.items.length > 0)
   const items = groups.flatMap(group => group.items)

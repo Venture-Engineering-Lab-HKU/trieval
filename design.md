@@ -1,5 +1,33 @@
 # TriEval web design: preservation and approval contract
 
+## Scout in the template editor — 22 December 2026 (owner: "work on the Scout UI too ... I want Scout to actually work")
+
+Scout's panel now follows the redesign: white panel, black "Scout" heading, the
+person's words in a quiet grey bubble, Scout's reply as plain text, a change to
+accept as a bordered card that shows the judges or scoring parts in full
+(Reject, Ask for changes, Accept), a skeleton while it works, and one-click
+suggestions picked from the state of the template. No uppercase labels, status
+chips or tinted background.
+
+Scout writes in the app's words (template, scoring part, judge, lens) and in
+the house style of the ready-made judges: a first name, a lens of 2 to 4 words,
+one line of background, one or two sentences on how they judge, strictness and
+risk tolerance from 1 to 5, no long prompt, no invented organisation. Every
+judge scores every scoring part. Scout no longer writes evaluator prompts: a
+template's judges are scored on questions written when the template is saved.
+The style is enforced in code (`judge-style.ts`), not only asked for.
+
+## Menu correction — 22 December 2026 (owner feedback on the live redesign)
+
+The owner tried the live redesign and said Reviews, Review requests and
+Templates were easier to reach when each was separate: "why are you making
+things complicated by putting things inside other things?" The menu is now
+Home, Teams, Submissions, Reviews, Review requests, Templates, Settings, each
+always shown (no item waits on a network read). Settings holds only your
+details and password; the Templates page no longer has a Settings breadcrumb.
+Rule going forward: a destination people use gets its own menu item; do not
+fold one page inside another to shorten the menu.
+
 ## Owner-approved redesign — 21 December 2026 (owner's UI/UX thread)
 
 The owner reviewed four rounds of mockups (the "Trieval redesign mockups"

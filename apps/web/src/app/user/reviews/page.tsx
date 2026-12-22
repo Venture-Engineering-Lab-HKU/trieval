@@ -144,7 +144,6 @@ export default function EvaluatorPage() {
           )}
         </section>
       )}
-      <p className="text-[0.8125rem] font-semibold leading-5 text-muted-foreground">Reviews shows in the menu once someone has asked you to judge. Managing a team? See <Link href="/user/human-review" className="font-bold text-foreground underline underline-offset-[3px]">requests for people to score a deck</Link>.</p>
     </PageFrame>
   )
 }

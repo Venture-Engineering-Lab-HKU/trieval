@@ -29,11 +29,38 @@ export function toProfileSurfaceContext(input: {
       'update_profile_details',
       'add_rubric_metric',
       'update_rubric',
-      'update_evaluator_prompt',
       'add_judge',
       'update_judges',
       'validate_profile',
     ],
     pendingApprovals: input.pendingApprovals || [],
+  }
+}
+
+// What Scout is shown of the open template: the fields the editor shows, in the
+// editor's order. Internal fields (prompt text, score anchors, ids) stay out so
+// Scout never comments on things the person cannot see or change.
+export function templateDigest(profile: ProfileEditorState | null) {
+  if (!profile) return 'No template is open.'
+  return {
+    name: profile.name,
+    what_it_judges: profile.purpose || profile.description || '',
+    scoring_part_count: profile.metrics.length,
+    scoring_parts: profile.metrics.map((metric) => ({
+      name: metric.name,
+      what_it_checks: metric.description,
+      weight: metric.weight,
+      signals: metric.subcriteria?.map((item) => item.name) || [],
+    })),
+    judge_count: profile.judges.length,
+    judges: profile.judges.map((judge) => ({
+      name: judge.name,
+      lens: judge.role_label || judge.title,
+      background: judge.expertise,
+      how_they_judge: judge.investment_strategy,
+      strictness: judge.strictness,
+      risk_tolerance: judge.risk_tolerance,
+      extra_instructions: judge.prompt_override || '',
+    })),
   }
 }
